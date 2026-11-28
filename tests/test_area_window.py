@@ -299,6 +299,8 @@ def test_one_icon_set_and_icon_toolbars(qtbot, tmp_path):
     win.toolbar_text_action.trigger()
     assert win.toolbar.toolButtonStyle() == Qt.ToolButtonTextBesideIcon and settings.get("ui.toolbar_text")
     assert _area(qtbot, settings).toolbar.toolButtonStyle() == Qt.ToolButtonTextBesideIcon  # kept
+    from astrowb.ui import menu_icons
+
     main = MainWindow(Settings(tmp_path / "main"))
     qtbot.addWidget(main)
 
@@ -317,6 +319,8 @@ def test_one_icon_set_and_icon_toolbars(qtbot, tmp_path):
                 acts = [a for a in win.area_tools() if not isinstance(a, QWidgetAction)]  # job switch
                 assert (acts or key != "photometry") and all(not a.icon().isNull() and a.toolTip() for a in acts)
             assert [t for a in win.menuBar().actions() for t in bare(a.menu())] == [], key
+            if key in menu_icons.KINDS:  # each icon on the item it was chosen for: a moved item fails here
+                assert win.menu_icon_items == [text for text, _ in menu_icons.KINDS[key]], key
     finally:
         main.engine.shutdown()
 
