@@ -17,7 +17,7 @@ from ..brand import BRAND
 from ..engine.core import Engine
 from ..engine.project import EXTENSION
 from ..settings import Settings
-from . import area_menus, area_pages, area_windows, automatic, main_menus, start_search, tour, tour_full
+from . import area_menus, area_pages, area_windows, automatic, main_menus, menu_icons, start_search, tour, tour_full
 from .area_actions import AreaActions
 from .area_menus import _undo_source
 from .calibrate_page import CalibratePage
@@ -338,8 +338,8 @@ class MainWindow(WindowMenu, TaskActions, FileActions, AreaActions, SettingsActi
         win._action(win.help_menu, self.tr("&Full tour"), lambda: (_raise_window(self), tour_full.start_full(self)))
         win._action(win.help_menu, self.tr("Tour of this window"), lambda: tour.start_area(win))  # UI-19
         tours = dict(zip(win.help_menu.actions()[-3:], ("tour", "full_tour", "area_tour"), strict=True))
-        win.set_icons({act: "copy", **tours})
         win.help_menu.addActions([self.update_action, self.about_action])
+        menu_icons.give(win, self, {act: "copy", **tours})  # and the area's own menu items (UI-2.3)
 
     @property
     def workspaces(self):

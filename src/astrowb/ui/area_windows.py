@@ -6,7 +6,7 @@ from pathlib import Path
 from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtGui import QAction, QActionGroup
 
-from . import area_menus, photometry_method
+from . import area_menus, menu_icons, photometry_method
 from .area_menus import _mirror, _undo_source
 from .files import images_filter
 from .image_isophotes import analyse_actions
@@ -47,9 +47,7 @@ def photometry_window(main, page):
     leave_out = mirror(page.outlier_button, translate("MainWindow", "Leave out"), "leave_out")
     export = mirror(page.export_button, translate("MainWindow", "Export"), "export")
     target = mirror(page.make_target)
-    target.setText(
-        translate("MainWindow", "Make the chosen variable star the target")
-    )  # the button sits beside its list
+    target.setText(translate("MainWindow", "Make the chosen variable star the target"))  # beside its list
     check = QAction(translate("MainWindow", "Mark check stars"), page)
     check.setToolTip(translate("MainWindow", "The next clicks on the image mark check stars (K1, K2…)"))
     check.triggered.connect(lambda: page.click_role.setCurrentIndex(page.click_role.findData("check")))
@@ -630,6 +628,7 @@ def fill_image_toolbar(main):
         act.setToolTip(act.text().replace("&", ""))
         bar.insertAction(first, act)
     main._paint_glyphs()
+    menu_icons.give(main.area_windows["image"], main)  # UI-2.3: the Images window's other menu items
 
 
 def _photometry_menu_table(

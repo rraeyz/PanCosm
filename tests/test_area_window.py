@@ -279,8 +279,8 @@ def test_one_icon_set_and_icon_toolbars(qtbot, tmp_path):
     """interface I6c.1: one icon per kind of action, never one icon for two kinds; area toolbars show icons, View →
     Toolbar text adds the names and is kept; the Photometry and Spectroscopy toolbars have an icon for every
     action (the Spectroscopy toolbar holds only its job and profile switches, UI-16.3). UI-2.3: every item of the
-    shared View, Edit, Settings, Tools and Help menus and of Images' Process and Overlays has one; checkable toggles
-    have none (an icon would take the place of their check mark)."""
+    shared View, Edit, Settings, Tools and Help menus and of every area window's own menus has one; checkable
+    toggles have none (an icon would take the place of their check mark)."""
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QWidgetAction
 
@@ -310,14 +310,13 @@ def test_one_icon_set_and_icon_toolbars(qtbot, tmp_path):
                 yield a.text()
 
     try:
-        for key in ("photometry", "spectroscopy", "image"):
+        for key in main.WINDOWED:  # every area window, every menu of its bar (ui/menu_icons.py: the areas' own)
             main.show_workspace(key)
             win = main.area_windows[key]
-            acts = [a for a in win.area_tools() if not isinstance(a, QWidgetAction)]  # job switch
-            assert (acts or key != "photometry") and all(not a.icon().isNull() and a.toolTip() for a in acts), key
-            menus = [win.view_menu, win.tools_menu, win.help_menu, main.settings_menu]
-            menus += [main.process_menu, main.overlay_menu] if key == "image" else [win.edit_menu]  # + header keys
-            assert [t for m in menus for t in bare(m)] == [], key
+            if key in ("photometry", "spectroscopy", "image"):
+                acts = [a for a in win.area_tools() if not isinstance(a, QWidgetAction)]  # job switch
+                assert (acts or key != "photometry") and all(not a.icon().isNull() and a.toolTip() for a in acts)
+            assert [t for a in win.menuBar().actions() for t in bare(a.menu())] == [], key
     finally:
         main.engine.shutdown()
 
