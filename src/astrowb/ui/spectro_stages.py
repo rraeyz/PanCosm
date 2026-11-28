@@ -2,7 +2,7 @@
 stages (Frames, Extract, Wavelengths for the long slit and the échelle; the other jobs one stage each) beside the
 chosen job's view. The job is still chosen in the toolbar; choosing a stage of another job switches the job."""
 
-from PySide6.QtCore import QCoreApplication
+from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtWidgets import QGridLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from .kit.fields import Segmented
@@ -94,6 +94,8 @@ def job_switch(win, tabs, tips=()):
     switch = Segmented(list(zip(map(str, range(len(names))), names, strict=True)), str(tabs.currentIndex()))
     for button, tip in zip(switch.buttons.values(), tips, strict=bool(tips)):
         button.setToolTip(tip)
+    for button in switch.buttons.values():  # built after the page, Tab reached it last and jumped back up (ARC-19);
+        button.setFocusPolicy(Qt.NoFocus)  # the keyboard keeps the same jobs on the tab bar below
     switch.changed.connect(lambda key: tabs.setCurrentIndex(int(key)))
     tabs.currentChanged.connect(lambda i: switch.setValue(str(i)))
     win.job_switch = switch

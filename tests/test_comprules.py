@@ -1,5 +1,7 @@
 """PHO-17: one star of each rejection kind gets exactly its reason; saturation late in the night is seen."""
 
+import os
+
 import numpy as np
 
 from astrowb.photometry import comprules as cr
@@ -63,4 +65,5 @@ def test_suggest_on_a_4k_frame_with_5000_stars_is_fast():
         began = time.perf_counter()
         rows = cr.judge(stars, 0, [frame] * 10, [(0, 0)] * 10, cr.ComparisonRules(saturation=65000, count=8))
         took.append(time.perf_counter() - began)
-    assert len(rows) > 4000 and min(took) < 1.5, took  # every star within 3 mag of the target judged
+    limit = 4.5 if os.environ.get("CI") else 1.5  # the plan's 1.5 s; shared CI runners 2-3 times slower (owner)
+    assert len(rows) > 4000 and min(took) < limit, took  # every star within 3 mag of the target judged

@@ -172,4 +172,5 @@ def test_a_new_4k_frame_is_measured_in_half_a_second(tmp_path):
         assert session.add(p) is not None, session.failed
         took.append(time.perf_counter() - began)
         p.unlink()  # 64 MB each
-    assert min(took[2:]) < 0.5, took
+    # the plan's 0.5 s here; shared CI runners are 2-3 times slower (owner, 2026-11-28: flexible on CI)
+    assert min(took[2:]) < (1.5 if os.environ.get("CI") else 0.5), took
