@@ -56,3 +56,14 @@ def test_a_failed_text_write_keeps_the_old_file(tmp_path):
     assert path.read_text(encoding="utf-8") == "old" and list(tmp_path.iterdir()) == [path]
     write_text(path, "new")
     assert path.read_text(encoding="utf-8") == "new"
+
+
+def test_a_frame_cut_short_says_so(tmp_path):
+    from astrowb.io.fits import read_image
+
+    fits.PrimaryHDU(np.ones((200, 300), np.float32)).writeto(tmp_path / "a.fits")
+    whole = (tmp_path / "a.fits").read_bytes()
+    (tmp_path / "a.fits").write_bytes(whole[: len(whole) // 2])
+    for read in (read_image, masters.load):
+        with pytest.raises(ValueError, match="a.fits is cut short"):
+            read(tmp_path / "a.fits")

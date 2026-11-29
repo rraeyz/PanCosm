@@ -50,8 +50,20 @@ def read_image(path: Path):
 
     with fits.open(readable(path), memmap=False) as hdul:
         i = find_image_hdu(hdul)
-        data, header = hdul[i].data, inherited(hdul, i)
+        data, header = data_of(hdul[i], path), inherited(hdul, i)
     return np.asarray(plane(data), dtype=np.float32), header, i
+
+
+def data_of(hdu, path):
+    """hdu.data, or a ValueError the user can read when the file is shorter than its header says (astropy raises
+    "buffer is too small for requested array", a TypeError the windows did not expect, or memory-mapped "cannot
+    reshape array")."""
+    try:
+        return hdu.data
+    except (TypeError, ValueError) as e:
+        if not str(e).startswith(("buffer is too small", "cannot reshape array")):
+            raise
+        raise ValueError(f"the file {Path(path).name} is cut short: still being written, or the copy broke off") from e
 
 
 def thumbnail(path, size=64):

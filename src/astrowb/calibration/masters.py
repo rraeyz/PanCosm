@@ -330,7 +330,9 @@ def load(path, crop=None):
         hdu = hdul[i]
         rows, cols, level = lay = _layout(hdu)
         if crop is None:
-            raw = hdu.data
+            from ..io.fits import data_of
+
+            raw = data_of(hdu, path)
             data = _subtract(_linear(np.asarray(raw, dtype=np.float32)[..., rows, cols]), level, raw)
         else:
             y0, y1, x0, x1 = (int(v) for v in crop)
