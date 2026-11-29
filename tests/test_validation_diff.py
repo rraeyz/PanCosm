@@ -21,6 +21,12 @@ def test_moves_beyond_a_third_of_the_tolerance():
     assert names == ["added", "gone", "sky"]  # sky moved 0.0015 > 0.001; aperture 0.0008 stayed inside
 
 
+def test_a_row_without_a_numeric_tolerance_is_listed_only_when_its_value_changed():
+    old = [row("frames", "20", "all"), row("kept", "19", "all")]
+    new = [row("frames", "20", "all"), row("kept", "18", "all")]
+    assert [m[1] for m in report.diff(old, new)] == ["kept"]
+
+
 def test_the_release_notes_section_compares_with_the_newest_older_version(tmp_path):
     import json
 

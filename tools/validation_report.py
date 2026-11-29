@@ -40,8 +40,9 @@ def _number(text):
 
 
 def diff(old, new):
-    """Rows whose measured number moved by more than a third of its tolerance: [(area, quantity, old, new,
-    tolerance)]; rows only in one run are listed with None on the other side."""
+    """Rows whose measured number moved by more than a third of its tolerance (a row with no numeric tolerance, such as
+    "all", when its value changed at all): [(area, quantity, old, new, tolerance)]; rows only in one run are listed
+    with None on the other side."""
 
     def key(r):
         return r["area"], r["quantity"]
@@ -54,7 +55,7 @@ def diff(old, new):
             out.append((*k, ra and ra["measured"], rb and rb["measured"], (ra or rb)["tolerance"]))
             continue
         va, vb, tol = _number(ra["measured"]), _number(rb["measured"]), _number(rb["tolerance"])
-        if None in (va, vb, tol) or abs(vb - va) > tol / 3:
+        if (ra["measured"] != rb["measured"]) if None in (va, vb, tol) else abs(vb - va) > tol / 3:
             out.append((*k, ra["measured"], rb["measured"], rb["tolerance"]))
     return out
 
