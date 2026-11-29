@@ -1,11 +1,13 @@
 """CAL-14: a calibration write is complete or absent; the result equals a plain write."""
 
+from unittest import mock
+
 import numpy as np
 import pytest
 from astropy.io import fits
 
 from astrowb.calibration import masters, planes_out
-from astrowb.core.atomic import write_fits
+from astrowb.core.atomic import write_fits, write_text
 
 
 def _half_write(self, name, *a, **k):  # a FITS writer that dies after some bytes
@@ -44,3 +46,13 @@ def test_a_leftover_part_is_removed_and_the_file_equals_a_plain_write(tmp_path):
     fits.HDUList([fits.PrimaryHDU(data, fits.Header({"A": 1}))]).writeto(plain)
     write_fits(fits.PrimaryHDU(data, fits.Header({"A": 1})), tmp_path / "x.fits")
     assert (tmp_path / "x.fits").read_bytes() == plain.read_bytes()
+
+
+def test_a_failed_text_write_keeps_the_old_file(tmp_path):
+    path = tmp_path / "index.json"
+    write_text(path, "old")
+    with mock.patch("os.replace", side_effect=OSError("disk full")), pytest.raises(OSError):
+        write_text(path, "new")
+    assert path.read_text(encoding="utf-8") == "old" and list(tmp_path.iterdir()) == [path]
+    write_text(path, "new")
+    assert path.read_text(encoding="utf-8") == "new"

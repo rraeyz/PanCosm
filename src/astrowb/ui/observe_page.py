@@ -57,7 +57,9 @@ def launch_observatory(config_path: Path):
         changed |= cfg.get("tls_fingerprint") != fp
         cfg["tls_fingerprint"] = fp
     if changed:
-        config_path.write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+        from ..core.atomic import write_text
+
+        write_text(config_path, json.dumps(cfg, indent=1))
     cmd = [sys.executable] + ([] if getattr(sys, "frozen", False) else ["-m", "astrowb"])
     cmd += ["--observatory", str(config_path)]
     kwargs = (

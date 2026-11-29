@@ -56,7 +56,9 @@ class Library:
         self.entries = json.loads(self.index_path.read_text("utf-8")) if self.index_path.exists() else []
 
     def _save(self):
-        self.index_path.write_text(json.dumps(self.entries, indent=1), "utf-8")
+        from ..core.atomic import write_text
+
+        write_text(self.index_path, json.dumps(self.entries, indent=1))  # the library's only record of its masters
 
     def add(self, path, kind=None):
         from astropy.io import fits

@@ -20,3 +20,15 @@ def write_fits(hdus, path, **kwargs):
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
+
+
+def write_text(path, text, encoding="utf-8"):
+    """Text written as write_fits writes FITS: a crash mid-write leaves the old file whole, never half a new one."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".part")
+    try:
+        tmp.write_text(text, encoding=encoding)
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise

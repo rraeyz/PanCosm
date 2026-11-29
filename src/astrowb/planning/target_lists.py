@@ -42,7 +42,9 @@ def _file(name):
 
 def save(name, targets):
     path = _file(name)
-    path.write_text(json.dumps({"name": name, "targets": list(targets)}, indent=1, ensure_ascii=False), "utf-8")
+    from ..core.atomic import write_text
+
+    write_text(path, json.dumps({"name": name, "targets": list(targets)}, indent=1, ensure_ascii=False))
     return path
 
 

@@ -23,6 +23,7 @@ import traceback
 from pathlib import Path
 
 from .. import settings
+from ..core.atomic import write_text
 from . import steps
 
 _loaded: set[Path] = set()  # plugin files already imported (a file added later is loaded on the next call)
@@ -79,7 +80,7 @@ def _trusted(folder, files):
     except FileNotFoundError:
         known = {p.name: _digest(p) for p in files}
         if files:
-            store.write_text(json.dumps(known, indent=1), encoding="utf-8")
+            write_text(store, json.dumps(known, indent=1))
         return known
     except (OSError, ValueError):
         return {}
@@ -94,7 +95,7 @@ def allow(path):
     except (OSError, ValueError):
         known = {}
     known[path.name] = _digest(path)
-    store.write_text(json.dumps(known, indent=1), encoding="utf-8")
+    write_text(store, json.dumps(known, indent=1))
     WAITING.pop(path.name, None)
 
 
