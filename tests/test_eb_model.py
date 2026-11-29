@@ -294,3 +294,12 @@ def test_long_exposures_are_modelled_by_averaging_over_each():
     long = fit.fit_light_curve(t, smeared, None, start | {"exposure": 1800}, free, (0.4, 0.25))
     assert abs(long["params"]["r_sum"] - 0.165) < 0.002 and abs(long["params"]["incl"] - 88.9) < 0.3
     assert abs(plain["params"]["r_sum"] - 0.165) > 5 * abs(long["params"]["r_sum"] - 0.165)
+
+
+def test_a_light_curve_file_without_points_is_refused(tmp_path):
+    from astrowb.models import data
+
+    for name, text in (("head.csv", "time,flux\n"), ("blank.txt", "nan nan\ninf 1\n")):
+        (tmp_path / name).write_text(text)
+        with pytest.raises(ValueError, match="no point with a time and a value"):
+            data.read_light_curve(tmp_path / name)

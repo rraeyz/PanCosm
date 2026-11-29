@@ -19,6 +19,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "the Sun is up ({alt} deg): night is over"),
     QT_TRANSLATE_NOOP("Messages", "the telescope points {sep} deg from the Sun"),
     QT_TRANSLATE_NOOP("Messages", "the file {name} is cut short: still being written, or the copy broke off"),
+    QT_TRANSLATE_NOOP("Messages", "{name}: no point with a time and a value"),
     QT_TRANSLATE_NOOP("Messages", "safety monitor is not answering"),
     QT_TRANSLATE_NOOP("Messages", "safety monitor reports unsafe"),
     QT_TRANSLATE_NOOP("Messages", "humidity sensor is not answering"),

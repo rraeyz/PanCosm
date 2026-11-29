@@ -18,7 +18,15 @@ MAG_NAMES = ("mag", "magnitude", "rel_mag", "dmag", "delta_mag")
 
 
 def read_light_curve(path):
-    """Return (time, flux, error or None, info) with flux normalised to a median of 1."""
+    """Return (time, flux, error or None, info) with flux normalised to a median of 1; a file without one usable
+    point (a header only, every value blank) is refused here rather than drawn and fitted empty."""
+    out = _read_light_curve(path)
+    if not len(out[0]):
+        raise ValueError(f"{Path(path).name}: no point with a time and a value")
+    return out
+
+
+def _read_light_curve(path):
     from astropy.table import Table
 
     from ..photometry import lcfile
