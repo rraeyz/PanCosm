@@ -53,7 +53,11 @@ class Library:
         self.folder.mkdir(parents=True, exist_ok=True)
         self.valid = dict(VALID_DAYS) | (valid_days or {})
         self.index_path = self.folder / "index.json"
-        self.entries = json.loads(self.index_path.read_text("utf-8")) if self.index_path.exists() else []
+        try:
+            self.entries = json.loads(self.index_path.read_text("utf-8")) if self.index_path.exists() else []
+        except ValueError:  # damaged: kept aside for the user, the masters stay on disk; never a run that cannot start
+            self.index_path.replace(self.index_path.with_name("index.json.damaged"))
+            self.entries = []
 
     def _save(self):
         from ..core.atomic import write_text

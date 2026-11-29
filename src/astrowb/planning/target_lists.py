@@ -53,7 +53,13 @@ def load(name):
 
 
 def names():
-    return sorted(json.loads(p.read_text(encoding="utf-8"))["name"] for p in _folder().glob("*.json"))
+    out = []
+    for p in _folder().glob("*.json"):
+        try:
+            out.append(json.loads(p.read_text(encoding="utf-8"))["name"])
+        except (OSError, ValueError, KeyError, TypeError):  # a damaged list is left out, the others still listed
+            continue
+    return sorted(out)
 
 
 def delete(name):

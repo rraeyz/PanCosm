@@ -46,6 +46,14 @@ class Settings:
             self.values = json.loads(self.path.read_text(encoding="utf-8"))
         except FileNotFoundError:
             self.values = {}
+        except (ValueError, OSError):  # damaged (an editor, a full disk): kept aside, never a start-up that fails
+            self.values = None
+        if not isinstance(self.values, dict):
+            try:
+                self.path.replace(self.path.with_name(FILENAME + ".damaged"))
+            except OSError:
+                pass
+            self.values = {}
 
     def get(self, key, default=None):
         return self.values.get(key, default)
@@ -54,7 +62,8 @@ class Settings:
         """Change one key. The file is read first: another window (another Settings object) may have changed
         other keys since this one was made, and writing a stale copy would undo them."""
         try:
-            self.values = json.loads(self.path.read_text(encoding="utf-8"))
+            fresh = json.loads(self.path.read_text(encoding="utf-8"))
+            self.values = fresh if isinstance(fresh, dict) else self.values
         except (FileNotFoundError, ValueError):
             pass
         self.values[key] = value

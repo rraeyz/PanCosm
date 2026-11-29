@@ -65,3 +65,10 @@ def test_the_planning_window_imports_saves_and_opens_lists(window, tmp_path):
 def test_from_csv_single_column_is_a_value_error():
     with pytest.raises(ValueError):
         tl.from_csv("onlyonecolumn\nM31\nM42\n")
+
+
+def test_a_damaged_list_file_leaves_the_others_listed(tmp_path, monkeypatch):
+    monkeypatch.setattr(tl, "_folder", lambda: tmp_path)
+    tl.save("Tonight", [])
+    (tmp_path / "bad.json").write_text("", encoding="utf-8")
+    assert tl.names() == ["Tonight"]

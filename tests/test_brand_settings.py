@@ -40,3 +40,14 @@ def test_migration_copies_old_folders(tmp_path, monkeypatch):
     assert (old / settings.FILENAME).exists()  # old copy kept
     (tmp_path / "cfg" / "newname" / settings.FILENAME).write_text("{}")
     assert settings.migrate_previous("newname", ["oldname"]) == []  # never overwrites the new folder
+
+
+def test_damaged_settings_do_not_stop_the_start(tmp_path):
+    from astrowb.settings import FILENAME, Settings
+
+    for text in ("", "{broken", "[1, 2]"):
+        (tmp_path / FILENAME).write_text(text, encoding="utf-8")
+        s = Settings(tmp_path)
+        assert s.values == {} and (tmp_path / (FILENAME + ".damaged")).read_text(encoding="utf-8") == text
+        s.set("ui.language", "tr")
+        assert Settings(tmp_path).get("ui.language") == "tr"

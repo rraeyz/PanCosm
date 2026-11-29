@@ -52,3 +52,10 @@ def test_a_moved_dust_mote_shows():
     moved = compare(flat(100, 120), flat(160, 80))
     assert same["moved_dust"] == [] and abs(same["ratio_median"] - 1) < 1e-9
     assert len(moved["moved_dust"]) == 2 and moved["ratio_rms"] > 0.002
+
+
+def test_a_damaged_index_is_kept_aside_and_the_library_still_opens(tmp_path):
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "lib" / "index.json").write_text("{half a fi", encoding="utf-8")
+    assert Library(tmp_path / "lib").entries == []
+    assert (tmp_path / "lib" / "index.json.damaged").read_text(encoding="utf-8") == "{half a fi"
