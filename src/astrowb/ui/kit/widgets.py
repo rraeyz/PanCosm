@@ -30,6 +30,14 @@ def bar_menu(bar, title):
     return menu
 
 
+def submenus():
+    """{menu action: its menu} of every menu alive. Walks use this instead of QAction.menu(): with PySide6 6.8 (the
+    ARM Linux build) a menu reached through QAction.menu() is deleted once Python collects garbage (see bar_menu)."""
+    from PySide6.QtWidgets import QApplication, QMenu
+
+    return {m.menuAction(): m for m in QApplication.allWidgets() if isinstance(m, QMenu)}
+
+
 class _FoldButton(QToolButton):
     """A section title that shortens itself with "…" when the column is narrow (the whole title in the tooltip): a
     long one-line title ("Workflow — next: …") kept a page wider than the window (the owner's Calibrate page)."""

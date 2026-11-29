@@ -34,7 +34,7 @@ from . import layout_memory, tools_menu
 from .anatomy import Anatomy
 from .shortcuts import own_keys
 from .tasks import hold
-from .widgets import bar_menu
+from .widgets import bar_menu, submenus
 
 
 class AreaWindow(Anatomy, QMainWindow):
@@ -436,19 +436,19 @@ class AreaWindow(Anatomy, QMainWindow):
     def commands(self):
         """[(path shown, action)] of every action of the menus and the toolbar, e.g. "View › Reset layout"."""
         self._fill_window_menu()
-        out, seen = [], {self.find_action}
+        out, seen, subs = [], {self.find_action}, submenus()
 
         def walk(menu, path):
             for act in menu.actions():
-                if act.menu() is not None:
-                    walk(act.menu(), path + [_plain(act.text())])
+                if act in subs:
+                    walk(subs[act], path + [_plain(act.text())])
                 elif act.text() and not act.isSeparator() and act not in seen:
                     seen.add(act)
                     out.append((" › ".join(path + [_plain(act.text())]), act))
 
         for top in self.menuBar().actions():
-            if top.menu() is not None:
-                walk(top.menu(), [_plain(top.text())])
+            if top in subs:
+                walk(subs[top], [_plain(top.text())])
         for act in self.toolbar.actions():
             if act.text() and not act.isSeparator() and act not in seen:
                 seen.add(act)

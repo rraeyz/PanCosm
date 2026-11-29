@@ -3,7 +3,9 @@ that has none yet, in menu order (the menu bar from left to right, a submenu whe
 none: the icon would take the place of their check mark. A new menu item needs its kind here (strict: a test opens
 every area window and compares each item's English text, so a moved item fails too)."""
 
-from PySide6.QtWidgets import QApplication, QMenu, QWidgetAction
+from PySide6.QtWidgets import QWidgetAction
+
+from .kit.widgets import submenus
 
 KINDS = {  # (the item's English text, its kind): the text is the test's check that the order still holds
     "photometry": (
@@ -155,10 +157,7 @@ KINDS = {  # (the item's English text, its kind): the text is the test's check t
 
 
 def _items(menu, subs=None):
-    # submenus found among the widgets, not by QAction.menu(): with PySide6 6.8 (the ARM Linux build) a menu reached
-    # through QAction.menu() is deleted once Python collects garbage (see kit/widgets.bar_menu)
-    if subs is None:
-        subs = {m.menuAction(): m for m in QApplication.allWidgets() if isinstance(m, QMenu)}
+    subs = submenus() if subs is None else subs
     for act in menu.actions():
         if act in subs:
             yield from _items(subs[act], subs)

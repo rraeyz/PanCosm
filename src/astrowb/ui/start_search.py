@@ -7,6 +7,7 @@ from pathlib import Path
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QAction
 
+from .kit.widgets import submenus
 from .kit.window import CommandSearch, _plain
 
 
@@ -41,15 +42,16 @@ def commands(main):
 
     def walk(menu, path):
         for act in menu.actions():
-            if act.menu() is not None:
-                walk(act.menu(), [*path, _plain(act.text())])
+            if act in subs:
+                walk(subs[act], [*path, _plain(act.text())])
             elif act.text() and not act.isSeparator() and act not in seen:
                 seen.add(act)
                 out.append((" › ".join([*path, _plain(act.text())]), act))
 
+    subs = submenus()
     for top in main.menuBar().actions():
-        if top.menu() is not None:
-            walk(top.menu(), [_plain(top.text())])
+        if top in subs:
+            walk(subs[top], [_plain(top.text())])
     from .settings_window import SettingsWindow
 
     win = SettingsWindow(main)  # only to read its rows; never shown
