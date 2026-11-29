@@ -54,3 +54,22 @@ def test_followed_folder_is_scanned_without_change_signals(qtbot, tmp_path):
     page.follower.stop()
     assert not page.follower.poll.isActive()
     win.engine.shutdown()
+
+
+def test_a_file_still_being_written_is_taken_once_whole(qtbot, tmp_path):
+    win, page = _page(qtbot, tmp_path)
+    watched = tmp_path / "cam"
+    watched.mkdir()
+    got = []
+    page.follower.on_new = got.extend
+    page.follower.start(watched)
+    src = _fits(tmp_path / "w.fits")
+    data = open(src, "rb").read()
+    (watched / "w.fits").write_bytes(data[: len(data) // 2])
+    page.follower.scan()
+    assert got == []  # half the data: not taken, not marked seen
+    (watched / "w.fits").write_bytes(data)
+    page.follower.scan()
+    assert got == [str(watched / "w.fits")]
+    page.follower.stop()
+    win.engine.shutdown()

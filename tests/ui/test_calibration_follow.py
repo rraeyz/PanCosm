@@ -1,6 +1,8 @@
 """CAL-22: "Follow a folder" in the Calibrate stage: a replayed night equals the batch run, errors do not stop it."""
 
+import os
 import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +62,9 @@ def test_replayed_night_equals_the_batch_and_errors_do_not_stop(qtbot, tmp_path,
     inbox.mkdir()
     _start(page, monkeypatch, inbox)
     (inbox / "bad.fits").write_bytes(b"not a fits file")
+    page.follower.scan()
+    assert "bad.fits" not in page.result.text()  # it may still be being written
+    os.utime(inbox / "bad.fits", (time.time() - 60,) * 2)  # unchanged for a minute: broken, said
     page.follower.scan()
     assert "bad.fits" in page.result.text() and page.follow_button.isChecked()
     for p in sorted(lights.glob("*.fits")):

@@ -23,12 +23,25 @@ from .psf import neighbours_setup
 FITS_SUFFIXES = (".fits", ".fit", ".fts", ".fz")  # .fz: tile-compressed (LCO, ESO)
 
 
-def _readable(path):
-    """A whole FITS header: a file cut short by the camera is left for a later poll, not measured broken."""
+def readable(path):
+    """The whole file is there (headers and data): a file cut short by the camera is left for a later poll, not
+    measured broken. A whole header with half the data still read before (and the frame was then lost)."""
+    import os
+    import warnings
+
     from astropy.io import fits
 
     try:
-        fits.getheader(path)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # astropy's "may have been truncated": answered here
+            with fits.open(path) as hdul:
+                for hdu in hdul:
+                    if isinstance(hdu, fits.CompImageHDU):  # its data would be decompressed: its stored size instead
+                        info = hdu.fileinfo()
+                        if os.path.getsize(path) < info["datLoc"] + info["datSpan"]:
+                            return False
+                    else:
+                        hdu.data  # noqa: B018 -- memory-mapped: only the size is checked, nothing is read
         return True
     except Exception:  # any reading error means "not ready yet"
         return False
@@ -45,7 +58,7 @@ def ready_files(folder, seen, min_age_s=2.0, now=None):
                 mtime = p.stat().st_mtime
             except OSError:
                 continue
-            if now - mtime >= min_age_s and _readable(p):
+            if now - mtime >= min_age_s and readable(p):
                 out.append((mtime, str(p)))
     return [p for _, p in sorted(out)]
 

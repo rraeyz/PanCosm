@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QListView, QPushButton, 
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("ImageWindow", "…") calls
 
-FITS_SUFFIXES = (".fits", ".fit", ".fts", ".fits.gz", ".fit.gz")
+FITS_SUFFIXES = (".fits", ".fit", ".fts", ".fits.gz", ".fit.gz", ".fz")
 
 
 def set_thumbnails(lst, on):
@@ -57,8 +57,16 @@ class FolderFollower:
     def scan(self):
         if not self.folder:
             return
+        import time
+
+        from ..photometry.live import readable
+
+        def ready(p):  # a file still being written waits for a later scan instead of being taken half-read, once;
+            # one unreadable and unchanged for 10 s is broken: handed on, so that its error is said
+            return readable(p) or time.time() - Path(p).stat().st_mtime > 10
+
         try:
-            new = [p for p in fits_in(self.folder) if p not in self.seen]
+            new = [p for p in fits_in(self.folder) if p not in self.seen and ready(p)]
         except OSError:  # the folder went away
             return self.stop()
         self.seen.update(new)

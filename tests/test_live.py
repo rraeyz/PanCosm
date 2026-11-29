@@ -1,6 +1,7 @@
 """Live light curve: incremental frames give the same result as the batch light curve."""
 
 import os
+from pathlib import Path
 
 import numpy as np
 from astropy.io import fits
@@ -45,6 +46,19 @@ def test_ready_files_leaves_a_file_cut_short(tmp_path):
         cut.write_bytes(f.read()[:100])
     os.utime(cut, (1000, 1000))
     assert live.ready_files(tmp_path, set(), now=5000) == paths
+
+
+def test_ready_files_leaves_a_file_with_half_its_data(tmp_path):
+    """A whole header with the data cut short (plain and tile-compressed) waits too."""
+    data = np.ones((200, 300), np.float32)
+    fits.PrimaryHDU(data).writeto(tmp_path / "a.fits")
+    fits.CompImageHDU(np.random.default_rng(1).random((200, 300)).astype(np.float32)).writeto(tmp_path / "b.fz")
+    for name in ("a.fits", "b.fz"):
+        whole = (tmp_path / name).read_bytes()
+        (tmp_path / f"cut_{name}").write_bytes(whole[: len(whole) // 2])
+    for p in tmp_path.iterdir():
+        os.utime(p, (1000, 1000))
+    assert [Path(p).name for p in live.ready_files(tmp_path, set(), now=5000)] == ["a.fits", "b.fz"]
 
 
 def test_live_matches_batch_and_uses_masters(tmp_path):
