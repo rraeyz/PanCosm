@@ -80,7 +80,7 @@ def _calibrate(page, paths):
             done.append(out)
             state["n"] += 1
             state["error"] = ""
-        except (OSError, ValueError) as e:  # an unreadable or wrong-sized file: said here, following goes on
+        except (OSError, ValueError, TypeError) as e:  # unreadable, wrong-sized or cut short: said, following goes on
             state["error"] = f"{_name(path)}: {message(e)}"
     state["waiting"] = bool(done) and page.follow_send.isChecked() and not _send(page, done)
     _show(page)
