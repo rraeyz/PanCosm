@@ -38,7 +38,9 @@ def display_limits(data: np.ndarray, interval: str = "zscale") -> tuple[float, f
     if sample.size == 0:
         return 0.0, 1.0
     lo, hi = INTERVALS[interval]().get_limits(sample)
-    vals, counts = np.unique(sample, return_counts=True)
+    # a few thousand values with more than 1024 levels already rule quantised data out (np.unique on all: 35 ms)
+    many_levels = np.unique(sample[:: max(1, sample.size // 20_000)]).size > 1024
+    vals, counts = (np.zeros(0), np.zeros(0)) if many_levels else np.unique(sample, return_counts=True)
     top = np.argsort(counts)[-3:]
     if interval == "zscale" and 16 <= vals.size <= 1024 and top.size > 1 and counts[top].sum() > 0.8 * sample.size:
         # coarsely quantised data (8-bit phone / camera pictures, also as colour luminance): the sky sits on one or
