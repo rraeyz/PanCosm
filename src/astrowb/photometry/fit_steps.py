@@ -52,6 +52,9 @@ def _series(lc, name):
         P("mcmc_steps", "int", 0, min=0, max=100000, label=QT_TRANSLATE_NOOP("Steps", "MCMC steps"), advanced=True,
           help=QT_TRANSLATE_NOOP("Steps", "Posterior errors after the fit (the chains stop earlier once converged); "
                                  "0: none")),
+        P("priors", "object", None, advanced=True, label=QT_TRANSLATE_NOOP("Steps", "Gaussian priors"),
+          help=QT_TRANSLATE_NOOP("Steps", "A centre and a width for tc, k, a_rs or b (e.g. from the NASA "
+                                 "Exoplanet Archive); none: flat")),
     ],
 )  # fmt: skip
 def transit_fit_step(inputs, params, ctx):
@@ -82,6 +85,7 @@ def transit_fit_step(inputs, params, ctx):
         free,
         detrend=detrend,
         mcmc_steps=params.get("mcmc_steps", 0),
+        priors={k: tuple(v) for k, v in (params.get("priors") or {}).items()},
         ctx=ctx,
         red_noise=params.get("red_noise", False),
         eclipse=params["eclipse"],

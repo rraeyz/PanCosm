@@ -393,6 +393,7 @@ parameters (default):
   fit_ld = false  (bool)  Fit the limb darkening: A single night rarely decides it: leave it fixed
   red_noise = false  (bool)  Account for red noise: The errors multiplied by β, the time-averaging factor of the residuals
   mcmc_steps = 0  (int, >= 0, <= 100000)  MCMC steps: Posterior errors after the fit (the chains stop earlier once converged); 0: none
+  priors = null  (object)  Gaussian priors: A centre and a width for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat
 ```
 
 ## photometry.varfind

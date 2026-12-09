@@ -1733,6 +1733,9 @@
            ],
            "minimum": 0,
            "maximum": 100000
+          },
+          "priors": {
+           "description": "Gaussian priors: A centre and a width for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat"
           }
          },
          "additionalProperties": false

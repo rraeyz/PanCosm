@@ -138,3 +138,10 @@ def test_the_secondary_eclipse_is_fitted_for_its_mid_time_and_depth():
         hits += z < 2.5 and abs(got["values"]["occ"] - occ) < 2.5 * got["errors"]["occ"]
         assert got["derived"]["depth_ppt"] == pytest.approx(got["values"]["occ"] / (1 + got["values"]["occ"]) * 1000)
     assert hits >= 18
+
+
+def test_a_mid_time_prior_is_absolute_like_the_start():
+    t, f, e, am = night(3)
+    start = {"tc": TC, "k": K, "a_rs": A, "b": B, "u1": 0.45, "u2": 0.2}
+    got = tf.fit(t, f, e, P, start, detrend={"airmass": am}, priors={"tc": (TC + 0.003, 1e-5)})
+    assert got["values"]["tc"] == pytest.approx(TC + 0.003, abs=1e-4)  # was compared with tc − t[0]

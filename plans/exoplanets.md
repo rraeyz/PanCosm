@@ -274,7 +274,14 @@ models/fit.py and timeseries/oc_models.py (item 8); the speed acceptance (item 4
 - **Files:** `core/inference/*.py`, `ui/kit/inference.py`, callers in `timeseries/`, `models/`, tests.
 
 ### EXO-W. The Exoplanets window  (P1)
-**open**
+**partial** — audited (2026-12-09): the area `exoplanets` (start page, `ui/area_menus.exoplanets`,
+`ui/stage_boxes.exoplanets_stages`) with `ui/exoplanets_page.ExoplanetsPage`: the seven stages, light curves opened
+(.lc.ecsv or time, flux, error), `photometry.transit_fit` with red noise and MCMC, result tabs Chains / Corner /
+Report with R̂ and ESS (`ui/exoplanets_docks`), Mid-times → linear ephemeris → O−C (`ui/exoplanets_midtimes`),
+ExoClock / ETD files, the ρ★ line; the archive fill of EXO-10 (`ui/exoplanets_archive`). Left: the empty state
+offers only "Open light curves" — not the three ways in (One transit, Ephemeris, Global fit); no Global fit stage
+(the engine `exoplanets/global_fit.py` has no window); the seven-click walk `tests/ui/walks/exoplanets.py`; the
+guide chapter is `14-exoplanets.md`, not 09b.
 - `plans/interface.md` UI-16.7: stages Data, Star, Planets, Model, Fit, Uncertainty, Results. Three ways in,
   offered by the empty state: **One transit** (a light curve of tonight → PHO-26's fit in this window's fuller
   form), **Ephemeris** (many mid-times → OC-13), **Global fit** (transits + velocities + star).
@@ -389,7 +396,16 @@ Left: the depth against wavelength, the practice nights through the interface, t
 - **Files:** `exoplanets/{single,multi_night}.py`, `photometry/transitfit.py` (shared model assembly), UI data panel, `tests/test_exo_nights.py`
 
 ### EXO-10. Priors and context from the archives  (P1)
-**open**
+**partial** — done (2026-12-09): `services/exoplanet_archive.parameter_sets` (TAP `ps` rows, each with its
+`pl_refname` and `default_flag`, and the `pscomppars` row; cached a week, service `exoplanet_archive`; errors the
+mean of err1 and |err2|); `exoplanets/priors_from_archive` (`starts`, `priors`, `mid_time`: the epoch carried to the
+night, σ² = σ_Tc² + n² σ_P²; Tc prior off, a/R★ — the star's density — on by default); `ui/exoplanets_archive`
+(planet name → "Fill from the archive" → set chooser, default set first after the composite; starts, expected ρ★,
+a prior tick per tc, k, a/R★, b with its value and source; Teff, log g, [Fe/H] shown). Tests
+`tests/test_exo_archive.py` (recorded rows: every set with its reference, starts and priors at the night, offline
+from the cache, the window's fill). Left: `photometry.transit_fit` has no `priors` parameter yet and its tc prior
+needs the t0 shift (the page already sends `priors`); Teff / log g / [Fe/H] priors wait for EXO-6's star in the
+fit; ExoFOP (TOI / TIC) and ExoClock services; previous mid-times from the literature; ten recorded planets.
 - **Ours now:** `planning/ephemerides.exoplanet` (period and epoch from the Exoplanet Archive composite table).
 - **Read first:** the NASA Exoplanet Archive TAP documentation (tables `ps`, `pscomppars`: default-parameter-set
   flags, references per row); ExoFOP-TESS (TOI parameters, download formats); the ExoClock ephemeris catalogue's

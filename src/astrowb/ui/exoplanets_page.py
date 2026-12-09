@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import exoplanets_archive
 from . import photometry_transit as transit
 from .exoplanets_density import density_line
 from .kit.table_view import DataTable
@@ -78,6 +79,7 @@ class ExoplanetsPage(QWidget):
         self.fit_ld = self._add("star", "", QCheckBox(translate("ExoplanetsPage", "Fit the limb darkening"), self),
                           translate("ExoplanetsPage", "A single night rarely decides it: leave it fixed"))  # fmt: skip
         self._planets()
+        exoplanets_archive.attach(self)
         self._model_and_fit()
         self._main_view()
 
@@ -224,7 +226,8 @@ class ExoplanetsPage(QWidget):
         params = {"period": self.period.value(), "tc": self.tc.value() or t0, "k": self.k.value() or k0,
                   "a_rs": self.a_rs.value(), "b": self.b.value(), "u1": self.u1.value(), "u2": self.u2.value(),
                   "detrend": self.detrend.text(), "fit_ld": self.fit_ld.isChecked(),
-                  "red_noise": self.red_noise.isChecked(), "mcmc_steps": self.mcmc.value()}  # fmt: skip
+                  "red_noise": self.red_noise.isChecked(), "mcmc_steps": self.mcmc.value(),
+                  "priors": exoplanets_archive.chosen_priors(self)}  # fmt: skip
         self.result.setText(translate("ExoplanetsPage", "Fitting the transit…"))
         self.fit_requested.emit({"light_curve": lc}, params)
 

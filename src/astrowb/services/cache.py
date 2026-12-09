@@ -22,6 +22,7 @@ MAX_BYTES = 2 << 30
 DAY = 86400.0
 AGES = {
     "ephemerides": 7 * DAY,
+    "exoplanet_archive": 7 * DAY,  # EXO-10: parameter sets
     "lightcurves": DAY,
     "alerts": DAY,  # Gaia Science Alerts (PLN-12)
     "updates": DAY,

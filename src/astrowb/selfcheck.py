@@ -269,6 +269,7 @@ SERVICE_CHECKS = {
     "aavso_vsp": "AAVSO VSP (comparison sequences)",
     "feeds_gaia": "Gaia Science Alerts",
     "forecast": "Open-Meteo (weather forecast)",
+    "exoplanet_archive": "NASA Exoplanet Archive",
     "gaia_tap": "ESA Gaia archive (ADQL)",
     "github_releases": "GitHub releases (update check)",
     "iers": "IERS Earth orientation",

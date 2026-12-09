@@ -42,7 +42,7 @@ def fit(t, flux, err, period, start, free=("tc", "k", "a_rs", "b", "baseline"), 
     names = [n for n in NAMES if n in free]
     z = {k: (np.asarray(v, float) - np.mean(v)) / (np.std(v) or 1.0) for k, v in (detrend or {}).items()}
     z_names = list(z)
-    priors = priors or {}
+    priors = {k: (c - t0 if k == "tc" else c, w) for k, (c, w) in (priors or {}).items()}  # tc absolute, as start
     lo = {"tc": x.min() - 1, "k": 1e-3, "a_rs": 1.01, "b": 0.0, "u1": -1.0, "u2": -1.0, "baseline": -np.inf, "occ": 0.0}
     hi = {"tc": x.max() + 1, "k": 0.5, "a_rs": 200.0, "b": 1.5, "u1": 2.0, "u2": 2.0, "baseline": np.inf, "occ": 5.0}
 
