@@ -276,7 +276,8 @@ def refresh_plan(page):
             first = entries[0][kind]
             box = QComboBox()
             auto = translate("CalibrationWindow", "automatic")
-            box.addItem(f"{auto}: {desc.get(first, translate('CalibrationWindow', 'none'))}", "auto")
+            none = translate("CalibrationWindow", "none")
+            box.addItem(f"{auto}: {desc.get(first, none)}", "auto")
             for path, text in options.get(kind, []):
                 box.addItem(text, path)
             box.addItem(translate("CalibrationWindow", "none"), "none")

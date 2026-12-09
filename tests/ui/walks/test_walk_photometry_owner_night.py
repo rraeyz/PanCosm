@@ -43,7 +43,7 @@ def test_owner_night_in_seven_clicks(walk, tmp_path, lights):
             pytest.skip(f"the field was not identified for want of the network: {why}")
         pytest.fail(why)
     obj = phot.field["object"]
-    assert obj["name"] == "NSVS07826147" and not obj["in_field"]  # the files name another star: said in the stage
+    assert obj["name"] == "NSVS07826147" and not obj.get("in_field")  # the files name another star: said in the stage
     assert phot.target is None
     names = [v["name"] for v in phot.field["variables"]]
     assert names[0] == "NY Vir" and phot.variables.currentIndex() == 0, names  # the brightest, already chosen

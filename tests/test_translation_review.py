@@ -38,3 +38,12 @@ def test_export_and_import_corrections(tmp_path):
     got = {m.findtext("source"): m.findtext("translation") for m in ET.parse(tmp_path / "app_de.ts").iter("message")}
     assert got["Visual binary orbit"] == "Visuelle Doppelsternbahn"
     assert got["{n} orders traced."] == "{n} Ordnungen verfolgt."  # refused: left as it was
+
+
+def test_every_translate_call_is_read_by_lupdate():
+    # pyside6-lupdate skips translate('…') written with single quotes (inside f-strings): the text stays English
+    found = []
+    for path in (ROOT / "src").rglob("*.py"):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        found += [f"{path.relative_to(ROOT)}:{n}" for n, line in enumerate(lines, 1) if "translate('" in line]
+    assert not found, found

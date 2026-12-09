@@ -2536,20 +2536,20 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="89"/>
-        <location filename="../../ui/calibration_checks.py" line="320"/>
+        <location filename="../../ui/calibration_checks.py" line="321"/>
         <source>Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
-        <location filename="../../ui/calibration_checks.py" line="321"/>
+        <location filename="../../ui/calibration_checks.py" line="322"/>
         <location filename="../../ui/stage_boxes.py" line="190"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="91"/>
-        <location filename="../../ui/calibration_checks.py" line="322"/>
+        <location filename="../../ui/calibration_checks.py" line="323"/>
         <source>Value</source>
         <translation type="unfinished">Wert</translation>
     </message>
@@ -2629,47 +2629,48 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
         <translation type="unfinished">automatisch</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="282"/>
+        <location filename="../../ui/calibration_checks.py" line="279"/>
+        <location filename="../../ui/calibration_checks.py" line="283"/>
         <source>none</source>
         <translation type="unfinished">keine</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="306"/>
+        <location filename="../../ui/calibration_checks.py" line="307"/>
         <source>noise beyond averaging (ADU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="307"/>
+        <location filename="../../ui/calibration_checks.py" line="308"/>
         <source>row or column banding (ADU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="308"/>
+        <location filename="../../ui/calibration_checks.py" line="309"/>
         <source>hot pixels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="309"/>
+        <location filename="../../ui/calibration_checks.py" line="310"/>
         <source>input flat level (share of full well)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="310"/>
+        <location filename="../../ui/calibration_checks.py" line="311"/>
         <source>dust shadow depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="329"/>
+        <location filename="../../ui/calibration_checks.py" line="330"/>
         <source>not as good as it should be</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="335"/>
+        <location filename="../../ui/calibration_checks.py" line="336"/>
         <source>{n} checks, {m} in amber.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="336"/>
+        <location filename="../../ui/calibration_checks.py" line="337"/>
         <source>No quality checks were made.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14524,22 +14525,27 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="92"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="67"/>
+        <source>Comparison magnitudes from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_catalog_choice.py" line="93"/>
         <source>Identify the field first: the stars are placed by its plate solution.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="102"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="103"/>
         <source>Looking up {name}…</source>
         <translation type="unfinished">Suche {name}…</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="127"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="128"/>
         <source>{name}: {n} star(s) on the frame, labelled with {band} magnitudes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="130"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="131"/>
         <source>{name} has no star on the frame.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14928,17 +14934,22 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="32"/>
+        <location filename="../../ui/photometry_field.py" line="31"/>
+        <source>Drawn on the first frame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_field.py" line="33"/>
         <source>Variable stars (VSX, GCVS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="34"/>
+        <location filename="../../ui/photometry_field.py" line="35"/>
         <source>Gaia stars of the solution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="35"/>
+        <location filename="../../ui/photometry_field.py" line="36"/>
         <source>The stars the field was solved with: a ring off its star means the solution is off there</source>
         <translation type="unfinished"></translation>
     </message>

@@ -2536,20 +2536,20 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="89"/>
-        <location filename="../../ui/calibration_checks.py" line="320"/>
+        <location filename="../../ui/calibration_checks.py" line="321"/>
         <source>Master</source>
         <translation>Ana kare</translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
-        <location filename="../../ui/calibration_checks.py" line="321"/>
+        <location filename="../../ui/calibration_checks.py" line="322"/>
         <location filename="../../ui/stage_boxes.py" line="190"/>
         <source>Check</source>
         <translation>Denetim</translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="91"/>
-        <location filename="../../ui/calibration_checks.py" line="322"/>
+        <location filename="../../ui/calibration_checks.py" line="323"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
@@ -2629,47 +2629,48 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>otomatik</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="282"/>
+        <location filename="../../ui/calibration_checks.py" line="279"/>
+        <location filename="../../ui/calibration_checks.py" line="283"/>
         <source>none</source>
         <translation>yok</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="306"/>
+        <location filename="../../ui/calibration_checks.py" line="307"/>
         <source>noise beyond averaging (ADU)</source>
         <translation>ortalamanın bırakmadığı gürültü (ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="307"/>
+        <location filename="../../ui/calibration_checks.py" line="308"/>
         <source>row or column banding (ADU)</source>
         <translation>satır veya sütun bantlanması (ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="308"/>
+        <location filename="../../ui/calibration_checks.py" line="309"/>
         <source>hot pixels</source>
         <translation>sıcak pikseller</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="309"/>
+        <location filename="../../ui/calibration_checks.py" line="310"/>
         <source>input flat level (share of full well)</source>
         <translation>girdi flat düzeyi (tam kuyunun payı)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="310"/>
+        <location filename="../../ui/calibration_checks.py" line="311"/>
         <source>dust shadow depth</source>
         <translation>toz gölgesi derinliği</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="329"/>
+        <location filename="../../ui/calibration_checks.py" line="330"/>
         <source>not as good as it should be</source>
         <translation>olması gerektiği kadar iyi değil</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="335"/>
+        <location filename="../../ui/calibration_checks.py" line="336"/>
         <source>{n} checks, {m} in amber.</source>
         <translation>{n} denetim, {m} tanesi sarı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="336"/>
+        <location filename="../../ui/calibration_checks.py" line="337"/>
         <source>No quality checks were made.</source>
         <translation>Kalite denetimi yapılmadı.</translation>
     </message>
@@ -13201,12 +13202,12 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/oc_databases.py" line="130"/>
         <source>Converting it to BJD_TDB needs the star&apos;s coordinates: press Look up in the Ephemeris stage, then add it again.</source>
-        <translation>BJD_TDB'ye çevirmek için yıldızın koordinatları gerekir: Efemeris aşamasında Bul'a basın, sonra yeniden ekleyin.</translation>
+        <translation>BJD_TDB&apos;ye çevirmek için yıldızın koordinatları gerekir: Efemeris aşamasında Bul&apos;a basın, sonra yeniden ekleyin.</translation>
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="133"/>
         <source>Name the table&apos;s standard on a line such as &quot;# times: {scale}&quot;, or clear the table: an empty table takes the minimum&apos;s standard.</source>
-        <translation>Tablonun zaman standardını "# times: {scale}" gibi bir satırla belirtin ya da tabloyu boşaltın: boş tablo minimumun standardını alır.</translation>
+        <translation>Tablonun zaman standardını &quot;# times: {scale}&quot; gibi bir satırla belirtin ya da tabloyu boşaltın: boş tablo minimumun standardını alır.</translation>
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="188"/>
@@ -14526,22 +14527,27 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Seçilen kataloğun yıldızlarını ilk karede çizer</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="92"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="67"/>
+        <source>Comparison magnitudes from</source>
+        <translation>Karşılaştırma kadirlerinin kaynağı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_catalog_choice.py" line="93"/>
         <source>Identify the field first: the stars are placed by its plate solution.</source>
         <translation>Önce alanı tanımlayın: yıldızlar onun plak çözümüyle yerleştirilir.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="102"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="103"/>
         <source>Looking up {name}…</source>
         <translation>{name} sorgulanıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="127"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="128"/>
         <source>{name}: {n} star(s) on the frame, labelled with {band} magnitudes.</source>
         <translation>{name}: karede {n} yıldız, {band} kadirleriyle etiketli.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_catalog_choice.py" line="130"/>
+        <location filename="../../ui/photometry_catalog_choice.py" line="131"/>
         <source>{name} has no star on the frame.</source>
         <translation>{name} kataloğunda karede yıldız yok.</translation>
     </message>
@@ -14930,17 +14936,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>İlk kare Gaia&apos;ya göre çözülür: bilinen değişen yıldızlar adlandırılır ve dosyaların OBJECT değeri denetlenir. Başlıkta yönelim ve piksel ölçeği, bir kez de internet gerekir.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="32"/>
+        <location filename="../../ui/photometry_field.py" line="31"/>
+        <source>Drawn on the first frame</source>
+        <translation>İlk karede çizilenler</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_field.py" line="33"/>
         <source>Variable stars (VSX, GCVS)</source>
         <translation>Değişen yıldızlar (VSX, GCVS)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="34"/>
+        <location filename="../../ui/photometry_field.py" line="35"/>
         <source>Gaia stars of the solution</source>
         <translation>Çözümün Gaia yıldızları</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_field.py" line="35"/>
+        <location filename="../../ui/photometry_field.py" line="36"/>
         <source>The stars the field was solved with: a ring off its star means the solution is off there</source>
         <translation>Alanın çözüldüğü yıldızlar: yıldızından kaymış bir halka, çözümün orada kaydığını gösterir</translation>
     </message>
