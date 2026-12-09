@@ -3249,3 +3249,11 @@ def test_a_running_sequence_is_followed_live_in_photometry(window, fits_file):
     assert follow_in_photometry(obs, window) is False  # no stars yet: the first frame is shown
     phot = window.photometry_page
     assert phot.coord.text() == "NY Vir" and phot.images == [str(fits_file)]
+
+
+def test_planning_marks_the_name_field_when_the_lookup_fails(window):
+    window._target_refused("SIMBAD does not know 'betelguese'")
+    field = window.plan_page.target_input
+    assert field.property("invalid") and "betelguese" in window.plan_page.status.text()
+    field.setText("Betelgeuse")
+    assert not field.property("invalid")

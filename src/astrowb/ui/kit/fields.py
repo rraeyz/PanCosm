@@ -313,6 +313,25 @@ def watch_folders(edit, separator=";"):
     return check
 
 
+def mark_wrong(edit, reason):
+    """A red border and the reason on a field whose text was refused (an unknown name); both go as soon as the
+    text is edited or set again."""
+    if edit.property("tip_before_wrong") is None:
+        edit.setProperty("tip_before_wrong", edit.toolTip())
+    tip = edit.property("tip_before_wrong")
+    edit.setProperty("invalid", True)
+    edit.setStyleSheet(f"QLineEdit {{ border: 1px solid {tokens.DARK['error']}; }}")
+    edit.setToolTip(f"{reason}\n\n{tip}" if tip else reason)
+
+    def clear(_text=""):
+        edit.textChanged.disconnect(clear)
+        edit.setProperty("invalid", False)
+        edit.setStyleSheet("")
+        edit.setToolTip(tip)
+
+    edit.textChanged.connect(clear)
+
+
 class ChoiceField(QComboBox):
     """A choice among many by key: ChoiceField([("young1994", "Young (1994)"), ("secz", "sec z")], "young1994")."""
 

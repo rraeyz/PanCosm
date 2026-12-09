@@ -178,8 +178,15 @@ class AreaActions:
             "planning.resolve",
             {"name": name, "cache_file": str(config_dir() / "targets.json")},
             on_done=lambda out: self.plan_page.add_target(out["target"]),
-            on_fail=self.plan_page.status.setText,
+            on_fail=self._target_refused,
         )
+
+    def _target_refused(self, msg):
+        """An unknown name: said in the status line and on the name field itself (red until it is changed)."""
+        from .kit.fields import mark_wrong
+
+        self.plan_page.status.setText(msg)
+        mark_wrong(self.plan_page.target_input, msg)
 
     def send_to_planning(self, target):
         """O−C → Planning: the name gives the coordinates (Planning's own Resolve), the O−C fit the ephemeris."""
@@ -203,7 +210,7 @@ class AreaActions:
             "planning.ephemeris",
             {"name": name},
             on_done=lambda out: self.plan_page.add_target(out["target"]),
-            on_fail=self.plan_page.status.setText,
+            on_fail=self._target_refused,
         )
 
     def _light_curve_to_period(self, lc):
