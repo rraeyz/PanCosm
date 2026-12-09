@@ -56,7 +56,20 @@ def test_two_seasons_two_years_apart_are_searched_quickly(method):
     y = 1 - secondary - 0.25 * np.exp(-0.5 * (np.minimum(phase, 1 - phase) / 0.04) ** 2)
     y += rng.normal(0, 0.002, len(t))
     start = time.time()
-    _, _, best = {"pdm": pdm, "bls": bls, "anova": anova}[method](t, y, p_min=0.1, p_max=2.0)
+    # BLS folds the two unequal eclipses at P/2 too and peaks off P/2 there: its search starts above P/2
+    p_min = 0.2 if method == "bls" else 0.1
+    _, _, best = {"pdm": pdm, "bls": bls, "anova": anova}[method](t, y, p_min=p_min, p_max=2.0)
     assert time.time() - start < 60
     found = best if method == "bls" else best * (2 if best < 0.2 else 1)  # equal minima: P/2 is as good
     assert found == pytest.approx(p, abs=3e-6)  # the right cycle count across the 700-day gap
+
+
+def test_bls_keeps_the_users_shortest_period():
+    """A 0.2563 d transit with p_min 0.05: periods shorter than twice the longest trial duration are searched with
+    the durations that fit them (the minimum period was raised to 0.32 d before)."""
+    rng = np.random.default_rng(5)
+    t = np.sort(rng.uniform(0, 27, 15000)) + 2459000
+    ph = ((t - 2459000.1) / 0.2563 + 0.5) % 1 - 0.5
+    y = 1 - 0.01 * (np.abs(ph * 0.2563) < 0.012) + rng.normal(0, 0.001, len(t))
+    _, _, best = bls(t, y, p_min=0.05, p_max=13.5)
+    assert best == pytest.approx(0.2563, rel=1e-3)

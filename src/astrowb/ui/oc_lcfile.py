@@ -17,7 +17,7 @@ def load_lcfile(page, path):
     name = Path(path).name
     try:
         t0, period = float(page.t0.text()), float(page.period.text())
-        t, y, _, _ = lcfile.series(path)
+        t, y, _, lc = lcfile.series(path)
     except ValueError as e:  # empty ephemeris fields, or a file that is not a light-curve file
         msg = translate("OCPage", "{file}: type the reference T0 and period first, to time its minima.")
         page.result.setText(msg.format(file=name) if "float" in str(e) else translate(e))
@@ -34,5 +34,6 @@ def load_lcfile(page, path):
         )
         return
     for tm, err, kind in found:
-        page.add_minimum(tm, err, name, kind)
+        if not page.add_minimum(tm, err, name, kind, time_scale=lc.get("time_scale")):
+            return  # another time standard than the table's: the page says why
     page.result.setText(translate("OCPage", "{n} minima timed in {file}.").format(n=len(found), file=name))

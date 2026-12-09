@@ -7620,7 +7620,7 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
         <translation>Zum Stapeln zwei oder mehr Bilder öffnen.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_actions.py" line="209"/>
+        <location filename="../../ui/area_actions.py" line="211"/>
         <source>the Photometry window</source>
         <translation>dem Fenster Photometrie</translation>
     </message>
@@ -11585,7 +11585,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="342"/>
+        <location filename="../../ui/oc_page.py" line="345"/>
         <source>Errors: the larger side of the MCMC 68 % intervals (at most {s} steps).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11625,135 +11625,135 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation>{name}: T0 und Periode aus {source}. Drücken Sie Anpassen und O-C zeichnen.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="306"/>
+        <location filename="../../ui/oc_page.py" line="309"/>
         <source>Fit the O−C diagram first.</source>
         <translation>Zuerst das O−C-Diagramm anpassen.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="321"/>
+        <location filename="../../ui/oc_page.py" line="324"/>
         <source>light-travel time in a third-body orbit (Irwin 1952)</source>
         <translation>Lichtlaufzeiteffekt in einer Drittkörperbahn (Irwin 1952)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="331"/>
+        <location filename="../../ui/oc_page.py" line="334"/>
         <source>apsidal motion of an eccentric orbit</source>
         <translation>Apsidendrehung einer exzentrischen Bahn</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="336"/>
+        <location filename="../../ui/oc_page.py" line="339"/>
         <source>quadratic ephemeris</source>
         <translation>quadratische Ephemeride</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="336"/>
+        <location filename="../../ui/oc_page.py" line="339"/>
         <source>linear ephemeris</source>
         <translation>lineare Ephemeride</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="339"/>
+        <location filename="../../ui/oc_page.py" line="342"/>
         <source>O−C fit to {n} times of minimum: {model}; weighted least squares, 1σ errors (scaled by √χ²ᵣ when χ²ᵣ &gt; 1).</source>
         <translation>O−C-Anpassung an {n} Minimumszeiten: {model}; gewichtete kleinste Quadrate, 1σ-Fehler (mit √χ²ᵣ skaliert, wenn χ²ᵣ &gt; 1).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="367"/>
+        <location filename="../../ui/oc_page.py" line="370"/>
         <source>Give the period in days, or the star&apos;s name and Look up.</source>
         <translation>Geben Sie die Periode in Tagen ein, oder den Namen des Sterns und Nachschlagen.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="375"/>
+        <location filename="../../ui/oc_page.py" line="378"/>
         <source>Fitting, then the MCMC ({s} steps) runs as a task…</source>
         <translation>Anpassung, danach läuft die MCMC ({s} Schritte) als Aufgabe…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="385"/>
+        <location filename="../../ui/oc_page.py" line="388"/>
         <source>Cannot fit: {error}</source>
         <translation>Anpassung nicht möglich: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="400"/>
+        <location filename="../../ui/oc_page.py" line="403"/>
         <source>T0 = {t0:.6f} ± {e:.6f}</source>
         <translation>T0 = {t0:.6f} ± {e:.6f}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="401"/>
+        <location filename="../../ui/oc_page.py" line="404"/>
         <source>P = {p:.8f} ± {e:.8f} d</source>
         <translation>P = {p:.8f} ± {e:.8f} d</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="405"/>
+        <location filename="../../ui/oc_page.py" line="408"/>
         <source>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/yr</source>
         <translation>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/a</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="409"/>
+        <location filename="../../ui/oc_page.py" line="412"/>
         <source>χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>χ²ᵣ = {c:.2f}, {n} Minima</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="418"/>
+        <location filename="../../ui/oc_page.py" line="421"/>
         <source>model</source>
         <translation>Modell</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="504"/>
+        <location filename="../../ui/oc_page.py" line="507"/>
         <location filename="../../ui/oc_symbols.py" line="25"/>
         <source>primary</source>
         <translation>Hauptminimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="504"/>
+        <location filename="../../ui/oc_page.py" line="507"/>
         <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>secondary</source>
         <translation>Nebenminimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="434"/>
+        <location filename="../../ui/oc_page.py" line="437"/>
         <source>O−C (min)</source>
         <translation>O−C (min)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="435"/>
+        <location filename="../../ui/oc_page.py" line="438"/>
         <source>Year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="437"/>
+        <location filename="../../ui/oc_page.py" line="440"/>
         <source>Epoch</source>
         <translation>Epoche</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="431"/>
-        <location filename="../../ui/oc_page.py" line="437"/>
+        <location filename="../../ui/oc_page.py" line="434"/>
+        <location filename="../../ui/oc_page.py" line="440"/>
         <source>Residual (min)</source>
         <translation>Residuum (min)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="444"/>
+        <location filename="../../ui/oc_page.py" line="447"/>
         <source>Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</source>
         <translation>Dritter Körper: P3 = {p:.2f} ± {pe:.2f} a, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="453"/>
+        <location filename="../../ui/oc_page.py" line="456"/>
         <source>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} Minima</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="468"/>
+        <location filename="../../ui/oc_page.py" line="471"/>
         <source>⚠ The third star is close: its dynamical delay ({dyn:.1f} min) is {r:.0%} of the light-time one ({lt:.1f} min, for M1 + M2 = 2 M☉): a light-time fit alone does not describe it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="476"/>
+        <location filename="../../ui/oc_page.py" line="479"/>
         <source>Apsidal motion: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/cycle, U = {u:.1f} yr</source>
         <translation>Apsidendrehung: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/Zyklus, U = {u:.1f} a</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="478"/>
+        <location filename="../../ui/oc_page.py" line="481"/>
         <source>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} Minima</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="491"/>
+        <location filename="../../ui/oc_page.py" line="494"/>
         <source>MCMC (acceptance {a:.2f}): </source>
         <translation>MCMC (Akzeptanz {a:.2f}): </translation>
     </message>
@@ -11768,7 +11768,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_lcfile.py" line="38"/>
+        <location filename="../../ui/oc_lcfile.py" line="39"/>
         <source>{n} minima timed in {file}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13135,12 +13135,12 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>OcDatabases</name>
     <message>
-        <location filename="../../ui/oc_databases.py" line="122"/>
+        <location filename="../../ui/oc_databases.py" line="160"/>
         <source>Minima from databases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="136"/>
+        <location filename="../../ui/oc_databases.py" line="174"/>
         <source>Asking {service}…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13151,11 +13151,13 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="66"/>
+        <location filename="../../ui/oc_databases.py" line="126"/>
         <source>HJD (time scale not stated)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="67"/>
+        <location filename="../../ui/oc_databases.py" line="127"/>
         <source>a time standard not stated</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13190,58 +13192,73 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="150"/>
+        <location filename="../../ui/oc_databases.py" line="128"/>
+        <source>This minimum is in {scale}, the table&apos;s times are in {table}: it was not added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="130"/>
+        <source>Converting it to BJD_TDB needs the star&apos;s coordinates: press Look up in the Ephemeris stage, then add it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="133"/>
+        <source>Name the table&apos;s standard on a line such as &quot;# times: {scale}&quot;, or clear the table: an empty table takes the minimum&apos;s standard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="188"/>
         <source>Give the star&apos;s KIC number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="156"/>
+        <location filename="../../ui/oc_databases.py" line="194"/>
         <source>Type the star&apos;s name in the Ephemeris stage first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="160"/>
+        <location filename="../../ui/oc_databases.py" line="198"/>
         <source>Villanova Kepler EB catalogue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="166"/>
-        <location filename="../../ui/oc_databases.py" line="171"/>
+        <location filename="../../ui/oc_databases.py" line="204"/>
+        <location filename="../../ui/oc_databases.py" line="209"/>
         <source>Fetch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="170"/>
+        <location filename="../../ui/oc_databases.py" line="208"/>
         <source>BAV Lichtenknecker-Database (by the star&apos;s name)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="175"/>
+        <location filename="../../ui/oc_databases.py" line="213"/>
         <source>For your own use only: the database&apos;s terms forbid passing its data on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="181"/>
+        <location filename="../../ui/oc_databases.py" line="219"/>
         <source>Open the page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="185"/>
+        <location filename="../../ui/oc_databases.py" line="223"/>
         <source>The page asks for no citation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="187"/>
+        <location filename="../../ui/oc_databases.py" line="225"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="193"/>
+        <location filename="../../ui/oc_databases.py" line="231"/>
         <source>From databases…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="195"/>
+        <location filename="../../ui/oc_databases.py" line="233"/>
         <source>Minima of the star from the literature databases, with their citations</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17811,42 +17828,42 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="144"/>
+        <location filename="../../ui/photometry_transit.py" line="142"/>
         <source>MCMC uncertainties (slower)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="146"/>
+        <location filename="../../ui/photometry_transit.py" line="144"/>
         <source>After the fit, Markov chains give each parameter&apos;s 68 % interval; correlated parameters (a/R★ and b) get honest, one-sided errors. Scale the errors first if they are too small.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="150"/>
+        <location filename="../../ui/photometry_transit.py" line="148"/>
         <source>Account for red noise (errors × β)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="152"/>
+        <location filename="../../ui/photometry_transit.py" line="150"/>
         <source>Residuals that drift together (β above 1, see the Checks tab) carry less information than their errors say: the parameter errors are multiplied by β</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="156"/>
+        <location filename="../../ui/photometry_transit.py" line="154"/>
         <source>Secondary eclipse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="158"/>
+        <location filename="../../ui/photometry_transit.py" line="156"/>
         <source>Fit the companion&apos;s eclipse behind the star (circular orbit, half a period after the transit) instead of the transit; the shape is the archive&apos;s, when filled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="201"/>
         <source>Transit fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="192"/>
+        <location filename="../../ui/photometry_transit.py" line="190"/>
         <source>fixed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17856,57 +17873,57 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="205"/>
+        <location filename="../../ui/photometry_transit.py" line="203"/>
         <source>Parameter</source>
         <translation>Parameter</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="205"/>
+        <location filename="../../ui/photometry_transit.py" line="203"/>
         <source>Value</source>
         <translation>Wert</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="206"/>
+        <location filename="../../ui/photometry_transit.py" line="204"/>
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="211"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="218"/>
+        <location filename="../../ui/photometry_transit.py" line="216"/>
         <source>Exact transit model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="220"/>
+        <location filename="../../ui/photometry_transit.py" line="218"/>
         <source>Fit the transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="222"/>
+        <location filename="../../ui/photometry_transit.py" line="220"/>
         <source>Limb-darkened transit with a trend in airmass, fitted to the measured curve; needs the period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="230"/>
+        <location filename="../../ui/photometry_transit.py" line="228"/>
         <source>Parameters and plot…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="257"/>
+        <location filename="../../ui/photometry_transit.py" line="256"/>
         <source>Measure the light curve first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="262"/>
+        <location filename="../../ui/photometry_transit.py" line="261"/>
         <source>Type the period (d) above first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="271"/>
+        <location filename="../../ui/photometry_transit.py" line="270"/>
         <source>Fitting the transit…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17926,7 +17943,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="134"/>
+        <location filename="../../ui/photometry_transit.py" line="133"/>
         <source>{n} times added to the O−C list.</source>
         <translation type="unfinished"></translation>
     </message>

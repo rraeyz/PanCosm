@@ -290,13 +290,16 @@ def make_exoplanets_page(main):
             on_fail=lambda msg: page.result.setText(translate(msg)),
         )
     )
-    page.midtimes_to_oc.connect(  # the mid-times as times of minimum in O−C, opened so the user sees them arrive
-        lambda rows: (
-            [main.oc_page.add_minimum(t, e, "this work (transit fit)") for _, t, e in rows],
-            main.open_area("oc"),
-        )
-    )
+    page.midtimes_to_oc.connect(lambda rows: _midtimes_to_oc(main, page, rows))
     return page
+
+
+def _midtimes_to_oc(main, page, rows):
+    """The mid-times as times of minimum in O−C, each in its file's time scale; opened so the user sees them."""
+    scales = {n: lc.get("time_scale") for n, lc in page.sets}
+    for n, t, e in rows:
+        main.oc_page.add_minimum(t, e, "this work (transit fit)", time_scale=scales.get(n))
+    main.open_area("oc")
 
 
 def _found(main, vf, out):

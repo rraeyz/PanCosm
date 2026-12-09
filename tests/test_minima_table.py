@@ -82,3 +82,10 @@ def test_ecsv_round_trip_is_exact_and_latex_lists_the_used_rows(tmp_path):
             assert (a[c] == b[c]) or (isinstance(a[c], float) and np.isnan(a[c]) and np.isnan(b[c])), c
     latex = mt.to_latex(rows, 2454321.4567 - 0.5, 1.0)
     assert latex.count("IBVS 1234") == 2 and "2454321.45670 & 0.00030 & 0.5 &" in latex
+
+
+def test_decimal_commas_and_comma_separated_lines():
+    (row,) = mt.parse_text("2451234,5678 0,0003 p")
+    assert (row["time_original"], row["error"], row["kind"]) == (2451234.5678, 0.0003, "I")
+    (row,) = mt.parse_text("2451234.5678,0.0003,p")
+    assert (row["time_original"], row["error"], row["kind"]) == (2451234.5678, 0.0003, "I")

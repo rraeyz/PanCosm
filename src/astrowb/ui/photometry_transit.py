@@ -116,6 +116,7 @@ def add_oc_button(main, page, box, lay):
 
     def to_oc():
         oc = getattr(main, "oc_page", None)
+        scale = (page.light_curve or {}).get("time_scale")
         rows = [(x["time"], x["error"], "this work", x.get("kind", "I")) for x in getattr(page, "last_minima", [])]
         if getattr(page, "transit_fit", None):
             fit = page.transit_fit[1]
@@ -128,11 +129,8 @@ def add_oc_button(main, page, box, lay):
                     "II" if ecl else "I",
                 )
             )
-        for row in rows if oc is not None else ():
-            oc.add_minimum(*row)
-        page.transit_result.setText(
-            translate("PhotometryTransit", "{n} times added to the O−C list.").format(n=len(rows))
-        )
+        added = sum(bool(oc.add_minimum(*row, time_scale=scale)) for row in rows) if oc is not None else 0
+        page.transit_result.setText(translate("PhotometryTransit", "{n} times added to the O−C list.").format(n=added))
 
     page.to_oc_button.clicked.connect(to_oc)
     lay.addWidget(page.to_oc_button)
@@ -249,7 +247,8 @@ def attach(main, page):
         if oc is not None and automatic.on("oc.take_minima"):  # ready for the O−C diagram, as the times of minimum
             fit = out["transit"]
             what = "this work (eclipse fit)" if fit.get("eclipse") else "this work (transit fit)"
-            oc.add_minimum(fit["values"]["tc"], fit["errors"].get("tc", 0.0), what, "II" if fit.get("eclipse") else "I")
+            kind, scale = "II" if fit.get("eclipse") else "I", page.light_curve.get("time_scale")
+            oc.add_minimum(fit["values"]["tc"], fit["errors"].get("tc", 0.0), what, kind, time_scale=scale)
 
     def run():
         lc = page.light_curve

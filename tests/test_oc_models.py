@@ -178,3 +178,15 @@ def test_the_minima_table_after_a_fit(qtbot):
     table = d.view.table
     assert table.rowCount() == 4 and table.item(1, 4).text() == "100" and table.item(3, 2).text() == "II"
     assert float(table.item(1, 5).text()) == pytest.approx(f.o_minus_c[1] * 1440, abs=1e-3)
+
+
+def test_errors_from_the_scatter_when_no_minimum_states_one():
+    """No stated errors: the covariance is scaled by chi2r (the scatter), not left at the assumed 0.001 d."""
+    rng = np.random.default_rng(4)
+    e = np.sort(rng.choice(np.arange(0, 14000), 90, replace=False)).astype(float)
+    t = T0 + P * e
+    t = t + _tau(t, 0.006, 3652.5, T0 + 1000.0, 0.3, 120.0) + rng.normal(0, 0.0003, len(e))
+    given = fit_ltte([Minimum(float(x), 0.0003) for x in t], T0, P)
+    bare = fit_ltte([Minimum(float(x)) for x in t], T0, P)
+    for k in ("t0", "period", "amplitude"):
+        assert 0.5 < bare.errors[k] / given.errors[k] < 2

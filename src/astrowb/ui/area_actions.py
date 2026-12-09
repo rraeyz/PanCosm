@@ -157,7 +157,9 @@ class AreaActions:
             page.show_minimum(m)
             page.last_minima = m.get("minima", [m])  # for "Add to the O−C list" when that is not automatic
             for x in m.get("minima", [m]) if automatic.on("oc.take_minima") else ():  # ready for the O-C diagram
-                self.oc_page.add_minimum(x["time"], x["error"], "this work", x.get("kind", "I"))
+                self.oc_page.add_minimum(
+                    x["time"], x["error"], "this work", x.get("kind", "I"), time_scale=light_curve.get("time_scale")
+                )
             obj = (page.field or {}).get("object") or {}
             if obj.get("in_field") and not self.oc_page.star.text():  # the star the files name, for Look up
                 self.oc_page.star.setText(obj["name"])

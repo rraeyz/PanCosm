@@ -80,17 +80,24 @@ def bls(t, y, err=None, p_min=0.2, p_max=None, durations=(0.04, 0.06, 0.08, 0.12
     y = np.asarray(y, float)[order]
     e = None if err is None else np.asarray(err, float)[order]
     p_max = p_max or np.ptp(t) / 2
-    p_min = max(p_min, 2 * max(durations))
+    durations = np.sort(durations)
 
-    def power(idx, f):
+    def box_power(idx, f, ds):
         from ..compute.bls import gpu_bls_power
 
         ivar = np.ones(len(idx)) if e is None else 1 / e[idx] ** 2
-        gpu = gpu_bls_power(t[idx], y[idx], ivar, 1 / f, durations)  # when the compute mode allows it
+        gpu = gpu_bls_power(t[idx], y[idx], ivar, 1 / f, ds)  # when the compute mode allows it
         if gpu is not None:
             return gpu
         model = BoxLeastSquares(t[idx], y[idx], None if e is None else e[idx])
-        return np.asarray(model.power(1 / f, durations).power)
+        return np.asarray(model.power(1 / f, ds).power)
+
+    def power(idx, f):  # each trial period with the durations that fit it (at most half the period), else p_min / 4
+        k = np.searchsorted(2 * durations, 1 / f, side="right")
+        out = np.empty(len(f))
+        for n in np.unique(k):
+            out[k == n] = box_power(idx, f[k == n], tuple(durations[:n]) or (p_min / 4,))
+        return out
 
     # frequency step as astropy's autoperiod at p_max = span / 2: a box moves by less than its duration
     freqs, pw, best = search(t, p_min, p_max, 0.5 * min(durations) / p_max, power, budget)

@@ -77,3 +77,19 @@ def test_hjd_without_a_time_scale_is_named():
     assert hjd_scale_unknown("# HJD_UTC\n2459000.5", [2459000.5]) is None
     assert hjd_scale_unknown("# HJD (TT)\n2459000.5", [2459000.5]) is None
     assert hjd_scale_unknown("# BJD_TDB\n2459000.5", [2459000.5]) is None
+
+
+def test_errors_from_the_scatter_when_no_minimum_states_one():
+    """40 minima over 20 years with 0.0003 d scatter: without an error column the T0 and P errors come from the
+    scatter (chi2r scaling), within a factor 2 of the run with the errors given (they were ~3000x too large)."""
+    rng = np.random.default_rng(2)
+    e = np.sort(rng.choice(np.arange(0, 9500), 40, replace=False)).astype(float)
+    t = T0 + P * e + rng.normal(0, 0.0003, len(e))
+    bare = fit(parse_minima("\n".join(f"{x:.5f}" for x in t)), T0, P)
+    given = fit(parse_minima("\n".join(f"{x:.5f} 0.0003" for x in t)), T0, P)
+    assert 0.5 < bare.t0_err / given.t0_err < 2 and 0.5 < bare.period_err / given.period_err < 2
+
+
+def test_decimal_commas_and_comma_separated_lines():
+    assert [(m.time, m.error, m.kind) for m in parse_minima("2451234,5678 0,0003 p")] == [(2451234.5678, 0.0003, "I")]
+    assert [(m.time, m.error, m.kind) for m in parse_minima("2451234.5678,0.0003,II")] == [(2451234.5678, 0.0003, "II")]

@@ -296,8 +296,11 @@ class OCPage(Undoable, QWidget):
     def set_undo_state(self, state):
         restore(self, state)
 
-    def add_minimum(self, time, error, source="", kind="I"):
-        self.text.appendPlainText(f"{time:.6f} {error:.6f} {kind} {source}".rstrip())
+    def add_minimum(self, time, error, source="", kind="I", time_scale=None):
+        """False when the minimum's time scale (its light curve's) does not fit the table's: oc_databases."""
+        from .oc_databases import append_minimum
+
+        return append_minimum(self, time, error, source, kind, time_scale)
 
     def fit_table(self):
         """(rows, caption) of the last O−C fit for the results export."""

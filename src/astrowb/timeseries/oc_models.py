@@ -106,12 +106,18 @@ def _prepare(minima, t0_ref, period_ref):
 
     times = np.array([m.time for m in minima], float)
     errs = np.array([m.error if m.error else np.nan for m in minima], float)
-    errs = np.where(np.isfinite(errs), errs, np.nanmedian(errs) if np.isfinite(errs).any() else 1e-3)
+    assumed = not np.isfinite(errs).any()  # no stated error: the scatter sets them (_scale)
+    errs = np.where(np.isfinite(errs), errs, np.nanmedian(errs) if not assumed else 1e-3)
     kinds = np.array([m.kind for m in minima])
-    return times, errs, kinds, epochs(minima, t0_ref, period_ref)
+    return times, errs, kinds, epochs(minima, t0_ref, period_ref), assumed
 
 
-def _covariance(sol, resid):
+def _scale(chi2r, assumed):
+    """Covariance factor: chi2r when all errors were assumed, else max(chi2r, 1) (scatter above the stated errors)."""
+    return chi2r if assumed else max(chi2r, 1.0)
+
+
+def _covariance(sol, resid, assumed):
     """Errors from J^T J with J by central differences at the solution, each step a hundredth of the error
     least_squares' own Jacobian gives: that one (two-point, steps near rounding) carries the Kepler solver's
     noise and gave T3 errors 8 times too small on a simulated orbit (MCMC and this agree)."""
@@ -124,19 +130,17 @@ def _covariance(sol, resid):
         jac = np.column_stack(
             [(resid(x + dx) - resid(x - dx)) / (2 * hi) for hi, dx in zip(h, np.diag(h), strict=True)]
         )
-        cov = np.linalg.inv(jac.T @ jac) * max(chi2r, 1.0)
+        cov = np.linalg.inv(jac.T @ jac) * _scale(chi2r, assumed)
         return np.sqrt(np.clip(np.diag(cov), 0, None)), chi2r
     except np.linalg.LinAlgError:
         return np.full(len(x), np.nan), chi2r
 
 
-def _posterior(resid, x0, err, chi2r, physical, steps, seed=1, ctx=None):
+def _posterior(resid, x0, err, s, physical, steps, seed=1, ctx=None):
     """{name: (median, minus, plus)} (16th / 84th percentiles) of physical(x) over the shared inference engine's
     chains started around the least-squares x0 (at most `steps` generations; earlier when converged). Flat priors
-    on the fitted parameters; chi2 is divided by chi2r > 1 as the least-squares errors are scaled."""
+    on the fitted parameters; chi2 is divided by s, the factor the least-squares covariance is scaled by (_scale)."""
     from ..core.inference import mcmc as engine
-
-    s = max(chi2r, 1.0)
 
     def log_prob(x):
         r = resid(x)
@@ -202,7 +206,7 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None):
     """Linear ephemeris + light-travel-time orbit of a third body."""
     from scipy.optimize import least_squares
 
-    times, errs, _, e = _prepare(minima, t0_ref, period_ref)
+    times, errs, _, e, assumed = _prepare(minima, t0_ref, period_ref)
     if len(times) < 8:
         raise ValueError("need at least 8 minima for a third-body orbit")
     base = t0_ref + period_ref * e
@@ -236,7 +240,7 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None):
     starts = [(coef[0], coef[1], amp, np.log(p3), m_circ, 0.0, 0.0)]
     starts += _eccentric_starts(times, errs, e, base, p3, t_mid)
     sol = min((least_squares(resid, s, x_scale="jac") for s in starts), key=lambda r: np.sum(r.fun**2))
-    err, chi2r = _covariance(sol, resid)
+    err, chi2r = _covariance(sol, resid, assumed)
     turns = 2 * np.pi * np.floor(sol.x[4] / (2 * np.pi))  # T3 is the periastron after t_mid - P3
 
     def physical(x):
@@ -275,7 +279,7 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None):
         ref_period=period_ref,
     )
     if mcmc_steps:
-        _use_posterior(fit, _posterior(resid, sol.x, err, chi2r, physical, mcmc_steps, ctx=ctx))
+        _use_posterior(fit, _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx))
     return fit
 
 
@@ -290,7 +294,7 @@ def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None):
     """Apsidal motion from primary and secondary minima (first order in e, see the module text)."""
     from scipy.optimize import least_squares
 
-    times, errs, kinds, e = _prepare(minima, t0_ref, period_ref)
+    times, errs, kinds, e, assumed = _prepare(minima, t0_ref, period_ref)
     if (kinds == "I").sum() < 3 or (kinds == "II").sum() < 3:
         raise ValueError("apsidal motion needs at least 3 primary and 3 secondary minima")
     e_int = np.where(kinds == "II", e - 0.5, e)
@@ -316,7 +320,7 @@ def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None):
         return (rel - _apsidal(e_int, kinds, x[0], x[1], np.hypot(x[2], x[3]), w, x[4])) / errs
 
     sol = least_squares(resid, (t0 - t0_ref, ps, ec, es, dw), x_scale="jac")
-    err, chi2r = _covariance(sol, resid)
+    err, chi2r = _covariance(sol, resid, assumed)
 
     def physical(x):
         t0, ps, ec, es, dw = x
@@ -341,5 +345,5 @@ def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None):
         ref_period=period_ref,
     )
     if mcmc_steps:
-        _use_posterior(fit, _posterior(resid, sol.x, err, chi2r, physical, mcmc_steps, ctx=ctx))
+        _use_posterior(fit, _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx))
     return fit

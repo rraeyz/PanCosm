@@ -97,6 +97,44 @@ def merged(page, rows, service):
     return text + note
 
 
+def append_minimum(page, time, error, source, kind, scale):
+    """Append one timed minimum to the minima text; `scale` is its light curve's time scale (None: unknown, appended
+    as given). An empty table takes that scale; another table takes it as it is, or converted to the table's
+    BJD_TDB with the star's coordinates (as merged); otherwise nothing is added, the reason is shown on the page
+    and False returned."""
+    from ..timeseries.minima_table import STANDARDS, add_bjd, record
+
+    have = table_standard(page.text.toPlainText())
+    lines = []
+    if scale is not None and have is None and scale in _STANDARDS:  # where the summary line reads it
+        lines.append(f"# times: {scale}")
+    elif scale is not None and have is not None and scale != have:
+        convertible = have == "BJD_TDB" and scale in STANDARDS
+        target = _coordinates(page) if convertible else None
+        if target is None:
+            page.result.setText(_refused(scale, have, convertible))
+            return False
+        row = record(time, error, kind, scale)
+        add_bjd([row], target)
+        time, error = row["bjd_tdb"], row["error"]
+    page.text.appendPlainText("\n".join([*lines, f"{time:.6f} {error:.6f} {kind} {source}".rstrip()]))
+    return True
+
+
+def _refused(scale, have, convertible):
+    """Why a minimum in `scale` was not added to a table in `have`, and what to do."""
+    shown = {"HJD unknown": translate("OcDatabases", "HJD (time scale not stated)"),
+             "not stated": translate("OcDatabases", "a time standard not stated")}  # fmt: skip
+    why = translate("OcDatabases", "This minimum is in {scale}, the table's times are in {table}: it was not added.")
+    if convertible:
+        todo = translate("OcDatabases", "Converting it to BJD_TDB needs the star's coordinates: press Look up in "
+                         "the Ephemeris stage, then add it again.")  # fmt: skip
+    else:
+        todo = translate("OcDatabases", "Name the table's standard on a line such as \"# times: {scale}\", or "
+                         "clear the table: an empty table takes the minimum's standard.")  # fmt: skip
+    return f"{why} {todo}".format(scale=scale, table=shown.get(have, have))
+
+
 def merge(page, rows, bjd=False, header=None):
     """Append the records `rows` to the minima text (their BJD_TDB when `bjd`, else the time as given) with their
     source; a minimum already there (same kind, within 0.002 d, OC-1.5) is not added. Returns (added, there)."""

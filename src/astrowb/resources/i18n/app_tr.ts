@@ -7620,7 +7620,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Üst üste eklemek için iki ya da daha çok görüntü açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_actions.py" line="209"/>
+        <location filename="../../ui/area_actions.py" line="211"/>
         <source>the Photometry window</source>
         <translation>Fotometri penceresi</translation>
     </message>
@@ -11587,7 +11587,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Zamanlar zaman ölçeği belirtilmemiş HJD: UTC kabul edildi. TT iseler buradaki her O−C {s:.0f} s fazla geç; biliyorsanız dosyaya UTC ya da TT yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="342"/>
+        <location filename="../../ui/oc_page.py" line="345"/>
         <source>Errors: the larger side of the MCMC 68 % intervals (at most {s} steps).</source>
         <translation>Hatalar: MCMC %68 aralıklarının büyük yanı (en fazla {s} adım).</translation>
     </message>
@@ -11627,135 +11627,135 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{name}: T0 ve periyot {source} kaynağından. Fit et ve O-C çiz&apos;e basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="306"/>
+        <location filename="../../ui/oc_page.py" line="309"/>
         <source>Fit the O−C diagram first.</source>
         <translation>Önce O−C diyagramını uydurun.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="321"/>
+        <location filename="../../ui/oc_page.py" line="324"/>
         <source>light-travel time in a third-body orbit (Irwin 1952)</source>
         <translation>üçüncü cisim yörüngesinde ışık-zaman etkisi (Irwin 1952)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="331"/>
+        <location filename="../../ui/oc_page.py" line="334"/>
         <source>apsidal motion of an eccentric orbit</source>
         <translation>dış merkezli yörüngenin apsidal hareketi</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="336"/>
+        <location filename="../../ui/oc_page.py" line="339"/>
         <source>quadratic ephemeris</source>
         <translation>kuadratik ışık öğeleri</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="336"/>
+        <location filename="../../ui/oc_page.py" line="339"/>
         <source>linear ephemeris</source>
         <translation>doğrusal ışık öğeleri</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="339"/>
+        <location filename="../../ui/oc_page.py" line="342"/>
         <source>O−C fit to {n} times of minimum: {model}; weighted least squares, 1σ errors (scaled by √χ²ᵣ when χ²ᵣ &gt; 1).</source>
         <translation>{n} minimum zamanına O−C uydurması: {model}; ağırlıklı en küçük kareler, 1σ hatalar (χ²ᵣ &gt; 1 ise √χ²ᵣ ile ölçeklenmiş).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="367"/>
+        <location filename="../../ui/oc_page.py" line="370"/>
         <source>Give the period in days, or the star&apos;s name and Look up.</source>
         <translation>Periyodu gün olarak yazın ya da yıldızın adını yazıp Bul&apos;a basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="375"/>
+        <location filename="../../ui/oc_page.py" line="378"/>
         <source>Fitting, then the MCMC ({s} steps) runs as a task…</source>
         <translation>Uydurma yapılıyor, ardından MCMC ({s} adım) arka planda görev olarak çalışıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="385"/>
+        <location filename="../../ui/oc_page.py" line="388"/>
         <source>Cannot fit: {error}</source>
         <translation>Fit yapılamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="400"/>
+        <location filename="../../ui/oc_page.py" line="403"/>
         <source>T0 = {t0:.6f} ± {e:.6f}</source>
         <translation>T0 = {t0:.6f} ± {e:.6f}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="401"/>
+        <location filename="../../ui/oc_page.py" line="404"/>
         <source>P = {p:.8f} ± {e:.8f} d</source>
         <translation>P = {p:.8f} ± {e:.8f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="405"/>
+        <location filename="../../ui/oc_page.py" line="408"/>
         <source>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/yr</source>
         <translation>Q = {q:.3e} ± {e:.1e} gün, dP/dt = {dp:.3g} ± {dpe:.2g} sn/yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="409"/>
+        <location filename="../../ui/oc_page.py" line="412"/>
         <source>χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="418"/>
+        <location filename="../../ui/oc_page.py" line="421"/>
         <source>model</source>
         <translation>model</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="504"/>
+        <location filename="../../ui/oc_page.py" line="507"/>
         <location filename="../../ui/oc_symbols.py" line="25"/>
         <source>primary</source>
         <translation>birincil</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="504"/>
+        <location filename="../../ui/oc_page.py" line="507"/>
         <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>secondary</source>
         <translation>ikincil</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="434"/>
+        <location filename="../../ui/oc_page.py" line="437"/>
         <source>O−C (min)</source>
         <translation>O−C (dk)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="435"/>
+        <location filename="../../ui/oc_page.py" line="438"/>
         <source>Year</source>
         <translation>Yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="437"/>
+        <location filename="../../ui/oc_page.py" line="440"/>
         <source>Epoch</source>
         <translation>Çevrim (E)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="431"/>
-        <location filename="../../ui/oc_page.py" line="437"/>
+        <location filename="../../ui/oc_page.py" line="434"/>
+        <location filename="../../ui/oc_page.py" line="440"/>
         <source>Residual (min)</source>
         <translation>Artık (dk)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="444"/>
+        <location filename="../../ui/oc_page.py" line="447"/>
         <source>Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</source>
         <translation>Üçüncü cisim: P3 = {p:.2f} ± {pe:.2f} yıl, A = {a:.2f} ± {ae:.2f} dk, e = {e:.2f}, ω = {w:.0f}°</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="453"/>
+        <location filename="../../ui/oc_page.py" line="456"/>
         <source>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} gün, χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="468"/>
+        <location filename="../../ui/oc_page.py" line="471"/>
         <source>⚠ The third star is close: its dynamical delay ({dyn:.1f} min) is {r:.0%} of the light-time one ({lt:.1f} min, for M1 + M2 = 2 M☉): a light-time fit alone does not describe it</source>
         <translation>⚠ Üçüncü yıldız yakın: dinamik gecikmesi ({dyn:.1f} dk), ışık-zamanı etkisinin ({lt:.1f} dk, M1 + M2 = 2 M☉ için) {r:.0%} kadarı: yalnız ışık-zamanı modeli onu açıklamaz</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="476"/>
+        <location filename="../../ui/oc_page.py" line="479"/>
         <source>Apsidal motion: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/cycle, U = {u:.1f} yr</source>
         <translation>Apsidal hareket: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/çevrim, U = {u:.1f} yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="478"/>
+        <location filename="../../ui/oc_page.py" line="481"/>
         <source>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>T0 = {t0:.6f}, Ps = {p:.8f} gün, χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="491"/>
+        <location filename="../../ui/oc_page.py" line="494"/>
         <source>MCMC (acceptance {a:.2f}): </source>
         <translation>MCMC (kabul {a:.2f}): </translation>
     </message>
@@ -11770,7 +11770,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{file}: bu efemerin zamanlarında tam bir minimum yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_lcfile.py" line="38"/>
+        <location filename="../../ui/oc_lcfile.py" line="39"/>
         <source>{n} minima timed in {file}.</source>
         <translation>{file} içinde {n} minimum ölçüldü.</translation>
     </message>
@@ -13137,12 +13137,12 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcDatabases</name>
     <message>
-        <location filename="../../ui/oc_databases.py" line="122"/>
+        <location filename="../../ui/oc_databases.py" line="160"/>
         <source>Minima from databases</source>
         <translation>Veritabanlarından minimumlar</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="136"/>
+        <location filename="../../ui/oc_databases.py" line="174"/>
         <source>Asking {service}…</source>
         <translation>{service} sorgulanıyor…</translation>
     </message>
@@ -13153,11 +13153,13 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="66"/>
+        <location filename="../../ui/oc_databases.py" line="126"/>
         <source>HJD (time scale not stated)</source>
         <translation>HJD (zaman ölçeği belirtilmemiş)</translation>
     </message>
     <message>
         <location filename="../../ui/oc_databases.py" line="67"/>
+        <location filename="../../ui/oc_databases.py" line="127"/>
         <source>a time standard not stated</source>
         <translation>belirtilmemiş bir zaman standardı</translation>
     </message>
@@ -13192,58 +13194,73 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{n} tanesi tabloda zaten vardı.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="150"/>
+        <location filename="../../ui/oc_databases.py" line="128"/>
+        <source>This minimum is in {scale}, the table&apos;s times are in {table}: it was not added.</source>
+        <translation>Bu minimum {scale} ölçeğinde, tablonun zamanları {table}: eklenmedi.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="130"/>
+        <source>Converting it to BJD_TDB needs the star&apos;s coordinates: press Look up in the Ephemeris stage, then add it again.</source>
+        <translation>BJD_TDB'ye çevirmek için yıldızın koordinatları gerekir: Efemeris aşamasında Bul'a basın, sonra yeniden ekleyin.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="133"/>
+        <source>Name the table&apos;s standard on a line such as &quot;# times: {scale}&quot;, or clear the table: an empty table takes the minimum&apos;s standard.</source>
+        <translation>Tablonun zaman standardını "# times: {scale}" gibi bir satırla belirtin ya da tabloyu boşaltın: boş tablo minimumun standardını alır.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_databases.py" line="188"/>
         <source>Give the star&apos;s KIC number.</source>
         <translation>Yıldızın KIC numarasını girin.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="156"/>
+        <location filename="../../ui/oc_databases.py" line="194"/>
         <source>Type the star&apos;s name in the Ephemeris stage first.</source>
         <translation>Önce Efemeris aşamasında yıldızın adını yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="160"/>
+        <location filename="../../ui/oc_databases.py" line="198"/>
         <source>Villanova Kepler EB catalogue</source>
         <translation>Villanova Kepler EB kataloğu</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="166"/>
-        <location filename="../../ui/oc_databases.py" line="171"/>
+        <location filename="../../ui/oc_databases.py" line="204"/>
+        <location filename="../../ui/oc_databases.py" line="209"/>
         <source>Fetch</source>
         <translation>Getir</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="170"/>
+        <location filename="../../ui/oc_databases.py" line="208"/>
         <source>BAV Lichtenknecker-Database (by the star&apos;s name)</source>
         <translation>BAV Lichtenknecker veritabanı (yıldızın adıyla)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="175"/>
+        <location filename="../../ui/oc_databases.py" line="213"/>
         <source>For your own use only: the database&apos;s terms forbid passing its data on.</source>
         <translation>Yalnızca kendi kullanımınız için: veritabanının koşulları verilerin başkalarına aktarılmasını yasaklar.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="181"/>
+        <location filename="../../ui/oc_databases.py" line="219"/>
         <source>Open the page</source>
         <translation>Sayfayı aç</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="185"/>
+        <location filename="../../ui/oc_databases.py" line="223"/>
         <source>The page asks for no citation.</source>
         <translation>Sayfa atıf istemiyor.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="187"/>
+        <location filename="../../ui/oc_databases.py" line="225"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="193"/>
+        <location filename="../../ui/oc_databases.py" line="231"/>
         <source>From databases…</source>
         <translation>Veritabanlarından…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_databases.py" line="195"/>
+        <location filename="../../ui/oc_databases.py" line="233"/>
         <source>Minima of the star from the literature databases, with their citations</source>
         <translation>Yıldızın literatür veritabanlarındaki minimumları, atıflarıyla</translation>
     </message>
@@ -17813,42 +17830,42 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{name}: periyot ve T0 dolduruldu; uydurma {known} değerlerinden başlar.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="144"/>
+        <location filename="../../ui/photometry_transit.py" line="142"/>
         <source>MCMC uncertainties (slower)</source>
         <translation>MCMC belirsizlikleri (daha yavaş)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="146"/>
+        <location filename="../../ui/photometry_transit.py" line="144"/>
         <source>After the fit, Markov chains give each parameter&apos;s 68 % interval; correlated parameters (a/R★ and b) get honest, one-sided errors. Scale the errors first if they are too small.</source>
         <translation>Uydurmadan sonra Markov zincirleri her parametrenin %68 aralığını verir; ilişkili parametreler (a/R★ ve b) gerçekçi, tek yanlı hatalar alır. Hatalar çok küçükse önce ölçekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="150"/>
+        <location filename="../../ui/photometry_transit.py" line="148"/>
         <source>Account for red noise (errors × β)</source>
         <translation>Kırmızı gürültüyü hesaba kat (hatalar × β)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="152"/>
+        <location filename="../../ui/photometry_transit.py" line="150"/>
         <source>Residuals that drift together (β above 1, see the Checks tab) carry less information than their errors say: the parameter errors are multiplied by β</source>
         <translation>Birlikte kayan artıklar (β 1&apos;in üstünde, Denetimler sekmesine bakın) hatalarının söylediğinden az bilgi taşır: parametre hataları β ile çarpılır</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="156"/>
+        <location filename="../../ui/photometry_transit.py" line="154"/>
         <source>Secondary eclipse</source>
         <translation>İkincil tutulma</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="158"/>
+        <location filename="../../ui/photometry_transit.py" line="156"/>
         <source>Fit the companion&apos;s eclipse behind the star (circular orbit, half a period after the transit) instead of the transit; the shape is the archive&apos;s, when filled</source>
         <translation>Eşlik edenin yıldızın arkasındaki tutulmasını geçiş yerine uydur (dairesel yörünge, geçişten yarım periyot sonra); biçim, doldurulmuşsa arşivin biçimidir</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="201"/>
         <source>Transit fit</source>
         <translation>Geçiş uydurması</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="192"/>
+        <location filename="../../ui/photometry_transit.py" line="190"/>
         <source>fixed</source>
         <translation>sabit</translation>
     </message>
@@ -17858,57 +17875,57 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Tutulma ortası {tc} BJD; derinlik {depth:.2f} ppt ({mmag:.1f} mmag); eşlik edenin ışığı {occ}. İndirgenmiş χ² {chi2r:.2f}, RMS {rms:.2f} ppt, β {beta:.2f}.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="205"/>
+        <location filename="../../ui/photometry_transit.py" line="203"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="205"/>
+        <location filename="../../ui/photometry_transit.py" line="203"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="206"/>
+        <location filename="../../ui/photometry_transit.py" line="204"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="211"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="218"/>
+        <location filename="../../ui/photometry_transit.py" line="216"/>
         <source>Exact transit model</source>
         <translation>Kesin geçiş modeli</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="220"/>
+        <location filename="../../ui/photometry_transit.py" line="218"/>
         <source>Fit the transit</source>
         <translation>Geçişi uydur</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="222"/>
+        <location filename="../../ui/photometry_transit.py" line="220"/>
         <source>Limb-darkened transit with a trend in airmass, fitted to the measured curve; needs the period</source>
         <translation>Hava kütlesinde eğilimli, kenar kararmalı geçiş ölçülen eğriye uydurulur; periyodu ister</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="230"/>
+        <location filename="../../ui/photometry_transit.py" line="228"/>
         <source>Parameters and plot…</source>
         <translation>Parametreler ve grafik…</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="257"/>
+        <location filename="../../ui/photometry_transit.py" line="256"/>
         <source>Measure the light curve first.</source>
         <translation>Önce ışık eğrisini ölçün.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="262"/>
+        <location filename="../../ui/photometry_transit.py" line="261"/>
         <source>Type the period (d) above first.</source>
         <translation>Önce yukarıya periyodu (gün) yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="271"/>
+        <location filename="../../ui/photometry_transit.py" line="270"/>
         <source>Fitting the transit…</source>
         <translation>Geçiş uyduruluyor…</translation>
     </message>
@@ -17928,7 +17945,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Burada ölçülen minimum zamanları ve geçiş ortası, O−C&apos;ye</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="134"/>
+        <location filename="../../ui/photometry_transit.py" line="133"/>
         <source>{n} times added to the O−C list.</source>
         <translation>O−C listesine {n} zaman eklendi.</translation>
     </message>

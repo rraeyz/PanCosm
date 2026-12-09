@@ -57,7 +57,10 @@ def _time(value):
 
 def _line(line):
     """(time, error, kind, method, filter, rest words) of one line, or None when it holds no time."""
-    line = _GROUPED.sub(r"\1\2\3", line.split("#", 1)[0])
+    line = line.split("#", 1)[0]
+    if "." not in line:  # "2451234,5678 0,0003": decimal commas; otherwise a comma separates
+        line = re.sub(r"(?<=\d),(?=\d)", ".", line)
+    line = _GROUPED.sub(r"\1\2\3", line)
     line = _PAREN.sub(lambda m: f"{m.group(1)} {int(m.group(3)) * 10 ** -len(m.group(2)):.10f}", line)
     line = _PM.sub(" ", line).replace(",", " ").replace(";", " ").replace("\t", " ")
     words = [w.rstrip("*†‡abcd") if re.match(r"^\d", w) else w.rstrip("*†‡") for w in line.split()]

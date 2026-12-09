@@ -3,12 +3,13 @@
 Linear:     T(E) = T0 + P E
 Quadratic:  T(E) = T0 + P E + Q E^2      ->  dP/dt = 2 Q / P  (days per day)
 Weighted least squares with 1/sigma^2 weights; parameter errors are scaled by sqrt(chi2_r)
-when chi2_r > 1 (scatter larger than the stated errors). Secondary minima sit at half-integer
-epochs. Epochs are counted from the reference T0 the user gives; internally the fit is made
-around the middle of the data (least correlated parameters) and transformed back with its
-covariance. O-C values are relative to the user's reference ephemeris, as in the literature.
+when chi2_r > 1 (scatter larger than the stated errors), and always when no minimum states an error.
+Secondary minima sit at half-integer epochs. Epochs are counted from the reference T0 the user gives;
+internally the fit is made around the middle of the data (least correlated parameters) and transformed back with
+its covariance. O-C values are relative to the user's reference ephemeris, as in the literature.
 """
 
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -30,10 +31,14 @@ METHOD_CODES = {"ccd": "CCD", "pe": "pe", "photoelectric": "pe", "pg": "pg", "ph
 
 
 def parse_minima(text: str) -> list[Minimum]:
-    """Lines 'time [error] [I|II|p|s] [CCD|pe|pg|vis] [source...]', comma/space/tab separated; '#' starts a comment."""
+    """Lines 'time [error] [I|II|p|s] [CCD|pe|pg|vis] [source...]', comma/space/tab separated; '#' starts a comment.
+    A line without a point takes a comma between digits as the decimal sign."""
     out = []
     for n, line in enumerate(text.splitlines(), 1):
-        line = line.split("#", 1)[0].replace(",", " ").replace(";", " ").strip()
+        line = line.split("#", 1)[0]
+        if "." not in line:  # "2451234,5678 0,0003": decimal commas; otherwise a comma separates
+            line = re.sub(r"(?<=\d),(?=\d)", ".", line)
+        line = line.replace(",", " ").replace(";", " ").strip()
         if not line:
             continue
         parts = line.split()
@@ -67,8 +72,6 @@ def hjd_scale_unknown(text, times):
     """ARC-15 item 4: older minima lists say "HJD" without saying UTC or TT. Returns the largest TT − UTC (s) over the
     times — what the O−C would move if they were TT while taken as UTC — or None when the text names a scale or no
     HJD. TT − UTC is 32.184 s plus the leap seconds of the date (69.184 s since 2017)."""
-    import re
-
     from astropy.time import Time
 
     words = text.upper()
@@ -125,6 +128,7 @@ def fit(minima, t0_ref, period_ref, order=1, default_error=None) -> Fit:
     """Fit a linear (order=1) or quadratic (order=2) ephemeris; epochs are counted from t0_ref."""
     times = np.array([m.time for m in minima], float)
     errs = np.array([m.error if m.error else np.nan for m in minima], float)
+    assumed = not np.isfinite(errs).any() and not default_error  # no stated error: the scatter sets them
     if np.isnan(errs).any():
         fallback = default_error or (np.nanmedian(errs) if np.isfinite(errs).any() else 1.0)
         errs = np.where(np.isnan(errs), fallback, errs)
@@ -139,7 +143,7 @@ def fit(minima, t0_ref, period_ref, order=1, default_error=None) -> Fit:
     resid = times - mid_time - a @ coef
     dof = max(1, len(times) - (order + 1))
     chi2r = float(np.sum((resid / errs) ** 2) / dof)
-    cov = np.linalg.inv((a * w[:, None]).T @ (a * w[:, None])) * max(chi2r, 1.0)
+    cov = np.linalg.inv((a * w[:, None]).T @ (a * w[:, None])) * (chi2r if assumed else max(chi2r, 1.0))
     # back to the caller's numbering: T(E) = T0 + P E + Q E^2 with E = E' + mid
     m = np.array([[1, -mid, mid**2], [0, 1, -2 * mid], [0, 0, 1]])[: order + 1, : order + 1]
     c = m @ coef
