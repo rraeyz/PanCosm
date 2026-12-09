@@ -29,13 +29,16 @@ def binned(t, y, period, t0=0.0, bins=50):
 
 def refine(t, y, period, n_harmonics=4, err=None):
     """(period, its 1σ error): least squares of a mean and n harmonics with the frequency free, started at 1/period;
-    the error from the covariance scaled by χ²ᵣ."""
+    the error from the covariance scaled by χ²ᵣ. n_harmonics=None: chosen by BIC (`harmonics_by_bic`); harmonics
+    that only fit noise make the error too small (a sinusoid with 4 harmonics in nightly data: pulls σ ≈ 1.6)."""
     from scipy.optimize import least_squares
 
     t = np.asarray(t, float)
     t = t - t.mean()  # the frequency and the phases decouple about the middle of the data
     y = np.asarray(y, float)
     w = np.ones_like(y) if err is None else 1 / np.asarray(err, float)
+    if n_harmonics is None:
+        n_harmonics = harmonics_by_bic(t, y, period, w)
     k = np.arange(1, n_harmonics + 1)
 
     def design(f):
@@ -53,6 +56,20 @@ def refine(t, y, period, n_harmonics=4, err=None):
     cov = np.linalg.pinv(res.jac.T @ res.jac) * float(np.sum(res.fun**2)) / dof
     f, sf = res.x[0], np.sqrt(max(cov[0, 0], 0.0))
     return float(1 / f), float(sf / f**2)
+
+
+def harmonics_by_bic(t, y, period, w=None, n_max=6):
+    """The number of harmonics (1 … n_max) of a Fourier series at this period with the lowest BIC,
+    N ln(χ² / N) + (2n + 1) ln N (Schwarz 1978), the frequency held fixed."""
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    w = np.ones_like(y) if w is None else np.asarray(w, float)
+    bic = []
+    for n in range(1, n_max + 1):
+        arg = 2 * np.pi * t[:, None] * np.arange(1, n + 1) / period
+        a = np.column_stack([np.ones_like(t), np.cos(arg), np.sin(arg)]) * w[:, None]
+        chi2 = np.sum((a @ np.linalg.lstsq(a, y * w, rcond=None)[0] - y * w) ** 2)
+        bic.append(y.size * np.log(max(chi2, 1e-300) / y.size) + (2 * n + 1) * np.log(y.size))
+    return int(np.argmin(bic)) + 1
 
 
 def _minimum(phase, y, centre, half_width, binned_y):

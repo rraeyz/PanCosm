@@ -1,0 +1,15 @@
+"""Message templates of the Period search (PER-4: timeseries/significance.py's peak notes and its verdict, whose
+parts are joined by "; "), joined to messages.TEMPLATES."""
+
+from PySide6.QtCore import QT_TRANSLATE_NOOP
+
+TEMPLATES = (
+    QT_TRANSLATE_NOOP("Messages", "alias by {window} of peak {n}"),
+    QT_TRANSLATE_NOOP("Messages", "harmonic {k}f of peak {n}"),
+    QT_TRANSLATE_NOOP("Messages", "subharmonic f/{k} of peak {n}"),
+    QT_TRANSLATE_NOOP("Messages", "significant (FAP {fap})"),
+    QT_TRANSLATE_NOOP("Messages", "marginal (FAP {fap})"),
+    QT_TRANSLATE_NOOP("Messages", "not significant (FAP {fap})"),
+    QT_TRANSLATE_NOOP("Messages", "not an alias of the sampling"),
+    QT_TRANSLATE_NOOP("Messages", "its double is also plausible: check the folded curve"),
+)

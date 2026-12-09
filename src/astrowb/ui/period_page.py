@@ -615,6 +615,9 @@ class PeriodPage(Undoable, QWidget):
             self.guide.set_state(1, "skipped")
         self.guide.set_state(2, "done")
         text = self.tr("Best period: {p:.6f} d").format(p=self.best)
+        from .lightcurve_fold import peak_verdict  # PER-4: its FAP and alias note
+
+        text += "\n" + peak_verdict(out) if out.get("peaks") else ""
         t = np.sort(self.time)
         cuts = np.flatnonzero(np.diff(t) > 20 * self.best) + 1  # stretches (seasons, sectors) apart
         if len(cuts):  # the cycle count across the widest gap is not certain: centre to centre of its sides

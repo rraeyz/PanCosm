@@ -250,8 +250,11 @@ returns `peaks` and, for LS-type power, `fap`. Tests: nightly sampling with P = 
 daily aliases labelled and the true peak first in ≥ 90 % (20 of 20 measured); pure noise: the analytic 1 % level
 exceeded in 1.25 % of 400 realisations; shuffled and analytic FAP within a factor 2 near 1 %; M&O's error within
 20 % of the scatter of 200 fitted frequencies. Left: the window overlay, the sampling's own window peaks, S/N of DFT
-peaks with selectable criteria, SDE for BLS / TLS, bootstrap / MCMC frequency errors, red-noise levels, the peak
-table and verdict in the window, `period_warnings` as notes.
+peaks with selectable criteria, SDE for BLS / TLS, bootstrap / MCMC frequency errors, red-noise levels,
+`period_warnings` as notes, the shuffled FAP in the window (no step option yet). Done (2026-12-09): the peak table and verdict in the window: `ui/lightcurve_fold.peak_table`
+gains the engine's note column (`peak_note`; `timeseries.period` lists the notes of all 10 rows), `peak_verdict`
+under the best period (Baluev FAP for LS-type, the alias note); templates in `ui/period_messages.py`. Test:
+`tests/test_period_verdict.py` (nightly sinusoid: FAP < 1e-10, "alias by 1 d⁻¹ of peak 1" in the table).
 - **Read first:** Baluev 2008 (MNRAS 385, 1279: analytic false-alarm bound); VanderPlas 2018 §7 (window, aliases,
   failure modes); Breger et al. 1993 (A&A 271, 482: S/N ≥ 4), Baran & Koen 2021 (AcA 71, 113: thresholds for TESS
   lengths); Montgomery & O'Donoghue 1999 (DSSN 13, 28: errors of f, A, φ), Kovács 1981 (period error); Loumos &
@@ -290,7 +293,12 @@ widths at half depth, e cos ω ≈ π/2 (φ_II − 0.5)), `p_or_2p` (folded on 2
 beyond 3 σ makes 2P the orbital period). Tests: 20 refinements of a W UMa with nightly gaps, pulls with σ 0.6–1.5;
 a W UMa that GLS finds at half its period gets its orbital period back (z ≈ 9), equal minima keep the half; an
 eccentric Algol's depths, widths and secondary phase. Left: the fold panel (slider, keys, colours by cycle), T0
-choices, "Send to O−C / Models / Exoplanets", the 10⁶-point refolding speed.
+choices, "P or 2P?" in the window, "Send to O−C / Models / Exoplanets", the 10⁶-point refolding speed. Done
+(2026-12-09): "Refine period" on the Fold stage (`ui/lightcurve_fold.refine_text`): the period refined with its error
+and both minima's phases, depths and e cos ω (`fold.eclipses`), folded on the refined period; `fold.harmonics_by_bic`
+picks the number of harmonics (`refine(n_harmonics=None)`): 4 harmonics on a sinusoid in nightly data gave pulls with
+σ ≈ 1.6, BIC gives 0.69 within 1σ over 100 seeds. Test: `tests/test_period_verdict.py` (≥ 10 of 20 within 1σ,
+≥ 18 within 2.5σ; the page refines and folds).
 - **Ours now:** `timeseries/period.fold`, the folded plot of the Period search tab (`ui/period_page.py`, `ui/workspaces.fold_phase`).
 - **Build:** the folded plot: phase −0.25 … 1.25 (or 0 … 2), points coloured by set / band / time (cycle number as
   a colour scale to see period error as a drift), binned median with error bars, optional harmonic model; a period

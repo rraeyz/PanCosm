@@ -79,6 +79,6 @@ def test_peak_table_shows_snr_and_marks_the_weak_ones():
     table = peak_table(
         {"periods": periods.tolist(), "power": power.tolist(), "peak_faps": [1e-5, 0.4], "peak_snr": [6.2, 2.0]}
     )
-    assert table.colnames == ["period", "power", "fap", "snr"] and list(table["snr"]) == ["6.2", "2.0"]
+    assert table.colnames == ["period", "power", "fap", "snr", "note"] and list(table["snr"]) == ["6.2", "2.0"]
     assert list(peak_marks(table)) == [(1, "snr")]
     assert list(peak_table({"periods": periods.tolist(), "power": power.tolist()})["snr"]) == ["—", "—"]

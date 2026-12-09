@@ -336,7 +336,7 @@ def period_step(inputs, params, ctx):
     periods, power, best = func(t, y, p_min=params["p_min"], p_max=p_max, **weighted)
     from ..timeseries import significance
 
-    peaks = significance.peak_table(periods, power, t)  # PER-4: the aliases and harmonics of each peak
+    peaks = significance.peak_table(periods, power, t, PEAK_ROWS)  # PER-4: the aliases and harmonics of each peak
     fap, peak_faps, peak_snr = None, None, None
     if params["method"] in ("lomb-scargle", "gls") and len(power):  # Baluev's analytic bound for LS-type power
         fap = significance.fap_baluev(t, y, e, float(np.max(power)), 1 / p_max, 1 / params["p_min"])

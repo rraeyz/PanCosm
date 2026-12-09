@@ -1,8 +1,11 @@
 """The Light curves window's Fold and Report stages and the peak table in its inspector (plans/interface.md UI-16.4).
 The page keeps the logic (`fold_at`, `step_peak`, `save_button`); the stages only host its controls."""
 
+import numpy as np
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QApplication, QFormLayout, QPushButton, QVBoxLayout, QWidget
+
+from .messages import translate as message  # the engine's English notes and errors
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("PeriodWindow", "…") calls
 
@@ -27,7 +30,8 @@ def peak_table(periodogram, n=PEAKS):
     snr = periodogram.get("peak_snr")
     snr = snr if snr is not None and len(snr) == len(p) else [None] * len(p)
     table = Table({"period": p, "power": power, "fap": [fap_text(f) for f in faps],
-                   "snr": ["—" if v is None else f"{v:.1f}" for v in snr]})  # fmt: skip
+                   "snr": ["—" if v is None else f"{v:.1f}" for v in snr],
+                   "note": [peak_note(periodogram, x) for x in p]})  # fmt: skip
     table.meta["snr"] = snr  # the raw values, for the marks of peak_marks
     table["period"].unit = "d"
     table["fap"].description = (
@@ -44,7 +48,50 @@ def peak_table(periodogram, n=PEAKS):
         if any(v is not None for v in snr)
         else translate("PeriodWindow", "S/N is computed for Lomb–Scargle periodograms only; not for this method")
     )
+    table["note"].description = translate(
+        "PeriodWindow", "How the peak follows from a higher one: an alias of the sampling or a harmonic"
+    )
     return table
+
+
+def peak_note(periodogram, period):
+    """The engine's note on the peak at this period (alias of a higher peak by 1 d⁻¹ or 1 yr⁻¹, harmonic), in the
+    interface language; "" when it has none."""
+    rows = [r for r in periodogram.get("peaks") or [] if np.isclose(r["period"], period, rtol=1e-9)]
+    return message(rows[0]["note"]) if rows else ""
+
+
+def peak_verdict(periodogram):
+    """The best peak in words: its false-alarm probability (Lomb–Scargle type) and its alias note."""
+    from ..timeseries.significance import verdict
+
+    peaks = periodogram.get("peaks")
+    return message(verdict(peaks[0], periodogram.get("fap"))) if peaks else ""
+
+
+def refine_text(page):
+    """Refine the folded period by a harmonic fit (fold.refine) and measure both minima of an eclipsing binary
+    (fold.eclipses) on it; the page folds on the refined period. Returns the text it shows."""
+    from ..timeseries import fold
+
+    t, y = np.asarray(page.time, float), np.asarray(page.flux, float)
+    try:
+        period, error = fold.refine(t, y, page.best, None, page.err)  # harmonics by BIC
+        ecl = fold.eclipses(t, -y if page.magnitudes else y, period, page._t0())  # minima as dips in either unit
+    except (ValueError, np.linalg.LinAlgError) as e:
+        page.result.setText(message(e))
+        return page.result.text()
+    page.best = period
+    text = translate("PeriodWindow", "Refined period: {p:.7f} ± {e:.2g} d (harmonic fit; error from the covariance)")
+    text = text.format(p=period, e=error) + "\n" + translate(
+        "PeriodWindow",
+        "If an eclipsing binary: primary minimum at phase {p1:.3f}, secondary at {p2:.3f} (depths {d1:.3g}, "
+        "{d2:.3g}; e cos ω ≈ {ecosw:.3f})",
+    ).format(p1=ecl["primary_phase"], p2=ecl["secondary_phase"], d1=ecl["primary_depth"],
+             d2=ecl["secondary_depth"], ecosw=ecl["ecosw"])  # fmt: skip
+    page.result.setText(text)
+    page._plot_phase()
+    return text
 
 
 def peak_marks(table):
@@ -74,6 +121,16 @@ def fold_stage(page):
     form = QFormLayout()
     form.addRow(label, page.phase_bins)
     lay.addLayout(form)
+    refine = QPushButton(translate("PeriodWindow", "Refine period"), box)
+    refine.setToolTip(
+        translate(
+            "PeriodWindow",
+            "Fits a mean and harmonics (as many as the BIC asks for) with the period free: the refined period with "
+            "its error, and for an eclipsing binary the phases of both minima",
+        )
+    )
+    refine.clicked.connect(lambda: page.best and getattr(page, "periodogram", None) and refine_text(page))
+    lay.addWidget(refine)
     longer, shorter = (
         translate("PeriodWindow", "Folds at the next peak towards longer periods (→)"),
         translate("PeriodWindow", "Folds at the next peak towards shorter periods (←)"),
