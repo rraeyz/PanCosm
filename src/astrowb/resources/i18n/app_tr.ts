@@ -4068,12 +4068,12 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/empty_texts.py" line="48"/>
         <source>The night at a glance appears here: comparison counts, sky, FWHM, the field&apos;s x and y and airmass per frame, flagged frames marked; press Measure light curve</source>
-        <translation>Gecenin özeti burada görünür: her kare için karşılaştırma sayımları, gök, FWHM, alanın x ve y'si ve hava kütlesi, işaretli kareler belirgin; Işık eğrisini ölç'e basın</translation>
+        <translation>Gecenin özeti burada görünür: her kare için karşılaştırma sayımları, gök, FWHM, alanın x ve y&apos;si ve hava kütlesi, işaretli kareler belirgin; Işık eğrisini ölç&apos;e basın</translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="50"/>
         <source>The RMS against bin size of a constant star appears here after Measure light curve (a check star gives the fairest one)</source>
-        <translation>Sabit bir yıldızın kutu boyutuna karşı RMS'si Işık eğrisini ölç'ten sonra burada görünür (en adil olanını bir kontrol yıldızı verir)</translation>
+        <translation>Sabit bir yıldızın kutu boyutuna karşı RMS&apos;si Işık eğrisini ölç&apos;ten sonra burada görünür (en adil olanını bir kontrol yıldızı verir)</translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="52"/>
@@ -6146,8 +6146,8 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>InfoBanner</name>
     <message>
-        <location filename="../../ui/kit/banners.py" line="57"/>
-        <location filename="../../ui/kit/banners.py" line="58"/>
+        <location filename="../../ui/kit/banners.py" line="60"/>
+        <location filename="../../ui/kit/banners.py" line="61"/>
         <source>Dismiss</source>
         <translation>Kapat</translation>
     </message>
@@ -6560,7 +6560,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Zamanlama ve uyum</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="454"/>
+        <location filename="../../ui/area_menus.py" line="457"/>
         <location filename="../../ui/area_windows.py" line="296"/>
         <source>Report</source>
         <translation>Rapor</translation>
@@ -6844,7 +6844,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Yarıçaplar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="453"/>
+        <location filename="../../ui/area_menus.py" line="456"/>
         <location filename="../../ui/area_windows.py" line="45"/>
         <location filename="../../ui/area_windows.py" line="266"/>
         <source>Measure</source>
@@ -6857,8 +6857,8 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/area_menus.py" line="216"/>
-        <location filename="../../ui/area_menus.py" line="243"/>
-        <location filename="../../ui/area_menus.py" line="483"/>
+        <location filename="../../ui/area_menus.py" line="246"/>
+        <location filename="../../ui/area_menus.py" line="486"/>
         <location filename="../../ui/area_windows.py" line="48"/>
         <location filename="../../ui/stage_boxes.py" line="254"/>
         <source>Export</source>
@@ -6896,7 +6896,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Yıldızla&amp;r</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="440"/>
+        <location filename="../../ui/area_menus.py" line="443"/>
         <location filename="../../ui/area_windows.py" line="512"/>
         <location filename="../../ui/area_windows.py" line="645"/>
         <source>&amp;Analyse</source>
@@ -6954,9 +6954,9 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/area_menus.py" line="228"/>
-        <location filename="../../ui/area_menus.py" line="248"/>
-        <location filename="../../ui/area_menus.py" line="495"/>
-        <location filename="../../ui/area_menus.py" line="552"/>
+        <location filename="../../ui/area_menus.py" line="251"/>
+        <location filename="../../ui/area_menus.py" line="498"/>
+        <location filename="../../ui/area_menus.py" line="555"/>
         <location filename="../../ui/area_windows.py" line="97"/>
         <source>&amp;Export</source>
         <translation>Dışa a&amp;ktar</translation>
@@ -7077,8 +7077,8 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/area_menus.py" line="215"/>
-        <location filename="../../ui/area_menus.py" line="242"/>
-        <location filename="../../ui/area_menus.py" line="479"/>
+        <location filename="../../ui/area_menus.py" line="245"/>
+        <location filename="../../ui/area_menus.py" line="482"/>
         <source>Fit</source>
         <translation>Fit et</translation>
     </message>
@@ -7088,298 +7088,298 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>&amp;Modeller</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="266"/>
+        <location filename="../../ui/area_menus.py" line="269"/>
         <source>Add target</source>
         <translation>Hedef ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="269"/>
+        <location filename="../../ui/area_menus.py" line="272"/>
         <source>Add target with ephemeris</source>
         <translation>Hedefi efemerisle ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="270"/>
+        <location filename="../../ui/area_menus.py" line="273"/>
         <source>With ephemeris</source>
         <translation>Efemerisle</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="274"/>
+        <location filename="../../ui/area_menus.py" line="277"/>
         <source>Send</source>
         <translation>Gönder</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="278"/>
+        <location filename="../../ui/area_menus.py" line="281"/>
         <source>Import targets from CSV…</source>
         <translation>CSV&apos;den hedef al…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="279"/>
+        <location filename="../../ui/area_menus.py" line="282"/>
         <source>Save the list…</source>
         <translation>Listeyi kaydet…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="280"/>
+        <location filename="../../ui/area_menus.py" line="283"/>
         <source>Open a saved list…</source>
         <translation>Kayıtlı bir listeyi aç…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="281"/>
+        <location filename="../../ui/area_menus.py" line="284"/>
         <source>What can I observe tonight?…</source>
         <translation>Bu gece ne gözleyebilirim?…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="282"/>
+        <location filename="../../ui/area_menus.py" line="285"/>
         <source>Gaia alerts tonight…</source>
         <translation>Bu gecenin Gaia uyarıları…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="289"/>
+        <location filename="../../ui/area_menus.py" line="292"/>
         <source>&amp;Targets</source>
         <translation>&amp;Hedefler</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="292"/>
+        <location filename="../../ui/area_menus.py" line="295"/>
         <source>&amp;Night</source>
         <translation>Ge&amp;ce</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="324"/>
+        <location filename="../../ui/area_menus.py" line="327"/>
         <source>Cooler off</source>
         <translation>Soğutucuyu kapat</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="325"/>
+        <location filename="../../ui/area_menus.py" line="328"/>
         <source>Move the focuser</source>
         <translation>Odaklayıcıyı hareket ettir</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="326"/>
+        <location filename="../../ui/area_menus.py" line="329"/>
         <source>Change the filter</source>
         <translation>Filtreyi değiştir</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="327"/>
+        <location filename="../../ui/area_menus.py" line="330"/>
         <source>Cool the camera</source>
         <translation>Kamerayı soğut</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="333"/>
+        <location filename="../../ui/area_menus.py" line="336"/>
         <source>&amp;Devices</source>
         <translation>&amp;Aygıtlar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="335"/>
+        <location filename="../../ui/area_menus.py" line="338"/>
         <source>&amp;Telescope</source>
         <translation>&amp;Teleskop</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="339"/>
+        <location filename="../../ui/area_menus.py" line="342"/>
         <source>&amp;Camera</source>
         <translation>&amp;Kamera</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="342"/>
+        <location filename="../../ui/area_menus.py" line="345"/>
         <source>F&amp;ocus</source>
         <translation>&amp;Odak</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="343"/>
+        <location filename="../../ui/area_menus.py" line="346"/>
         <source>F&amp;lats</source>
         <translation>&amp;Flatlar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="345"/>
+        <location filename="../../ui/area_menus.py" line="348"/>
         <source>&amp;Sequence</source>
         <translation>Çekim &amp;sırası</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="391"/>
+        <location filename="../../ui/area_menus.py" line="394"/>
         <source>New automation</source>
         <translation>Yeni otomasyon</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="392"/>
+        <location filename="../../ui/area_menus.py" line="395"/>
         <source>New</source>
         <translation>Yeni</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="396"/>
+        <location filename="../../ui/area_menus.py" line="399"/>
         <source>Save the automation as…</source>
         <translation>Otomasyonu farklı kaydet…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="397"/>
+        <location filename="../../ui/area_menus.py" line="400"/>
         <source>Save as</source>
         <translation>Farklı kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="405"/>
+        <location filename="../../ui/area_menus.py" line="408"/>
         <source>Remove the step</source>
         <translation>Adımı kaldır</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="406"/>
+        <location filename="../../ui/area_menus.py" line="409"/>
         <source>Move the step up</source>
         <translation>Adımı yukarı taşı</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="407"/>
+        <location filename="../../ui/area_menus.py" line="410"/>
         <source>Move the step down</source>
         <translation>Adımı aşağı taşı</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="414"/>
+        <location filename="../../ui/area_menus.py" line="417"/>
         <source>Run the automation</source>
         <translation>Otomasyonu çalıştır</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="415"/>
+        <location filename="../../ui/area_menus.py" line="418"/>
         <source>Run</source>
         <translation>Çalıştır</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="418"/>
+        <location filename="../../ui/area_menus.py" line="421"/>
         <source>To Observing</source>
         <translation>Gözleme</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="422"/>
+        <location filename="../../ui/area_menus.py" line="425"/>
         <source>&amp;Steps</source>
         <translation>&amp;Adımlar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="423"/>
+        <location filename="../../ui/area_menus.py" line="426"/>
         <source>&amp;Run</source>
         <translation>Çalış&amp;tır</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="435"/>
+        <location filename="../../ui/area_menus.py" line="438"/>
         <source>Compute</source>
         <translation>Hesapla</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="436"/>
+        <location filename="../../ui/area_menus.py" line="439"/>
         <source>Compute the band formula</source>
         <translation>Bant formülünü hesapla</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="437"/>
+        <location filename="../../ui/area_menus.py" line="440"/>
         <source>Classify</source>
         <translation>Sınıflandır</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="438"/>
+        <location filename="../../ui/area_menus.py" line="441"/>
         <source>Components</source>
         <translation>Bileşenler</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="452"/>
+        <location filename="../../ui/area_menus.py" line="455"/>
         <source>Solve</source>
         <translation>Çöz</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="455"/>
+        <location filename="../../ui/area_menus.py" line="458"/>
         <source>&amp;Astrometry</source>
         <translation>&amp;Astrometri</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="478"/>
+        <location filename="../../ui/area_menus.py" line="481"/>
         <source>Fit the eclipse or transit model</source>
         <translation>Örtme ya da geçiş modelini fit et</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="481"/>
+        <location filename="../../ui/area_menus.py" line="484"/>
         <source>Posterior</source>
         <translation>Sonsal dağılım</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="482"/>
+        <location filename="../../ui/area_menus.py" line="485"/>
         <source>Visual orbit</source>
         <translation>Görsel yörünge</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="246"/>
-        <location filename="../../ui/area_menus.py" line="487"/>
+        <location filename="../../ui/area_menus.py" line="249"/>
+        <location filename="../../ui/area_menus.py" line="490"/>
         <source>F&amp;it</source>
         <translation>&amp;Fit</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="569"/>
+        <location filename="../../ui/area_menus.py" line="572"/>
         <source>&amp;Reduce</source>
         <translation>İndirge&amp;me</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="572"/>
+        <location filename="../../ui/area_menus.py" line="575"/>
         <source>Extract the long-slit spectrum</source>
         <translation>Uzun yarık tayfını çıkar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="578"/>
+        <location filename="../../ui/area_menus.py" line="581"/>
         <source>Find the échelle orders on the flat</source>
         <translation>Eşel mertebelerini düz alanda bul</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="580"/>
+        <location filename="../../ui/area_menus.py" line="583"/>
         <source>Extract the échelle orders</source>
         <translation>Eşel mertebelerini çıkar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="585"/>
+        <location filename="../../ui/area_menus.py" line="588"/>
         <source>Save the cube region&apos;s spectrum…</source>
         <translation>Küp bölgesinin tayfını kaydet…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="590"/>
+        <location filename="../../ui/area_menus.py" line="593"/>
         <source>&amp;Lines</source>
         <translation>&amp;Çizgiler</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="595"/>
+        <location filename="../../ui/area_menus.py" line="598"/>
         <source>Fit the wavelengths (long slit)</source>
         <translation>Dalga boylarını fit et (uzun yarık)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="599"/>
+        <location filename="../../ui/area_menus.py" line="602"/>
         <source>Fit the wavelengths, merge the orders (échelle)</source>
         <translation>Dalga boylarını fit et, mertebeleri birleştir (eşel)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="613"/>
+        <location filename="../../ui/area_menus.py" line="616"/>
         <source>S&amp;pectrum</source>
         <translation>&amp;Tayf</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="627"/>
+        <location filename="../../ui/area_menus.py" line="630"/>
         <source>Telluric correction</source>
         <translation>Tellürik düzeltme</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="629"/>
+        <location filename="../../ui/area_menus.py" line="632"/>
         <source>Arithmetic with spectrum B</source>
         <translation>B tayfıyla aritmetik</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="633"/>
+        <location filename="../../ui/area_menus.py" line="636"/>
         <source>Mea&amp;sure</source>
         <translation>Ö&amp;lç</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="635"/>
+        <location filename="../../ui/area_menus.py" line="638"/>
         <source>Measure a line</source>
         <translation>Bir çizgiyi ölç</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="659"/>
+        <location filename="../../ui/area_menus.py" line="662"/>
         <source>Open a velocity table…</source>
         <translation>Bir hız tablosu aç…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="660"/>
+        <location filename="../../ui/area_menus.py" line="663"/>
         <source>Times and velocities (CSV or text) for an orbit fit</source>
         <translation>Yörünge fiti için zamanlar ve hızlar (CSV ya da metin)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="556"/>
+        <location filename="../../ui/area_menus.py" line="559"/>
         <source>Save the spectrum as…</source>
         <translation>Tayfı farklı kaydet…</translation>
     </message>
@@ -8079,12 +8079,12 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>&amp;Efemeris</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="490"/>
+        <location filename="../../ui/area_menus.py" line="493"/>
         <source>Visual &amp;orbit</source>
         <translation>Görsel yö&amp;rünge</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="644"/>
+        <location filename="../../ui/area_menus.py" line="647"/>
         <source>Velo&amp;city</source>
         <translation>&amp;Hız</translation>
     </message>
@@ -14248,6 +14248,36 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <source>Corner</source>
         <translation>Köşe grafiği</translation>
     </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="37"/>
+        <source>The open project has no finished third-body or apsidal fit.</source>
+        <translation>Açık projede bitmiş bir üçüncü cisim ya da apsidal hareket uydurması yok.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="40"/>
+        <source>{started} — {model}, {steps} MCMC steps</source>
+        <translation>{started} — {model}, {steps} MCMC adımı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="46"/>
+        <source>Open a saved fit</source>
+        <translation>Kayıtlı bir uydurmayı aç</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="46"/>
+        <source>Fit</source>
+        <translation>Uydurma</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="54"/>
+        <source>Open a saved fit…</source>
+        <translation>Kayıtlı bir uydurmayı aç…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_saved_fit.py" line="56"/>
+        <source>Show a fit kept in the project&apos;s log again, with its corner, without sampling</source>
+        <translation>Projenin kaydında tutulan bir uydurmayı, köşe grafiğiyle birlikte, yeniden örneklemeden gösterir</translation>
+    </message>
 </context>
 <context>
     <name>OccultationTab</name>
@@ -15264,7 +15294,32 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Periyodogramın tepeleri, gösterildiği gibi, sekmeyle ayrılmış metin olarak</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="173"/>
+        <location filename="../../ui/lightcurve_fold.py" line="162"/>
+        <source>Period report…</source>
+        <translation>Periyot raporu…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="164"/>
+        <source>Writes the report&apos;s figures and its text (peaks table, methods) into a folder</source>
+        <translation>Raporun şekillerini ve metnini (tepe tablosu, yöntemler) bir klasöre yazar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="175"/>
+        <source>Search for a period first.</source>
+        <translation>Önce bir periyot arayın.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="180"/>
+        <source>Folder for the period report</source>
+        <translation>Periyot raporunun klasörü</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="193"/>
+        <source>Wrote {n} files to {folder}</source>
+        <translation>{folder} klasörüne {n} dosya yazıldı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="204"/>
         <source>Peaks</source>
         <translation>Tepeler</translation>
     </message>

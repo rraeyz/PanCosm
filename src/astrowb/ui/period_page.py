@@ -611,6 +611,7 @@ class PeriodPage(Undoable, QWidget):
     def show_result(self, out):
         self.best, self.periodogram = out["best"], out
         self._searched_n = len(self.time)  # the points this periodogram was computed from
+        self._searched_method = self.method.currentData()  # what the report names, whatever the box says later
         if self.guide.states[1] is None:
             self.guide.set_state(1, "skipped")
         self.guide.set_state(2, "done")

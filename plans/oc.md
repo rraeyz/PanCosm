@@ -409,7 +409,7 @@ system's check, replacing oc_models.fit_apsidal in the O−C page.
 - **Files:** `timeseries/oc_models.py`, UI, tests.
 
 ### OC-8. Uncertainties and correlations  (P1)
-**partial** — done (2026-11-12): `timeseries/oc_uncertainty.py`: `bootstrap` (model + residuals drawn with
+**done** — (2026-11-12): `timeseries/oc_uncertainty.py`: `bootstrap` (model + residuals drawn with
 replacement, refitted in threads), `jitter` / `with_jitter` (a term in quadrature fitted with the model until χ²ᵣ
 = 1), `correlation` (the matrix and the pairs with |ρ| > 0.9); the MCMC is the shared engine (ltte.posterior;
 oc_models through core/inference). Tests: the covariance intervals of the LTTE and apsidal fits contain the truth in
@@ -423,7 +423,12 @@ priors per parameter (Flat / Uniform bounds / Gaussian, in the physical units sh
 draws of the physical parameters, ~100 kB JSON) and the step returns `oc_models.to_dict` (the fit object was not
 JSON, so the run stayed "running" in the project log), `from_dict` rebuilds it and the corner redraws without
 sampling; a run that did not converge says so with R̂ and ESS and calls its intervals provisional (result text and
-table caption). Tests `tests/test_oc_priors.py`. The window has no action yet that reopens a logged run.
+table caption). Tests `tests/test_oc_priors.py`. **done** (2026-12-09): a logged run reopens without resampling —
+File → "Open a saved fit…" (`ui/oc_saved_fit.saved_fit_action` / `open_saved` / `reopen`, wired in
+`ui/area_menus.oc`; the app's project page only shows a run as text) lists the project's done `timeseries.oc_fit`
+runs, fills the minima, T0, P and model from the run's inputs and draws the O−C, Parameters and Corner from
+`oc_models.from_dict` of its outputs. Tests `tests/ui/test_oc_saved_fit.py` (the sampler patched to fail: not
+called; a failed run is not offered; no saved fit is said).
 - **Build:** for every model: errors from the covariance (scaled), bootstrap of residuals, and MCMC (the shared
   sampler, EXO-5: affine-invariant ensemble or differential-evolution MCMC, Gelman–Rubin R̂ < 1.01 and ≥ 1000
   effective samples before it stops, or a warning with the reached values); priors per parameter (uniform bounds,

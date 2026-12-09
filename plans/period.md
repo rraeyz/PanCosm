@@ -512,7 +512,12 @@ significance levels as dashed lines and the spectral window as a short panel und
 folded curve with the binned mean of `fourier.bin_phase`; amplitude spectrum before / after prewhitening); the W UMa and
 δ Scuti checks on synthetic sets (`tests/test_period_report.py::test_w_uma_set_report`, `::test_delta_scuti_set_report`:
 every printed number equals the session's value to its last digit, figures written). Left: the AAVSO / JAAVSO and
-BAV-style summaries (their format is not written down in the repo); no interface entry for the report yet.
+BAV-style summaries (their format is not written down in the repo). Done (2026-12-09): the interface entry — the
+Light curves window's Report stage, "Period report…" (`ui/lightcurve_fold.save_report`) writes the figure set and
+report.txt into a chosen folder through `ui/period_report.write_report` / `report_text` (the peaks table, each peak's
+period and error from one sinusoid fitted at it, and the methods paragraph; FAP 1 % / 0.1 % levels from Baluev's
+bound for Lomb–Scargle-type searches; the Frequencies tab's spectra when analysed). Test
+`tests/ui/test_period_report_action.py`. Still left: the AAVSO / JAAVSO and BAV summaries.
 - **Ours now:** `ui/export.save_results` (CSV / LaTeX of a results table), the plot toolbar's publication figure.
 - **Build:** the figure set through `ui/plot/publish` (light curve, periodogram with significance levels and the
   window inset, folded curve with the binned mean, frequency spectrum before / after prewhitening); tables: peaks,

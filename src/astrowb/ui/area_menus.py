@@ -229,6 +229,9 @@ def oc(main, page, win):
     win.file_menu.insertMenu(win.file_menu.actions()[-1], files)  # loading minima is File → Open… (Ctrl+O)
     files.addAction(export)
     win.file_menu.insertAction(files.menuAction(), named(page.databases_button))  # beside File → Open… (minima)
+    from .oc_saved_fit import saved_fit_action
+
+    win.file_menu.insertAction(files.menuAction(), saved_fit_action(win, page, main))  # OC-8: a logged fit again
     win.set_icons({load: "open", look: "lookup", fit: "fit_model", export: "export"})
     from .oc_stages import oc_stages
 

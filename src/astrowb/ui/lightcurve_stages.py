@@ -34,7 +34,7 @@ def light_curve_stages(win, lc):
         "variables": (var, vf.guide.parentWidget(), "photometry-psf-photometry-searching-variables"),
         "report": (
             translate("PeriodWindow", "Report"),
-            report_stage(lc.period_page, table),
+            report_stage(lc.period_page, table, fp),
             "lightcurves-period-search",
         ),
     }

@@ -87,3 +87,63 @@ def write_figure_set(figures, folder, style="aas", suffix=".pdf"):
     from .plot.publish import publish
 
     return [publish(spec, Path(folder) / f"{name}{suffix}", style) for name, spec in figures.items()]
+
+
+def _levels(page, f_min, f_max):
+    """The powers of a 1 % and a 0.1 % false-alarm probability (Baluev 2008, the bound the search step uses) for a
+    Lomb–Scargle-type search, which alone has a false-alarm probability; none for the other methods."""
+    if page.periodogram.get("fap") is None:
+        return []
+    from astropy.timeseries import LombScargle
+
+    ls = LombScargle(np.asarray(page.time, float), np.asarray(page.flux, float))
+    powers = ls.false_alarm_level([0.01, 0.001], "baluev", minimum_frequency=f_min, maximum_frequency=f_max)
+    return [("FAP 1 %", float(powers[0])), ("FAP 0.1 %", float(powers[1]))]
+
+
+def report_text(page):
+    """The peaks table (each period and its error from one sinusoid fitted at the peak, the error from the fit's
+    covariance) and the methods paragraph of the page's last search."""
+    from ..timeseries import report
+    from ..timeseries.fourier import fourier_fit
+    from ..timeseries.significance import period_maxima
+    from .lightcurve_fold import peak_note
+
+    out, t = page.periodogram, np.asarray(page.time, float)
+    periods, power = period_maxima(out["periods"], out["power"], 10)
+    faps = out.get("peak_faps") or [None] * len(periods)
+    rows = []
+    for p, pw, fap in zip(periods, power, faps, strict=False):
+        fit = fourier_fit(t, np.asarray(page.flux, float), [1 / p])  # the peak between the grid's trial periods
+        f, f_err = fit["freq"][0], fit["freq_err"][0]
+        rows.append((float(1 / f), float(f_err / f**2), float(pw), fap, peak_note(out, p)))
+    searched = np.asarray(out["periods"], float)
+    grid = f"periods {searched.min():.4g} to {searched.max():.4g} d ({searched.size} trial periods)"
+    significance = (
+        "Baluev's (2008) analytic false-alarm probability"
+        if out.get("fap") is not None
+        else "the height of the peak alone (this method has no false-alarm probability)"
+    )
+    method = getattr(page, "_searched_method", None) or page.method.currentData()
+    methods = report.methods_text(method, t.size, float(np.ptp(t)), grid, significance)
+    return report.peaks_latex(rows) + "\n\n" + methods + "\n"
+
+
+def write_report(page, folder, frequencies=None):
+    """The figure set and report.txt into folder; frequencies: the Frequencies tab's result (its spectra before and
+    after prewhitening), if any. The paths written."""
+    t, out = np.asarray(page.time, float), page.periodogram
+    freqs = 1 / np.asarray(out["periods"], float)
+    order = np.argsort(freqs)
+    freqs, power = freqs[order], np.asarray(out["power"], float)[order]
+    from ..timeseries.fourier import spectral_window
+
+    spectra = None
+    if frequencies:
+        spectra = (frequencies["grid"], frequencies["spectrum"], frequencies["residual_spectrum"])
+    figures = figure_set(t, page.flux, page.best, page._t0(), (freqs, power), _levels(page, freqs[0], freqs[-1]),
+                         (freqs, spectral_window(t, freqs)), spectra, page.magnitudes)  # fmt: skip
+    paths = write_figure_set(figures, folder)
+    text = Path(folder) / "report.txt"
+    text.write_text(report_text(page), encoding="utf-8")
+    return [*paths, text]

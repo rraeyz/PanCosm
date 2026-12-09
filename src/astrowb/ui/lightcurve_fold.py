@@ -147,7 +147,7 @@ def fold_stage(page):
     return box
 
 
-def report_stage(page, table_view):
+def report_stage(page, table_view, frequency_page=None):
     """Save the light curve (moved from the Data stage) and copy the peak table."""
     box = QWidget()
     lay = QVBoxLayout(box)
@@ -159,8 +159,39 @@ def report_stage(page, table_view):
         lambda: table_view.model.table is not None and QApplication.clipboard().setText(table_view.copy_text())
     )
     lay.addWidget(copy)
+    page.report_button = QPushButton(translate("PeriodWindow", "Period report…"), box)
+    page.report_button.setToolTip(
+        translate("PeriodWindow", "Writes the report's figures and its text (peaks table, methods) into a folder")
+    )
+    page.report_button.clicked.connect(lambda: save_report(page, frequencies=getattr(frequency_page, "result", None)))
+    lay.addWidget(page.report_button)
     lay.addStretch(1)
     return box
+
+
+def save_report(page, folder=None, frequencies=None):
+    """PER-16: the figure set and report.txt of the last search into a chosen folder; the paths written."""
+    if not getattr(page, "periodogram", None):
+        page.result.setText(translate("PeriodWindow", "Search for a period first."))
+        return None
+    if folder is None:
+        from PySide6.QtWidgets import QFileDialog
+
+        folder = QFileDialog.getExistingDirectory(page, translate("PeriodWindow", "Folder for the period report"))
+        if not folder:
+            return None
+    from .messages import save_failed
+    from .period_report import write_report
+
+    try:
+        paths = write_report(page, folder, frequencies)
+    except OSError as e:
+        return save_failed(page, e)
+    except ValueError as e:
+        page.result.setText(message(e))
+        return None
+    page.result.setText(translate("PeriodWindow", "Wrote {n} files to {folder}").format(n=len(paths), folder=folder))
+    return paths
 
 
 def peak_inspector(win, page):
