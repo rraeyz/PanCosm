@@ -105,12 +105,12 @@ def to_fits(header, rec):
     header["PROCHASH"] = (digest(rec), "hash of step, parameters and inputs")
     header.add_history(f"{rec['step']} at {rec['made']}")
     if rec.get("profile"):
-        header.add_history(f"  profile: {rec['profile']}"[:72])
+        header.add_history(_card(f"  profile: {rec['profile']}")[:72])
     for key, value in rec["params"].items():
         header.add_history(f"  {key} = {value}"[:72])
     for role, files in rec["inputs"].items():
         for f in files:
-            header.add_history(f"  {role}: {f['name']} {f.get('blake2', '')}"[:72])
+            header.add_history(_card(f"  {role}: {f['name']} {f.get('blake2', '')}")[:72])
     for service, fetched in rec.get("services", {}).items():
         header.add_history(f"  online: {service} answer of {fetched}"[:72])
     # spaces escaped: FITS drops the trailing spaces of a card, which would cut a space at the end of a chunk
@@ -151,3 +151,9 @@ def read(path):
     from astropy.io import fits
 
     return from_header(fits.getheader(path))
+
+
+def _card(text):
+    from ..io.fits import ascii_card  # io imports core: imported here
+
+    return ascii_card(text)

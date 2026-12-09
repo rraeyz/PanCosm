@@ -113,7 +113,7 @@ def extract_extension(path, index):
         header = inherited(hdul, index)
         for key in ("XTENSION", "PCOUNT", "GCOUNT", "EXTNAME", "EXTVER"):
             header.remove(key, ignore_missing=True)
-        header.add_history(f"extension {index} of {path.name}")
+        header.add_history(ascii_card(f"extension {index} of {path.name}"))
         fits.PrimaryHDU(hdu.data, header).writeto(dest, overwrite=True, output_verify="silentfix")
     return dest
 
@@ -158,3 +158,14 @@ def save_as(
             header.add_history(history)
         hdul.writeto(destination, overwrite=overwrite, output_verify="silentfix")
     return Path(destination)
+
+
+def ascii_card(text):
+    """text as a FITS card accepts it (printable ASCII only): a file named "Işık 01.fits" stopped a whole calibration
+    run. Accents dropped (ş → s, ı → i), anything else written as its \\u code."""
+    import unicodedata
+
+    plain = "".join(
+        c for c in unicodedata.normalize("NFKD", str(text).replace("ı", "i")) if not unicodedata.combining(c)
+    )
+    return plain.encode("ascii", "backslashreplace").decode("ascii")

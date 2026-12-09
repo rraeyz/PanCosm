@@ -17,6 +17,7 @@ import numpy as np
 from astropy.io import fits
 
 from ..hdr import get
+from .fits import ascii_card
 
 PATTERNS = ("RGGB", "BGGR", "GRBG", "GBRG")
 RAW_SUFFIXES = (".cr2", ".cr3", ".crw", ".nef", ".nrw", ".arw", ".srf", ".sr2", ".dng", ".orf", ".rw2", ".raf",
@@ -249,7 +250,7 @@ def fits_copy(path, clock_utc_offset_h=None):
                 data, h = np.asarray(plane(hdu.data), np.float32), hdu.header.copy()
             for key in ("NAXIS3", "NAXIS4", "CTYPE3", "CRPIX3", "CRVAL3", "CDELT3", "CUNIT3"):
                 h.remove(key, ignore_missing=True)
-            h.add_history(f"2-D image from the cube {path.name}")
+            h.add_history(ascii_card(f"2-D image from the cube {path.name}"))
             target.parent.mkdir(parents=True, exist_ok=True)
             fits.PrimaryHDU(data, h).writeto(target, overwrite=True, output_verify="silentfix")
         return target

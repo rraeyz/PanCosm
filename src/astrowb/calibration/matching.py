@@ -105,11 +105,12 @@ def make_plan(frames: list[Frame], temp_tol=TEMP_TOL) -> Plan:
     by_kind = defaultdict(list)
     for members in groups.values():
         by_kind[members[0].kind].append(members[0])  # representative frame of each group
-    have_bias = bool(by_kind["bias"])
     for light in (f for f in frames if f.kind in ("light", "arc")):
         entry = {"light": light.path}
         b = best_bias(light, by_kind["bias"])
-        d = best_dark(light, by_kind["dark"], temp_tol, can_scale=lambda _: have_bias)
+        # a dark is scaled only when it gets a bias of its own (a bias of another binning left it unscalable: the
+        # whole run stopped on the first light)
+        d = best_dark(light, by_kind["dark"], temp_tol, can_scale=lambda dk: best_bias(dk, by_kind["bias"]) is not None)
         f = best_flat(light, by_kind["flat"]) if light.kind == "light" else None  # a lamp is never flat-fielded
         entry["flat"] = None
         for kind, match in (("bias", b), ("dark", d)) + ((("flat", f),) if light.kind == "light" else ()):

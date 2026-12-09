@@ -45,7 +45,7 @@ from astropy.io import fits
 from ..compute.combine import clipped_mean
 from ..core.atomic import write_fits
 from ..hdr import get, number
-from ..io.fits import find_image_hdu, inherited
+from ..io.fits import ascii_card, find_image_hdu, inherited
 from ..io.lzw import readable
 
 MEMORY_BUDGET = 512 * 2**20  # bytes of float32 stack per block
@@ -306,7 +306,7 @@ def _header(paths, kind, extra, how=None):
     for k, v in extra.items():
         h[k] = v
     for p in paths:
-        h.add_history(f"input: {Path(p).name}")
+        h.add_history(ascii_card(f"input: {Path(p).name}"))
     return h
 
 
@@ -385,7 +385,7 @@ def master_flat(paths, bias=None, dark=None, dark_header=None, sigma=3.0, ctx=No
         data, h = load(p)
         d = dark_for(_exptime(p), bias, dark, dark_header)
         frame = data - (bias if bias is not None else 0) - (d if d is not None else 0)
-        level = float(np.median(frame[::4, ::4]))
+        level = float(np.nanmedian(frame[::4, ::4]))  # one bad pixel on the grid dropped the night's flat
         if not level > 0:
             raise CalibrationError(f"{Path(p).name}: flat level {level:.3g} is not positive")
         corr.append((d, np.float32(1 / level)))

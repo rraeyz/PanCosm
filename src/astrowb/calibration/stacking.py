@@ -32,7 +32,7 @@ from ..compute.combine import clipped_mean
 from ..compute.stack import gpu_combine
 from ..core.atomic import write_fits
 from ..core.errors import AppError
-from ..io.fits import find_image_hdu
+from ..io.fits import ascii_card, find_image_hdu
 from ..io.lzw import readable
 from ..photometry.aperture import frame_shift
 from .masters import load
@@ -511,7 +511,7 @@ def stack(
         w = f" w={weights[i]:.3f}" if weights is not None else ""
         angle, scale = describe(m)
         turn = f" rot={angle:+.2f} scale={scale:.4f}" if abs(angle) > 1e-6 or abs(scale - 1) > 1e-9 else ""
-        header.add_history(f"stacked {Path(p).name} dx={t[0]:+.2f} dy={t[1]:+.2f}{turn}{w}")
+        header.add_history(ascii_card(f"stacked {Path(p).name} dx={t[0]:+.2f} dy={t[1]:+.2f}{turn}{w}"))
     if not planes:
         return (out, cnt, header, None) if with_planes else (out, cnt, header)
     header["VARMTH"] = stack_planes.NOTE
