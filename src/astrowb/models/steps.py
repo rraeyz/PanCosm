@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..engine.params import QT_TRANSLATE_NOOP, P
 from ..engine.steps import step
 from . import data, fit
 
@@ -92,3 +93,47 @@ def visual_orbit_step(inputs, params, ctx):
     orbit = visual.fit(t, th, rho, rho_err, th_err, p_range=p_range, parallax=plx)
     orbit |= {"epoch": t.tolist(), "theta": th.tolist(), "rho": rho.tolist()}
     return {"orbit": orbit}
+
+
+@step(
+    "models.eb_scan",
+    inputs=("light_curve", "start"),
+    outputs=("scan",),
+    params=[
+        P("key", "choice", "incl", choices=fit.NAMES, label=QT_TRANSLATE_NOOP("Steps", "Parameter to scan")),
+        P("low", "float", 80.0, label=QT_TRANSLATE_NOOP("Steps", "From")),
+        P("high", "float", 90.0, label=QT_TRANSLATE_NOOP("Steps", "To")),
+        P("steps", "int", 11, min=3, max=201, label=QT_TRANSLATE_NOOP("Steps", "Grid values"),
+          help=QT_TRANSLATE_NOOP("Steps", "Each one is a full fit of the other free parameters")),
+        P("free", "object", None, label=QT_TRANSLATE_NOOP("Steps", "Free parameters"),
+          help=QT_TRANSLATE_NOOP("Steps", "Refitted at each grid value; none: the usual ones")),
+        P("ld1", "object", (0.0, 0.0), label=QT_TRANSLATE_NOOP("Steps", "Limb darkening of star 1 (u1, u2)")),
+        P("ld2", "object", (0.0, 0.0), label=QT_TRANSLATE_NOOP("Steps", "Limb darkening of star 2 (u1, u2)")),
+        P("exposure", "float", 0.0, unit="s", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Exposure time")),
+        P("bounds", "object", None, label=QT_TRANSLATE_NOOP("Steps", "Limits"), advanced=True,
+          help=QT_TRANSLATE_NOOP("Steps", "{name: (lower, upper)}; none: the model's own")),
+    ],
+)  # fmt: skip
+def eb_scan_step(inputs, params, ctx):
+    """χ² of the light-curve model against one parameter held on a grid from low to high, the other free ones
+    refitted at each value (models/scan.py): the minimum, its 1σ range and how sharply the data decide it."""
+    from . import scan
+    from . import system as sm
+
+    t, flux, err, _info = data.read_light_curve(inputs["light_curve"])
+    key, limits = params["key"], fit.limits(params["bounds"])
+    free = set(params["free"] or fit.DEFAULT_FREE) | {key}
+    s = sm.System({n: sm.Parameter(n, float(inputs["start"][n]), n in free, *limits[n]) for n in fit.NAMES})
+    s.data.append(sm.DataSet("lc", np.asarray(t, float), np.asarray(flux, float), err))
+    extra = {"exposure": params["exposure"]}
+
+    def model(values, d):
+        return fit.model(d.time, values | extra, params["ld1"], params["ld2"])
+
+    def each(i, n):
+        ctx.check()
+        ctx.progress(i / n, "fit")
+
+    grid = np.linspace(params["low"], params["high"], int(params["steps"]))
+    r = scan.scan(s, model, key, grid, each=each)
+    return {"scan": {k: v.tolist() if isinstance(v, np.ndarray) else v for k, v in r.items()} | {"key": key}}

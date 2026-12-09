@@ -525,8 +525,14 @@ Left: per-iteration sub-rows, live feedback, residual diagnostics, the 40-system
 free ones fitted at each value warm-started, the minimum by a parabola, the 1σ range where χ² rises by χ²ᵣ, a
 sharp / shallow verdict from the depth and the width) and `scan2` (a χ² map of two). Tests: the inclination's
 minimum within 0.1° and sharp; a curve without its eclipses leaves the surface-brightness ratio shallow; the 2-D
-map's minimum at the truth. Left: the q-search on Roche contact models (the totally / partially eclipsing pair),
-adaptive refinement, parallel grid points, the W UMa set, the verdict's wording about total eclipses.
+map's minimum at the truth. Done (2026-12-09): the step `models.eb_scan` (`models/steps.py:eb_scan_step`, the
+Models window's spheres model in a `System`; progress and cancel through `scan(each=)`) and the Models window's
+"Scan a parameter…" (`ui/models_scan.py`: a ticked parameter, from / to / steps, χ² plotted with the minimum and
+its 1σ range, the verdict, "Use the best value as the start" as one undo step). Tests:
+`test_the_scan_step_finds_the_inclination_and_stops_on_cancel`, `test_scan_dialog_plots_and_applies_the_best_value`.
+Left: the q-search itself — the window's model (two spheres) has no mass ratio, so it waits for a Roche-model fit in
+the window (the totally / partially eclipsing pair, the inverse range for W-type systems); adaptive refinement,
+parallel grid points, the 2-D map in the window, the W UMa set, the verdict's wording about total eclipses.
 - **Read first:** Terrell & Wilson 2005 (Ap&SS 296, 221) and Hambálek & Pribulla 2013 (CoSka 43, 27) on the
   reliability of photometric mass ratios; any classical W UMa paper's q-search figure.
 - **Build:** `models/scan.py`: q fixed on a grid (default 0.05–1.0 and, on request, the inverse range for W-type

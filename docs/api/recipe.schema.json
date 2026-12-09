@@ -703,6 +703,83 @@
       "if": {
        "properties": {
         "step": {
+         "const": "models.eb_scan"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "description": "Parameter to scan",
+           "enum": [
+            "period",
+            "t0",
+            "r_sum",
+            "k",
+            "incl",
+            "j",
+            "ecosw",
+            "esinw",
+            "l3",
+            null
+           ]
+          },
+          "low": {
+           "description": "From",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "high": {
+           "description": "To",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "steps": {
+           "description": "Grid values: Each one is a full fit of the other free parameters",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 3,
+           "maximum": 201
+          },
+          "free": {
+           "description": "Free parameters: Refitted at each grid value; none: the usual ones"
+          },
+          "ld1": {
+           "description": "Limb darkening of star 1 (u1, u2)"
+          },
+          "ld2": {
+           "description": "Limb darkening of star 2 (u1, u2)"
+          },
+          "exposure": {
+           "description": "Exposure time (s)",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "bounds": {
+           "description": "Limits: {name: (lower, upper)}; none: the model's own"
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "models.visual_orbit"
         }
        }
@@ -3210,6 +3287,7 @@
        "image.process",
        "image.rgb",
        "models.eb_fit",
+       "models.eb_scan",
        "models.visual_orbit",
        "photometry.afrho",
        "photometry.apertures",

@@ -129,6 +129,7 @@ OUTPUTS = {
     "minimum": IO("object", QT_TRANSLATE_NOOP("Steps", "Time of minimum")),
     "missing": IO("object", QT_TRANSLATE_NOOP("Steps", "Missing calibration frames")),
     "model": IO("object", QT_TRANSLATE_NOOP("Steps", "Model fit")),
+    "scan": IO("object", QT_TRANSLATE_NOOP("Steps", "Parameter scan")),
     "night": IO("object", QT_TRANSLATE_NOOP("Steps", "The night's plan")),
     "objects": IO("object", QT_TRANSLATE_NOOP("Steps", "Minor planets in the field")),
     "occultation": IO("object", QT_TRANSLATE_NOOP("Steps", "Occultation fit")),

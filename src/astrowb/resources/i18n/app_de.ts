@@ -7384,7 +7384,7 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
         <translation>Klicken Sie das Ziel im zeitlich ersten Bild an, das im Fenster Photometrie gezeigt wird.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_pages.py" line="264"/>
+        <location filename="../../ui/area_pages.py" line="268"/>
         <source>Cannot fit: {error}</source>
         <translation>Anpassung nicht möglich: {error}</translation>
     </message>
@@ -11118,6 +11118,104 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <location filename="../../ui/models_page.py" line="562"/>
         <source>O−C</source>
         <translation>O−C</translation>
+    </message>
+</context>
+<context>
+    <name>ModelsScan</name>
+    <message>
+        <location filename="../../ui/models_scan.py" line="30"/>
+        <source>Scan a parameter…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="32"/>
+        <source>χ² against one fitted parameter held at each value of a grid, the other ticked parameters refitted: how sharply the data decide it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="60"/>
+        <source>Scan a parameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="72"/>
+        <source>Grid values; each one is a full fit of the other parameters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="73"/>
+        <source>Parameter</source>
+        <translation type="unfinished">Parameter</translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="73"/>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="73"/>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="74"/>
+        <source>Steps</source>
+        <translation type="unfinished">Schritte</translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="78"/>
+        <source>Scan</source>
+        <translation type="unfinished">Einlesen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="86"/>
+        <source>Use the best value as the start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="114"/>
+        <source>Choose a light-curve file and tick the parameter to scan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="124"/>
+        <source>The scan needs From below To.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="130"/>
+        <source>Scanning…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="142"/>
+        <source>1σ range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="149"/>
+        <source>minimum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="153"/>
+        <source>the data decide it sharply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="154"/>
+        <source>the data decide it only weakly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="156"/>
+        <source>Best {name} = {best:.6g}, 1σ range on the grid {low:.6g} to {high:.6g}; {verdict} (χ² rises by {rise:.0f} χ²ᵣ across the grid).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_scan.py" line="166"/>
+        <source>scanned value</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -15637,113 +15735,113 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>PhotometryNeb</name>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="15"/>
+        <location filename="../../ui/photometry_neb.py" line="16"/>
         <source>Nearby-eclipsing-binary check…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="17"/>
+        <location filename="../../ui/photometry_neb.py" line="18"/>
         <source>TFOP: every Gaia star within 2.5′ that could make the TESS depth, measured on every frame and cleared or not (needs the identified field)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="30"/>
-        <location filename="../../ui/photometry_neb.py" line="107"/>
+        <location filename="../../ui/photometry_neb.py" line="31"/>
+        <location filename="../../ui/photometry_neb.py" line="122"/>
         <source>Nearby-eclipsing-binary check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="31"/>
+        <location filename="../../ui/photometry_neb.py" line="32"/>
         <source>The depth TESS saw on the target (ppt):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="59"/>
+        <location filename="../../ui/photometry_neb.py" line="60"/>
         <source>Mark the target and the comparison stars first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="63"/>
+        <location filename="../../ui/photometry_neb.py" line="64"/>
         <source>Identify the field first, with the stars marked on the first frame.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="75"/>
+        <location filename="../../ui/photometry_neb.py" line="76"/>
         <source>Measuring the neighbours on every frame…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="92"/>
+        <location filename="../../ui/photometry_neb.py" line="107"/>
         <source>No star near enough and bright enough to make a {d:g} ppt dip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="95"/>
+        <location filename="../../ui/photometry_neb.py" line="110"/>
         <source>Cleared</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="96"/>
+        <location filename="../../ui/photometry_neb.py" line="111"/>
         <source>Likely cleared</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="97"/>
+        <location filename="../../ui/photometry_neb.py" line="112"/>
         <source>Cleared - too faint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="98"/>
+        <location filename="../../ui/photometry_neb.py" line="113"/>
         <source>Not cleared</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="99"/>
+        <location filename="../../ui/photometry_neb.py" line="114"/>
         <source>Not cleared - flux too low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="102"/>
+        <location filename="../../ui/photometry_neb.py" line="117"/>
         <source>{c} of {n} neighbours cleared for a {d:g} ppt dip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="109"/>
+        <location filename="../../ui/photometry_neb.py" line="124"/>
         <source>Disposition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="109"/>
+        <location filename="../../ui/photometry_neb.py" line="124"/>
         <source>Distance (″)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="110"/>
+        <location filename="../../ui/photometry_neb.py" line="125"/>
         <source>Depth needed (ppt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="110"/>
+        <location filename="../../ui/photometry_neb.py" line="125"/>
         <source>RMS (ppt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="111"/>
+        <location filename="../../ui/photometry_neb.py" line="126"/>
         <source>Depth / RMS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="111"/>
+        <location filename="../../ui/photometry_neb.py" line="126"/>
         <source>Box at the transit (ppt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="112"/>
+        <location filename="../../ui/photometry_neb.py" line="127"/>
         <source>Aperture (px)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_neb.py" line="120"/>
+        <location filename="../../ui/photometry_neb.py" line="135"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17910,6 +18008,11 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <source>The RMS of the PSF stars&apos; stamps minus the fitted PSF, in per cent of each star&apos;s peak: smaller is a better PSF.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../ui/photometry_psf.py" line="119"/>
+        <source>Fitted with the frame&apos;s own PSF on {a} of {n} frames, else with a Gaussian.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PhotometryShape</name>
@@ -19222,6 +19325,139 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
 </context>
 <context>
+    <name>PlanTargetTools</name>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="60"/>
+        <source>Exposure and precision: {name}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="64"/>
+        <source>From the equipment profile (Settings → Profiles); change it there</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="69"/>
+        <source>Star magnitude</source>
+        <translation type="unfinished">Helligkeit des Sterns (mag)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="70"/>
+        <source>Brightness of the star in the filter used</source>
+        <translation type="unfinished">Helligkeit des Sterns im verwendeten Filter</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="72"/>
+        <source>Zero point (mag)</source>
+        <translation type="unfinished">Nullpunkt (mag)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="73"/>
+        <source>The magnitude that gives one electron per second with your telescope, camera and filter; measure it once on a star of known magnitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="76"/>
+        <source>Sky (e⁻ / pixel / s)</source>
+        <translation type="unfinished">Himmel (e⁻ / Pixel / s)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="77"/>
+        <source>Sky brightness measured on a frame of your site; less with the Moon down</source>
+        <translation type="unfinished">Himmelshelligkeit, gemessen auf einem Bild Ihres Standorts; weniger, wenn der Mond untergegangen ist</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="79"/>
+        <source>Star FWHM (px)</source>
+        <translation type="unfinished">FWHM des Sterns (px)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="80"/>
+        <source>Size of the star images (seeing and focus): sets how fast the brightest pixel fills</source>
+        <translation type="unfinished">Größe der Sternbilder (Seeing und Fokus): bestimmt, wie schnell sich das hellste Pixel füllt</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="83"/>
+        <source>Aperture radius (px)</source>
+        <translation type="unfinished">Blendenradius (px)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="84"/>
+        <source>Radius used for the photometry, about 1 to 2 times the FWHM</source>
+        <translation type="unfinished">Für die Photometrie verwendeter Radius, etwa das 1- bis 2-Fache der FWHM</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="86"/>
+        <source>Airmass</source>
+        <translation type="unfinished">Luftmasse</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="87"/>
+        <source>At the target&apos;s highest tonight when the night is planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="89"/>
+        <source>Linearity limit (e⁻)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="90"/>
+        <source>Read noise (e⁻)</source>
+        <translation type="unfinished">Ausleserauschen (e⁻)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="91"/>
+        <source>Dark current (e⁻ / pixel / s)</source>
+        <translation type="unfinished">Dunkelstrom (e⁻ / Pixel / s)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="92"/>
+        <source>Telescope aperture (mm)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="94"/>
+        <source>Site height (m)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="121"/>
+        <source>Type the camera&apos;s linearity limit and the telescope&apos;s aperture, or give them in Settings → Profiles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="129"/>
+        <source>Exposure to 60 % of the linearity limit: {t:.1f} s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="131"/>
+        <source>One frame: S/N {snr:.0f}, scintillation {sc:.1f} mmag, precision {p:.1f} mmag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="175"/>
+        <source>Exposure and precision…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="176"/>
+        <source>The exposure that keeps the star below saturation and the precision of one frame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="179"/>
+        <source>Finder chart…</source>
+        <translation type="unfinished">Aufsuchkarte…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plan_target_tools.py" line="180"/>
+        <source>A chart of the target&apos;s field from DSS, saved as PNG or PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PlanWindow</name>
     <message>
         <location filename="../../ui/stage_boxes.py" line="72"/>
@@ -19244,94 +19480,94 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="47"/>
-        <location filename="../../ui/plan_inspector.py" line="49"/>
+        <location filename="../../ui/plan_inspector.py" line="48"/>
+        <location filename="../../ui/plan_inspector.py" line="50"/>
         <source>Name</source>
         <translation type="unfinished">Name</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="50"/>
+        <location filename="../../ui/plan_inspector.py" line="51"/>
         <source>RA (J2000)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="51"/>
+        <location filename="../../ui/plan_inspector.py" line="52"/>
         <source>Dec (J2000)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="56"/>
+        <location filename="../../ui/plan_inspector.py" line="57"/>
         <source>T0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="57"/>
+        <location filename="../../ui/plan_inspector.py" line="58"/>
         <source>Period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="61"/>
+        <location filename="../../ui/plan_inspector.py" line="62"/>
         <source>from the digits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="62"/>
+        <location filename="../../ui/plan_inspector.py" line="63"/>
         <source>σ T0, σ P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="65"/>
-        <location filename="../../ui/plan_inspector.py" line="68"/>
+        <location filename="../../ui/plan_inspector.py" line="66"/>
+        <location filename="../../ui/plan_inspector.py" line="69"/>
         <source>Tonight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="65"/>
+        <location filename="../../ui/plan_inspector.py" line="66"/>
         <source>plan the night to see it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="68"/>
+        <location filename="../../ui/plan_inspector.py" line="69"/>
         <source>not in the planned night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="75"/>
+        <location filename="../../ui/plan_inspector.py" line="76"/>
         <source>local, UTC{off}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="79"/>
+        <location filename="../../ui/plan_inspector.py" line="80"/>
         <source>Above the limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="81"/>
+        <location filename="../../ui/plan_inspector.py" line="82"/>
         <source>Highest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="82"/>
+        <location filename="../../ui/plan_inspector.py" line="83"/>
         <source>Moon distance at the highest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="84"/>
+        <location filename="../../ui/plan_inspector.py" line="85"/>
         <source>Minimum I / transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="85"/>
+        <location filename="../../ui/plan_inspector.py" line="86"/>
         <source>Minimum II</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="94"/>
+        <location filename="../../ui/plan_inspector.py" line="95"/>
         <source>Target</source>
         <translation type="unfinished">Ziel</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_inspector.py" line="104"/>
+        <location filename="../../ui/plan_inspector.py" line="110"/>
         <source>Select a target to see its details</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22913,12 +23149,12 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="132"/>
+        <location filename="../../engine/io.py" line="133"/>
         <source>The night&apos;s plan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="133"/>
+        <location filename="../../engine/io.py" line="134"/>
         <location filename="../../engine/titles.py" line="19"/>
         <source>Minor planets in the field</source>
         <translation>Kleinplaneten im Feld</translation>
@@ -22940,248 +23176,253 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/titles.py" line="23"/>
+        <source>Scan a parameter of the light-curve model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../engine/titles.py" line="24"/>
         <source>Fit the visual orbit</source>
         <translation>Visuelle Bahn anpassen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="24"/>
+        <location filename="../../engine/titles.py" line="25"/>
         <source>Choose the aperture radii</source>
         <translation>Aperturradien wählen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="25"/>
+        <location filename="../../engine/titles.py" line="26"/>
         <source>Global fit of transits and velocities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="26"/>
+        <location filename="../../engine/titles.py" line="27"/>
         <source>Standard magnitudes from a catalogue</source>
         <translation>Standardhelligkeiten aus einem Katalog</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="27"/>
+        <location filename="../../engine/titles.py" line="28"/>
         <source>Identify the field</source>
         <translation>Feld identifizieren</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="28"/>
+        <location filename="../../engine/titles.py" line="29"/>
         <source>Measure the light curve</source>
         <translation>Lichtkurve messen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="29"/>
+        <location filename="../../engine/titles.py" line="30"/>
         <source>Measure every filter and the colour index</source>
         <translation>Jeden Filter und den Farbindex messen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="30"/>
+        <location filename="../../engine/titles.py" line="31"/>
         <source>Comet Afρ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="31"/>
+        <location filename="../../engine/titles.py" line="32"/>
         <source>Download TESS full-frame cut-outs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="32"/>
+        <location filename="../../engine/titles.py" line="33"/>
         <source>Isophotes (surface brightness profile)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="33"/>
+        <location filename="../../engine/titles.py" line="34"/>
         <source>Compare timing methods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="34"/>
+        <location filename="../../engine/titles.py" line="35"/>
         <source>Polarimetry</source>
         <translation>Polarimetrie</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="35"/>
+        <location filename="../../engine/titles.py" line="36"/>
         <source>Find the bad frames</source>
         <translation>Schlechte Aufnahmen finden</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="36"/>
+        <location filename="../../engine/titles.py" line="37"/>
         <source>Suggest comparison stars</source>
         <translation>Vergleichssterne vorschlagen</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="168"/>
-        <location filename="../../engine/titles.py" line="41"/>
+        <location filename="../../engine/io.py" line="169"/>
+        <location filename="../../engine/titles.py" line="42"/>
         <source>Transformation coefficients</source>
         <translation>Transformationskoeffizienten</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="37"/>
+        <location filename="../../engine/titles.py" line="38"/>
         <source>Difference-imaging light curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="39"/>
+        <location filename="../../engine/titles.py" line="40"/>
         <source>Save the light-curve file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="40"/>
+        <location filename="../../engine/titles.py" line="41"/>
         <source>Fit the transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="42"/>
+        <location filename="../../engine/titles.py" line="43"/>
         <source>Search for variable stars</source>
         <translation>Veränderliche suchen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="43"/>
+        <location filename="../../engine/titles.py" line="44"/>
         <source>Look up the ephemeris</source>
         <translation>Ephemeride nachschlagen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="44"/>
+        <location filename="../../engine/titles.py" line="45"/>
         <source>Plan the night</source>
         <translation>Die Nacht planen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="45"/>
+        <location filename="../../engine/titles.py" line="46"/>
         <source>Find the target</source>
         <translation>Ziel finden</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="46"/>
+        <location filename="../../engine/titles.py" line="47"/>
         <source>Classify (k-means)</source>
         <translation>Klassifizieren (k-Means)</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="47"/>
+        <location filename="../../engine/titles.py" line="48"/>
         <source>Compute a band formula</source>
         <translation>Bandformel berechnen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="48"/>
+        <location filename="../../engine/titles.py" line="49"/>
         <source>Principal components</source>
         <translation>Hauptkomponenten</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="49"/>
+        <location filename="../../engine/titles.py" line="50"/>
         <source>Make practice data</source>
         <translation>Übungsdaten erzeugen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="50"/>
+        <location filename="../../engine/titles.py" line="51"/>
         <source>Stellar parameters (Teff, log g, [Fe/H])</source>
         <translation>Sternparameter (Teff, log g, [Fe/H])</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="51"/>
+        <location filename="../../engine/titles.py" line="52"/>
         <source>Combine the exposures</source>
         <translation>Aufnahmen kombinieren</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="52"/>
+        <location filename="../../engine/titles.py" line="53"/>
         <source>Spectral type</source>
         <translation>Spektraltyp</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="53"/>
+        <location filename="../../engine/titles.py" line="54"/>
         <source>Disentangle the spectra</source>
         <translation>Spektren entflechten</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="54"/>
+        <location filename="../../engine/titles.py" line="55"/>
         <source>Reduce the echelle spectrum</source>
         <translation>Echelle-Spektrum reduzieren</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="55"/>
+        <location filename="../../engine/titles.py" line="56"/>
         <source>Fit the spectroscopic orbit</source>
         <translation>Spektroskopische Bahn anpassen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="56"/>
+        <location filename="../../engine/titles.py" line="57"/>
         <source>Find the echelle orders</source>
         <translation>Echelle-Ordnungen finden</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="57"/>
+        <location filename="../../engine/titles.py" line="58"/>
         <source>Reduce the long-slit spectrum</source>
         <translation>Langspaltspektrum reduzieren</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="58"/>
+        <location filename="../../engine/titles.py" line="59"/>
         <source>Measure radial velocities</source>
         <translation>Radialgeschwindigkeiten messen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="59"/>
+        <location filename="../../engine/titles.py" line="60"/>
         <source>Telluric correction</source>
         <translation>Tellurische Korrektur</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="60"/>
+        <location filename="../../engine/titles.py" line="61"/>
         <source>Drizzle the frames</source>
         <translation>Aufnahmen drizzeln</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="61"/>
+        <location filename="../../engine/titles.py" line="62"/>
         <source>Stack the frames</source>
         <translation>Aufnahmen stapeln</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="62"/>
+        <location filename="../../engine/titles.py" line="63"/>
         <source>Frequency analysis</source>
         <translation>Frequenzanalyse</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="65"/>
+        <location filename="../../engine/titles.py" line="66"/>
         <source>List a mission&apos;s light curves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="71"/>
+        <location filename="../../engine/titles.py" line="72"/>
         <source>Minima from the BAV database (LkDB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="72"/>
+        <location filename="../../engine/titles.py" line="73"/>
         <source>Kepler minima from the Villanova catalogue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="129"/>
-        <location filename="../../engine/titles.py" line="63"/>
+        <location filename="../../engine/titles.py" line="64"/>
         <source>Time of minimum</source>
         <translation>Minimumszeit</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="64"/>
+        <location filename="../../engine/titles.py" line="65"/>
         <source>Download a mission light curve</source>
         <translation>Lichtkurve einer Mission herunterladen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="66"/>
+        <location filename="../../engine/titles.py" line="67"/>
         <source>Fit the O−C diagram</source>
         <translation>O−C-Diagramm anpassen</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="67"/>
+        <location filename="../../engine/titles.py" line="68"/>
         <source>Occultation timing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="68"/>
+        <location filename="../../engine/titles.py" line="69"/>
         <source>Read a light-curve file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="69"/>
+        <location filename="../../engine/titles.py" line="70"/>
         <source>Period search</source>
         <translation>Periodensuche</translation>
     </message>
     <message>
-        <location filename="../../engine/titles.py" line="70"/>
+        <location filename="../../engine/titles.py" line="71"/>
         <source>Download a survey light curve</source>
         <translation>Lichtkurve einer Durchmusterung herunterladen</translation>
     </message>
@@ -24006,7 +24247,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/io.py" line="73"/>
-        <location filename="../../engine/io.py" line="158"/>
+        <location filename="../../engine/io.py" line="159"/>
         <source>Radial velocities</source>
         <translation type="unfinished">Radialgeschwindigkeiten</translation>
     </message>
@@ -24132,7 +24373,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/io.py" line="104"/>
-        <location filename="../../engine/titles.py" line="38"/>
+        <location filename="../../engine/titles.py" line="39"/>
         <source>Nearby-eclipsing-binary check</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24177,193 +24418,198 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="134"/>
-        <source>Occultation fit</source>
+        <location filename="../../engine/io.py" line="132"/>
+        <source>Parameter scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="135"/>
-        <source>Échelle orders</source>
+        <source>Occultation fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="136"/>
-        <source>Passed</source>
+        <source>Échelle orders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="137"/>
-        <source>Path</source>
+        <source>Passed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="138"/>
-        <source>Highest peaks and their aliases</source>
+        <source>Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="139"/>
+        <source>Highest peaks and their aliases</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../engine/io.py" line="140"/>
         <source>False-alarm probability</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="141"/>
+        <location filename="../../engine/io.py" line="142"/>
         <source>Signal-to-noise ratio of each listed peak (Breger et al. 1993)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="143"/>
+        <location filename="../../engine/io.py" line="144"/>
         <source>False-alarm probability of each listed peak</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="144"/>
+        <location filename="../../engine/io.py" line="145"/>
         <source>Periods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="145"/>
+        <location filename="../../engine/io.py" line="146"/>
         <source>Polarisation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="146"/>
+        <location filename="../../engine/io.py" line="147"/>
         <source>Positions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="147"/>
+        <location filename="../../engine/io.py" line="148"/>
         <source>Periodogram</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="148"/>
+        <location filename="../../engine/io.py" line="149"/>
         <source>Problems found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="149"/>
+        <location filename="../../engine/io.py" line="150"/>
         <source>Product image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="150"/>
+        <location filename="../../engine/io.py" line="151"/>
         <source>Light curves in the archive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="151"/>
+        <location filename="../../engine/io.py" line="152"/>
         <source>Frame quality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="152"/>
+        <location filename="../../engine/io.py" line="153"/>
         <source>Camera raw files converted to FITS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="153"/>
+        <location filename="../../engine/io.py" line="154"/>
         <source>Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="154"/>
+        <location filename="../../engine/io.py" line="155"/>
         <source>Residual frequency spectrum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="155"/>
+        <location filename="../../engine/io.py" line="156"/>
         <source>Colour image</source>
         <translation>Farbbild</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="156"/>
+        <location filename="../../engine/io.py" line="157"/>
         <source>Scatter of the residuals</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="157"/>
+        <location filename="../../engine/io.py" line="158"/>
         <source>Global fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="159"/>
+        <location filename="../../engine/io.py" line="160"/>
         <source>TESS sectors (camera, CCD)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="160"/>
+        <location filename="../../engine/io.py" line="161"/>
         <source>Spectra left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="161"/>
+        <location filename="../../engine/io.py" line="162"/>
         <source>Plate-solved image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="162"/>
+        <location filename="../../engine/io.py" line="163"/>
         <source>Stacked image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/io.py" line="54"/>
-        <location filename="../../engine/io.py" line="163"/>
+        <location filename="../../engine/io.py" line="164"/>
         <source>Light-curve file (.lc.ecsv)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="165"/>
+        <location filename="../../engine/io.py" line="166"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="166"/>
+        <location filename="../../engine/io.py" line="167"/>
         <source>Reference time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="167"/>
+        <location filename="../../engine/io.py" line="168"/>
         <source>Telluric-corrected spectrum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="169"/>
+        <location filename="../../engine/io.py" line="170"/>
         <source>True values of the practice data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="170"/>
+        <location filename="../../engine/io.py" line="171"/>
         <source>Frames without a solution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="171"/>
+        <location filename="../../engine/io.py" line="172"/>
         <source>Variability of the stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="172"/>
+        <location filename="../../engine/io.py" line="173"/>
         <source>Quick period of each candidate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="173"/>
+        <location filename="../../engine/io.py" line="174"/>
         <source>Warnings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="174"/>
+        <location filename="../../engine/io.py" line="175"/>
         <source>Spectral window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="175"/>
+        <location filename="../../engine/io.py" line="176"/>
         <source>Files written</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="176"/>
+        <location filename="../../engine/io.py" line="177"/>
         <location filename="../../photometry/comet_step.py" line="72"/>
         <location filename="../../photometry/isophote_step.py" line="44"/>
         <source>Zero point</source>
@@ -24751,6 +24997,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="80"/>
+        <location filename="../../models/steps.py" line="108"/>
         <source>Free parameters</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24761,6 +25008,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="88"/>
+        <location filename="../../models/steps.py" line="113"/>
         <source>Limits</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24821,6 +25069,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="141"/>
+        <location filename="../../models/steps.py" line="112"/>
         <source>Exposure time</source>
         <translation>Belichtungszeit</translation>
     </message>
@@ -25430,7 +25679,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="164"/>
+        <location filename="../../engine/io.py" line="165"/>
         <location filename="../../spectroscopy/step_params.py" line="161"/>
         <source>Stars</source>
         <translation>Sterne</translation>
@@ -25849,6 +26098,51 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     <message>
         <location filename="../../photometry/tesscut_step.py" line="27"/>
         <source>0: every sector that observed the target</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="103"/>
+        <source>Parameter to scan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="104"/>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="105"/>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="106"/>
+        <source>Grid values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="107"/>
+        <source>Each one is a full fit of the other free parameters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="109"/>
+        <source>Refitted at each grid value; none: the usual ones</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="110"/>
+        <source>Limb darkening of star 1 (u1, u2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="111"/>
+        <source>Limb darkening of star 2 (u1, u2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../models/steps.py" line="114"/>
+        <source>{name: (lower, upper)}; none: the model&apos;s own</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

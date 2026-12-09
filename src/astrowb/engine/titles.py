@@ -20,6 +20,7 @@ TITLES = {
     "image.process": QT_TRANSLATE_NOOP("Steps", "Process the image"),
     "image.rgb": QT_TRANSLATE_NOOP("Steps", "Colour image from three filters"),
     "models.eb_fit": QT_TRANSLATE_NOOP("Steps", "Fit the light-curve model"),
+    "models.eb_scan": QT_TRANSLATE_NOOP("Steps", "Scan a parameter of the light-curve model"),
     "models.visual_orbit": QT_TRANSLATE_NOOP("Steps", "Fit the visual orbit"),
     "photometry.apertures": QT_TRANSLATE_NOOP("Steps", "Choose the aperture radii"),
     "exoplanets.global_fit": QT_TRANSLATE_NOOP("Steps", "Global fit of transits and velocities"),

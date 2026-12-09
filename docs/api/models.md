@@ -29,6 +29,31 @@ parameters (default):
   priors = null  (object)  Priors: Prior per parameter for the MCMC: uniform or log-uniform; empty: uniform
 ```
 
+## models.eb_scan
+
+```text
+models.eb_scan  (Scan a parameter of the light-curve model)
+
+χ² of the light-curve model against one parameter held on a grid from low to high, the other free ones
+refitted at each value (models/scan.py): the minimum, its 1σ range and how sharply the data decide it.
+
+inputs:      light_curve, start
+outputs:     scan
+  light_curve  (file)  Light curve
+  start  (object)  Starting values
+  scan  (object)  Parameter scan
+parameters (default):
+  key = "incl"  (choice, one of period, t0, r_sum, k, incl, j, ecosw, esinw, l3)  Parameter to scan
+  low = 80.0  (float)  From
+  high = 90.0  (float)  To
+  steps = 11  (int, >= 3, <= 201)  Grid values: Each one is a full fit of the other free parameters
+  free = null  (object)  Free parameters: Refitted at each grid value; none: the usual ones
+  ld1 = [0.0, 0.0]  (object)  Limb darkening of star 1 (u1, u2)
+  ld2 = [0.0, 0.0]  (object)  Limb darkening of star 2 (u1, u2)
+  exposure = 0.0  (float, s, >= 0.0)  Exposure time
+  bounds = null  (object)  Limits: {name: (lower, upper)}; none: the model's own
+```
+
 ## models.visual_orbit
 
 ```text

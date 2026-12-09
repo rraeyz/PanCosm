@@ -8,8 +8,9 @@ import numpy as np
 from . import fitting
 
 
-def scan(system, model, key, grid, optimiser="lm", weights="errors"):
-    """{"grid", "chi2", "best", "low", "high", "depth" (χ² rise across the grid in units of χ²ᵣ), "verdict"}."""
+def scan(system, model, key, grid, optimiser="lm", weights="errors", each=None):
+    """{"grid", "chi2", "best", "low", "high", "depth" (χ² rise across the grid in units of χ²ᵣ), "verdict"};
+    each(i, n) after every grid point (progress, cancel)."""
     free = [k for k in system.free() if k != key]
     keep = system.params[key].free
     system.params[key].free = False
@@ -20,6 +21,8 @@ def scan(system, model, key, grid, optimiser="lm", weights="errors"):
             system.params[key].value = float(v)
             system.apply()
             chi.append(fitting.fit(system, model, optimiser, free, weights).chi2_after)
+            if each:
+                each(len(chi), len(grid))
     finally:
         system.params[key].free = keep
     chi = np.array(chi)

@@ -160,6 +160,10 @@ def make_models_page(main):
             on_fail=page.status.setText,
         )
     )
+    from .models_scan import attach
+
+    attach(page, lambda inputs, params, done, fail: main.run_step_for(
+        "orbits", "models.eb_scan", inputs, params, on_done=done, on_fail=fail))  # fmt: skip
     page.visual_tab.fit_requested.connect(
         lambda inputs, params: main.run_step_for(
             "orbits",

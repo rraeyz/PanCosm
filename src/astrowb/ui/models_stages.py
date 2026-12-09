@@ -51,8 +51,8 @@ def models_stages(win, page):
     stars.layout().addLayout(grid)
     stars.layout().addStretch(1)
     extras = _box(page, exposure_label, page.exposure, page.use_orbit, page.overlay_button)
-    fit = _box(page, page.fit_button, page.phoebe_button, page.wd_button, page.transit_button, page.results_button,
-               page.status)  # fmt: skip
+    fit = _box(page, page.fit_button, page.scan_button, page.phoebe_button, page.wd_button, page.transit_button,
+               page.results_button, page.status)  # fmt: skip
     for g in fit.findChildren(QGridLayout):
         one_per_row(g)
     page.stage_boxes = {"data": _box(page, page.file), "system": _box(page, page.table.parent()), "stars": stars,
