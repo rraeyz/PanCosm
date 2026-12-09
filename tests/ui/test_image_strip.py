@@ -73,3 +73,46 @@ def test_a_file_still_being_written_is_taken_once_whole(qtbot, tmp_path):
     assert got == [str(watched / "w.fits")]
     page.follower.stop()
     win.engine.shutdown()
+
+
+def test_a_table_file_opens_in_the_table_tab(qtbot, tmp_path):
+    from astropy.table import Table
+
+    win, page = _page(qtbot, tmp_path)
+    fits.BinTableHDU(Table({"t": [1.0, 2.0, 3.0], "mag": [10.1, 10.2, 10.3]})).writeto(tmp_path / "t.fits")
+    Table({"a": [1, 2]}).write(tmp_path / "a.ecsv")
+    assert win.open_fits(tmp_path / "t.fits", ask=True)
+    image_win = win.area_windows["image"]
+    assert image_win.file_table.model.table.colnames == ["t", "mag"]
+    assert win.open_fits(tmp_path / "a.ecsv", ask=True)
+    assert len(image_win.file_table.model.table) == 2
+    win.engine.shutdown()
+
+
+def test_an_unreadable_file_is_said_in_words(qtbot, tmp_path, monkeypatch):
+    from astrowb.ui import file_actions
+
+    win, page = _page(qtbot, tmp_path)
+    said = []
+    monkeypatch.setattr(file_actions.QMessageBox, "warning", lambda *a: said.append(a[2]))
+    (tmp_path / "bad.fits").write_bytes(b"not a picture at all\n")
+    assert not win.open_fits(tmp_path / "bad.fits", ask=True)
+    assert said[0].endswith("the file bad.fits (21 bytes) cannot be read: it holds text")
+    win.engine.shutdown()
+
+
+def test_a_night_of_500_files_lists_quickly(qtbot, tmp_path):
+    """IMG-1 Accept: 500 files list in < 2 s (the thumbnails follow one by one)."""
+    import time
+
+    win, page = _page(qtbot, tmp_path)
+    data = np.zeros((16, 16), np.float32)
+    paths = []
+    for i in range(500):
+        fits.PrimaryHDU(data).writeto(tmp_path / f"f{i:03d}.fits")
+        paths.append(str(tmp_path / f"f{i:03d}.fits"))
+    start = time.perf_counter()
+    assert win.open_many(paths)
+    took = time.perf_counter() - start
+    assert page.open_list.count() == 500 and took < 2.0, took
+    win.engine.shutdown()

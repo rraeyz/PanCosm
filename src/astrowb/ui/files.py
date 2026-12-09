@@ -11,4 +11,10 @@ def images_filter():
     return f"{label} ({OPEN_PATTERNS});;FITS (*.fits *.fit *.fts *.fits.gz *.fits.fz)"
 
 
+def tables_filter():
+    """The file-dialog entry for the tables the Images window opens in its Table tab (IMG-1 item 4)."""
+    label = QCoreApplication.translate("Files", "Tables")
+    return f";;{label} (*.ecsv *.csv *.vot *.xml)"
+
+
 FITS_FILTER = "FITS (*.fits *.fit *.fts *.fits.gz *.fit.gz)"

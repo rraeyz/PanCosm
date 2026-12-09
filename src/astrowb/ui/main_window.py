@@ -22,7 +22,7 @@ from .area_actions import AreaActions
 from .area_menus import _undo_source
 from .calibrate_page import CalibratePage
 from .file_actions import FileActions
-from .files import images_filter
+from .files import images_filter, tables_filter
 from .image_actions import ImageActions
 from .kit.shortcuts import own_keys
 from .kit.widgets import PlotCanvas
@@ -300,7 +300,7 @@ class MainWindow(WindowMenu, TaskActions, FileActions, AreaActions, SettingsActi
             page.reduce_tab.science.edit.setText(paths[0])
 
         return {
-            "image": (self.open_many, images_filter()),
+            "image": (self.open_many, images_filter() + tables_filter()),
             "calibrate": (calibrate, images_filter()),
             "timeseries": (light_curve, "CSV (*.csv *.txt *.dat);;*"),
             "oc": (lambda paths: page._load(paths[0]), "Text (*.txt *.csv *.dat);;*"),

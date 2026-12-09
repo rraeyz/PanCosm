@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem
 
 from ..engine.project import EXTENSION, Project
 from ..io import fits as fitsio
-from .files import FITS_FILTER, images_filter
+from .files import FITS_FILTER, images_filter, tables_filter
 from .messages import translate as message_text
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("MainWindow", "…") calls
@@ -85,7 +85,9 @@ class FileActions:
             self.methods_dialog.show()
 
     def open_fits_dialog(self):
-        paths, _ = QFileDialog.getOpenFileNames(self, translate("MainWindow", "Open FITS"), "", images_filter())
+        paths, _ = QFileDialog.getOpenFileNames(
+            self, translate("MainWindow", "Open FITS"), "", images_filter() + tables_filter()
+        )
         return self.open_many(paths)
 
     def open_many(self, paths):
@@ -145,8 +147,15 @@ class FileActions:
             if extension is not None and choices and extension != choices[0][0]:
                 path = fitsio.extract_extension(path, extension)
             data, header, _ = fitsio.read_image(path)
-        except Exception as e:  # unreadable or non-image file: tell the user, keep the current image
-            QMessageBox.warning(self, translate("MainWindow", "Cannot open file"), f"{path}\n\n{message_text(str(e))}")
+        except Exception as e:  # unreadable or non-image file: what it holds, in words; the current image stays
+            from ..io.unreadable import reason
+            from .image_tables import open_table
+
+            if open_table(self, path):  # a table (FITS, ECSV, VOTable, CSV): the Table tab
+                return True
+            QMessageBox.warning(
+                self, translate("MainWindow", "Cannot open file"), f"{path}\n\n{message_text(reason(path, e))}"
+            )
             return False
         self.current_path = path
         try:

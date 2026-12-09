@@ -25,7 +25,8 @@ RAW_SUFFIXES = (".cr2", ".cr3", ".crw", ".nef", ".nrw", ".arw", ".srf", ".sr2", 
 FILTER_CODE = {"R": "TR", "G": "TG", "B": "TB"}  # AAVSO codes for DSLR / colour-camera channels
 # ordinary pictures: phones, compact cameras, programs that save JPEG / PNG / TIFF
 PICTURE_SUFFIXES = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp")
-FITS_SUFFIXES = (".fits", ".fit", ".fts", ".fits.gz", ".fit.gz", ".fts.gz", ".fits.fz")
+FITS_SUFFIXES = (".fits", ".fit", ".fts", ".fits.gz", ".fit.gz", ".fts.gz", ".fits.bz2", ".fit.bz2", ".fts.bz2",
+                 ".fits.fz", ".fz")  # fmt: skip
 FITS_Z = (".fits.z", ".fit.z", ".fts.z")  # Unix compress (ESO raw frames): decompressed into fits_from_raw
 # for file dialogs: everything the application can open as an image
 OPEN_PATTERNS = " ".join(

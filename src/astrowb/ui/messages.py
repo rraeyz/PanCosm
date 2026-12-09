@@ -11,6 +11,8 @@ from functools import cache
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
+from . import image_messages
+
 TEMPLATES = (
     # devices/safety.py
     QT_TRANSLATE_NOOP("Messages", "target is {sep} deg from the Sun (limit {limit})"),
@@ -614,7 +616,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "give the spectrograph's resolution R = lambda / delta lambda"),
     QT_TRANSLATE_NOOP("Messages", "the Sun"),
     QT_TRANSLATE_NOOP("Messages", "first estimate"),
-)
+) + image_messages.TEMPLATES
 
 
 @cache

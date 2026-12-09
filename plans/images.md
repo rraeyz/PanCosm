@@ -107,7 +107,23 @@ Order of work: IMG-W, then P1: 1, 2, 3, 6, 8, 10; P2: 4, 5, 7, 11, 12, 13, 14, 1
 - **Files:** `ui/images/{window,controller,state,menus}.py`, `ui/images/panels/{strip,inspector_info,header,levels,layers,history,graph,table}.py`, `tests/ui/walks/images.py`, guide 05
 
 ### IMG-1. Open anything, browse a night  (P1)
-**open**
+**partial** — audited and extended (2026-12-09). Had: FITS readers in `io/fits.py` (`read_image`, `find_image_hdu`,
+`plane`: first plane of a cube / brightness of a colour cube; scaled integers, 64-bit and tile-compressed through
+Astropy), `image_hdus` + the multi-extension chooser in `ui/file_actions.py::open_fits` (the chosen one becomes a
+file of its own, `extract_extension`), `.Z` (`io/lzw.py`), pictures / raw (`io/bayer.py::fits_copy`), cubes made
+2-D (`fits_copy`); the strip's lazy thumbnails (`ImagePage._next_thumbnail`, one per timer tick) and list mode,
+"Follow a folder" (`ui/image_follow.py::FolderFollower`). Added: `.fits.bz2` and bare `.fz` in
+`io/bayer.FITS_SUFFIXES` / `ui/image_follow.FITS_SUFFIXES`; item 5: `io/fits.py::data_of` says how many bytes a cut
+FITS lacks; `io/unreadable.py` (`kind`: what the first bytes are by the formats' signatures; `reason`: the message
+with the size) used by `open_fits` instead of the reader's exception, templates in `ui/image_messages.py`; item 4:
+`ui/image_tables.py` (`read_table`, `open_table`): a FITS table, ECSV, VOTable or CSV opens in the Images window's
+"Table" result tab, `ui/files.py::tables_filter` in its open dialogs. Accept: 500 small files list in 0.15 s
+(`tests/ui/test_image_strip.py::test_a_night_of_500_files_lists_quickly`); FITS flavours, the cut-short bytes and
+the unreadable words in `tests/test_image_open.py`; tables in `test_a_table_file_opens_in_the_table_tab`. Left:
+an `images.open → ImageSource` layer (not needed for the behaviour so far), a cube plane slider and WCS axis label,
+the DETSEC mosaic, XISF and SER readers (no stored sample to check orientation and values against; both are named
+in the unreadable message), HDF5 / NetCDF, thumbnails in a thread pool, the per-file columns, the table tab's quick
+plot.
 - **Ours now:** `io/fits.py` (`read_image`, extensions, cubes' first plane, `thumbnail`), `io/bayer.py` (pictures and raw as FITS copies), `io/lzw.py` (`.Z`), `io/tpf.py`; the Images window's thumbnail list.
 - **Build:**
   1. Readers behind one `images.open(path) → ImageSource` (planes, extensions, variance / DQ when present, header,

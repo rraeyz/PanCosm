@@ -63,7 +63,13 @@ def data_of(hdu, path):
     except (TypeError, ValueError) as e:
         if not str(e).startswith(("buffer is too small", "cannot reshape array")):
             raise
-        raise ValueError(f"the file {Path(path).name} is cut short: still being written, or the copy broke off") from e
+        name, info = Path(path).name, hdu.fileinfo()
+        missing = info["datLoc"] + hdu.size - info["file"].size  # the bytes read, after a .Z is unpacked
+        if missing > 0 and not info["file"].compression:  # a .gz / .bz2 file's size on disk says nothing
+            raise ValueError(
+                f"the file {name} is cut short by {missing} bytes: still being written, or the copy broke off"
+            ) from e
+        raise ValueError(f"the file {name} is cut short: still being written, or the copy broke off") from e
 
 
 def thumbnail(path, size=64):
