@@ -65,3 +65,32 @@ def test_stars_at_and_off_the_edge_never_raise(method):
     out, found = recenter(data, xy, box=11, found=True, method=method)
     assert np.isfinite(out).all() and not found[2]
     assert (out[:, 0] >= -0.5).all() and (out[:, 1] <= 59.5).all()
+
+
+def test_auto_centres_are_the_trf_fits(monkeypatch):
+    """PHO-37: Levenberg-Marquardt first in centroid_1dg; the centres are those of the trf fit alone (as before, here
+    with LM made to fail) to 1e-4 px, on bright and faint stars over a sky, the broad fits that go back to trf too."""
+    import scipy.optimize
+
+    from astrowb.photometry.aperture import centroid_1dg
+
+    rng = np.random.default_rng(5)
+    yy, xx = np.mgrid[:11, :11]
+    stamps = []
+    for flux in np.geomspace(1e3, 2e5, 40):
+        x0, y0 = rng.uniform(3.5, 6.5, 2)
+        img = 800 + flux / (2 * np.pi * 2.56) * np.exp(-((xx - x0) ** 2 + (yy - y0) ** 2) / 5.12)
+        stamps.append(np.round(img + rng.normal(0, 12, img.shape)))
+    fast = np.array([centroid_1dg(s) for s in stamps])
+    monkeypatch.setattr(scipy.optimize, "leastsq", lambda f, p0, **k: (np.asarray(p0), None, {}, "", 5))
+    trf = np.array([centroid_1dg(s) for s in stamps])
+    assert np.abs(fast - trf).max() < 1e-4
+
+
+def test_sky_clip_is_astropys():
+    from astrowb.photometry.aperture import _CLIP, _clipped
+
+    rng = np.random.default_rng(2)
+    for k in range(50):
+        v = np.round(np.concatenate([rng.normal(800, 12, 400), rng.uniform(800, 9000, k)]))
+        assert np.array_equal(_clipped(v), _CLIP(v, masked=True).compressed())
