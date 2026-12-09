@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.idia.ac.za
+    Date: 2026-12-09T10:26:57 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-09T10:26:57">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.idia.ac.za/viz-bin/votable?-source=J/A%2bA/529/A75/table-af&amp;-out=Teff,logg,Z,a,b,Filt&amp;Teff=5500..6000&amp;logg=4.0..5.0&amp;Z=-0.1..0.1&amp;xi=2&amp;Met=L&amp;Mod=A&amp;-out.max=unlimited&amp;Filt=%3Du*">  Full request URL</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+
+<RESOURCE ID="yCat_35290075" name="J/A+A/529/A75" type="results">
+  <DESCRIPTION>Limb-darkening coefficients (Claret+, 2011)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/j/a+a/529/a75">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/j/a+a/529/a75">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="Claret A.">    First author or institution  </INFO>
+  <INFO name="cites" value="bibcode:2011A&amp;A...529A..75C">    Article or Data origin sources  </INFO>
+  <INFO name="journal" value="A&amp;A">    Journal name  </INFO>
+  <INFO name="original_date" value="2011">    Year of the article publication  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/529/A75">    Dataset landing page  </INFO>
+  <INFO name="citation" value="doi:10.26093/cds/vizier.35290075">    Dataset identifier that can be used for citation  </INFO>
+  <INFO name="publication_date" value="2017-06-29">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <TABLE ID="J_A_A_529_A75_table-af" name="J/A+A/529/A75/table-af">
+    <DESCRIPTION>2-parameter limb darkening  coefficients: quadratic , root-square  and  logarithmic  (equations 2, 3 and 4)</DESCRIPTION>
+<!-- 2-parameter limb darkening coefficients: quadratic {\em(a,b)}, root-square {\em(c,d)} and logarithmic {\em(e,f)} (equations 2, 3 and 4) -->
+
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: J/A+A/529/A75/table-af -->
+    <FIELD name="Teff" ucd="phys.temperature.effective" datatype="float" width="6" unit="K"><!-- ucd="PHYS_TEMP_EFFEC" -->
+      <DESCRIPTION>[2000/50000] Effective temperature</DESCRIPTION>
+    </FIELD>
+    <FIELD name="logg" ucd="phys.gravity" datatype="float" width="5" precision="2" unit="log(cm.s**-2)"><!-- ucd="PHYS_GRAVITY_SURFACE" -->
+      <DESCRIPTION>[0/5] Surface gravity</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Z" ucd="phys.abund.Z" datatype="float" width="4" precision="1" unit="log(Sun)"><!-- ucd="PHYS_ABUND_Z" -->
+      <DESCRIPTION>[-5/1] Metallicity (log[M/H])</DESCRIPTION>
+    </FIELD>
+    <FIELD name="a" ucd="phot.limbDark" datatype="float" width="7" precision="4"><!-- ucd="PHYS_LIMB-DARK_COEFF" -->
+      <DESCRIPTION>Quadratic limb darkening coefficient a (G2)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="b" ucd="phot.limbDark" datatype="float" width="7" precision="4"><!-- ucd="PHYS_LIMB-DARK_COEFF" -->
+      <DESCRIPTION>Quadratic limb darkening coefficient b (G2)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Filt" ucd="meta.id;instr.filter" datatype="char" arraysize="2"><!-- ucd="INST_FILTER_CODE" -->
+      <DESCRIPTION>Filter (G1)</DESCRIPTION>
+    </FIELD>
+<DATA><TABLEDATA>
+<TR><TD>5500</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.9238</TD><TD>-0.0375</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.9571</TD><TD>-0.0707</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.9789</TD><TD>-0.0969</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.7875</TD><TD>0.0817</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.8305</TD><TD>0.0438</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.8629</TD><TD>0.0120</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.6633</TD><TD>0.1821</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.7093</TD><TD>0.1457</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.7462</TD><TD>0.1138</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.0</TD><TD>0.9376</TD><TD>-0.0502</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.0</TD><TD>0.9713</TD><TD>-0.0848</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.0</TD><TD>0.9935</TD><TD>-0.1123</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.0</TD><TD>0.7998</TD><TD>0.0717</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.0</TD><TD>0.8462</TD><TD>0.0296</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.0</TD><TD>0.8790</TD><TD>-0.0036</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.0</TD><TD>0.6753</TD><TD>0.1738</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.0</TD><TD>0.7230</TD><TD>0.1345</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.0</TD><TD>0.7602</TD><TD>0.1017</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.1</TD><TD>0.9502</TD><TD>-0.0619</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.1</TD><TD>0.9828</TD><TD>-0.0962</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.1</TD><TD>1.0045</TD><TD>-0.1237</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.1</TD><TD>0.8161</TD><TD>0.0575</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.1</TD><TD>0.8586</TD><TD>0.0182</TD><TD>u</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.1</TD><TD>0.8932</TD><TD>-0.0172</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.1</TD><TD>0.6882</TD><TD>0.1633</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.1</TD><TD>0.7373</TD><TD>0.1224</TD><TD>u</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.1</TD><TD>0.7772</TD><TD>0.0864</TD><TD>u</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.9049</TD><TD>-0.0329</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.9210</TD><TD>-0.0541</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.9275</TD><TD>-0.0704</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.7774</TD><TD>0.0816</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.8054</TD><TD>0.0535</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.8250</TD><TD>0.0292</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.6540</TD><TD>0.1843</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.6865</TD><TD>0.1559</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.7131</TD><TD>0.1293</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.0</TD><TD>0.9182</TD><TD>-0.0457</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.0</TD><TD>0.9334</TD><TD>-0.0670</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.0</TD><TD>0.9386</TD><TD>-0.0830</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.0</TD><TD>0.7913</TD><TD>0.0696</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.0</TD><TD>0.8216</TD><TD>0.0383</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.0</TD><TD>0.8401</TD><TD>0.0141</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.0</TD><TD>0.6687</TD><TD>0.1732</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.0</TD><TD>0.7023</TD><TD>0.1425</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.0</TD><TD>0.7276</TD><TD>0.1163</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.1</TD><TD>0.9293</TD><TD>-0.0564</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.1</TD><TD>0.9426</TD><TD>-0.0766</TD><TD>u*</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.1</TD><TD>0.9460</TD><TD>-0.0914</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.1</TD><TD>0.8082</TD><TD>0.0545</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.1</TD><TD>0.8338</TD><TD>0.0268</TD><TD>u*</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.1</TD><TD>0.8527</TD><TD>0.0017</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.1</TD><TD>0.6836</TD><TD>0.1608</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.1</TD><TD>0.7177</TD><TD>0.1293</TD><TD>u*</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.1</TD><TD>0.7449</TD><TD>0.1005</TD><TD>u*</TD></TR>
+</TABLEDATA></DATA>
+</TABLE>
+<INFO name="matches" value="54">matching records</INFO>
+</RESOURCE>
+</VOTABLE>

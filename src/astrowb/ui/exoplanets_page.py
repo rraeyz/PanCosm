@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import exoplanets_archive, exoplanets_ways
+from . import exoplanets_archive, exoplanets_limbdark, exoplanets_ways
 from . import photometry_transit as transit
 from .exoplanets_density import density_line
 from .kit.table_view import DataTable
@@ -77,13 +77,14 @@ class ExoplanetsPage(QWidget):
         self.rv_button.setToolTip(translate("ExoplanetsPage", "A table of time, velocity, error for the global fit"))
         self.rv_button.clicked.connect(lambda: exoplanets_ways.add_velocities(self))
         self.stage_boxes["data"].layout().insertWidget(2, self.rv_button)
-        self.u1 = self._add("star", translate("ExoplanetsPage", "Limb darkening u1"), self._spin(0.4, -1, 2, 3),
+        self.u1 = self._add("star", translate("ExoplanetsPage", "Limb darkening u1"), self._spin(0.4, -1, 2, 4),
                       translate("ExoplanetsPage", "Quadratic law of the star; fixed unless chosen to fit"))  # fmt: skip
         self.u2 = self._add(
-            "star", translate("ExoplanetsPage", "Limb darkening u2"), self._spin(0.2, -1, 2, 3), self.u1.toolTip()
+            "star", translate("ExoplanetsPage", "Limb darkening u2"), self._spin(0.2, -1, 2, 4), self.u1.toolTip()
         )
         self.fit_ld = self._add("star", "", QCheckBox(translate("ExoplanetsPage", "Fit the limb darkening"), self),
                           translate("ExoplanetsPage", "A single night rarely decides it: leave it fixed"))  # fmt: skip
+        exoplanets_limbdark.attach(self)
         self._planets()
         exoplanets_archive.attach(self)
         self._model_and_fit()
@@ -245,6 +246,7 @@ class ExoplanetsPage(QWidget):
                   "detrend": self.detrend.text(), "fit_ld": self.fit_ld.isChecked(),
                   "red_noise": self.red_noise.isChecked(), "mcmc_steps": self.mcmc.value(),
                   "priors": exoplanets_archive.chosen_priors(self)}  # fmt: skip
+        params["priors"] |= exoplanets_limbdark.chosen_priors(self)
         self.result.setText(translate("ExoplanetsPage", "Fitting the transit…"))
         self.fit_requested.emit({"light_curve": lc}, params)
 

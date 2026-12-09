@@ -166,7 +166,20 @@ EXO-5's sampler.
 - **Files:** `exoplanets/rv.py`, `spectroscopy/orbit.py` (uses it), `tests/test_exo_rv.py`
 
 ### EXO-3. Limb darkening from stellar parameters  (P1)
-**open**
+**partial** — done (2026-12-09): quadratic coefficients from the published tables on VizieR (cached forever as
+catalogues): `services/limb_darkening.py` `quadratic_table`, `citation` (Claret & Bloemen 2011 J/A+A/529/A75
+table-af for Johnson–Cousins UBVRI, Sloan u*g*r*i*z*, Kepler; Claret 2017 J/A+A/600/A30 table25 for TESS; ATLAS,
+ξ = 2 km/s, least-squares; column names from the catalogues' VizieR metadata, the "=u*" filter wildcard cut to the
+exact code); `exoplanets/limb_darkening.py` `interpolate` (trilinear in Teff, log g, [M/H]; outside the table or a
+missing surrounding node refused, as EXOFASTv2), `coefficients`, `PRIOR_WIDTH` = 0.05 (EXOFASTv2's floor); the
+Exoplanets window's Star stage: band, "From the star" (Teff, log g, [Fe/H] of the chosen archive set, [Fe/H] 0 when
+the set has none, said in the source line) fills u1, u2 and names the table, a tick for Gaussian priors ± 0.05
+(turns on fitting the limb darkening): `ui/exoplanets_limbdark.py`. Tests: `tests/test_limb_darkening.py` (grid
+nodes exact and edges linear on a synthetic grid, refusals, VizieR answers recorded on 2026-12-09 in
+`tests/data/limb_darkening` give the published values at 5750 K, 4.5, 0.0 in V, R, u′, TESS and hand bilinear values
+at 5800 K, 4.44, the window). Left: `stars/limbdark.py` shared with MOD-2, other laws, uncertainty propagated from
+the stellar errors, the (q1, q2) prior transformation and Kipping sampling, the comparison with a direct fit to
+model intensities, a typed star without an archive set.
 - **Ours now:** limb-darkening coefficients typed in the Models window (`ui/models_page.py`); no tables.
 - **Read first:** Claret & Bloemen 2011; Claret 2017, 2018; Espinoza & Jordán 2015 (MNRAS 450, 1879: biases from
   fixing limb darkening, which law to use) and 2016; Morello et al. 2020 (ExoTETHyS: how coefficients should be

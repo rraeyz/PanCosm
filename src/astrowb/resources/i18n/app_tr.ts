@@ -4157,6 +4157,59 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
 </context>
 <context>
+    <name>ExoplanetsLimbDark</name>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="25"/>
+        <source>The passband of the light curve, for the limb-darkening table</source>
+        <translation>Kenar kararması tablosu için ışık eğrisinin geçirme bandı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="26"/>
+        <source>Band</source>
+        <translation>Bant</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="27"/>
+        <source>From the star</source>
+        <translation>Yıldızdan</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="28"/>
+        <source>u1 and u2 from Claret&apos;s tables for the Teff, log g and [Fe/H] of the archive set chosen in Planets</source>
+        <translation>Gezegenler&apos;de seçilen arşiv takımının Teff, log g ve [Fe/H] değerleri için Claret&apos;nin tablolarından u1 ve u2</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="32"/>
+        <source>Gaussian priors ± {w} on u1, u2</source>
+        <translation>u1, u2 üzerinde ± {w} Gauss önselleri</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="36"/>
+        <source>Centred on the table values; the width is EXOFASTv2&apos;s floor for differences between model atmospheres</source>
+        <translation>Tablo değerlerinde ortalanır; genişlik, EXOFASTv2&apos;nin model atmosferleri arasındaki farklar için taban değeridir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="60"/>
+        <source>Choose an archive set with Teff and log g in Planets.</source>
+        <translation>Gezegenler&apos;de Teff ve log g içeren bir arşiv takımı seçin.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="64"/>
+        <source>Reading the limb-darkening table…</source>
+        <translation>Kenar kararması tablosu okunuyor…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="90"/>
+        <source>0 (not in the set: solar)</source>
+        <translation>0 (takımda yok: Güneş değeri)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="91"/>
+        <source>u1 {u1:.4f}, u2 {u2:.4f} from {source} for Teff {teff:g}, log g {logg:g}, [Fe/H] {feh}.</source>
+        <translation>Teff {teff:g}, log g {logg:g}, [Fe/H] {feh} için {source} kaynağından u1 {u1:.4f}, u2 {u2:.4f}.</translation>
+    </message>
+</context>
+<context>
     <name>ExoplanetsMidtimes</name>
     <message>
         <location filename="../../ui/exoplanets_midtimes.py" line="54"/>
@@ -4172,7 +4225,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>ExoplanetsPage</name>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="189"/>
+        <location filename="../../ui/exoplanets_page.py" line="190"/>
         <source>auto</source>
         <translation>otomatik</translation>
     </message>
@@ -4222,203 +4275,203 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Tek gece nadiren belirler: sabit bırakın</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="93"/>
+        <location filename="../../ui/exoplanets_page.py" line="94"/>
         <source>Period (d)</source>
         <translation>Periyot (g)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="94"/>
+        <location filename="../../ui/exoplanets_page.py" line="95"/>
         <source>Fixed for a single transit</source>
         <translation>Tek geçiş için sabit</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="95"/>
+        <location filename="../../ui/exoplanets_page.py" line="96"/>
         <source>Mid-transit</source>
         <translation>Geçiş orta zamanı</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="96"/>
+        <location filename="../../ui/exoplanets_page.py" line="97"/>
         <source>Start value; auto: the dip of the curve</source>
         <translation>Başlangıç değeri; otomatik: eğrinin çukuru</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="97"/>
+        <location filename="../../ui/exoplanets_page.py" line="98"/>
         <source>Rp/R★</source>
         <translation>Rp/R★</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="98"/>
+        <location filename="../../ui/exoplanets_page.py" line="99"/>
         <source>Start value; auto: the square root of the depth</source>
         <translation>Başlangıç değeri; otomatik: derinliğin karekökü</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="101"/>
+        <location filename="../../ui/exoplanets_page.py" line="102"/>
         <source>a/R★</source>
         <translation>a/R★</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="103"/>
-        <location filename="../../ui/exoplanets_page.py" line="109"/>
+        <location filename="../../ui/exoplanets_page.py" line="104"/>
+        <location filename="../../ui/exoplanets_page.py" line="110"/>
         <source>Start value</source>
         <translation>Başlangıç değeri</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="107"/>
+        <location filename="../../ui/exoplanets_page.py" line="108"/>
         <source>Impact parameter</source>
         <translation>Çarpma parametresi</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="115"/>
+        <location filename="../../ui/exoplanets_page.py" line="116"/>
         <source>Detrend against</source>
         <translation>Eğilimi gider</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="117"/>
+        <location filename="../../ui/exoplanets_page.py" line="118"/>
         <source>Comma-separated: airmass, fwhm, sky, x, y (empty: none)</source>
         <translation>Virgülle ayrılmış: hava kütlesi, fwhm, sky, x, y (boş: yok)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="119"/>
+        <location filename="../../ui/exoplanets_page.py" line="120"/>
         <source>Fit the transit</source>
         <translation>Geçişi uydur</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="121"/>
+        <location filename="../../ui/exoplanets_page.py" line="122"/>
         <source>Fits the chosen light curve; Stop is in the status bar</source>
         <translation>Seçili ışık eğrisini uydurur; Durdur durum çubuğundadır</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="125"/>
+        <location filename="../../ui/exoplanets_page.py" line="126"/>
         <source>Global fit</source>
         <translation>Genel uydurma</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="127"/>
+        <location filename="../../ui/exoplanets_page.py" line="128"/>
         <source>One planet fitted to every open light curve and the radial velocities</source>
         <translation>Açık her ışık eğrisine ve dikine hızlara tek bir gezegen uydurulur</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="134"/>
+        <location filename="../../ui/exoplanets_page.py" line="135"/>
         <source>Account for red noise (errors × β)</source>
         <translation>Kırmızı gürültüyü hesaba kat (hatalar × β)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="135"/>
+        <location filename="../../ui/exoplanets_page.py" line="136"/>
         <source>The errors multiplied by β, the time-averaging factor of the residuals</source>
         <translation>Hatalar, artıkların zaman ortalaması çarpanı β ile çarpılır</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="139"/>
+        <location filename="../../ui/exoplanets_page.py" line="140"/>
         <source>MCMC steps</source>
         <translation>MCMC adımları</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="141"/>
+        <location filename="../../ui/exoplanets_page.py" line="142"/>
         <source>Posterior errors after the fit (stops earlier once converged); 0: none</source>
         <translation>Uydurmadan sonra sonsal hatalar (yakınsayınca erken durur); 0: yok</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="148"/>
+        <location filename="../../ui/exoplanets_page.py" line="149"/>
         <source>Julian date, magnitude, error, for the ETD</source>
         <translation>ETD için Jülyen tarihi, kadir, hata</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="145"/>
+        <location filename="../../ui/exoplanets_page.py" line="146"/>
         <source>ExoClock file…</source>
         <translation>ExoClock dosyası…</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="146"/>
+        <location filename="../../ui/exoplanets_page.py" line="147"/>
         <source>ETD file…</source>
         <translation>ETD dosyası…</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="147"/>
+        <location filename="../../ui/exoplanets_page.py" line="148"/>
         <source>Time, normalised flux, error in BJD_TDB</source>
         <translation>BJD_TDB cinsinden zaman, normalleştirilmiş akı, hata</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="151"/>
+        <location filename="../../ui/exoplanets_page.py" line="152"/>
         <source>Expected ρ★ (from the star)</source>
         <translation>Beklenen ρ★ (yıldızdan)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="153"/>
+        <location filename="../../ui/exoplanets_page.py" line="154"/>
         <source>g/cm³; if set, the stellar-density line says how many σ apart</source>
         <translation>g/cm³; girilirse yıldız yoğunluğu satırı kaç σ uzakta olduğunu söyler</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="172"/>
+        <location filename="../../ui/exoplanets_page.py" line="173"/>
         <source>Open a light curve to begin.</source>
         <translation>Başlamak için bir ışık eğrisi açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="198"/>
+        <location filename="../../ui/exoplanets_page.py" line="199"/>
         <source>Open light curves</source>
         <translation>Işık eğrilerini aç</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="209"/>
+        <location filename="../../ui/exoplanets_page.py" line="210"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="218"/>
+        <location filename="../../ui/exoplanets_page.py" line="219"/>
         <source>File</source>
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="219"/>
+        <location filename="../../ui/exoplanets_page.py" line="220"/>
         <source>Points</source>
         <translation>Nokta</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="220"/>
+        <location filename="../../ui/exoplanets_page.py" line="221"/>
         <source>Time span (d)</source>
         <translation>Zaman aralığı (g)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="221"/>
+        <location filename="../../ui/exoplanets_page.py" line="222"/>
         <source>Time scale</source>
         <translation>Zaman ölçeği</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="239"/>
-        <location filename="../../ui/exoplanets_page.py" line="280"/>
+        <location filename="../../ui/exoplanets_page.py" line="240"/>
+        <location filename="../../ui/exoplanets_page.py" line="282"/>
         <location filename="../../ui/exoplanets_ways.py" line="107"/>
         <source>Open a light curve first.</source>
         <translation>Önce bir ışık eğrisi açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="248"/>
+        <location filename="../../ui/exoplanets_page.py" line="250"/>
         <source>Fitting the transit…</source>
         <translation>Geçiş uyduruluyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="256"/>
+        <location filename="../../ui/exoplanets_page.py" line="258"/>
         <location filename="../../ui/exoplanets_ways.py" line="122"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="257"/>
+        <location filename="../../ui/exoplanets_page.py" line="259"/>
         <location filename="../../ui/exoplanets_ways.py" line="122"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="258"/>
+        <location filename="../../ui/exoplanets_page.py" line="260"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="284"/>
+        <location filename="../../ui/exoplanets_page.py" line="286"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="295"/>
+        <location filename="../../ui/exoplanets_page.py" line="297"/>
         <source>Saved {name}</source>
         <translation>{name} kaydedildi</translation>
     </message>
@@ -10140,6 +10193,26 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>bilinmeyen leke örtüşme kuralı: {rule}</translation>
     </message>
     <message>
+        <location filename="../../ui/exoplanet_messages.py" line="7"/>
+        <source>no limb-darkening coefficients for Teff {teff}, log g {logg}, [Fe/H] {feh}</source>
+        <translation>Teff {teff}, log g {logg}, [Fe/H] {feh} için kenar kararması katsayısı yok</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="8"/>
+        <source>the tables give the quadratic law, not {law}</source>
+        <translation>tablolar {law} yasasını değil, ikinci dereceden yasayı verir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="9"/>
+        <source>no limb-darkening table for the band {band}</source>
+        <translation>{band} bandı için kenar kararması tablosu yok</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="10"/>
+        <source>VizieR has no rows of {catalog} for {band}</source>
+        <translation>VizieR'de {band} için {catalog} satırı yok</translation>
+    </message>
+    <message>
         <location filename="../../ui/messages.py" line="548"/>
         <source>the {law} law takes {need} coefficients</source>
         <translation>{law} yasası {need} katsayı alır</translation>
@@ -10465,7 +10538,12 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>ilk tahmin</translation>
     </message>
     <message>
-        <location filename="../../ui/messages.py" line="685"/>
+        <location filename="../../ui/messages.py" line="629"/>
+        <source>unknown view: {view}</source>
+        <translation>bilinmeyen görünüm: {view}</translation>
+    </message>
+    <message>
+        <location filename="../../ui/messages.py" line="688"/>
         <source>Cannot save</source>
         <translation>Kaydedilemedi</translation>
     </message>
@@ -10523,6 +10601,46 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <location filename="../../ui/image_messages.py" line="20"/>
         <source>data of an unknown kind</source>
         <translation>türü bilinmeyen veri</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="7"/>
+        <source>alias by {window} of peak {n}</source>
+        <translation>{n}. tepenin {window} takma adı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="8"/>
+        <source>harmonic {k}f of peak {n}</source>
+        <translation>{n}. tepenin {k}f harmoniği</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="9"/>
+        <source>subharmonic f/{k} of peak {n}</source>
+        <translation>{n}. tepenin f/{k} alt harmoniği</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="10"/>
+        <source>significant (FAP {fap})</source>
+        <translation>anlamlı (YAA {fap})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="11"/>
+        <source>marginal (FAP {fap})</source>
+        <translation>sınırda (YAA {fap})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="12"/>
+        <source>not significant (FAP {fap})</source>
+        <translation>anlamlı değil (YAA {fap})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="13"/>
+        <source>not an alias of the sampling</source>
+        <translation>örneklemenin takma adı değil</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="14"/>
+        <source>its double is also plausible: check the folded curve</source>
+        <translation>iki katı da olası: katlanmış eğriye bakın</translation>
     </message>
 </context>
 <context>
@@ -13262,52 +13380,72 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcCatalogueCheck</name>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="19"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="20"/>
         <source>; drifting {d:.1f} min a year</source>
         <translation>; yılda {d:.1f} dk kayıyor</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="13"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="14"/>
         <source>Newest {n} minima: O−C = {m:+.1f} min</source>
         <translation>En yeni {n} minimum: O−C = {m:+.1f} dk</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="15"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="16"/>
         <source>Newest {n} minima: O−C = {m:+.1f} ± {e:.1f} min</source>
         <translation>En yeni {n} minimum: O−C = {m:+.1f} ± {e:.1f} dk</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="20"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="21"/>
         <source>; tonight&apos;s predictions are off by about {o:.0f} min.</source>
         <translation>; bu geceki tahminler yaklaşık {o:.0f} dk şaşar.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="27"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="28"/>
         <source>The catalogue ephemeris is still good for planning.</source>
         <translation>Katalog efemeri planlama için hâlâ iyi.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="29"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="30"/>
         <source>One minimum is too few to judge the ephemeris.</source>
         <translation>Tek minimum, efemeri değerlendirmek için çok az.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="31"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="32"/>
         <source>The ephemeris has shifted: use the fitted one.</source>
         <translation>Efemer kaymış: uydurulanı kullanın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="55"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="41"/>
+        <source>type {t}</source>
+        <translation>tür {t}</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="43"/>
+        <source>maximum {m:.2f} mag</source>
+        <translation>en parlak {m:.2f} kadir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="45"/>
+        <source>P = {p} d</source>
+        <translation>P = {p} g</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="46"/>
+        <source>{source}: {facts}</source>
+        <translation>{source}: {facts}</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="70"/>
         <source>What changed since the catalogue ephemeris?</source>
         <translation>Katalog efemerisinden beri ne değişti?</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="67"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="85"/>
         <source>The newest minima against the catalogue ephemeris: is it still good?</source>
         <translation>En yeni minimumların katalog efemerisine göre durumu: hâlâ iyi mi?</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="69"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="87"/>
         <source>Look the star up and load minima first</source>
         <translation>Önce yıldızı arayın ve minimumları yükleyin</translation>
     </message>
@@ -13653,6 +13791,54 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
 </context>
 <context>
+    <name>OcMinimaAhead</name>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="18"/>
+        <source>Next {nights} nights at {site}: {n} observable minima ({d} in the dark).</source>
+        <translation>{site} için önümüzdeki {nights} gece: gözlenebilir {n} minimum (karanlıkta {d}).</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="19"/>
+        <source>your site</source>
+        <translation>konumunuz</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="21"/>
+        <source>{when} UTC  {kind}  ± {s:.1f} min  altitude {alt:.0f}°</source>
+        <translation>{when} UTC  {kind}  ± {s:.1f} dk  yükseklik {alt:.0f}°</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="26"/>
+        <source>… and {n} more</source>
+        <translation>… ve {n} tane daha</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="42"/>
+        <source>Press Look up for the star&apos;s coordinates first.</source>
+        <translation>Yıldızın koordinatları için önce Bul&apos;a basın.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="45"/>
+        <source>Set up your site in Settings → Profiles first.</source>
+        <translation>Önce Ayarlar → Profiller&apos;de konumunuzu girin.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="64"/>
+        <source>Predicting the next minima…</source>
+        <translation>Sonraki minimumlar öngörülüyor…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="82"/>
+        <source>Next minima at my site</source>
+        <translation>Konumumdaki sonraki minimumlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="83"/>
+        <source>The fitted ephemeris&apos; minima in the coming nights with their uncertainty, and which are observable from your site (needs Look up for the coordinates)</source>
+        <translation>Uydurulan efemerin önümüzdeki gecelerdeki minimumları belirsizlikleriyle ve hangilerinin konumunuzdan gözlenebildiği (koordinatlar için Bul gerekir)</translation>
+    </message>
+</context>
+<context>
     <name>OcMinimaTable</name>
     <message>
         <location filename="../../ui/oc_minima_table.py" line="29"/>
@@ -13761,22 +13947,23 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcToPlanning</name>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="17"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="39"/>
+        <location filename="../../ui/oc_to_planning.py" line="26"/>
         <source>Fit a linear or quadratic ephemeris first.</source>
         <translation>Önce doğrusal veya ikinci dereceden bir efemer uydurun.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="20"/>
+        <location filename="../../ui/oc_to_planning.py" line="29"/>
         <source>Type the star&apos;s name first.</source>
         <translation>Önce yıldızın adını yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="41"/>
+        <location filename="../../ui/oc_to_planning.py" line="46"/>
         <source>Send the ephemeris to Planning</source>
         <translation>Efemer&apos;i Planlama&apos;ya gönder</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="42"/>
+        <location filename="../../ui/oc_to_planning.py" line="47"/>
         <source>The fitted ephemeris, updated to the latest epoch, becomes a Planning target so tonight&apos;s minima are predicted</source>
         <translation>Uydurulan efemer, son devre güncellenerek bir Planlama hedefi olur; böylece bu geceki minimumlar öngörülür</translation>
     </message>
@@ -13784,43 +13971,43 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcWindow</name>
     <message>
-        <location filename="../../ui/oc_stages.py" line="22"/>
-        <location filename="../../ui/oc_stages.py" line="38"/>
+        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="39"/>
         <source>Minima</source>
         <translation>Minimumlar</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="22"/>
+        <location filename="../../ui/oc_stages.py" line="23"/>
         <source>Ephemeris</source>
         <translation>Efemeris</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
         <source>Uncertainty</source>
         <translation>Belirsizlik</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="24"/>
+        <location filename="../../ui/oc_stages.py" line="25"/>
         <source>Fit and report</source>
         <translation>Uyum ve rapor</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="39"/>
+        <location filename="../../ui/oc_stages.py" line="40"/>
         <source>Parameters</source>
         <translation>Parametreler</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="58"/>
+        <location filename="../../ui/oc_stages.py" line="59"/>
         <source>Models</source>
         <translation>Modeller</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="74"/>
+        <location filename="../../ui/oc_stages.py" line="76"/>
         <source>Periodogram</source>
         <translation>Periyodogram</translation>
     </message>
@@ -13831,7 +14018,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/oc_correlations.py" line="23"/>
-        <location filename="../../ui/oc_stages.py" line="68"/>
+        <location filename="../../ui/oc_stages.py" line="70"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
@@ -13841,17 +14028,17 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>|r| &gt; 0.9: bu iki parametre birbirine bağlı; hataları bağımsız değil</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="68"/>
+        <location filename="../../ui/oc_stages.py" line="70"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="69"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="69"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Unit</source>
         <translation>Birim</translation>
     </message>
@@ -14632,43 +14819,43 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>En iyi periyot: {p:.6f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="627"/>
+        <location filename="../../ui/period_page.py" line="630"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Veri birbirinden {g:.0f} gün uzak parçalardan oluşuyor: boşluk boyunca bir döngü fazla ya da eksik sayan periyotlar ({p1:.6f} ya da {p2:.6f} gün) neredeyse aynı iyilikte uyar. Minimum zamanlarıyla (O−C) kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="640"/>
+        <location filename="../../ui/period_page.py" line="643"/>
         <source>(out of date: points were left out)</source>
         <translation>(güncel değil: bazı noktalar çıkarıldı)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="652"/>
+        <location filename="../../ui/period_page.py" line="655"/>
         <source>best period</source>
         <translation>en iyi periyot</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="654"/>
+        <location filename="../../ui/period_page.py" line="657"/>
         <source>aliases</source>
         <translation>takma ad periyotları</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="662"/>
+        <location filename="../../ui/period_page.py" line="665"/>
         <source>binned mean</source>
         <translation>bin ortalaması</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="638"/>
+        <location filename="../../ui/period_page.py" line="641"/>
         <source>Period (d)</source>
         <translation>Periyot (gün)</translation>
     </message>
     <message>
         <location filename="../../ui/period_page.py" line="386"/>
-        <location filename="../../ui/period_page.py" line="647"/>
+        <location filename="../../ui/period_page.py" line="650"/>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="667"/>
+        <location filename="../../ui/period_page.py" line="670"/>
         <source>Phase</source>
         <translation>Evre</translation>
     </message>
@@ -14717,62 +14904,87 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Rapor</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="34"/>
+        <location filename="../../ui/lightcurve_fold.py" line="38"/>
         <source>False-alarm probability of the peak (Baluev 2008), Lomb–Scargle periodograms only</source>
         <translation>Tepenin yanlış alarm olasılığı (Baluev 2008); yalnız Lomb–Scargle periyodogramları için</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="36"/>
+        <location filename="../../ui/lightcurve_fold.py" line="40"/>
         <source>A false-alarm probability exists only for Lomb–Scargle periodograms; not for this method</source>
         <translation>Yanlış alarm olasılığı yalnız Lomb–Scargle periyodogramları için vardır; bu yöntem için yoktur</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="41"/>
+        <location filename="../../ui/lightcurve_fold.py" line="45"/>
         <source>Amplitude over the mean residual amplitude spectrum within ±1 c/d (Breger et al. 1993)</source>
         <translation>Genlik / ±1 d⁻¹ içindeki ortalama artık genlik tayfı (Breger ve ark. 1993)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="45"/>
+        <location filename="../../ui/lightcurve_fold.py" line="49"/>
         <source>S/N is computed for Lomb–Scargle periodograms only; not for this method</source>
         <translation>S/N yalnızca Lomb–Scargle periyodogramları için hesaplanır; bu yöntem için değil</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="54"/>
+        <location filename="../../ui/lightcurve_fold.py" line="85"/>
+        <source>Refined period: {p:.7f} ± {e:.2g} d (harmonic fit; error from the covariance)</source>
+        <translation>İyileştirilmiş periyot: {p:.7f} ± {e:.2g} g (harmonik uyum; hata kovaryanstan)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="86"/>
+        <source>If an eclipsing binary: primary minimum at phase {p1:.3f}, secondary at {p2:.3f} (depths {d1:.3g}, {d2:.3g}; e cos ω ≈ {ecosw:.3f})</source>
+        <translation>Örten çiftse: birincil minimum {p1:.3f} evresinde, ikincil {p2:.3f} evresinde (derinlikler {d1:.3g}, {d2:.3g}; e cos ω ≈ {ecosw:.3f})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="101"/>
         <source>S/N below 4: not significant (Breger et al. 1993)</source>
         <translation>S/N 4&apos;ün altında: anlamlı değil (Breger ve ark. 1993)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="78"/>
+        <location filename="../../ui/lightcurve_fold.py" line="124"/>
+        <source>Refine period</source>
+        <translation>Periyodu iyileştir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="51"/>
+        <source>How the peak follows from a higher one: an alias of the sampling or a harmonic</source>
+        <translation>Tepenin daha yüksek bir tepeden nasıl doğduğu: örneklemenin takma adı ya da bir harmonik</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="126"/>
+        <source>Fits a mean and harmonics (as many as the BIC asks for) with the period free: the refined period with its error, and for an eclipsing binary the phases of both minima</source>
+        <translation>Periyot serbest bırakılarak bir ortalama ve harmonikler (BIC&apos;in istediği kadar) uydurulur: hatasıyla iyileştirilmiş periyot ve örten çift için iki minimumun evreleri</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="135"/>
         <source>Folds at the next peak towards longer periods (→)</source>
         <translation>Daha uzun periyotlara doğru bir sonraki tepede katlar (→)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="79"/>
+        <location filename="../../ui/lightcurve_fold.py" line="136"/>
         <source>Folds at the next peak towards shorter periods (←)</source>
         <translation>Daha kısa periyotlara doğru bir sonraki tepede katlar (←)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="82"/>
+        <location filename="../../ui/lightcurve_fold.py" line="139"/>
         <source>Next peak</source>
         <translation>Sonraki tepe</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="83"/>
+        <location filename="../../ui/lightcurve_fold.py" line="140"/>
         <source>Previous peak</source>
         <translation>Önceki tepe</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="99"/>
+        <location filename="../../ui/lightcurve_fold.py" line="156"/>
         <source>Copy the peak table</source>
         <translation>Tepe tablosunu kopyala</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="100"/>
+        <location filename="../../ui/lightcurve_fold.py" line="157"/>
         <source>The peaks of the periodogram, as shown, as tab-separated text</source>
         <translation>Periyodogramın tepeleri, gösterildiği gibi, sekmeyle ayrılmış metin olarak</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="116"/>
+        <location filename="../../ui/lightcurve_fold.py" line="173"/>
         <source>Peaks</source>
         <translation>Tepeler</translation>
     </message>

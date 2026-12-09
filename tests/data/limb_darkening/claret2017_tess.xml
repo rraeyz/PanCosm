@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.idia.ac.za
+    Date: 2026-12-09T10:27:02 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-09T10:27:03">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.idia.ac.za/viz-bin/votable?-source=J/A%2bA/600/A30/table25&amp;-out=Teff,logg,Z,aLSM,bLSM&amp;Teff=5500..6000&amp;logg=4.0..5.0&amp;Z=-0.1..0.1&amp;xi=2&amp;Mod=A&amp;-out.max=unlimited">  Full request URL</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+
+<RESOURCE ID="yCat_36000030" name="J/A+A/600/A30" type="results">
+  <DESCRIPTION>Limb-darkening for TESS satellite (Claret, 2017)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/j/a+a/600/a30">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/j/a+a/600/a30">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="Claret A.">    First author or institution  </INFO>
+  <INFO name="cites" value="bibcode:2017A&amp;A...600A..30C">    Article or Data origin sources  </INFO>
+  <INFO name="journal" value="A&amp;A">    Journal name  </INFO>
+  <INFO name="original_date" value="2017">    Year of the article publication  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/600/A30">    Dataset landing page  </INFO>
+  <INFO name="citation" value="doi:10.26093/cds/vizier.36000030">    Dataset identifier that can be used for citation  </INFO>
+  <INFO name="publication_date" value="2017-04-11">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <TABLE ID="J_A_A_600_A30_table25" name="J/A+A/600/A30/table25">
+    <DESCRIPTION>a, b quadratic LDCs, ATLAS models, all metallicities, v.tu=0,1,2,4,8 km/s for TESS (LSM, PCM)</DESCRIPTION>
+    <!-- Definitions of GROUPs and FIELDs -->
+
+<!-- +++No column could be found to attach a LINK in table: J/A+A/600/A30/table25 -->
+    <FIELD name="Teff" ucd="phys.temperature.effective" datatype="float" width="6" unit="K"><!-- ucd="PHYS_TEMP_EFFEC" -->
+      <DESCRIPTION>[3500/50000] Effective temperature</DESCRIPTION>
+    </FIELD>
+    <FIELD name="logg" ucd="phys.gravity" datatype="float" width="5" precision="2" unit="log(cm.s**-2)"><!-- ucd="PHYS_GRAVITY_SURFACE" -->
+      <DESCRIPTION>[0.0/5.0] Surface gravity</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Z" ucd="phys.abund.Z" datatype="float" width="4" precision="1" unit="log(Sun)"><!-- ucd="PHYS_ABUND_Z" -->
+      <DESCRIPTION>[-5.0/1.0] Metallicity (log[M/H])</DESCRIPTION>
+    </FIELD>
+    <FIELD name="aLSM" ucd="phot.limbDark" datatype="double" width="8" precision="4"><!-- ucd="PHYS_LIMB-DARK_COEFF" -->
+      <DESCRIPTION>Quadratic limb darkening coefficient a (TESS LSM) (G2)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="bLSM" ucd="phot.limbDark" datatype="double" width="8" precision="4"><!-- ucd="PHYS_LIMB-DARK_COEFF" -->
+      <DESCRIPTION>Quadratic limb darkening coefficient b (TESS LSM) (G2)</DESCRIPTION>
+    </FIELD>
+<DATA><TABLEDATA>
+<TR><TD>5500</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.3316</TD><TD>0.2604</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.3369</TD><TD>0.2570</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.3389</TD><TD>0.2571</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.2921</TD><TD>0.2808</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.2991</TD><TD>0.2757</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.3005</TD><TD>0.2765</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>-0.1</TD><TD>0.2586</TD><TD>0.2952</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>-0.1</TD><TD>0.2653</TD><TD>0.2909</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>-0.1</TD><TD>0.2667</TD><TD>0.2916</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.0</TD><TD>0.3413</TD><TD>0.2569</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.0</TD><TD>0.3464</TD><TD>0.2538</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.0</TD><TD>0.3490</TD><TD>0.2535</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.0</TD><TD>0.2986</TD><TD>0.2806</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.0</TD><TD>0.3075</TD><TD>0.2743</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.0</TD><TD>0.3095</TD><TD>0.2746</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.0</TD><TD>0.2630</TD><TD>0.2978</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.0</TD><TD>0.2708</TD><TD>0.2925</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.0</TD><TD>0.2726</TD><TD>0.2929</TD></TR>
+<TR><TD>5500</TD><TD>4.00</TD><TD>0.1</TD><TD>0.3441</TD><TD>0.2565</TD></TR>
+<TR><TD>5500</TD><TD>4.50</TD><TD>0.1</TD><TD>0.3495</TD><TD>0.2528</TD></TR>
+<TR><TD>5500</TD><TD>5.00</TD><TD>0.1</TD><TD>0.3536</TD><TD>0.2509</TD></TR>
+<TR><TD>5750</TD><TD>4.00</TD><TD>0.1</TD><TD>0.3042</TD><TD>0.2780</TD></TR>
+<TR><TD>5750</TD><TD>4.50</TD><TD>0.1</TD><TD>0.3104</TD><TD>0.2736</TD></TR>
+<TR><TD>5750</TD><TD>5.00</TD><TD>0.1</TD><TD>0.3146</TD><TD>0.2717</TD></TR>
+<TR><TD>6000</TD><TD>4.00</TD><TD>0.1</TD><TD>0.2666</TD><TD>0.2968</TD></TR>
+<TR><TD>6000</TD><TD>4.50</TD><TD>0.1</TD><TD>0.2756</TD><TD>0.2905</TD></TR>
+<TR><TD>6000</TD><TD>5.00</TD><TD>0.1</TD><TD>0.2793</TD><TD>0.2888</TD></TR>
+</TABLEDATA></DATA>
+</TABLE>
+<INFO name="matches" value="27">matching records</INFO>
+</RESOURCE>
+</VOTABLE>

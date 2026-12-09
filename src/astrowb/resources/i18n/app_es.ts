@@ -4157,6 +4157,59 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
 </context>
 <context>
+    <name>ExoplanetsLimbDark</name>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="25"/>
+        <source>The passband of the light curve, for the limb-darkening table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="26"/>
+        <source>Band</source>
+        <translation type="unfinished">Banda</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="27"/>
+        <source>From the star</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="28"/>
+        <source>u1 and u2 from Claret&apos;s tables for the Teff, log g and [Fe/H] of the archive set chosen in Planets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="32"/>
+        <source>Gaussian priors ± {w} on u1, u2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="36"/>
+        <source>Centred on the table values; the width is EXOFASTv2&apos;s floor for differences between model atmospheres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="60"/>
+        <source>Choose an archive set with Teff and log g in Planets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="64"/>
+        <source>Reading the limb-darkening table…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="90"/>
+        <source>0 (not in the set: solar)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_limbdark.py" line="91"/>
+        <source>u1 {u1:.4f}, u2 {u2:.4f} from {source} for Teff {teff:g}, log g {logg:g}, [Fe/H] {feh}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExoplanetsMidtimes</name>
     <message>
         <location filename="../../ui/exoplanets_midtimes.py" line="54"/>
@@ -4172,7 +4225,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>ExoplanetsPage</name>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="189"/>
+        <location filename="../../ui/exoplanets_page.py" line="190"/>
         <source>auto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4222,203 +4275,203 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="93"/>
+        <location filename="../../ui/exoplanets_page.py" line="94"/>
         <source>Period (d)</source>
         <translation>Período (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="94"/>
+        <location filename="../../ui/exoplanets_page.py" line="95"/>
         <source>Fixed for a single transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="95"/>
+        <location filename="../../ui/exoplanets_page.py" line="96"/>
         <source>Mid-transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="96"/>
+        <location filename="../../ui/exoplanets_page.py" line="97"/>
         <source>Start value; auto: the dip of the curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="97"/>
+        <location filename="../../ui/exoplanets_page.py" line="98"/>
         <source>Rp/R★</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="98"/>
+        <location filename="../../ui/exoplanets_page.py" line="99"/>
         <source>Start value; auto: the square root of the depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="101"/>
+        <location filename="../../ui/exoplanets_page.py" line="102"/>
         <source>a/R★</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="103"/>
-        <location filename="../../ui/exoplanets_page.py" line="109"/>
+        <location filename="../../ui/exoplanets_page.py" line="104"/>
+        <location filename="../../ui/exoplanets_page.py" line="110"/>
         <source>Start value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="107"/>
+        <location filename="../../ui/exoplanets_page.py" line="108"/>
         <source>Impact parameter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="115"/>
+        <location filename="../../ui/exoplanets_page.py" line="116"/>
         <source>Detrend against</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="117"/>
+        <location filename="../../ui/exoplanets_page.py" line="118"/>
         <source>Comma-separated: airmass, fwhm, sky, x, y (empty: none)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="119"/>
+        <location filename="../../ui/exoplanets_page.py" line="120"/>
         <source>Fit the transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="121"/>
+        <location filename="../../ui/exoplanets_page.py" line="122"/>
         <source>Fits the chosen light curve; Stop is in the status bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="125"/>
+        <location filename="../../ui/exoplanets_page.py" line="126"/>
         <source>Global fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="127"/>
+        <location filename="../../ui/exoplanets_page.py" line="128"/>
         <source>One planet fitted to every open light curve and the radial velocities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="134"/>
+        <location filename="../../ui/exoplanets_page.py" line="135"/>
         <source>Account for red noise (errors × β)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="135"/>
+        <location filename="../../ui/exoplanets_page.py" line="136"/>
         <source>The errors multiplied by β, the time-averaging factor of the residuals</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="139"/>
+        <location filename="../../ui/exoplanets_page.py" line="140"/>
         <source>MCMC steps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="141"/>
+        <location filename="../../ui/exoplanets_page.py" line="142"/>
         <source>Posterior errors after the fit (stops earlier once converged); 0: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="148"/>
+        <location filename="../../ui/exoplanets_page.py" line="149"/>
         <source>Julian date, magnitude, error, for the ETD</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="145"/>
+        <location filename="../../ui/exoplanets_page.py" line="146"/>
         <source>ExoClock file…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="146"/>
+        <location filename="../../ui/exoplanets_page.py" line="147"/>
         <source>ETD file…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="147"/>
+        <location filename="../../ui/exoplanets_page.py" line="148"/>
         <source>Time, normalised flux, error in BJD_TDB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="151"/>
+        <location filename="../../ui/exoplanets_page.py" line="152"/>
         <source>Expected ρ★ (from the star)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="153"/>
+        <location filename="../../ui/exoplanets_page.py" line="154"/>
         <source>g/cm³; if set, the stellar-density line says how many σ apart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="172"/>
+        <location filename="../../ui/exoplanets_page.py" line="173"/>
         <source>Open a light curve to begin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="198"/>
+        <location filename="../../ui/exoplanets_page.py" line="199"/>
         <source>Open light curves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="209"/>
+        <location filename="../../ui/exoplanets_page.py" line="210"/>
         <source>Cannot read {file}: {error}</source>
         <translation>No se puede leer {file}: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="218"/>
+        <location filename="../../ui/exoplanets_page.py" line="219"/>
         <source>File</source>
         <translation>Archivo</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="219"/>
+        <location filename="../../ui/exoplanets_page.py" line="220"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="220"/>
+        <location filename="../../ui/exoplanets_page.py" line="221"/>
         <source>Time span (d)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="221"/>
+        <location filename="../../ui/exoplanets_page.py" line="222"/>
         <source>Time scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="239"/>
-        <location filename="../../ui/exoplanets_page.py" line="280"/>
+        <location filename="../../ui/exoplanets_page.py" line="240"/>
+        <location filename="../../ui/exoplanets_page.py" line="282"/>
         <location filename="../../ui/exoplanets_ways.py" line="107"/>
         <source>Open a light curve first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="248"/>
+        <location filename="../../ui/exoplanets_page.py" line="250"/>
         <source>Fitting the transit…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="256"/>
+        <location filename="../../ui/exoplanets_page.py" line="258"/>
         <location filename="../../ui/exoplanets_ways.py" line="122"/>
         <source>Parameter</source>
         <translation>Parámetro</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="257"/>
+        <location filename="../../ui/exoplanets_page.py" line="259"/>
         <location filename="../../ui/exoplanets_ways.py" line="122"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="258"/>
+        <location filename="../../ui/exoplanets_page.py" line="260"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="284"/>
+        <location filename="../../ui/exoplanets_page.py" line="286"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="295"/>
+        <location filename="../../ui/exoplanets_page.py" line="297"/>
         <source>Saved {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10138,6 +10191,26 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/exoplanet_messages.py" line="7"/>
+        <source>no limb-darkening coefficients for Teff {teff}, log g {logg}, [Fe/H] {feh}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="8"/>
+        <source>the tables give the quadratic law, not {law}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="9"/>
+        <source>no limb-darkening table for the band {band}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanet_messages.py" line="10"/>
+        <source>VizieR has no rows of {catalog} for {band}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/messages.py" line="548"/>
         <source>the {law} law takes {need} coefficients</source>
         <translation type="unfinished"></translation>
@@ -10463,7 +10536,12 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>primera estimación</translation>
     </message>
     <message>
-        <location filename="../../ui/messages.py" line="685"/>
+        <location filename="../../ui/messages.py" line="629"/>
+        <source>unknown view: {view}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/messages.py" line="688"/>
         <source>Cannot save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10520,6 +10598,46 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     <message>
         <location filename="../../ui/image_messages.py" line="20"/>
         <source>data of an unknown kind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="7"/>
+        <source>alias by {window} of peak {n}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="8"/>
+        <source>harmonic {k}f of peak {n}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="9"/>
+        <source>subharmonic f/{k} of peak {n}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="10"/>
+        <source>significant (FAP {fap})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="11"/>
+        <source>marginal (FAP {fap})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="12"/>
+        <source>not significant (FAP {fap})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="13"/>
+        <source>not an alias of the sampling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="14"/>
+        <source>its double is also plausible: check the folded curve</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13260,52 +13378,72 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>OcCatalogueCheck</name>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="19"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="20"/>
         <source>; drifting {d:.1f} min a year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="13"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="14"/>
         <source>Newest {n} minima: O−C = {m:+.1f} min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="15"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="16"/>
         <source>Newest {n} minima: O−C = {m:+.1f} ± {e:.1f} min</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="20"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="21"/>
         <source>; tonight&apos;s predictions are off by about {o:.0f} min.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="27"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="28"/>
         <source>The catalogue ephemeris is still good for planning.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="29"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="30"/>
         <source>One minimum is too few to judge the ephemeris.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="31"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="32"/>
         <source>The ephemeris has shifted: use the fitted one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="55"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="41"/>
+        <source>type {t}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="43"/>
+        <source>maximum {m:.2f} mag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="45"/>
+        <source>P = {p} d</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="46"/>
+        <source>{source}: {facts}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_catalogue_check.py" line="70"/>
         <source>What changed since the catalogue ephemeris?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="67"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="85"/>
         <source>The newest minima against the catalogue ephemeris: is it still good?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_catalogue_check.py" line="69"/>
+        <location filename="../../ui/oc_catalogue_check.py" line="87"/>
         <source>Look the star up and load minima first</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13651,6 +13789,54 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
 </context>
 <context>
+    <name>OcMinimaAhead</name>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="18"/>
+        <source>Next {nights} nights at {site}: {n} observable minima ({d} in the dark).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="19"/>
+        <source>your site</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="21"/>
+        <source>{when} UTC  {kind}  ± {s:.1f} min  altitude {alt:.0f}°</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="26"/>
+        <source>… and {n} more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="42"/>
+        <source>Press Look up for the star&apos;s coordinates first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="45"/>
+        <source>Set up your site in Settings → Profiles first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="64"/>
+        <source>Predicting the next minima…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="82"/>
+        <source>Next minima at my site</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="83"/>
+        <source>The fitted ephemeris&apos; minima in the coming nights with their uncertainty, and which are observable from your site (needs Look up for the coordinates)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>OcMinimaTable</name>
     <message>
         <location filename="../../ui/oc_minima_table.py" line="29"/>
@@ -13759,22 +13945,23 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>OcToPlanning</name>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="17"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="39"/>
+        <location filename="../../ui/oc_to_planning.py" line="26"/>
         <source>Fit a linear or quadratic ephemeris first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="20"/>
+        <location filename="../../ui/oc_to_planning.py" line="29"/>
         <source>Type the star&apos;s name first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="41"/>
+        <location filename="../../ui/oc_to_planning.py" line="46"/>
         <source>Send the ephemeris to Planning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_to_planning.py" line="42"/>
+        <location filename="../../ui/oc_to_planning.py" line="47"/>
         <source>The fitted ephemeris, updated to the latest epoch, becomes a Planning target so tonight&apos;s minima are predicted</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13782,43 +13969,43 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>OcWindow</name>
     <message>
-        <location filename="../../ui/oc_stages.py" line="22"/>
-        <location filename="../../ui/oc_stages.py" line="38"/>
+        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="39"/>
         <source>Minima</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="22"/>
+        <location filename="../../ui/oc_stages.py" line="23"/>
         <source>Ephemeris</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
         <source>Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
         <source>Uncertainty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="24"/>
+        <location filename="../../ui/oc_stages.py" line="25"/>
         <source>Fit and report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="39"/>
+        <location filename="../../ui/oc_stages.py" line="40"/>
         <source>Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="58"/>
+        <location filename="../../ui/oc_stages.py" line="59"/>
         <source>Models</source>
         <translation type="unfinished">Modelos</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="74"/>
+        <location filename="../../ui/oc_stages.py" line="76"/>
         <source>Periodogram</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13829,7 +14016,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/oc_correlations.py" line="23"/>
-        <location filename="../../ui/oc_stages.py" line="68"/>
+        <location filename="../../ui/oc_stages.py" line="70"/>
         <source>Parameter</source>
         <translation type="unfinished">Parámetro</translation>
     </message>
@@ -13839,17 +14026,17 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="68"/>
+        <location filename="../../ui/oc_stages.py" line="70"/>
         <source>Value</source>
         <translation type="unfinished">Valor</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="69"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Error</source>
         <translation type="unfinished">Error</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="69"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Unit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14630,43 +14817,43 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Mejor período: {p:.6f} d</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="627"/>
+        <location filename="../../ui/period_page.py" line="630"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Los datos vienen en tramos separados {g:.0f} d: un ciclo más o menos a través del hueco ({p1:.6f} o {p2:.6f} d) ajusta casi igual de bien. Compruébelo con los tiempos de mínimo (O−C).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="640"/>
+        <location filename="../../ui/period_page.py" line="643"/>
         <source>(out of date: points were left out)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="652"/>
+        <location filename="../../ui/period_page.py" line="655"/>
         <source>best period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="654"/>
+        <location filename="../../ui/period_page.py" line="657"/>
         <source>aliases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="662"/>
+        <location filename="../../ui/period_page.py" line="665"/>
         <source>binned mean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="638"/>
+        <location filename="../../ui/period_page.py" line="641"/>
         <source>Period (d)</source>
         <translation>Período (d)</translation>
     </message>
     <message>
         <location filename="../../ui/period_page.py" line="386"/>
-        <location filename="../../ui/period_page.py" line="647"/>
+        <location filename="../../ui/period_page.py" line="650"/>
         <source>Power</source>
         <translation>Potencia</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="667"/>
+        <location filename="../../ui/period_page.py" line="670"/>
         <source>Phase</source>
         <translation>Fase</translation>
     </message>
@@ -14715,62 +14902,87 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="34"/>
+        <location filename="../../ui/lightcurve_fold.py" line="38"/>
         <source>False-alarm probability of the peak (Baluev 2008), Lomb–Scargle periodograms only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="36"/>
+        <location filename="../../ui/lightcurve_fold.py" line="40"/>
         <source>A false-alarm probability exists only for Lomb–Scargle periodograms; not for this method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="41"/>
+        <location filename="../../ui/lightcurve_fold.py" line="45"/>
         <source>Amplitude over the mean residual amplitude spectrum within ±1 c/d (Breger et al. 1993)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="45"/>
+        <location filename="../../ui/lightcurve_fold.py" line="49"/>
         <source>S/N is computed for Lomb–Scargle periodograms only; not for this method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="54"/>
+        <location filename="../../ui/lightcurve_fold.py" line="85"/>
+        <source>Refined period: {p:.7f} ± {e:.2g} d (harmonic fit; error from the covariance)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="86"/>
+        <source>If an eclipsing binary: primary minimum at phase {p1:.3f}, secondary at {p2:.3f} (depths {d1:.3g}, {d2:.3g}; e cos ω ≈ {ecosw:.3f})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="101"/>
         <source>S/N below 4: not significant (Breger et al. 1993)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="78"/>
+        <location filename="../../ui/lightcurve_fold.py" line="124"/>
+        <source>Refine period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="51"/>
+        <source>How the peak follows from a higher one: an alias of the sampling or a harmonic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="126"/>
+        <source>Fits a mean and harmonics (as many as the BIC asks for) with the period free: the refined period with its error, and for an eclipsing binary the phases of both minima</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="135"/>
         <source>Folds at the next peak towards longer periods (→)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="79"/>
+        <location filename="../../ui/lightcurve_fold.py" line="136"/>
         <source>Folds at the next peak towards shorter periods (←)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="82"/>
+        <location filename="../../ui/lightcurve_fold.py" line="139"/>
         <source>Next peak</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="83"/>
+        <location filename="../../ui/lightcurve_fold.py" line="140"/>
         <source>Previous peak</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="99"/>
+        <location filename="../../ui/lightcurve_fold.py" line="156"/>
         <source>Copy the peak table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="100"/>
+        <location filename="../../ui/lightcurve_fold.py" line="157"/>
         <source>The peaks of the periodogram, as shown, as tab-separated text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="116"/>
+        <location filename="../../ui/lightcurve_fold.py" line="173"/>
         <source>Peaks</source>
         <translation type="unfinished"></translation>
     </message>
