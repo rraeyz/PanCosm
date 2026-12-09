@@ -29,6 +29,7 @@ from ..photometry.multifilter import by_filter  # noqa: F401  (imported from her
 from . import automatic
 from .calibrate_estimate import add_estimate_label, refused
 from .calibrate_estimate import refresh as refresh_estimate
+from .calibrate_folders import add_folder_checks
 from .calibrate_follow import add_follow_button
 from .calibrate_library import library_line, library_text
 from .calibrate_light_checks import add_light_checks, trail_lines
@@ -129,7 +130,7 @@ class CalibratePage(Undoable, QWidget):
         row.addWidget(add_folder)
         lay.addLayout(row)
         self.scan_button = QPushButton(self.tr("Scan"), self)
-        self.scan_button.clicked.connect(lambda: self.scan_requested.emit(self.folder.text(), self.lights.text()))
+        add_folder_checks(self)
         self.scan_button.setToolTip(
             self.tr(
                 "Reads every frame and sorts it by its header into bias, dark, flat, arc and light; nothing"

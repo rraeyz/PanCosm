@@ -12,7 +12,7 @@ Ctrl ×0.1.
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QCoreApplication, Qt, Signal
 from PySide6.QtGui import QAction, QPalette, QValidator
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -27,6 +27,8 @@ from PySide6.QtWidgets import (
 )
 
 from . import tokens
+
+translate = QCoreApplication.translate
 
 
 class NumberField(QDoubleSpinBox):
@@ -278,6 +280,37 @@ class PathField(QWidget):
             lambda: (self._paths[0] if self._paths else "") if one else self.paths(),
             lambda v: self.set_paths([v] if isinstance(v, str) and v else list(v or [])),
         )
+
+
+def missing_folders(text, separator=";"):
+    """The typed folders (separated by `separator`) that do not exist."""
+    return [f.strip() for f in text.split(separator) if f.strip() and not Path(f.strip()).is_dir()]
+
+
+def watch_folders(edit, separator=";"):
+    """A folder typed in a plain QLineEdit: a red border and the reason while a folder does not exist, and the
+    existing folders offered as the user types."""
+    from PySide6.QtCore import QDir
+    from PySide6.QtWidgets import QCompleter, QFileSystemModel
+
+    model = QFileSystemModel(edit)
+    model.setFilter(QDir.AllDirs | QDir.NoDotAndDotDot | QDir.Drives)
+    model.setRootPath("")
+    completer = QCompleter(edit)
+    completer.setModel(model)
+    completer.setCaseSensitivity(Qt.CaseInsensitive)
+    edit.setCompleter(completer)
+    tip = edit.toolTip()
+
+    def check(text):
+        missing = missing_folders(text, separator)
+        edit.setProperty("invalid", bool(missing))
+        edit.setStyleSheet(f"QLineEdit {{ border: 1px solid {tokens.DARK['error']}; }}" if missing else "")
+        reason = translate("PathField", "Not found: {path}").format(path=missing[0]) if missing else ""
+        edit.setToolTip(f"{reason}\n\n{tip}" if missing and tip else reason or tip)
+
+    edit.textChanged.connect(check)
+    return check
 
 
 class ChoiceField(QComboBox):

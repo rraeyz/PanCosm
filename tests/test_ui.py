@@ -1629,6 +1629,7 @@ def test_calibration_window_menus_and_toolbar(window):
     assert len(tools) == 5 and all(not a.icon().isNull() and a.toolTip() for a in tools)
     seen = []
     page.scan_requested.connect(lambda *a: seen.append(a))
+    page.lights.setText(str(Path(__file__).parent))  # a folder that exists: a missing one is said, not scanned
     next(a for a in menus["F&rames"].actions() if a.text() == page.scan_button.text()).trigger()
     assert seen  # the menu item did what the Scan button does
 
