@@ -273,6 +273,7 @@ SERVICE_CHECKS = {
     "gaia_tap": "ESA Gaia archive (ADQL)",
     "github_releases": "GitHub releases (update check)",
     "iers": "IERS Earth orientation",
+    "limb_darkening": "VizieR: APASS / Gaia (standard magnitudes)",  # the same VizieR service
     "mast": "MAST (TESS / Kepler)",
     "minima_bav": "BAV LkDB (eclipse times)",
     "minima_villanova": "Villanova Kepler EB catalogue (eclipse times)",

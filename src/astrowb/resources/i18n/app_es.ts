@@ -4438,7 +4438,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <message>
         <location filename="../../ui/exoplanets_page.py" line="240"/>
         <location filename="../../ui/exoplanets_page.py" line="282"/>
-        <location filename="../../ui/exoplanets_ways.py" line="107"/>
+        <location filename="../../ui/exoplanets_ways.py" line="108"/>
         <source>Open a light curve first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4449,19 +4449,19 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="258"/>
-        <location filename="../../ui/exoplanets_ways.py" line="122"/>
+        <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Parameter</source>
         <translation>Parámetro</translation>
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="259"/>
-        <location filename="../../ui/exoplanets_ways.py" line="122"/>
+        <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="260"/>
-        <location filename="../../ui/exoplanets_ways.py" line="123"/>
+        <location filename="../../ui/exoplanets_ways.py" line="124"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
@@ -4529,32 +4529,32 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="81"/>
+        <location filename="../../ui/exoplanets_ways.py" line="82"/>
         <source>Set the period (or fill from the archive), then press Global fit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="89"/>
+        <location filename="../../ui/exoplanets_ways.py" line="90"/>
         <source>Radial velocities (optional)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="97"/>
+        <location filename="../../ui/exoplanets_ways.py" line="98"/>
         <source>Cannot read {file}: {error}</source>
         <translation type="unfinished">No se puede leer {file}: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="102"/>
+        <location filename="../../ui/exoplanets_ways.py" line="103"/>
         <source>Radial velocities: {n} points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="116"/>
+        <location filename="../../ui/exoplanets_ways.py" line="117"/>
         <source>Fitting the transits and velocities together…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="126"/>
+        <location filename="../../ui/exoplanets_ways.py" line="127"/>
         <source>Global fit: {n} transit nights, {m} radial velocities.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11241,12 +11241,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_system.py" line="102"/>
+        <location filename="../../ui/models_system.py" line="101"/>
+        <source>Where the system is seen from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_system.py" line="103"/>
         <source>Save picture…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_system.py" line="124"/>
+        <location filename="../../ui/models_system.py" line="104"/>
+        <source>Save the drawing of the system as a PNG picture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_system.py" line="126"/>
         <source>Cannot write {path}</source>
         <translation type="unfinished"></translation>
     </message>

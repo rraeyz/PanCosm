@@ -4438,7 +4438,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/exoplanets_page.py" line="240"/>
         <location filename="../../ui/exoplanets_page.py" line="282"/>
-        <location filename="../../ui/exoplanets_ways.py" line="107"/>
+        <location filename="../../ui/exoplanets_ways.py" line="108"/>
         <source>Open a light curve first.</source>
         <translation>Önce bir ışık eğrisi açın.</translation>
     </message>
@@ -4449,19 +4449,19 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="258"/>
-        <location filename="../../ui/exoplanets_ways.py" line="122"/>
+        <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="259"/>
-        <location filename="../../ui/exoplanets_ways.py" line="122"/>
+        <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
         <location filename="../../ui/exoplanets_page.py" line="260"/>
-        <location filename="../../ui/exoplanets_ways.py" line="123"/>
+        <location filename="../../ui/exoplanets_ways.py" line="124"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
@@ -4529,32 +4529,32 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Geçiş geceleri ve dikine hızlar: hepsine tek bir gezegen uydurulur.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="81"/>
+        <location filename="../../ui/exoplanets_ways.py" line="82"/>
         <source>Set the period (or fill from the archive), then press Global fit.</source>
         <translation>Periyodu girin (ya da arşivden doldurun), sonra Genel uydurma&apos;ya basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="89"/>
+        <location filename="../../ui/exoplanets_ways.py" line="90"/>
         <source>Radial velocities (optional)</source>
         <translation>Dikine hızlar (isteğe bağlı)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="97"/>
+        <location filename="../../ui/exoplanets_ways.py" line="98"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamıyor: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="102"/>
+        <location filename="../../ui/exoplanets_ways.py" line="103"/>
         <source>Radial velocities: {n} points</source>
         <translation>Dikine hızlar: {n} nokta</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="116"/>
+        <location filename="../../ui/exoplanets_ways.py" line="117"/>
         <source>Fitting the transits and velocities together…</source>
         <translation>Geçişler ve hızlar birlikte uyduruluyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_ways.py" line="126"/>
+        <location filename="../../ui/exoplanets_ways.py" line="127"/>
         <source>Global fit: {n} transit nights, {m} radial velocities.</source>
         <translation>Genel uydurma: {n} geçiş gecesi, {m} dikine hız.</translation>
     </message>
@@ -11243,12 +11243,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Yörünge düzleminin üstünden</translation>
     </message>
     <message>
-        <location filename="../../ui/models_system.py" line="102"/>
+        <location filename="../../ui/models_system.py" line="101"/>
+        <source>Where the system is seen from</source>
+        <translation>Sistemin nereden görüldüğü</translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_system.py" line="103"/>
         <source>Save picture…</source>
         <translation>Resmi kaydet…</translation>
     </message>
     <message>
-        <location filename="../../ui/models_system.py" line="124"/>
+        <location filename="../../ui/models_system.py" line="104"/>
+        <source>Save the drawing of the system as a PNG picture</source>
+        <translation>Sistemin çizimini PNG resmi olarak kaydet</translation>
+    </message>
+    <message>
+        <location filename="../../ui/models_system.py" line="126"/>
         <source>Cannot write {path}</source>
         <translation>{path} yazılamıyor</translation>
     </message>

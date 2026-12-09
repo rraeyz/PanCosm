@@ -37,6 +37,7 @@ def ways_in(page):
     for b in w.buttons:
         lay.removeWidget(b)
     for b, line in zip(w.buttons, lines, strict=True):
+        b.setToolTip(line)
         label = QLabel(line, w)
         label.setWordWrap(True)
         label.setProperty("muted", True)
