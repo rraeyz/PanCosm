@@ -208,6 +208,14 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "the NASA Exoplanet Archive does not know '{planet}'"),
     # timeseries/archive.py
     QT_TRANSLATE_NOOP("Messages", "no {mission} light curves for {target}"),
+    QT_TRANSLATE_NOOP("Messages", "unknown flux column {flux}: PDCSAP or SAP"),
+    QT_TRANSLATE_NOOP("Messages", "unknown quality mask {quality}: none, default or hard"),
+    QT_TRANSLATE_NOOP(
+        "Messages",
+        "{source}: only {value} of the light in the aperture is the star's (CROWDSAP): other stars make its depths "
+        "and amplitudes smaller",
+    ),
+    QT_TRANSLATE_NOOP("Messages", "{source}: the aperture holds only {value} of the star's light (FLFRCSAP)"),
     # services/mast.py
     QT_TRANSLATE_NOOP("Messages", "no TESS full-frame images of {target}"),
     # services/minima_bav.py
@@ -518,6 +526,8 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "pick at least one star on the first frame to align on"),
     # photometry/dia_curve.py (PHO-29)
     QT_TRANSLATE_NOOP("Messages", "n_best must be 1 to {n} (the frames with a measurable FWHM)"),
+    # exoplanets/steps.py (EXO-7)
+    QT_TRANSLATE_NOOP("Messages", "the global fit needs at least one light curve"),
     # photometry/fit_steps.py (PHO-26)
     QT_TRANSLATE_NOOP("Messages", "unknown detrending series: {name}"),
     # photometry/steps.py (PHO-17)
@@ -616,6 +626,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "give the spectrograph's resolution R = lambda / delta lambda"),
     QT_TRANSLATE_NOOP("Messages", "the Sun"),
     QT_TRANSLATE_NOOP("Messages", "first estimate"),
+    QT_TRANSLATE_NOOP("Messages", "unknown view: {view}"),  # models/roche_render.py
 ) + image_messages.TEMPLATES
 
 

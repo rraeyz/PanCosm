@@ -70,7 +70,8 @@ parameters (default):
 ```text
 timeseries.mission_lc  (Download a mission light curve)
 
-TESS / Kepler / K2 pipeline light curves of a target from MAST, joined (needs the internet).
+TESS / Kepler / K2 pipeline light curves of a target from MAST, each divided by its median and joined (needs
+the internet); products: the obs_ids chosen from timeseries.mission_products, else the usual pipeline.
 
 inputs:      target, folder
 outputs:     light_curve
@@ -79,7 +80,24 @@ outputs:     light_curve
   light_curve  (file)  Light curve
 parameters (default):
   mission = "TESS"  (choice, one of TESS, Kepler, K2)  Mission: The space telescope whose light curves are fetched
-  flux = "PDCSAP"  (text)  Flux: PDCSAP: corrected for the spacecraft; SAP: as measured
+  flux = "PDCSAP"  (choice, one of PDCSAP, SAP)  Flux: PDCSAP: corrected for the spacecraft; SAP: as measured
+  quality = "default"  (choice, one of default, hard, none)  Flagged points left out: default: points the pipeline marks as useless; hard: also those that may be good; none: keep all
+  products = null  (object)  Products: The archive's light curves chosen per sector; empty: the usual pipeline
+```
+
+## timeseries.mission_products
+
+```text
+timeseries.mission_products  (List a mission's light curves)
+
+The light curves MAST has of a target (author, exposure, sector), to choose one per sector (PER-7).
+
+inputs:      target
+outputs:     products
+  target  (text)  Target
+  products  (object)  Light curves in the archive
+parameters (default):
+  mission = "TESS"  (choice, one of TESS, Kepler, K2)  Mission: The space telescope whose light curves are listed
 ```
 
 ## timeseries.oc_fit

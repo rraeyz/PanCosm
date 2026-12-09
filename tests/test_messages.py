@@ -47,6 +47,9 @@ def real_messages():
     out += setup.problems(bad | {"listen": "0.0.0.0:11112"})
     out += ["https needs the observatory's certificate fingerprint"]  # devices/client.py
     out += ["no TESS light curves for AI Dra", "no ZTF light curves for AI Dra"]  # timeseries/archive.py, steps.py
+    from astrowb.timeseries.archive import low_fraction_warnings
+
+    out += low_fraction_warnings({"source": "TESS 14", "crowdsap": 0.62, "flfrcsap": 0.71})
     out += ["no measurements in the file", "fewer than 3 measurements in band V"]  # timeseries/surveys.py
     out += ["times kept in JD_UTC: the star's coordinates are not known, so they are not converted to BJD_TDB"]
     out += ["the times are HJD without a time scale and are taken as UTC: if they are TT, they are 69 s late"]

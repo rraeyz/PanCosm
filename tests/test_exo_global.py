@@ -40,3 +40,19 @@ def test_the_global_fit_recovers_the_planet():
         assert abs(med - truth) < 3 * max(lo, hi), name
     assert post["tc_1"]["median"] + got["model"].t_ref == pytest.approx(TC, abs=3 * post["tc_1"]["plus"])
     assert got["best"]["period_1"] == pytest.approx(P, abs=5e-5)
+
+
+def test_the_step_gives_the_window_its_terms():
+    """exoplanets.global_fit: tc absolute, a/R★ (not its log); K and the jitter left out without velocities."""
+    from astrowb import api
+
+    nights, rvs = data()
+    lcs = [{"time": t.tolist(), "rel_flux": f.tolist(), "rel_flux_err": e.tolist()} for t, f, e, _ in nights]
+    g = api.run("exoplanets.global_fit", light_curves=lcs, period=P, tc=TC, k=0.1, a_rs=8.0, b=0.3, u1=0.4)
+    g = g["global_fit"]
+    assert "K_1" not in g["names"] and "jitter_1" not in g["names"] and g["velocities"] == 0
+    assert g["values"]["tc_1"] == pytest.approx(TC, abs=4 * g["errors"]["tc_1"])
+    assert g["values"]["a_rs_1"] > 1 and g["errors"]["a_rs_1"] > 0
+    rv = {"time": rvs[0][0].tolist(), "rv": rvs[0][1].tolist(), "rv_err": rvs[0][2].tolist()}
+    g = api.run("exoplanets.global_fit", light_curves=lcs, velocities=rv, period=P, tc=TC)["global_fit"]
+    assert g["values"]["K_1"] == pytest.approx(KV, abs=4 * g["errors"]["K_1"]) and g["velocities"] == 18

@@ -4,6 +4,7 @@ import numpy as np
 
 from .. import __version__
 from ..calibration import steps as _calibration_steps  # noqa: F401  (registers steps)
+from ..exoplanets import steps as _exoplanet_steps  # noqa: F401
 from ..io import fits as fitsio
 from ..models import steps as _model_steps  # noqa: F401
 from ..photometry import steps as _photometry_steps  # noqa: F401

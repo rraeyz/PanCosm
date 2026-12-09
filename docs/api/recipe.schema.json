@@ -323,6 +323,89 @@
       "if": {
        "properties": {
         "step": {
+         "const": "exoplanets.global_fit"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "period": {
+           "description": "Period (start) (d): Close enough that the nights' transits are counted right",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "tc": {
+           "description": "Mid-transit time (start) (d): 0: the middle of the first light curve",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "k": {
+           "description": "Radius ratio (start): Rp/R★; the square root of the depth",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0,
+           "maximum": 0.5
+          },
+          "a_rs": {
+           "description": "Scaled distance (start): a/R★",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 1.0
+          },
+          "b": {
+           "description": "Impact parameter (start): 0: across the centre of the star",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0,
+           "maximum": 1.5
+          },
+          "u1": {
+           "description": "Limb darkening u1: Quadratic law, fixed",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "u2": {
+           "description": "Limb darkening u2: Quadratic law, fixed",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "mcmc_steps": {
+           "description": "MCMC steps: Posterior errors after the fit; 0: first-order errors of the fit",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0,
+           "maximum": 100000
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "fits.save_as"
         }
        }
@@ -2841,9 +2924,50 @@
           },
           "flux": {
            "description": "Flux: PDCSAP: corrected for the spacecraft; SAP: as measured",
-           "type": [
-            "string",
-            "null"
+           "enum": [
+            "PDCSAP",
+            "SAP",
+            null
+           ]
+          },
+          "quality": {
+           "description": "Flagged points left out: default: points the pipeline marks as useless; hard: also those that may be good; none: keep all",
+           "enum": [
+            "default",
+            "hard",
+            "none",
+            null
+           ]
+          },
+          "products": {
+           "description": "Products: The archive's light curves chosen per sector; empty: the usual pipeline"
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
+         "const": "timeseries.mission_products"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "mission": {
+           "description": "Mission: The space telescope whose light curves are listed",
+           "enum": [
+            "TESS",
+            "Kepler",
+            "K2",
+            null
            ]
           }
          },
@@ -3077,6 +3201,7 @@
        "astrometry.solve",
        "calibration.run",
        "calibration.scan",
+       "exoplanets.global_fit",
        "fits.save_as",
        "image.catalogue",
        "image.convert",
@@ -3127,6 +3252,7 @@
        "timeseries.frequencies",
        "timeseries.minimum",
        "timeseries.mission_lc",
+       "timeseries.mission_products",
        "timeseries.oc_fit",
        "timeseries.occultation",
        "timeseries.period",

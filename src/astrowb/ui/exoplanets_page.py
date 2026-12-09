@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import exoplanets_archive
+from . import exoplanets_archive, exoplanets_ways
 from . import photometry_transit as transit
 from .exoplanets_density import density_line
 from .kit.table_view import DataTable
@@ -50,10 +50,12 @@ class ExoplanetsPage(QWidget):
     fit_requested = Signal(dict, dict)  # step inputs, params
     stage_done = Signal(str)  # a stage key: the rail gets its tick
     midtimes_to_oc = Signal(list)  # [(file, Tc, σ)] for the O−C window
+    global_fit_requested = Signal(dict, dict)  # exoplanets.global_fit inputs, params
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.sets, self.fits, self.current = [], {}, 0  # (name, light curve) per file; the fit of each; the chosen one
+        self.queue, self.velocities = [], None  # files the Ephemeris way still fits; the global fit's velocities
         self.left = QWidget(self)  # stages_from_boxes wants the column the controls came from; there is none
         self.left.hide()
         self.stage_boxes = {key: QWidget(self) for key in STAGES}
@@ -71,6 +73,10 @@ class ExoplanetsPage(QWidget):
         )
         self.open_button.clicked.connect(lambda: self.add_files(None))
         self.stage_boxes["data"].layout().insertWidget(1, self.open_button)
+        self.rv_button = QPushButton(translate("ExoplanetsPage", "Radial velocities…"), self)
+        self.rv_button.setToolTip(translate("ExoplanetsPage", "A table of time, velocity, error for the global fit"))
+        self.rv_button.clicked.connect(lambda: exoplanets_ways.add_velocities(self))
+        self.stage_boxes["data"].layout().insertWidget(2, self.rv_button)
         self.u1 = self._add("star", translate("ExoplanetsPage", "Limb darkening u1"), self._spin(0.4, -1, 2, 3),
                       translate("ExoplanetsPage", "Quadratic law of the star; fixed unless chosen to fit"))  # fmt: skip
         self.u2 = self._add(
@@ -114,8 +120,14 @@ class ExoplanetsPage(QWidget):
         self.fit_button.setToolTip(
             translate("ExoplanetsPage", "Fits the chosen light curve; Stop is in the status bar")
         )
-        self.fit_button.clicked.connect(self.fit)
+        self.fit_button.clicked.connect(lambda: (self.queue.clear(), self.fit()))
         self.stage_boxes["fit"].layout().insertWidget(0, self.fit_button)
+        self.global_button = QPushButton(translate("ExoplanetsPage", "Global fit"), self)
+        self.global_button.setToolTip(
+            translate("ExoplanetsPage", "One planet fitted to every open light curve and the radial velocities")
+        )
+        self.global_button.clicked.connect(lambda: exoplanets_ways.global_fit(self))
+        self.stage_boxes["fit"].layout().insertWidget(1, self.global_button)
         self.red_noise = self._add(
             "uncertainty",
             "",
@@ -150,7 +162,10 @@ class ExoplanetsPage(QWidget):
 
     def _main_view(self):
         lay = QVBoxLayout(self)
+        self.ways = exoplanets_ways.ways_in(self)
+        lay.addWidget(self.ways, 5)
         box, self.plot = plot_box(self, "exoplanets")
+        self.plot_widget = box
         lay.addWidget(box, 3)
         self.values = DataTable(self)
         lay.addWidget(self.values, 2)
@@ -158,6 +173,7 @@ class ExoplanetsPage(QWidget):
         self.result.setWordWrap(True)
         self.result.setTextInteractionFlags(Qt.TextSelectableByMouse)
         lay.addWidget(self.result)
+        exoplanets_ways.follow(self)
 
     def _add(self, key, label, widget, tip=""):
         widget.setToolTip(tip)
@@ -205,6 +221,7 @@ class ExoplanetsPage(QWidget):
             translate("ExoplanetsPage", "Time scale"),
         ]
         self.table.set_data(header, rows, list(range(len(rows))))
+        exoplanets_ways.follow(self)
         if self.sets:
             self.table.table.selectRow(len(self.sets) - 1)
             self.stage_done.emit("data")
@@ -245,6 +262,7 @@ class ExoplanetsPage(QWidget):
         self._density()
         for key in ("fit", "results"):
             self.stage_done.emit(key)
+        exoplanets_ways.after_fit(self)
 
     def _density(self):
         out = self.fits.get(self.current)

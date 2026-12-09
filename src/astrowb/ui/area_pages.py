@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication
 
+from . import mission_products
 from .image_page import ImagePage
 from .lightcurve_page import LightCurvePage
 from .messages import translate
@@ -276,6 +277,7 @@ def make_oc_page(main):
 
 
 def make_exoplanets_page(main):
+    from . import exoplanets_ways
     from .exoplanets_page import ExoplanetsPage
     from .messages import translate
 
@@ -291,6 +293,16 @@ def make_exoplanets_page(main):
         )
     )
     page.midtimes_to_oc.connect(lambda rows: _midtimes_to_oc(main, page, rows))
+    page.global_fit_requested.connect(
+        lambda inputs, params: main.run_step_for(
+            "exoplanets",
+            "exoplanets.global_fit",
+            inputs,
+            params,
+            on_done=lambda out: exoplanets_ways.show_global(page, out),
+            on_fail=lambda msg: page.result.setText(translate(msg)),
+        )
+    )
     return page
 
 
@@ -363,10 +375,7 @@ def make_lightcurve_page(main):
     def fetch(target, mission):
         from ..settings import config_dir
 
-        def done(out):
-            lc = out["light_curve"]
-            pp.set_survey_curve(lc, f"{target} ({lc['source']})")
-
+        done = mission_products.fetched(pp, target)
         if mission in ("ZTF", "AAVSO"):
             inputs = {"target": target, "cache_file": str(config_dir() / "targets.json")}
             return main.run_step_for(
@@ -388,6 +397,7 @@ def make_lightcurve_page(main):
         )
 
     pp.archive_requested.connect(fetch)
+    mission_products.connect(main, pp)
     return page
 
 

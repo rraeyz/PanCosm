@@ -278,10 +278,17 @@ models/fit.py and timeseries/oc_models.py (item 8); the speed acceptance (item 4
 `ui/stage_boxes.exoplanets_stages`) with `ui/exoplanets_page.ExoplanetsPage`: the seven stages, light curves opened
 (.lc.ecsv or time, flux, error), `photometry.transit_fit` with red noise and MCMC, result tabs Chains / Corner /
 Report with R̂ and ESS (`ui/exoplanets_docks`), Mid-times → linear ephemeris → O−C (`ui/exoplanets_midtimes`),
-ExoClock / ETD files, the ρ★ line; the archive fill of EXO-10 (`ui/exoplanets_archive`). Left: the empty state
-offers only "Open light curves" — not the three ways in (One transit, Ephemeris, Global fit); no Global fit stage
-(the engine `exoplanets/global_fit.py` has no window); the seven-click walk `tests/ui/walks/exoplanets.py`; the
-guide chapter is `14-exoplanets.md`, not 09b.
+ExoClock / ETD files, the ρ★ line; the archive fill of EXO-10 (`ui/exoplanets_archive`). Done (2026-12-09): the
+empty state's three ways in, each a button with its one-line explanation (`ui/exoplanets_ways.ways_in` on the kit's
+`EmptyState`): One transit (open → the transit fit), Ephemeris (the opened files fitted one after the other,
+`fit_next`, → the Mid-times tab's ephemeris and O−C), Global fit (light curves and an optional velocity table read
+with `ui/velocity_table.read` → the new step `exoplanets.global_fit` (`exoplanets/steps.py`: one planet, the
+window's terms; `global_fit.fit` now also gives first-order errors) → the values table with errors; "Radial
+velocities…" in Data and "Global fit" in Fit); the walk `tests/ui/walks/test_walk_exoplanets.py` on synthetic
+nights (one transit named, archive answered in the test, fitted: three clicks; the ephemeris of two nights; the
+global fit's K), `tests/test_exo_global.py::test_the_step_gives_the_window_its_terms`. Left: the seven-click accept
+with MCMC on the Qatar-1 night; several planets and velocity instruments in the window; the guide chapter is
+`14-exoplanets.md`, not 09b.
 - `plans/interface.md` UI-16.7: stages Data, Star, Planets, Model, Fit, Uncertainty, Results. Three ways in,
   offered by the empty state: **One transit** (a light curve of tonight → PHO-26's fit in this window's fuller
   form), **Ephemeris** (many mid-times → OC-13), **Global fit** (transits + velocities + star).

@@ -89,7 +89,8 @@ class Model:
 
 def fit(nights, rv_sets, starts, ld, order=1, steps=0, seed=1):
     """starts: one dict per planet with period, tc (absolute), k, a_rs, b and optionally secosw, sesinw, K.
-    Returns {"best": {name: value}, "posterior": results.Posterior or None, "model": Model}."""
+    Returns {"best": {name: value}, "errors": {name: least-squares σ} (the jitters fixed: none for them),
+    "posterior": results.Posterior or None, "model": Model}."""
     from scipy.optimize import least_squares
 
     from ..core.inference import mcmc
@@ -116,11 +117,12 @@ def fit(nights, rv_sets, starts, ld, order=1, steps=0, seed=1):
     x = np.r_[sol.x, x0[k:]]
     names = m.names()
     best = dict(zip(names, map(float, x), strict=True))
+    sigma = np.sqrt(np.clip(np.diag(np.linalg.pinv(sol.jac.T @ sol.jac)), 0, None))  # first order, whitened residuals
+    errors = dict(zip(names, map(float, sigma), strict=False))
     post = None
     if steps:
-        scale = np.r_[np.sqrt(np.clip(np.diag(np.linalg.pinv(sol.jac.T @ sol.jac)), 1e-14, None)),
-                      np.full(len(rv_sets), 0.3)]  # fmt: skip
+        scale = np.r_[np.clip(sigma, 1e-7, None), np.full(len(rv_sets), 0.3)]
         problem = Problem({n: (Flat(), v, s) for n, v, s in zip(names, x, scale, strict=True)},
                           lambda vals: m.log_likelihood(np.array([vals[n] for n in names])))  # fmt: skip
         post = mcmc.run(problem, seed=seed, max_steps=steps, check_every=100)
-    return {"best": best, "posterior": post, "model": m}
+    return {"best": best, "errors": errors, "posterior": post, "model": m}
