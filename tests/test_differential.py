@@ -870,7 +870,7 @@ def test_photometry_page_chooses_another_measured_aperture(qtbot):
     assert not page.aperture_box.isHidden() and page.aperture_choice.currentIndex() == 1
     page.aperture_choice.activated.emit(0)
     assert page.lc_raw["target_flux"][0] == pytest.approx(0.6 * lc["target_flux"][0])
-    assert "aperture correction +0.555 mag" in page.result.text()
+    assert "aperture correction -0.555 mag" in page.result.text()
     page.undo_stack.undo()
     assert page.lc_raw["target_flux"][0] == pytest.approx(lc["target_flux"][0])
 
@@ -1027,6 +1027,18 @@ def test_etd_validator_rereads_its_file():
     assert validate(text) == []
     assert validate(text + "1 2\n") == [f"line {len(text.splitlines()) + 1}: 3 columns expected"]
     assert validate(text.replace(text.split()[1], "abc", 1)) == ["line 1: abc is not a number"]
+
+
+def test_etd_export_refuses_a_light_curve_without_times():
+    """Frames without a time in their headers give a light curve against the frame number: the ETD file wrote those
+    numbers as Julian dates (0, 1, 2 ...) without a word."""
+    from astrowb.photometry.reports.etd import etd_text
+
+    lc = synthetic_lc()
+    n = len(lc["time"])
+    lc |= {"time": list(range(n)), "time_scale": "frame number", "jd_utc": [float("nan")] * n}
+    with pytest.raises(ValueError, match="no point with a time and a value"):
+        etd_text(lc)
 
 
 def test_aavso_extended_validator_rereads_its_file():

@@ -392,6 +392,7 @@ def _sky_medians(data, an, sky):
     med = np.atleast_1d(np.asarray(sky.median, float)).copy()
     for i, mask in enumerate(an.to_mask(method="center") if np.ndim(an.positions) > 1 else [an.to_mask("center")]):
         vals = mask.get_values(data)
+        vals = vals[np.isfinite(vals)]  # masked (NaN) ring pixels must not turn the integer check off
         if vals.size and np.all(vals == np.round(vals)):
             med[i] = _grouped_median(_CLIP(vals, masked=True).compressed())
     return med if np.ndim(sky.median) else med[0]

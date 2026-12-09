@@ -147,7 +147,9 @@ def light_curve(
         placed = placed or [stars0 + off for off in np.asarray(align_offsets(paths, ctx, binning))]
         jobs = [(p, pred, stars0, (r_ap, r_in, r_out), g, box, fwhm0, psf, n_comp, paths[0], opts)
                 for p, pred in zip(paths, placed, strict=True)]  # fmt: skip
-        for row, peak, rad, f in pmap(_frame, jobs, ctx, "photometry"):
+        for row, peak, rad, f, rule in pmap(_frame, jobs, ctx, "photometry"):
+            if rule:  # the rule of each frame's time, as on one core (ARC-15)
+                time_rules[row[0]] = rule
             rows.append(row)
             peaks.append(peak)
             radii.append(rad)
@@ -310,12 +312,12 @@ def _frame(job):
         corner = np.zeros(2)
     xy, flux, err, skylev, radii, f, multi, rej, lost = out
     try:
-        t = timing.mid_time(h, *(opts or {}).get("time", ("auto", 0.0)))
+        t, rule = timing.mid_time_and_rule(h, *(opts or {}).get("time", ("auto", 0.0)))
     except timing.TimeError:
-        t = None
+        t = rule = None
     moved = np.hypot(*(xy + corner - asked).T)
     row = (p, t, flux, err, skylev, xy + corner, get(h, "EXPTIME", "EXPOSURE", default=0.0), lost, moved, multi, rej)
-    return row, _peaks(data, xy, radii[0], opts.get("trails"), pl), radii, f
+    return row, _peaks(data, xy, radii[0], opts.get("trails"), pl), radii, f, rule
 
 
 def _mid_time(h, p, opts, time_rules):
@@ -611,7 +613,7 @@ def with_aperture(lc, i):
 def aperture_correction(lc):
     """Curve of growth from the radii measured (item 10): for each radius, the median over frames and comparison
     stars of the flux through it over the flux through the largest, and the aperture correction in magnitudes
-    (-2.5 log10 of that share: add it to a magnitude measured through the radius to have the light through the
+    (2.5 log10 of that share, negative: add it to a magnitude measured through the radius to have the light through the
     largest). Returns {"radii", "share", "correction_mag"}."""
     by = lc["by_aperture"]
     f = np.asarray(by["flux"], float)
@@ -619,4 +621,4 @@ def aperture_correction(lc):
     stars = f[:, :, 1 : 1 + n_comp] if n_comp else f[:, :, :1]
     with np.errstate(divide="ignore", invalid="ignore"):
         share = np.nanmedian(stars / stars[:, -1:, :], axis=(0, 2))
-    return {"radii": list(by["radii"]), "share": share.tolist(), "correction_mag": (-2.5 * np.log10(share)).tolist()}
+    return {"radii": list(by["radii"]), "share": share.tolist(), "correction_mag": (2.5 * np.log10(share)).tolist()}

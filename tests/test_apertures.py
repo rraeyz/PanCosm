@@ -344,6 +344,7 @@ def test_light_curve_checks_frames_on_every_core_too(tmp_path, monkeypatch):
     stars = [s[:2] for s in many[:4]]
     lc = light_curve(paths, stars[0], stars[1:], 6, 18, 24)
     assert lc["lost"] == {"f10.fits": ["aligned"]} and len(lc["file"]) == 25
+    assert lc["time_rule"] == ["DATE-OBS + EXPTIME/2"] * 25  # the rule of each time, as on one core (ARC-15)
     rel = np.asarray(lc["rel_flux"])
     assert np.allclose(rel, np.median(rel), rtol=0.02)
 
@@ -382,6 +383,22 @@ def test_grouped_median_of_integer_data():
     assert abs(_grouped_median(vals) - true) < 0.05
     floats = rng.normal(true, 10, 1001)
     assert _grouped_median(floats) == np.median(floats)
+
+
+def test_grouped_sky_median_also_with_masked_ring_pixels():
+    """Integer frames: a sky mask (other stars, PHO-45) or a NaN pixel in the ring left the ring's values with NaN,
+    which turned the grouped median off: the sky fell back to a whole number, 0.3 ADU x 300 aperture pixels off."""
+    from astrowb.photometry.aperture import measure
+
+    rng = np.random.default_rng(5)
+    img = np.round(rng.normal(354.3, 10, (120, 120)))
+    mask = np.zeros(img.shape, bool)
+    mask[60, 85] = True  # one pixel in the ring of the star at (60, 60), left out
+    plain = measure(img, [[60.0, 60.0]], 10, 20, 30)[2][0]
+    masked = measure(img, [[60.0, 60.0]], 10, 20, 30, sky_mask=mask)[2][0]
+    assert plain != round(plain) and abs(masked - plain) < 0.02
+    img[60, 85] = np.nan
+    assert abs(measure(img, [[60.0, 60.0]], 10, 20, 30)[2][0] - plain) < 0.02
 
 
 def test_astroimagej_radii():
@@ -536,7 +553,11 @@ def test_switching_the_aperture_after_measuring_equals_measuring_with_it(tmp_pat
     assert np.allclose(picked["target_flux"], direct["target_flux"], rtol=1e-9) and picked["radii"][0][0] == 7.0
     cog = aperture_correction(lc)
     assert cog["share"][-1] == pytest.approx(1.0) and cog["share"][0] < cog["share"][1] < cog["share"][2]
-    assert cog["correction_mag"][0] > 0.1  # a 3 px aperture (1.5 sigma) holds much less light
+    # a 3 px aperture (1.5 sigma) holds much less light; the correction, added to its magnitude, gives the largest's
+    f = np.asarray(lc["by_aperture"]["flux"], float)[:, :, 1]  # (frame, radius) of comparison star 1
+    assert cog["correction_mag"][0] < -0.1
+    small, large = -2.5 * np.log10(f[:, 0]), -2.5 * np.log10(f[:, -1])
+    assert np.allclose(small + cog["correction_mag"][0], large, atol=0.01)
 
 
 def test_every_radius_carries_the_scintillation():

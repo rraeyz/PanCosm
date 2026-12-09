@@ -18,7 +18,9 @@ def etd_text(lc):
         m, e = delta_mag(lc["rel_flux"], lc.get("rel_flux_err_scaled") or lc["rel_flux_err"])
         unit = "delta mag"
     t = np.asarray(lc["time"], float)
-    ok = np.isfinite(t) & np.isfinite(m) & np.isfinite(e)
+    ok = np.isfinite(t) & np.isfinite(m) & np.isfinite(e) & (lc.get("time_scale") != "frame number")
+    if not ok.any():  # frame numbers are not Julian dates
+        raise ValueError("ETD / VarAstro: no point with a time and a value")
     lines = [f"{ti:.6f} {mi:.5f} {ei:.5f}" for ti, mi, ei in zip(t[ok], m[ok], e[ok], strict=True)]
     text = "\n".join(lines) + "\n"
     problems = validate(text)
