@@ -1,0 +1,10 @@
+"""Message templates of the O−C window's MCMC priors (OC-8: timeseries/oc_models._priors), joined to
+messages.TEMPLATES."""
+
+from PySide6.QtCore import QT_TRANSLATE_NOOP
+
+TEMPLATES = (
+    QT_TRANSLATE_NOOP("Messages", "no parameter {name} to put a prior on"),
+    QT_TRANSLATE_NOOP("Messages", "unknown prior {kind}"),
+    QT_TRANSLATE_NOOP("Messages", "the prior of {name} needs two numbers"),  # ui/oc_priors.read
+)

@@ -10,6 +10,7 @@ from .kit.table_view import DataTable
 from .oc_applegate import add_applegate
 from .oc_catalogue_check import add_catalogue_check
 from .oc_compare import add_compare
+from .oc_corner import show_corner
 from .oc_correlations import show_correlations
 from .oc_minima_ahead import add_minima_ahead
 from .oc_periodogram import add_periodogram
@@ -47,7 +48,7 @@ def oc_stages(win, page):
         if f"result_{key}" not in win.docks:
             win.add_result_tab(key, title, widget)
 
-    def mark(stale, keys=("minima", "parameters", "correlations", "periodogram", "models")):
+    def mark(stale, keys=("minima", "parameters", "correlations", "corner", "periodogram", "models")):
         for k in keys:
             if f"result_{k}" in win.docks:  # the last is added at the first fit
                 win.set_result_stale(k, stale)
@@ -73,8 +74,9 @@ def oc_stages(win, page):
         show_correlations(
             win, page, getattr(f, "correlation", None) or (getattr(f, "mcmc", None) or {}).get("correlation")
         )
+        show_corner(win, page, f)
         tab("periodogram", translate("OcWindow", "Periodogram"), periodogram)
-        mark(False, ("minima", "parameters", "correlations", "periodogram"))  # Models: by Compare models
+        mark(False, ("minima", "parameters", "correlations", "corner", "periodogram"))  # Models: by Compare models
         return out
 
     page.show_fit = show_fit

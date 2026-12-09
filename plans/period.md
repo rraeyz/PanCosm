@@ -506,8 +506,13 @@ Left: the quasi-periodic GP, the river plot, flare energies.
 ### PER-16. Report  (P1)
 **partial** — done (2026-11-12): `timeseries/report.py`: the peaks table (A&A style, value(error) as OC-12's
 `paren`), the methods paragraph, the VSX submission sheet (type as a suggestion, period and epoch with errors,
-range, rise time or eclipse duration); frequencies through `frequency.to_table`. Left: the figure set, the AAVSO /
-BAV summaries, the W UMa and δ Scuti report checks.
+range, rise time or eclipse duration); frequencies through `frequency.to_table`. Done (2026-12-09): the figure set
+through `ui/plot/publish` — `ui/period_report.figure_set` / `write_figure_set` (light curve; periodogram with the
+significance levels as dashed lines and the spectral window as a short panel under it, since FigureSpec has no inset;
+folded curve with the binned mean of `fourier.bin_phase`; amplitude spectrum before / after prewhitening); the W UMa and
+δ Scuti checks on synthetic sets (`tests/test_period_report.py::test_w_uma_set_report`, `::test_delta_scuti_set_report`:
+every printed number equals the session's value to its last digit, figures written). Left: the AAVSO / JAAVSO and
+BAV-style summaries (their format is not written down in the repo); no interface entry for the report yet.
 - **Ours now:** `ui/export.save_results` (CSV / LaTeX of a results table), the plot toolbar's publication figure.
 - **Build:** the figure set through `ui/plot/publish` (light curve, periodogram with significance levels and the
   window inset, folded curve with the binned mean, frequency spectrum before / after prewhitening); tables: peaks,

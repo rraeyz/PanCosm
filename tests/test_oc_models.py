@@ -133,8 +133,11 @@ def test_mcmc_runs_as_a_task_and_reports_progress(qtbot):
 
     ctx = Ctx()
     params = {"model": "apsidal", "t0": T0, "period": ps, "mcmc_steps": 200}
-    fit = oc_fit_step({"minima": text}, params, ctx)["fit"]
-    assert fit.mcmc and "MCMC" in ctx.seen
+    out = oc_fit_step({"minima": text}, params, ctx)["fit"]
+    assert out["mcmc"] and "MCMC" in ctx.seen
+    from astrowb.timeseries.oc_models import from_dict
+
+    fit = from_dict(out)  # the step's answer is plain JSON (the project log); the page draws the fit object
     page.show_fit(fit, calls[0][5])  # the task's answer drawn on the page
     assert "MCMC" in page.result.text() and page.fit_result is fit
 

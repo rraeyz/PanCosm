@@ -136,15 +136,23 @@ def _covariance(sol, resid, assumed):
         return np.full(len(x), np.nan), chi2r
 
 
-def _posterior(resid, x0, err, s, physical, steps, seed=1, ctx=None):
+def _posterior(resid, x0, err, s, physical, steps, seed=1, ctx=None, priors=None):
     """{name: (median, minus, plus)} (16th / 84th percentiles) of physical(x) over the shared inference engine's
     chains started around the least-squares x0 (at most `steps` generations; earlier when converged). Flat priors
-    on the fitted parameters; chi2 is divided by s, the factor the least-squares covariance is scaled by (_scale)."""
+    on the fitted parameters times `priors` {physical name: ("uniform", lo, hi) | ("gaussian", mu, sigma)} (units of
+    physical(x); a prior on e or omega multiplies the flat prior on the fitted √e cos ω, √e sin ω); chi2 is divided
+    by s, the factor the least-squares covariance is scaled by (_scale). "chain": a thinned copy of the draws
+    ({"names", "samples"}, CHAIN_KEPT rows of plain floats) that the project log keeps for the corner plot."""
     from ..core.inference import mcmc as engine
+
+    prior = _priors(priors or {}, physical(x0))
 
     def log_prob(x):
         r = resid(x)
         v = -0.5 * float(r @ r) / s
+        if prior and np.isfinite(v):
+            values = physical(x)
+            v += sum(float(p.logpdf(values[k])) for k, p in prior.items())
         return v if np.isfinite(v) else -np.inf
 
     scale = np.where(np.isfinite(err) & (err > 0), err, 1e-6 * np.maximum(np.abs(x0), 1.0))
@@ -160,10 +168,32 @@ def _posterior(resid, x0, err, s, physical, steps, seed=1, ctx=None):
     out = {}
     for k, v in values.items():
         if k.startswith("omega"):  # an angle: keep the samples on the best value's side of 0/360
-            v = best[k] + (v - best[k] + 180) % 360 - 180
+            v = values[k] = best[k] + (v - best[k] + 180) % 360 - 180
         p16, p50, p84 = np.percentile(v, [16, 50, 84])
         out[k] = (float(p50), float(p50 - p16), float(p84 - p50))
-    return {"params": out, "acceptance": post.acceptance, "converged": post.converged, "correlation": corr}
+    diag = post.diagnostics or {}
+    kept = np.column_stack(list(values.values()))[:CHAIN_KEPT]  # the draws are already in random order
+    return {"params": out, "acceptance": float(post.acceptance), "converged": bool(post.converged),
+            "rhat": max((float(r) for r, _, _ in diag.values()), default=float("nan")),
+            "ess": min((float(min(b, t)) for _, b, t in diag.values()), default=float("nan")),
+            "correlation": corr, "chain": {"names": list(values), "samples": kept.tolist()}}  # fmt: skip
+
+
+CHAIN_KEPT = 1000  # rows of the chain kept with the fit: ~100 kB of JSON for 8 parameters, enough for a corner plot
+
+
+def _priors(priors, best):
+    """{name: prior object} of the core inference engine from ("uniform", lo, hi) / ("gaussian", mu, sigma)."""
+    from ..core.inference.priors import Gaussian, Uniform
+
+    out = {}
+    for name, (kind, a, b) in priors.items():
+        if name not in best:
+            raise ValueError(f"no parameter {name} to put a prior on")
+        if kind not in ("uniform", "gaussian"):
+            raise ValueError(f"unknown prior {kind}")
+        out[name] = Uniform(a, b) if kind == "uniform" else Gaussian(a, b)
+    return out
 
 
 def _use_posterior(fit, post):
@@ -202,7 +232,7 @@ def _eccentric_starts(times, errs, e, base, p3, t_mid, best=6):
     return out
 
 
-def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None):
+def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None, priors=None):
     """Linear ephemeris + light-travel-time orbit of a third body."""
     from scipy.optimize import least_squares
 
@@ -279,7 +309,8 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None):
         ref_period=period_ref,
     )
     if mcmc_steps:
-        _use_posterior(fit, _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx))
+        post = _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx, priors=priors)
+        _use_posterior(fit, post)
     return fit
 
 
@@ -290,7 +321,7 @@ def _apsidal(e_int, kinds, t0, ps, ecc, omega0, d_omega):
     return t0 + ps * e_int + np.where(sign > 0, pa / 2, 0.0) + sign * pa / np.pi * ecc * np.cos(w)
 
 
-def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None):
+def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None, priors=None):
     """Apsidal motion from primary and secondary minima (first order in e, see the module text)."""
     from scipy.optimize import least_squares
 
@@ -345,5 +376,27 @@ def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None):
         ref_period=period_ref,
     )
     if mcmc_steps:
-        _use_posterior(fit, _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx))
+        post = _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx, priors=priors)
+        _use_posterior(fit, post)
     return fit
+
+
+def to_dict(fit):
+    """A third-body or apsidal fit as plain lists and floats (step outputs are kept as JSON in the project log)."""
+    from dataclasses import asdict
+
+    d = {k: v.tolist() if isinstance(v, np.ndarray) else v for k, v in asdict(fit).items()}
+    d["errors"] = {k: float(v) for k, v in fit.errors.items() if v is not None}
+    d["model"] = "ltte" if isinstance(fit, LTTEFit) else "apsidal"
+    return d
+
+
+def from_dict(d):
+    """The fit back from to_dict's dict (a fit object is passed through)."""
+    if not isinstance(d, dict):
+        return d
+    d = dict(d)
+    cls = LTTEFit if d.pop("model") == "ltte" else ApsidalFit
+    for k in ("epochs", "o_minus_c", "residuals"):
+        d[k] = np.asarray(d[k], float)
+    return cls(**d)

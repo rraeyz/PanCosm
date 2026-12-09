@@ -415,8 +415,15 @@ replacement, refitted in threads), `jitter` / `with_jitter` (a term in quadratur
 oc_models through core/inference). Tests: the covariance intervals of the LTTE and apsidal fits contain the truth in
 62–74 % of 300 realisations for every parameter; the bootstrap's spreads agree with them; a 2× underestimate of the
 errors is found as the jitter. Found on the way: the apsidal fit compared absolute JDs, whose rounding drowned the
-Jacobian's finite differences (intervals 1.6× too narrow); it now works in relative time. Left: priors per
-parameter in the interface, the corner plot, saving chains with the session.
+Jacobian's finite differences (intervals 1.6× too narrow); it now works in relative time. **done** (2026-12-09):
+priors per parameter (Flat / Uniform bounds / Gaussian, in the physical units shown) — `ui/oc_priors.add_priors` /
+`read` in the Uncertainty stage, `oc_models._priors` multiplied into the chains' target (`fit_ltte` / `fit_apsidal`
+`priors=`, step `timeseries.oc_fit` param `priors`); the Corner results tab — `ui/oc_corner.show_corner` (the shared
+`ui/corner.draw_corner`); the chain saved with the run: `_posterior` keeps a thinned copy (`CHAIN_KEPT` = 1000 random
+draws of the physical parameters, ~100 kB JSON) and the step returns `oc_models.to_dict` (the fit object was not
+JSON, so the run stayed "running" in the project log), `from_dict` rebuilds it and the corner redraws without
+sampling; a run that did not converge says so with R̂ and ESS and calls its intervals provisional (result text and
+table caption). Tests `tests/test_oc_priors.py`. The window has no action yet that reopens a logged run.
 - **Build:** for every model: errors from the covariance (scaled), bootstrap of residuals, and MCMC (the shared
   sampler, EXO-5: affine-invariant ensemble or differential-evolution MCMC, Gelman–Rubin R̂ < 1.01 and ≥ 1000
   effective samples before it stops, or a warning with the reached values); priors per parameter (uniform bounds,

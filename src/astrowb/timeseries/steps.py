@@ -242,20 +242,34 @@ def survey_lc_step(inputs, params, ctx):
             advanced=True,
             help=QT_TRANSLATE_NOOP("Steps", "Third body: the longest orbital period searched; 0: from the data"),
         ),
+        P(
+            "priors",
+            "object",
+            None,
+            label=QT_TRANSLATE_NOOP("Steps", "Priors"),
+            advanced=True,
+            help=QT_TRANSLATE_NOOP(
+                "Steps",
+                'The MCMC\'s priors {parameter: ("uniform", lower, upper) or ("gaussian", mean, sigma)}; none: flat',
+            ),
+        ),
     ),
 )
 def oc_fit_step(inputs, params, ctx):
     """Third-body or apsidal-motion fit to "time [error] [I/II]" lines, with MCMC errors when mcmc_steps > 0: a task,
-    so the page stays usable during the chain and it can be cancelled."""
+    so the page stays usable during the chain and it can be cancelled. The fit is oc_models.to_dict's (JSON for the
+    project log, the thinned chain included: a corner plot reopens from it without sampling again)."""
     from .ephemeris import parse_minima
-    from .oc_models import fit_apsidal, fit_ltte
+    from .oc_models import fit_apsidal, fit_ltte, to_dict
 
     minima = parse_minima(inputs["minima"])
     fit = {"ltte": fit_ltte, "apsidal": fit_apsidal}[params["model"]]
     lo, hi = params.get("p3_min", 0.0), params.get("p3_max", 0.0)
     seed = {"p3_range": (lo, hi)} if params["model"] == "ltte" and 0 < lo < hi else {}  # OC-11: a periodogram peak
     ctx.progress(0.02, "fit")
-    return {"fit": fit(minima, params["t0"], params["period"], mcmc_steps=params["mcmc_steps"], ctx=ctx, **seed)}
+    priors = params.get("priors") or None
+    out = fit(minima, params["t0"], params["period"], mcmc_steps=params["mcmc_steps"], ctx=ctx, priors=priors, **seed)
+    return {"fit": to_dict(out)}
 
 
 @step(

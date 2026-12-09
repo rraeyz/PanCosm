@@ -289,6 +289,9 @@ class OCPage(Undoable, QWidget):
         for b in (self.linear, self.quadratic, self.ltte, self.apsidal):
             b.toggled.connect(mcmc_allowed)
         mcmc_allowed()
+        from .oc_priors import add_priors
+
+        add_priors(self, lay)  # OC-8: per-parameter priors of the chains
 
     def undo_state(self):
         return use_state(self)
@@ -345,6 +348,8 @@ class OCPage(Undoable, QWidget):
             caption += " " + self.tr("Errors: the larger side of the MCMC 68 % intervals (at most {s} steps).").format(
                 s=self.mcmc_steps.value()
             )
+            if not f.mcmc.get("converged", True):
+                caption += " " + self.tr("The MCMC did not converge: the errors are provisional.")
         return rows, caption
 
     def reference(self):
@@ -363,6 +368,7 @@ class OCPage(Undoable, QWidget):
         from ..timeseries.ephemeris import fit
         from ..timeseries.oc_models import fit_apsidal, fit_ltte
         from .messages import translate
+        from .oc_priors import read as read_priors
 
         try:
             float(self.period.text())
@@ -374,14 +380,15 @@ class OCPage(Undoable, QWidget):
             minima, t0, period = self.reference()
             steps = self.mcmc_steps.value() if self.use_mcmc.isChecked() and self.use_mcmc.isEnabled() else 0
             model = "ltte" if self.ltte.isChecked() else "apsidal" if self.apsidal.isChecked() else None
+            priors = read_priors(self) if steps else None
             if steps and self.background:  # the chain runs as a task: the page stays usable, Tasks can cancel it
                 self.result.setText(self.tr("Fitting, then the MCMC ({s} steps) runs as a task…").format(s=steps))
-                self.background(model, as_text(minima), t0, period, steps, minima, p3_range)
+                self.background(model, as_text(minima), t0, period, steps, minima, p3_range, priors)
                 return None
             if model == "ltte":
-                f = fit_ltte(minima, t0, period, p3_range=p3_range, mcmc_steps=steps)
+                f = fit_ltte(minima, t0, period, p3_range=p3_range, mcmc_steps=steps, priors=priors)
             elif model == "apsidal":
-                f = fit_apsidal(minima, t0, period, mcmc_steps=steps)
+                f = fit_apsidal(minima, t0, period, mcmc_steps=steps, priors=priors)
             else:
                 f = fit(minima, t0, period, order=2 if self.quadratic.isChecked() else 1)
         except ValueError as e:
@@ -498,6 +505,13 @@ class OCPage(Undoable, QWidget):
                     if k in p
                 )
             )
+            if not f.mcmc.get("converged", True):  # OC-8: the intervals of an unfinished run are not final
+                lines.append(
+                    self.tr(
+                        "⚠ The MCMC did not converge (R̂ {r:.3f}, ESS {n:.0f}; needs R̂ < 1.01 and ESS > 1000): these "
+                        "intervals are provisional, not final. Run more steps."
+                    ).format(r=f.mcmc.get("rhat", float("nan")), n=f.mcmc.get("ess", float("nan")))
+                )
         self.result.setText("\n".join(lines))
         errs = np.array([m.error or np.nan for m in minima])
         prim = np.array([m.kind == "I" for m in minima])
