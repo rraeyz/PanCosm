@@ -1,5 +1,6 @@
-"""O−C stage Minima: "What changed since the catalogue ephemeris?" (plans/oc.md OC-14). The newest minima against the
-T0 and period of the last catalogue look-up, kept apart from the fields the user edits."""
+"""O−C stage Minima: the star's context from the look-up and "What changed since the catalogue ephemeris?" (plans/oc.md
+OC-14). The newest minima against the T0 and period of the last catalogue look-up, kept apart from the fields the user
+edits."""
 
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QLabel, QPushButton
@@ -33,6 +34,20 @@ def summary(r):
     )
 
 
+def context(target):
+    """The star context line of a look-up (planning.ephemeris: name, VSX type, brightest magnitude, period)."""
+    parts = [str(target.get("name", ""))]
+    if target.get("type"):
+        parts.append(translate("OcCatalogueCheck", "type {t}").format(t=target["type"]))
+    if target.get("vmag") is not None:
+        parts.append(translate("OcCatalogueCheck", "maximum {m:.2f} mag").format(m=target["vmag"]))
+    if target.get("period"):
+        parts.append(translate("OcCatalogueCheck", "P = {p} d").format(p=target["period"]))
+    return translate("OcCatalogueCheck", "{source}: {facts}").format(
+        source=target.get("source", "VSX"), facts=", ".join(p for p in parts if p)
+    )
+
+
 def check(page):
     from ..timeseries.catalogue_check import against
     from .messages import translate as message
@@ -56,7 +71,10 @@ def add_catalogue_check(page):
     )
     line = page.catalogue_line = QLabel(page)
     line.setWordWrap(True)
+    star = page.star_context = QLabel(page)
+    star.setWordWrap(True)
     lay = page.stage_boxes["ephemeris"].layout()
+    lay.addWidget(star)
     lay.addWidget(button)
     lay.addWidget(line)
 
@@ -73,6 +91,7 @@ def add_catalogue_check(page):
 
     def remember(target):
         set_ephemeris(target)
+        page.star_context.setText(context(target))
         if target.get("period") and target.get("t0"):
             page.catalogue = (float(target["t0"]), float(target["period"]))
         refresh()

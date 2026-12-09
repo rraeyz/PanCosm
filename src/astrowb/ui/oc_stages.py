@@ -11,6 +11,7 @@ from .oc_applegate import add_applegate
 from .oc_catalogue_check import add_catalogue_check
 from .oc_compare import add_compare
 from .oc_correlations import show_correlations
+from .oc_minima_ahead import add_minima_ahead
 from .oc_periodogram import add_periodogram
 from .oc_to_planning import add_button
 from .stage_boxes import stages_from_boxes
@@ -59,6 +60,7 @@ def oc_stages(win, page):
     page.compare_button.clicked.connect(lambda: mark(False, ("models",)))
     add_catalogue_check(page)
     add_button(page)  # wraps show_fit first, so this window's wrapper below sees it
+    add_minima_ahead(page)  # OC-14: under the button above
     show = page.show_fit
 
     def show_fit(f, minima_list):

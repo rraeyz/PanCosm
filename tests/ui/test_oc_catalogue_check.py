@@ -25,3 +25,11 @@ def test_button_needs_lookup_and_minima_then_shows_the_line(qtbot):
     page.catalogue_button.click()
     text = page.catalogue_line.text()
     assert "Newest 10 minima" in text and "min a year" in text and "shifted" in text
+
+
+def test_look_up_fills_the_star_context_line(qtbot):
+    page = _page(qtbot)
+    page.set_ephemeris({"name": "X Cyg", "type": "EA", "vmag": 9.5, "period": 0.5, "t0": T0, "source": "VSX"})
+    assert page.star_context.text() == "VSX: X Cyg, type EA, maximum 9.50 mag, P = 0.5 d"
+    page.set_ephemeris({"name": "Y Cyg", "period": 0.5, "source": "VSX"})
+    assert page.star_context.text() == "VSX: Y Cyg, P = 0.5 d"

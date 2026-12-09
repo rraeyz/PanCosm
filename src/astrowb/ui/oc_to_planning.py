@@ -7,10 +7,19 @@ from PySide6.QtWidgets import QPushButton
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("OcToPlanning", "…") calls
 
 
+def ephemeris_of_fit(f):
+    """(coefficients T0, P (, Q), their covariance) of a linear or quadratic fit."""
+    k = f.order + 1
+    sd = np.array([f.t0_err, f.period_err, f.q_err][:k])
+    rho = np.array((f.correlation or {}).get("matrix", np.eye(k)), float)
+    return [f.t0, f.period, f.q][:k], rho * np.outer(sd, sd)
+
+
 def target_from_fit(page):
     """The Planning target of the page's last polynomial fit (no coordinates: the main window resolves the name).
-    T0 and P are those of the polynomial at the latest epoch, so a quadratic fit gives the instantaneous period."""
-    from ..timeseries.ephemeris_models import updated
+    T0 and P are those of the polynomial's tangent at the latest epoch, so a quadratic fit gives the instantaneous
+    period. shortcut: the errors stay here, Planning's target table keeps no σ columns; send them when it does."""
+    from ..timeseries.minima_ahead import tangent
 
     f = page.fit_result
     if f is None or not hasattr(f, "order"):
@@ -18,11 +27,7 @@ def target_from_fit(page):
     name = page.star.text().strip() or getattr(page, "file_stem", "")
     if not name:
         raise ValueError(translate("OcToPlanning", "Type the star's name first."))
-    k = f.order + 1
-    sd = np.array([f.t0_err, f.period_err, f.q_err][:k])
-    rho = np.array((f.correlation or {}).get("matrix", np.eye(k)), float)
-    t0, _, period, _, _ = updated({"epochs": f.epochs, "order": f.order, "coef": [f.t0, f.period, f.q][:k],
-                                   "cov": rho * np.outer(sd, sd)}, at="latest")  # fmt: skip
+    t0, period, *_ = tangent(*ephemeris_of_fit(f), float(np.floor(np.max(f.epochs))))
     secondary = any(m.kind == "II" for m in page.fit_minima)
     return {"name": name, "t0": t0, "period": period, "secondary": secondary, "source": "O−C fit"}
 
