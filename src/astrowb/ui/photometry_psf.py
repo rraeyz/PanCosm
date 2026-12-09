@@ -115,4 +115,8 @@ class PsfTab(QWidget):
                     " smaller is a better PSF.",
                 )
             )
+        if (used := lc.get("psf_epsf")) is not None:  # the fits: each frame's ePSF, or the Gaussian with too few stars
+            text += " " + translate(
+                "PhotometryPsf", "Fitted with the frame's own PSF on {a} of {n} frames, else with a Gaussian."
+            ).format(a=sum(used), n=len(used))
         self.note.setText(text)

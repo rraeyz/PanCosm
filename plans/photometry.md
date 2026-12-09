@@ -266,6 +266,15 @@ this star" / "Use all stars again" buttons change `PsfTab.exclude`, which `photo
 and the window measures again. Tests: `tests/ui/test_psf_tab.py::test_a_psf_star_left_out_is_not_used`,
 `::test_psf_tab_leave_out_measures_again_without_the_star`. Left: the ePSF per frame in that path, the live path,
 the residual of the whole current frame, error codes. Done (2026-11-21): the eclipse of the fainter star, `tests/test_psf.py::test_eclipse_of_the_fainter_star_of_a_pair` (30 % depth on the 1 : 3 pair: PSF 29.6 % within its error 0.4 %, aperture after removal 31.1 %, plain aperture 14 %).
+Done (2026-12-09), the ePSF in the fits (build 2–3): the PSF choice of the Measure options fits every frame with its
+own ePSF (`psf.frame_epsf`: the frame's isolated unsaturated stars, the PSF tab's left-out stars moved by the frame's
+shift; fewer than 6: the Gaussian of the frame's FWHM, as before) and fits the neighbours found on the reference frame
+(`psf.neighbours_setup`) in the same groups (`lightcurve._psf_fluxes`, `fieldstars.psf_measure(model=)`); the light
+curve's "psf_epsf" says per frame which model fitted and the PSF tab's note counts the frames. Test:
+`tests/test_psf.py::test_psf_light_curve_fits_each_frame_epsf_and_the_unmarked_neighbour` (the 1 : 3 pair 1.5 FWHM
+apart, the neighbour not marked: target / comparison over 6 frames within 1 %, each frame within 3 of its errors,
+about 0.75 %). Left: the live path (still the Gaussian), the residual of the whole current frame, Gaia neighbours in
+the fit (only those found on the frame), error codes; the method stays two exclusive check boxes.
 - **Why:** aperture photometry of a target with a neighbour inside the aperture or the ring gives a wrong depth; our
   PSF path is a circular Gaussian only.
 - **Reference:** DAOPHOT (Stetson 1987, PASP 99, 191): analytic function plus an empirical look-up table of
@@ -487,7 +496,11 @@ boundary lines, drawn with `neb.required_depth_ppt` from the target depth the ro
 the field plot's label turns red when the nearest neighbour is within 3 aperture radii, the star plots' subtitle names the
 10″ neighbours; `neb.run_apertures` runs several (r_ap, r_in, r_out) and keeps each star's best disposition (`neb.best`)
 with an "apertures" list. Tests: `test_neighbours_of_a_star`, `test_run_rows_carry_neighbours_and_crowded_label_is_red`,
-`test_best_aperture_wins`.) (2026-11-20: several apertures through the step and the window: step param `apertures` ([r_ap, r_in, r_out] triples; empty = `neb.run` as before, given = `neb.run_apertures`), the window passes the radii of a light curve measured with several apertures (`photometry_neb._apertures`) and its table gets an "Aperture (px)" column; NEB_check.csv has `r_ap`, the star plots' title names it. Tests: `test_step_apertures_param`, `test_nearby_eclipsing_binary_check_in_the_window`.) (2026-11-21: re-checked, the step/UI several-aperture item was already done by the 2026-11-20 entry above; nothing left there.) Left: ExoFOP / Exoplanet Archive fetch of the TESS depth and ephemeris (no such service in
+`test_best_aperture_wins`.) (2026-11-20: several apertures through the step and the window: step param `apertures` ([r_ap, r_in, r_out] triples; empty = `neb.run` as before, given = `neb.run_apertures`), the window passes the radii of a light curve measured with several apertures (`photometry_neb._apertures`) and its table gets an "Aperture (px)" column; NEB_check.csv has `r_ap`, the star plots' title names it. Tests: `test_step_apertures_param`, `test_nearby_eclipsing_binary_check_in_the_window`.) (2026-11-21: re-checked, the step/UI several-aperture item was already done by the 2026-11-20 entry above; nothing left there.) (2026-12-09: the stars on the image:
+`photometry_neb.mark` draws every checked star numbered as in the table's new "#" column and the NEB folder's plots,
+the cleared ones in the check colour, the others red; an empty check takes the marks off. Test:
+`tests/ui/test_photometry_neb.py::test_neb_stars_are_numbered_and_marked_on_the_image`: a synthetic night through
+`photometry.neb_check`, the neighbour dimming 30 % marked not cleared, the quiet one cleared.) Left: ExoFOP / Exoplanet Archive fetch of the TESS depth and ephemeris (no such service in
 `services/` yet), the public TFOP night (no
 stored reference table).
 - **Why:** TESS pixels are 21″; ground follow-up must show which star has the dip. AstroImageJ's NEB reports are the

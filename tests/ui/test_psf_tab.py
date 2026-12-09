@@ -57,7 +57,7 @@ def test_psf_run_keeps_chi2_and_flag_per_star(run):
 
 
 def test_aperture_run_has_no_psf_columns(run):
-    plain = {k: v for k, v in run.items() if k not in ("psf", "psf_chi2", "psf_flag")}
+    plain = {k: v for k, v in run.items() if k not in ("psf", "psf_chi2", "psf_flag", "psf_epsf")}
     cols, _flags = measurements(plain)
     assert not [c for c in cols if c.startswith("PSF_")]
 
@@ -70,6 +70,7 @@ def test_psf_tab_shows_the_epsf_and_the_stars_count(qtbot, run):
     tab.show_psf(run)
     assert tab.view.data.shape == np.shape(info["epsf"])
     assert str(info["n_stars"]) in tab.note.text()
+    assert f"{sum(run['psf_epsf'])} of 4 frames" in tab.note.text()  # the fits used each frame's own ePSF
 
 
 def test_psf_tab_is_empty_without_a_psf_run(qtbot, run):

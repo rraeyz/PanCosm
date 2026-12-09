@@ -1,12 +1,13 @@
 """The nearby-eclipsing-binary check in the Photometry window (plans/photometry.md PHO-23): the Gaia neighbours that
 could make the TESS depth measured on every frame (step photometry.neb_check), their dispositions in a table; a row
-shows its star on the image."""
+shows its star on the image, where every star is marked with its number (cleared ones apart from the others)."""
 
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QInputDialog, QPushButton
 
 from .kit.dialogs import Dialog
 from .kit.table_view import DataTable
+from .kit.tokens import role
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("PhotometryNeb", "…") calls
 
@@ -85,8 +86,22 @@ def _box(row):
     return "—" if d is None or d != d else f"{d:.1f} ± {e:.1f}"
 
 
+def _cleared(row):
+    return row["disposition"].startswith("Cleared") or row["disposition"] == "Likely cleared"
+
+
+def mark(page, rows):
+    """The checked stars on the image, numbered as in the table and the NEB folder's plots: the cleared ones in the
+    check colour, the others in the warning red."""
+    for name, colour, cleared in (("neb_cleared", role("check"), True), ("neb_open", role("saturated"), False)):
+        circles = [(r["x"], r["y"], r.get("r_ap") or page.r_ap.value(), str(k))
+                   for k, r in enumerate(rows, 1) if _cleared(r) == cleared]  # fmt: skip
+        page.viewer.set_overlay(name, colour, circles=circles)
+
+
 def show(page, rows, depth):
     page.neb_rows = rows  # Save all writes them (NEB_check.csv)
+    mark(page, rows)
     if not rows:
         page.transit_result.setText(
             translate("PhotometryNeb", "No star near enough and bright enough to make a {d:g} ppt dip.").format(d=depth)
@@ -97,7 +112,7 @@ def show(page, rows, depth):
              "Cleared - too faint": translate("PhotometryNeb", "Cleared - too faint"),
              "Not cleared": translate("PhotometryNeb", "Not cleared"),
              "Not cleared - flux too low": translate("PhotometryNeb", "Not cleared - flux too low")}  # fmt: skip
-    cleared = sum(r["disposition"].startswith("Cleared") or r["disposition"] == "Likely cleared" for r in rows)
+    cleared = sum(map(_cleared, rows))
     page.transit_result.setText(
         translate("PhotometryNeb", "{c} of {n} neighbours cleared for a {d:g} ppt dip.").format(
             c=cleared, n=len(rows), d=depth
@@ -106,14 +121,14 @@ def show(page, rows, depth):
     several = any("apertures" in r for r in rows)
     d = page.neb_dialog = Dialog(translate("PhotometryNeb", "Nearby-eclipsing-binary check"), page, None, "neb")
     view = DataTable(d)
-    header = [translate("PhotometryNeb", "Disposition"), "G", translate("PhotometryNeb", "Distance (″)"),
+    header = ["#", translate("PhotometryNeb", "Disposition"), "G", translate("PhotometryNeb", "Distance (″)"),
               "Δmag", translate("PhotometryNeb", "Depth needed (ppt)"), translate("PhotometryNeb", "RMS (ppt)"),
               translate("PhotometryNeb", "Depth / RMS"), translate("PhotometryNeb", "Box at the transit (ppt)"),
               "x", "y"] + ([translate("PhotometryNeb", "Aperture (px)")] if several else [])  # fmt: skip
-    data = [[words.get(r["disposition"], r["disposition"]), round(r["gmag"], 2), round(r["separation"]),
+    data = [[k, words.get(r["disposition"], r["disposition"]), round(r["gmag"], 2), round(r["separation"]),
              round(r["dmag"], 2), round(r["required_ppt"], 1), round(r["rms_ppt"], 1), round(r["ratio"], 1),
              _box(r), round(r["x"], 1), round(r["y"], 1), *([round(r["r_ap"], 2)] if several else [])]
-            for r in rows]  # fmt: skip
+            for k, r in enumerate(rows, 1)]  # fmt: skip
     view.set_data(header, data, keys=[(r["x"], r["y"]) for r in rows])
     view.row_chosen.connect(lambda key: key is not None and page.viewer.centerOn(*key))
     d.body.addWidget(view)

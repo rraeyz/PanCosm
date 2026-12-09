@@ -100,3 +100,27 @@ def test_light_curve_with_a_variable_neighbour_removed(tmp_path):
     for p in paths:
         live.add(p)
     assert live.light_curve()["rel_flux"] == pytest.approx(night["rel_flux"], rel=1e-9)
+
+
+def test_psf_light_curve_fits_each_frame_epsf_and_the_unmarked_neighbour(tmp_path):
+    """The light-curve step's PSF choice: every frame's own ePSF, the neighbour (1.5 FWHM, 3x brighter, not marked)
+    found on the reference frame and fitted with the target: the target / comparison ratio within 1 % over the night
+    (each frame within 3 of its errors, about 0.75 % for the blend)."""
+    from astropy.io import fits
+
+    from astrowb.photometry.lightcurve import light_curve
+
+    paths = []
+    for i in range(6):
+        img, field, target, _neighbour = frame(seed=3, noise_seed=10 + i)
+        h = fits.Header({"DATE-OBS": f"2026-12-09T20:{i:02d}:00", "EXPTIME": 30.0})
+        fits.PrimaryHDU(img.astype(np.float32), h).writeto(tmp_path / f"f{i}.fits")
+        paths.append(tmp_path / f"f{i}.fits")
+    comps = [
+        min(field, key=lambda s, c=c: np.hypot(s[0] - c[0], s[1] - c[1]))[:2] for c in ((63, 63), (139, 63), (63, 139))
+    ]
+    lc = light_curve(paths, target[:2], comps, 4.5, 10, 15, psf=True, fixed=[0])  # a centroid: pulled to the neighbour
+    assert lc["psf_epsf"] == [True] * 6
+    ratio = np.asarray(lc["target_flux"]) / np.asarray(lc["comp_flux"]).mean(axis=1) / (2 / 3)
+    assert ratio.mean() == pytest.approx(1.0, abs=0.01)
+    assert np.all(np.abs(ratio - 1) < 3 * np.asarray(lc["rel_flux_err"]) / np.asarray(lc["rel_flux"]))

@@ -20,9 +20,10 @@ from .aperture import choose_apertures, despike, measure, recenter, seeing_fwhm
 
 
 @cites("stetson1987")
-def psf_measure(data, xy, fwhm, r_in, r_out, gain=1.0, diagnostics=None):
+def psf_measure(data, xy, fwhm, r_in, r_out, gain=1.0, diagnostics=None, model=None):
     """Like aperture.measure: (flux, error, sky per pixel) for each (x, y), from PSF fits. diagnostics: a dict that
-    gets "chi2" (reduced χ² of each fit) and "flag" (photutils' fit flags, 0 = good) per star."""
+    gets "chi2" (reduced χ² of each fit) and "flag" (photutils' fit flags, 0 = good) per star. model: the PSF (an
+    ePSF, psf.frame_epsf); none: a circular Gaussian of the given FWHM."""
     from astropy.table import QTable
     from photutils.background import LocalBackground
     from photutils.psf import CircularGaussianPRF, PSFPhotometry, SourceGrouper
@@ -33,7 +34,7 @@ def psf_measure(data, xy, fwhm, r_in, r_out, gain=1.0, diagnostics=None):
     k = int(np.ceil(1.5 * fwhm)) * 2 + 1  # fit box: about 3 FWHM, odd
     error = np.sqrt(np.clip(data - np.median(sky), 0, None) / gain + np.median(sky_rms) ** 2)  # CCD noise per pixel
     phot = PSFPhotometry(
-        CircularGaussianPRF(fwhm=fwhm),
+        CircularGaussianPRF(fwhm=fwhm) if model is None else model.copy(),
         (k, k),
         aperture_radius=1.5 * fwhm,
         grouper=SourceGrouper(2.5 * fwhm),

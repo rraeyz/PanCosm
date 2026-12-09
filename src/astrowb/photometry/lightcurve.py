@@ -130,8 +130,9 @@ def light_curve(
         r_ap, r_in, r_out = chosen["r_ap"], chosen["r_in"], chosen["r_out"]
         opts["apertures"] = tuple(r for r in opts["apertures"] if r < r_in)
     fwhm0 = seeing_fwhm(ref, recenter(ref, stars0, box)) if follow_seeing else None
-    opts["neighbours"] = neighbours_setup(ref, stars0, n_comp, r_out) if remove_neighbours and not psf else None
+    opts["neighbours"] = neighbours_setup(ref, stars0, n_comp, r_out) if remove_neighbours or psf else None
     saturation = saturation_level(h0, ref)
+    opts["epsf"] = (saturation, tuple(map(tuple, psf_exclude)), stars0) if psf else None  # each frame's ePSF
     src = None if psf or follow_seeing or remove_neighbours or shape else tpf.source(paths)
     if src is not None:  # the cadences of a TESS / Kepler pixel file: measured at once, the stars do not move
         rows, peaks, radii, src_times = _pixel_file_rows(src, paths, stars0, (r_ap, r_in, r_out), g, box)
@@ -458,11 +459,9 @@ def _measure_at(data, h, pred, radii0, g, box, fwhm0, psf, n_comp, opts=None):
         k = f / fwhm0 if np.isfinite(f) and 0.2 < f / fwhm0 < 5 else 1.0  # a failed measurement keeps the radii
     radii = [r_ap * k, r_in * k, r_out * k]
     if psf:
-        from .fieldstars import psf_measure
-
         f_psf = f if f is not None else seeing_fwhm(data, xy[: 1 + n_comp])
-        diag = {}
-        flux, err, skylev = psf_measure(data, xy, f_psf if np.isfinite(f_psf) else r_ap / 1.5, *radii[1:], g, diag)
+        flux, err, skylev, diag = _psf_fluxes(data, xy, pred, f_psf if np.isfinite(f_psf) else r_ap / 1.5, radii, g,
+                                              opts)  # fmt: skip
     else:
         sky_mask = None
         pl = opts.get("planes")  # (var, dq) of a frame with our planes (planes_use)
@@ -485,13 +484,33 @@ def _measure_at(data, h, pred, radii0, g, box, fwhm0, psf, n_comp, opts=None):
             cam = (float(camera.get("read_noise", 0.0)), float(camera.get("dark", 0.0)) * exptime)
         flux, err, skylev = measure(data, xy, *radii, g, h.get("PIXNOISE"), cam, sky_method, sky_mask,
                                     shape=opts.get("shape"), var=var)  # fmt: skip
-    multi = np.array([diag["chi2"], diag["flag"]]) if psf else None  # PSF fits: χ² and flag per star
+    multi = np.array([diag["chi2"], diag["flag"], diag["epsf"]]) if psf else None  # χ², flag, ePSF used, per star
     if opts.get("apertures") and not psf:  # item 10: every radius asked for, the same sky ring, kept to choose later
         rs = [r * k for r in opts["apertures"]]
         both = [measure(data, xy, r, *radii[1:], g, h.get("PIXNOISE"), cam, sky_method, sky_mask,
                         shape=opts.get("shape"), var=var)[:2] for r in rs]  # fmt: skip
         multi = np.array([[fl for fl, _ in both], [e for _, e in both]])  # (flux / error, radius, star)
     return xy, flux, err, skylev, radii, f, multi, rej, found
+
+
+def _psf_fluxes(data, xy, pred, fwhm, radii, g, opts):
+    """(flux, error, sky, diagnostics) of the stars at xy from PSF fits with this frame's ePSF (psf.frame_epsf; too
+    few PSF stars: the Gaussian of the frame's FWHM) and the reference frame's neighbours (psf.neighbours_setup,
+    moved by the frame's shift) fitted in the same groups (build 3)."""
+    from .fieldstars import psf_measure
+    from .psf import frame_epsf
+
+    model, nb = None, None  # the live path (PHO-19) sets no "epsf": the Gaussian, as before
+    if opts.get("epsf") is not None:
+        saturation, exclude, stars0 = opts["epsf"]
+        shift = np.nanmedian(np.asarray(pred, float) - stars0, axis=0)
+        model = frame_epsf(data, saturation, np.asarray(exclude, float).reshape(-1, 2) + shift)
+        nb = opts.get("neighbours")
+    every = xy if nb is None else np.vstack([xy, np.asarray(nb[0], float).reshape(-1, 2) + shift])
+    diag, n = {}, len(xy)
+    flux, err, sky = psf_measure(data, every, fwhm, *radii[1:], g, diag, model)
+    diag = {"chi2": diag["chi2"][:n], "flag": diag["flag"][:n], "epsf": np.full(n, float(model is not None))}
+    return flux[:n], err[:n], sky[:n], diag
 
 
 def _pixel_file_rows(src, paths, stars0, radii, gain, box):
