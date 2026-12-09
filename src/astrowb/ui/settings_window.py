@@ -280,14 +280,19 @@ class SettingsWindow(Dialog):
         self._row(c, self.tr("Hints"), hints, self.tr("A short hint the first time a stage of a window is opened"),
                   default=True)  # fmt: skip
         more = Toggle("", bool(self.settings.get("areas.show_experimental", False)), self)
-        more.toggled.connect(lambda _on: self.settings.set("areas.show_experimental", more.isChecked()))
+        more.toggled.connect(lambda _on: self._show_unfinished(main, more.isChecked()))
         note = self.tr(
-            "Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change; "
-            "the Window menu and Ctrl+K follow at once, the start window at the next start"
+            "Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change"
         )
         self._row(c, self.tr("Show unfinished areas (experimental)"), more, note, default=False)
         expert = self.tr("Every option open; in Basic mode the rarely changed ones are folded (nothing is removed)")
         self._row(c, self.tr("Expert mode"), self._mirror(main.expert_action), expert, default=False)
+
+    def _show_unfinished(self, main, on):
+        self.settings.set("areas.show_experimental", on)
+        page = main.__dict__.get("start_page")  # built at start (main_window._Lazy)
+        if page is not None:
+            page.show_areas(self.settings)
 
     def _toolbar_text(self, on):
         from .kit.window import AreaWindow

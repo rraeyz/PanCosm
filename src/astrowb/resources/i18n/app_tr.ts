@@ -18955,7 +18955,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Dışarıda bırakılan noktaları göster</translation>
     </message>
     <message>
-        <location filename="../../ui/plot/view.py" line="647"/>
+        <location filename="../../ui/plot/view.py" line="649"/>
         <source>Δx = {dx:.6g}   Δy = {dy:.6g}</source>
         <translation>Δx = {dx:.6g}   Δy = {dy:.6g}</translation>
     </message>
@@ -20384,7 +20384,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="191"/>
-        <location filename="../../ui/settings_window.py" line="353"/>
+        <location filename="../../ui/settings_window.py" line="358"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
@@ -20470,271 +20470,271 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="285"/>
-        <source>Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change; the Window menu and Ctrl+K follow at once, the start window at the next start</source>
-        <translation>Tayfölçüm, Uzaktan algılama, Astrometri, Gözlem ve Otomasyon bitmedi ve değişebilir; Pencere menüsü ve Ctrl+K hemen, başlangıç penceresi bir sonraki açılışta uyar</translation>
+        <source>Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change</source>
+        <translation>Tayf, Uzaktan algılama, Astrometri, Gözlem ve Otomasyon henüz bitmedi ve değişebilir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="288"/>
+        <location filename="../../ui/settings_window.py" line="287"/>
         <source>Show unfinished areas (experimental)</source>
         <translation>Bitmemiş alanları göster (deneysel)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="289"/>
+        <location filename="../../ui/settings_window.py" line="288"/>
         <source>Every option open; in Basic mode the rarely changed ones are folded (nothing is removed)</source>
         <translation>Tüm seçenekler açık; Temel modda seyrek değişenler katlanır (hiçbiri kaldırılmaz)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="290"/>
+        <location filename="../../ui/settings_window.py" line="289"/>
         <source>Expert mode</source>
         <translation>Uzman modu</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="303"/>
+        <location filename="../../ui/settings_window.py" line="308"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="307"/>
+        <location filename="../../ui/settings_window.py" line="312"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="307"/>
+        <location filename="../../ui/settings_window.py" line="312"/>
         <source>Each site or camera can have its own profile</source>
         <translation>Her site ya da kameranın kendi profili olabilir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="308"/>
+        <location filename="../../ui/settings_window.py" line="313"/>
         <source>Fill from a FITS header…</source>
         <translation>Bir FITS başlığından doldur…</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="310"/>
+        <location filename="../../ui/settings_window.py" line="315"/>
         <source>Site, camera and observer as an image&apos;s header gives them</source>
         <translation>Bir görüntünün başlığındaki konum, kamera ve gözlemci bilgileri</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="327"/>
+        <location filename="../../ui/settings_window.py" line="332"/>
         <source>Pixel scale</source>
         <translation>Piksel ölçeği</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="327"/>
+        <location filename="../../ui/settings_window.py" line="332"/>
         <source>From the pixel size and the focal length</source>
         <translation>Piksel boyutu ve odak uzunluğundan</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="334"/>
+        <location filename="../../ui/settings_window.py" line="339"/>
         <source>{s:.3f} ″/px</source>
         <translation>{s:.3f} ″/piksel</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="334"/>
+        <location filename="../../ui/settings_window.py" line="339"/>
         <source>Give both to see it</source>
         <translation>Görmek için ikisini de girin</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="342"/>
+        <location filename="../../ui/settings_window.py" line="347"/>
         <source>An image of your telescope and camera</source>
         <translation>Teleskobunuzla ve kameranızla çekilmiş bir görüntü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="365"/>
+        <location filename="../../ui/settings_window.py" line="370"/>
         <source>Processing</source>
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="368"/>
+        <location filename="../../ui/settings_window.py" line="373"/>
         <source>Automatic (GPU when useful)</source>
         <translation>Otomatik (yararlıysa GPU)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="368"/>
+        <location filename="../../ui/settings_window.py" line="373"/>
         <source>CPU only</source>
         <translation>Yalnızca işlemci (CPU)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="369"/>
+        <location filename="../../ui/settings_window.py" line="374"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="371"/>
+        <location filename="../../ui/settings_window.py" line="376"/>
         <source>Processing device</source>
         <translation>İşlem birimi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="371"/>
+        <location filename="../../ui/settings_window.py" line="376"/>
         <source>Where the heavy computations run</source>
         <translation>Ağır hesapların yapıldığı yer</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="378"/>
+        <location filename="../../ui/settings_window.py" line="383"/>
         <source>Files</source>
         <translation>Dosyalar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="383"/>
+        <location filename="../../ui/settings_window.py" line="388"/>
         <source>Where frames fetched from the observatory&apos;s computer are kept, one folder per night</source>
         <translation>Gözlemevi bilgisayarından alınan kareler burada saklanır; her gece için bir klasör</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="384"/>
+        <location filename="../../ui/settings_window.py" line="389"/>
         <source>Download folder</source>
         <translation>İndirme klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="388"/>
+        <location filename="../../ui/settings_window.py" line="393"/>
         <source>Calibrated images carry a variance and a quality plane as extensions. Programs that read only the first image (AstroImageJ, the default view of DS9) see the calibrated image in extension 1; off: plain single-image FITS</source>
         <translation>Kalibre görüntüler eklenti olarak bir varyans ve bir kalite düzlemi taşır. Yalnızca ilk görüntüyü okuyan programlar (AstroImageJ, DS9&apos;un varsayılan görünümü) kalibre görüntüyü 1. eklentide görür; kapalı: düz tek görüntülü FITS</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="392"/>
+        <location filename="../../ui/settings_window.py" line="397"/>
         <source>Write variance and quality planes (multi-extension FITS)</source>
         <translation>Varyans ve kalite düzlemlerini yaz (çok eklentili FITS)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="400"/>
+        <location filename="../../ui/settings_window.py" line="405"/>
         <source>auto: bias avsigclip (under 10 frames) or sigclip; dark sigclip on the high side, ccdclip when gain and read noise are known; flat minmax (under 5 frames) or sigclip. as before: clipped mean about the median</source>
         <translation>auto: bias avsigclip (10 kareden az) ya da sigclip; dark yüksek taraf sigclip, kazanç ve okuma gürültüsü biliniyorsa ccdclip; flat minmax (5 kareden az) ya da sigclip. as before: ortancaya göre kırpılmış ortalama</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="403"/>
+        <location filename="../../ui/settings_window.py" line="408"/>
         <source>Combine the masters by</source>
         <translation>Ana kareleri birleştirme yöntemi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="410"/>
+        <location filename="../../ui/settings_window.py" line="415"/>
         <source>Where the masters of past nights are kept; a night without its own darks, bias or flats uses them</source>
         <translation>Geçmiş gecelerin ana karelerinin tutulduğu yer; kendi dark, bias veya flat kareleri olmayan gece bunları kullanır</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="412"/>
+        <location filename="../../ui/settings_window.py" line="417"/>
         <source>Library of masters</source>
         <translation>Ana kare kütüphanesi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="415"/>
+        <location filename="../../ui/settings_window.py" line="420"/>
         <source>After a calibration run the masters it made are filed in the library of masters</source>
         <translation>Kalibrasyon çalıştırmasından sonra ürettiği ana kareler ana kare kütüphanesine eklenir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="416"/>
+        <location filename="../../ui/settings_window.py" line="421"/>
         <source>Add the masters of each run to the library</source>
         <translation>Her çalıştırmanın ana karelerini kütüphaneye ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="422"/>
+        <location filename="../../ui/settings_window.py" line="427"/>
         <source>Automatic steps</source>
         <translation>Otomatik adımlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="431"/>
+        <location filename="../../ui/settings_window.py" line="436"/>
         <source>Time</source>
         <translation>Zaman</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="437"/>
+        <location filename="../../ui/settings_window.py" line="442"/>
         <source>The camera&apos;s clock minus UTC, for camera raw files and pictures without a UTC time (DSLR)</source>
         <translation>Kamera saatinin UTC&apos;den farkı; UTC zamanı olmayan ham kamera dosyaları ve resimler için (DSLR)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="438"/>
+        <location filename="../../ui/settings_window.py" line="443"/>
         <source>Camera clock − UTC</source>
         <translation>Kamera saati − UTC</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="441"/>
+        <location filename="../../ui/settings_window.py" line="446"/>
         <source>Online services</source>
         <translation>Çevrimiçi hizmetler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="443"/>
+        <location filename="../../ui/settings_window.py" line="448"/>
         <source>Catalogues, archives and name look-ups answer only from what was fetched before</source>
         <translation>Kataloglar, arşivler ve ad sorguları yalnızca daha önce indirilenlerden yanıt verir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="444"/>
+        <location filename="../../ui/settings_window.py" line="449"/>
         <source>Work offline</source>
         <translation>Çevrimdışı çalış</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="445"/>
+        <location filename="../../ui/settings_window.py" line="450"/>
         <source>Kept up to date once a week when online (about 3 MB from the IERS)</source>
         <translation>Çevrimiçiyken haftada bir güncellenir (IERS&apos;ten yaklaşık 3 MB)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="446"/>
+        <location filename="../../ui/settings_window.py" line="451"/>
         <source>Earth-rotation tables</source>
         <translation>Dünya dönme tabloları</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="455"/>
+        <location filename="../../ui/settings_window.py" line="460"/>
         <source>Shortcuts</source>
         <translation>Kısayollar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="463"/>
+        <location filename="../../ui/settings_window.py" line="468"/>
         <source>Click the field and press the keys; the dot puts the program&apos;s keys back</source>
         <translation>Alana tıklayıp tuşlara basın; nokta programın kendi tuşlarını geri getirir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="478"/>
+        <location filename="../../ui/settings_window.py" line="483"/>
         <source>Data</source>
         <translation>Veri</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="483"/>
+        <location filename="../../ui/settings_window.py" line="488"/>
         <source>Plugins</source>
         <translation>Eklentiler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="485"/>
+        <location filename="../../ui/settings_window.py" line="490"/>
         <source>Plugins folder</source>
         <translation>Eklenti klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="485"/>
+        <location filename="../../ui/settings_window.py" line="490"/>
         <source>Python files put here add steps and menu entries</source>
         <translation>Buraya konan Python dosyaları adım ve menü girdisi ekler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="489"/>
+        <location filename="../../ui/settings_window.py" line="494"/>
         <source>New or changed plugins run only once you allow them: they run with your rights</source>
         <translation>Yeni ya da değişmiş eklentiler ancak siz izin verince çalışır: sizin yetkilerinizle çalışırlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="490"/>
+        <location filename="../../ui/settings_window.py" line="495"/>
         <source>Waiting to be allowed</source>
         <translation>İzin bekleyenler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="496"/>
+        <location filename="../../ui/settings_window.py" line="501"/>
         <source>Allow…</source>
         <translation>İzin ver…</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="496"/>
+        <location filename="../../ui/settings_window.py" line="501"/>
         <source>None</source>
         <translation>Yok</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="510"/>
+        <location filename="../../ui/settings_window.py" line="515"/>
         <source>Advanced</source>
         <translation>Gelişmiş</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="511"/>
+        <location filename="../../ui/settings_window.py" line="516"/>
         <source>The settings, app.log and error.log: what a problem report is made from</source>
         <translation>Ayarlar, app.log ve error.log: sorun raporunun yapıldığı dosyalar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="512"/>
+        <location filename="../../ui/settings_window.py" line="517"/>
         <source>Settings and logs folder</source>
         <translation>Ayar ve günlük klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="518"/>
+        <location filename="../../ui/settings_window.py" line="523"/>
         <source>Open the folder</source>
         <translation>Klasörü aç</translation>
     </message>

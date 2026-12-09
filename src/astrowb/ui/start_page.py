@@ -332,6 +332,16 @@ class StartPage(QWidget):
     MIN_COLUMN = 300
     CARDS = 6  # the most recent work shown
 
+    def show_areas(self, settings):
+        """The area blocks again after Settings → "Show unfinished areas" changed: at once, not at the next start."""
+        for block in self.blocks:
+            self.grid.removeWidget(block)
+            block.deleteLater()
+        self.blocks = [self._area_block(key, name, what) for key, _symbol, name, what in visible_areas(settings)]
+        columns, self.columns = self.columns, 0
+        self._arrange(columns or 1)
+        self._relayout()
+
     def _arrange(self, columns):
         """Three columns of blocks where they fit, else two, else one on a narrow window."""
         if columns != self.columns:

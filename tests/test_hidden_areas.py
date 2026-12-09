@@ -49,3 +49,17 @@ def test_hidden_areas_are_listed_only_when_shown(qtbot, tmp_path, monkeypatch, o
         win.open_area("spectroscopy")  # hiding is only about entry points: opening never fails
     finally:
         win.engine.shutdown()
+
+
+def test_the_start_window_follows_the_setting_at_once(qtbot, tmp_path, monkeypatch):
+    """The owner saw every area after turning the setting off: the start window changed only at the next start."""
+    from astrowb.ui.settings_window import SettingsWindow
+
+    win = _window(qtbot, tmp_path, monkeypatch, True)
+    try:
+        assert len(win.start_page.blocks) == 13
+        SettingsWindow(win)._show_unfinished(win, False)
+        names = [b.label.text() for b in win.start_page.blocks]
+        assert len(names) == 8 and not any("Spectroscopy" in n for n in names)
+    finally:
+        win.engine.shutdown()

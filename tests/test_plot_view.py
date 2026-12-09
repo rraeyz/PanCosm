@@ -666,3 +666,12 @@ def test_a_pan_over_a_million_points_draws_at_30_frames_a_second(qtbot):
     assert 1000 < len(item.data) < 100_000 and item.data["pen"][0] is None  # decimated, pyqtgraph's own defaults
     assert np.array_equal(item.data["data"].astype(int), view.items[0]["shown"])  # each dot is a real point
     assert min(frames[1:]) < (3 if os.environ.get("CI") else 1) / 30, frames  # a shared CI runner: three times
+
+
+def test_two_bands_with_a_legend_paint(view):
+    """Planning's "Through the year" chart (four twilight bands) crashed the program: the legend's sample of a band
+    read attributes a band does not have, inside the paint."""
+    x = np.arange(53.0)
+    bands = [SeriesSpec(f"Sun below {-6 * i}°", x, 24 + 0 * x, yerr=6.0 - i + 0 * x, kind="band") for i in range(4)]
+    view.set_figure(FigureSpec([PanelSpec(AxisSpec("Date"), AxisSpec("h"), bands)]))
+    assert not view.grab().isNull()

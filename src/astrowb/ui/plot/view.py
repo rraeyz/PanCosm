@@ -429,6 +429,8 @@ class PlotView(QWidget):
             band = pg.mkColor(colour)
             band.setAlphaF(0.25 * s.alpha)
             entry["item"] = pg.FillBetweenItem(lo, hi, brush=pg.mkBrush(band))
+            # what pyqtgraph's legend sample reads (a band has no opts: painting its entry crashed the program)
+            entry["item"].opts = {"pen": pg.mkPen(colour), "fillLevel": 0, "fillBrush": band}
         elif s.kind == "span":  # shaded x ranges over the panel's whole height
             entry["item"] = pg.ItemGroup()
             entry["lines"] = [
