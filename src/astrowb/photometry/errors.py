@@ -56,3 +56,23 @@ def budget(star_e, sky_e_per_px, dark_e_per_px, read_e, pixels, scintillation_re
 
 
 __all__ = ["beta_factor", "budget", "rms_vs_bin", "scatter_ratio"]
+
+
+def frame_scintillation(header, aperture_m=None, coord=None, c_y=None):
+    """The relative scintillation of one frame (aperture.scintillation, Osborn et al. 2015), as light_curve adds it:
+    the telescope aperture (m; else APTDIA in mm), the exposure, the site from the header and the airmass (AIRMASS,
+    else from the mid-time and the target); c_y: the site's coefficient (None: the formula's median). None when any
+    of them is missing."""
+    from .. import timing
+    from ..hdr import get
+    from .aperture import SCINT_C_Y, scintillation
+    from .lightcurve import target_coord
+
+    aperture_m = aperture_m or (get(header, "APTDIA", default=0.0) or 0.0) / 1000.0  # APTDIA is in millimetres
+    seconds = get(header, "EXPTIME", "EXPOSURE", default=0.0) or 0.0
+    where, x = timing.location(header), get(header, "AIRMASS", default=None)
+    if x is None and where is not None and (sky := target_coord(header, coord)) is not None:
+        x = timing.airmass(timing.mid_time(header), sky, where)
+    if not (aperture_m and seconds and x and where is not None):
+        return None
+    return float(scintillation(aperture_m, seconds, x, where.height.to_value("m"), c_y or SCINT_C_Y))

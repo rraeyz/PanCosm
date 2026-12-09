@@ -19,6 +19,7 @@ from ..io import tpf
 from ..io.inspect import saturation_level
 from . import planes_use, skymask
 from .aperture import (
+    SCINT_C_Y,
     choose_apertures,
     frame_shift,
     measure,
@@ -78,6 +79,7 @@ def light_curve(
     trails=False,
     catalogue_sky=None,
     psf_exclude=(),
+    scint_c_y=SCINT_C_Y,
 ) -> dict:
     """Positions are 0-based (x, y) pixels in the first frame. Returns plain lists (JSON-friendly).
     auto: the three radii are chosen from the stars on the first frame (aperture.choose_apertures).
@@ -89,7 +91,8 @@ def light_curve(
     psf_exclude: [x, y] positions of PSF stars left out of the PSF tab's ePSF (psf.epsf_summary).
     aperture_m: telescope aperture (m) for the scintillation noise added to every flux error (aperture.scintillation);
     by default from APTDIA (mm) in the header. Without an aperture, the site or the target position no
-    scintillation is added and "scintillation" in the result is None.
+    scintillation is added and "scintillation" in the result is None. scint_c_y: the site's scintillation
+    coefficient (the profile's; by default the formula's median).
     ref_path: the frame the positions were marked on, when not the first in time: they are re-centred there and
     carried to the first frame by the shift between the two (as between consecutive frames).
     camera: {"read_noise": e-, "dark": e- per pixel per second}: the sky noise of every pixel from the camera's numbers
@@ -215,7 +218,7 @@ def light_curve(
     scint = None
     exptimes = np.array([r[6] for r in rows])
     if aperture_m and airmass is not None and (exptimes > 0).all():
-        scint = scintillation(aperture_m, 1.0, airmass, where.height.to_value("m")) / np.sqrt(exptimes)
+        scint = scintillation(aperture_m, 1.0, airmass, where.height.to_value("m"), scint_c_y) / np.sqrt(exptimes)
         err = np.sqrt(err**2 + (scint[:, None] * flux) ** 2)  # independent of photon and sky noise
     cf, ce = flux[:, 1 : 1 + n_comp], err[:, 1 : 1 + n_comp]
     rel, rel_err = ensemble(flux[:, 0], err[:, 0], cf, ce)

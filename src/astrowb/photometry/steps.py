@@ -8,6 +8,7 @@ from ..engine.steps import REGISTRY, describe, step
 from ..hdr import get
 from ..io.lzw import readable
 from ..timeseries.minima import kwee_van_woerden, o_minus_c, trapezoid_fit
+from .aperture import SCINT_C_Y
 from .lightcurve import light_curve
 from .measure_params import MEASURE as _MEASURE
 from .recipe import placed_by_sky
@@ -87,6 +88,7 @@ def read_light_curve_step(inputs, params, ctx):
     aperture_shape=None,
     trails=False,
     psf_exclude=(),
+    scint_c_y=None,
 )
 def light_curve_step(inputs, params, ctx):
     """Differential aperture photometry of the target against the comparison stars on every frame: the light curve
@@ -130,6 +132,7 @@ def light_curve_step(inputs, params, ctx):
         trails=bool(params.get("trails")),
         catalogue_sky=inputs.get("catalogue_stars") if params.get("sky_mask_catalogue") else None,
         psf_exclude=params.get("psf_exclude") or (),
+        scint_c_y=params.get("scint_c_y") or SCINT_C_Y,
     )
     return {"light_curve": lc}
 

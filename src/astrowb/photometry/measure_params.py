@@ -164,6 +164,15 @@ MEASURE = (  # the light-curve settings shared by the single- and multi-filter m
         advanced=True,
     ),
     P(
+        "scint_c_y",
+        "float",
+        None,
+        min=0.0,
+        label=QT_TRANSLATE_NOOP("Steps", "Scintillation coefficient"),
+        help=QT_TRANSLATE_NOOP("Steps", "The site's C_Y (Osborn et al. 2015); empty: their median 1.5"),
+        advanced=True,
+    ),
+    P(
         "camera",
         "object",
         None,

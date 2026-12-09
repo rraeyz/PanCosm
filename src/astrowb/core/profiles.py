@@ -15,8 +15,18 @@ unchanged; the others wait under "profiles" by name until switch() brings one in
 
 DEFAULTS = {
     # east-positive longitude, metres; time_zone: IANA name, "" = not given; horizon: lowest altitude observed, °;
-    # seeing: typical value, ″ (both None until given; Planning reads time_zone and horizon, not seeing)
-    "site": {"name": "", "lat": 39.9, "lon": 32.8, "height": 900.0, "time_zone": "", "horizon": None, "seeing": None},
+    # seeing: typical value, ″ (both None until given; Planning reads time_zone and horizon, not seeing);
+    # scintillation_c_y: the site's C_Y of Osborn et al. 2015 (None: aperture.SCINT_C_Y, their median)
+    "site": {
+        "name": "",
+        "lat": 39.9,
+        "lon": 32.8,
+        "height": 900.0,
+        "time_zone": "",
+        "horizon": None,
+        "seeing": None,
+        "scintillation_c_y": None,
+    },  # fmt: skip
     # e-/ADU, e-, e-/s, ADU (where the response stops being linear), ADU
     # pixel_size: µm (binned, as XPIXSZ gives it)
     "camera": {

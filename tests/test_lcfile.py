@@ -102,7 +102,7 @@ def _night(t0, seed):
 
 def test_files_read_back_everywhere(tmp_path):
     """PHO-48's acceptance: measure → save → read → join nights is the in-memory join, every star's own errors kept
-    (the CSV shared them); Light curves and Models read the file too."""
+    (the CSV shared them); Light curves, Models and Exoplanets read the file too."""
     from astrowb.models.data import read_light_curve
     from astrowb.photometry.nights import join_nights, read_export
 
@@ -115,6 +115,9 @@ def test_files_read_back_everywhere(tmp_path):
     med = np.median(a["rel_flux"])
     assert np.allclose(t, a["time"]) and np.allclose(f, np.asarray(a["rel_flux"]) / med)
     assert np.allclose(e, 0.003 / med) and info["value_column"] == "rel_flux"
+    from astrowb.ui.exoplanets_page import read_light_curve as exo_read  # the Exoplanets window's Open
+
+    assert exo_read(str(paths[0]))["rel_flux"] == a["rel_flux"]
 
 
 def test_light_curves_window_opens_the_file(qtbot, tmp_path):

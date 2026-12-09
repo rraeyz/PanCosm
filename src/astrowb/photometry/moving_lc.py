@@ -5,6 +5,7 @@ where the object passes a star are flagged, and the magnitudes are reduced to un
     pos = linear_track(times, (t1, x1, y1), (t2, x2, y2))     or positions from an ephemeris, refined by centroids
     rows = measure(frames, times, pos, stars, r_ap, r_in, r_out)   per frame: m, its error, zp, blended, …
     H = reduced(m, r_au, delta_au); jd_ltc = light_time(jd, delta_au)
+    rows = comet(frames, pos, stars, (r_ap, r_in, r_out), geometry)   comet mode (PHO-39): Afρ per frame
 """
 
 import numpy as np
@@ -64,6 +65,33 @@ def measure(frames, positions, stars, r_ap, r_in, r_out, gain=1.0, refine=True):
         err = float(np.hypot(1.0857 * e[0] / f[0], zp_err)) if f[0] > 0 else np.nan
         rows.append({"x": float(x), "y": float(y), "mag": float(m), "err": err, "zp": zp, "zp_err": zp_err,
                      "n_stars": n, "blended": blended((x, y), field, m, r_out)})  # fmt: skip
+    return rows
+
+
+def comet(frames, positions, stars, star_radii, geometry, gain=1.0, refine=True):
+    """Comet mode (PHO-39): per frame the comet's flux in a circle of fixed physical radius rho_km (km at the comet,
+    in pixels from that frame's Δ; comet.comet_flux, the sky from a far ring sky_in_km .. sky_out_km), the frame's
+    zero point from the catalogue stars measured in star_radii (r_ap, r_in, r_out px), and Afρ (A'Hearn et al. 1984)
+    with the band's solar magnitude. geometry: {"rho_km", "sky_in_km", "sky_out_km", "pixel_scale" (″/px), "m_sun"
+    (the Sun's apparent magnitude at 1 au in the band, the caller's: none is bundled), "delta_au", "r_h_au" (one
+    value or one per frame)}. Rows as measure()'s plus "afrho_cm", "afrho_err_cm", "aperture_px"."""
+    from .comet import afrho_mag, comet_flux
+
+    n = len(frames)
+    delta, r_h = (np.broadcast_to(np.asarray(geometry[k], float), (n,)) for k in ("delta_au", "r_h_au"))
+    rows = []
+    for k, (data, (x, y), field) in enumerate(zip(frames, positions, stars, strict=True)):
+        if refine:
+            x, y = recenter(data, [(x, y)], max_move=3.0)[0]
+        f, e, r_px = comet_flux(data, (x, y), geometry["rho_km"], delta[k], geometry["pixel_scale"],
+                                geometry["sky_in_km"], geometry["sky_out_km"], gain)  # fmt: skip
+        zp, zp_err, n_stars = frame_zero_point(data, field, *star_radii, gain)
+        m = zp - 2.5 * np.log10(f) if f > 0 else np.nan
+        err = float(np.hypot(1.0857 * e / f, zp_err)) if f > 0 else np.nan
+        value = float(afrho_mag(m, geometry["m_sun"], r_h[k], delta[k], geometry["rho_km"])) if f > 0 else np.nan
+        rows.append({"x": float(x), "y": float(y), "mag": float(m), "err": err, "zp": zp, "zp_err": zp_err,
+                     "n_stars": n_stars, "blended": blended((x, y), field, m, r_px), "afrho_cm": value,
+                     "afrho_err_cm": value * err / 1.0857, "aperture_px": float(r_px)})  # fmt: skip
     return rows
 
 

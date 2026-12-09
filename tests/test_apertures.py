@@ -114,6 +114,16 @@ def test_light_curve_errors_include_scintillation(tmp_path):
     assert lc["rel_flux"] == pytest.approx(plain["rel_flux"], rel=1e-12)  # the measurement itself is unchanged
     fits.setval(paths[0], "APTDIA", value=400.0)  # MaxIm / SGP / NINA write the aperture in mm
     assert light_curve(paths, stars[0], stars[1:], 6, 18, 24)["aperture_m"] == 0.4
+    # PHO-34: the site's coefficient (the profile's C_Y) scales it; the Inspector's one frame is the same number
+    from astrowb.photometry.errors import frame_scintillation
+
+    site = light_curve(paths, stars[0], stars[1:], 6, 18, 24, aperture_m=0.4, scint_c_y=3.0)
+    assert site["scintillation"] == pytest.approx(2 * sig, rel=1e-9)  # 3.0 against the median 1.5
+    header = fits.getheader(paths[0])
+    assert frame_scintillation(header) == pytest.approx(sig[0], rel=1e-6)
+    assert frame_scintillation(header, c_y=3.0) == pytest.approx(2 * sig[0], rel=1e-6)
+    del header["APTDIA"]
+    assert frame_scintillation(header) is None  # no aperture: nothing guessed
 
 
 @pytest.mark.parametrize("kind", ["defocused 40", "defocused 60", "donut"])

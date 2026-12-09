@@ -13,6 +13,9 @@ from .plot.toolbar import plot_box
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("PhotometryChecks", "…") calls
 
 
+PIXEL_KINDS = ("spike", "trail", "saturated_pixel", "bad_pixel")  # PHO-36: a pixel in an aperture, not the sky
+
+
 def kinds():
     return {
         "cloud": translate("PhotometryChecks", "behind cloud"),
@@ -127,11 +130,11 @@ class ChecksTab(QWidget):
         row.addWidget(self.leave_kind)
         row.addStretch(1)
         lay.addLayout(row)
-        self.panels_box, self.panels = plot_box(self)
+        self.panels_box, self.panels = plot_box(self, "checks")
         self.panels.setMinimumHeight(260)
         self.panels_box.hide()
         lay.addWidget(self.panels_box, 2)
-        self.rms_box, self.rms = plot_box(self)  # PHO-34: RMS against bin size, the red noise's β
+        self.rms_box, self.rms = plot_box(self, "rms")  # PHO-34: RMS against bin size, the red noise's β
         self.rms.setMinimumHeight(180)
         self.rms_box.hide()
         lay.addWidget(self.rms_box, 1)
@@ -321,22 +324,25 @@ class ChecksTab(QWidget):
 
     def mark(self, x, y, lc):
         """The flagged frames (cloud, spikes …) crossed on the light curve, once this tab has judged this very
-        curve: [SeriesSpec] to draw with it."""
+        curve, coloured by role: a spoiled pixel in an aperture red (saturated), the frame's conditions amber
+        (non_linear); [SeriesSpec] to draw with it."""
         import numpy as np
 
         from .kit.tokens import role
 
         if getattr(self, "judged", None) is not lc:
             return []
-        idx = np.array(sorted({i for v in self.flags.values() for i in v if i < len(x)}), int)
-        if not len(idx):
-            return []
-        name = translate("PhotometryChecks", "Flagged")
-        return [
-            SeriesSpec(
-                name, np.asarray(x)[idx], np.asarray(y)[idx], symbol="x", colour=role("saturated"), size=8, ids=idx, z=1
-            )
-        ]
+        pixel = {i for k in PIXEL_KINDS for i in self.flags.get(k, ()) if i < len(x)}
+        other = {i for v in self.flags.values() for i in v if i < len(x)} - pixel
+        groups = ((translate("PhotometryChecks", "Flagged"), other, "non_linear"),
+                  (translate("PhotometryChecks", "Spoiled pixel in an aperture"), pixel, "saturated"))  # fmt: skip
+        out = []
+        for name, frames, colour in groups:
+            idx = np.array(sorted(frames), int)
+            if len(idx):
+                out.append(SeriesSpec(name, np.asarray(x)[idx], np.asarray(y)[idx], symbol="x", colour=role(colour),
+                                      size=8, ids=idx, z=1))  # fmt: skip
+        return out
 
     def leave_out_flagged(self, kind=None):
         """Through the page's undoable exclusion, as its saturated-points command: every flagged frame, or only those

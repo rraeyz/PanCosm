@@ -149,7 +149,16 @@ def method_params(page):
         "camera": {"read_noise": page.read_noise.value(), "dark": page.dark_current.value()}
         if page.camera_noise.isChecked()
         else None,
+        "scint_c_y": site_c_y(),  # PHO-34: the site's scintillation coefficient, from the profile
     }
+
+
+def site_c_y():
+    """The profile site's scintillation coefficient C_Y, None when not given (the formula's median is used)."""
+    from ..core import profiles
+    from ..settings import Settings
+
+    return profiles.section(Settings(), "site").get("scintillation_c_y") or None
 
 
 def provenance_settings(target, comps, coord, params):

@@ -55,3 +55,40 @@ def test_a_constant_object_across_the_field():
 def test_reduced_magnitude_and_light_time():
     assert moving_lc.reduced(15.0, 2.0, 1.0) == pytest.approx(15.0 - 5 * np.log10(2.0))
     assert moving_lc.light_time(2461000.5, 1.0) == pytest.approx(2461000.5 - 499.004784 / 86400, abs=1e-8)
+
+
+def test_comet_mode_gives_afrho_along_the_track():
+    """PHO-39: a 1/ρ coma moving across a star field while Δ changes keeps its Afρ (within 2 %) when the aperture
+    follows it at a fixed radius in km; the value is the single-image Afρ at the true zero point."""
+    from astrowb.photometry.comet import afrho_mag, comet_flux
+
+    rng = np.random.default_rng(3)
+    shape, scale, zp, m_sun = (240, 420), 1.0, 24.0, -26.7  # m_sun: a value passed in, as the caller does
+    geometry = {"rho_km": 10000.0, "sky_in_km": 45000.0, "sky_out_km": 55000.0, "pixel_scale": scale,
+                "m_sun": m_sun, "delta_au": np.linspace(0.9, 1.1, 6), "r_h_au": 1.5}  # fmt: skip
+    stars = np.array([(x, y) for x in np.arange(30.0, 400.0, 40.0) for y in (20.0, 220.0)])  # apart, off the coma
+    mags = rng.uniform(12, 15, len(stars))
+    track = moving_lc.linear_track(np.arange(6), (0, 120.0, 120.0), (5, 300.0, 120.0))
+    yy, xx = np.indices(shape)
+    frames, fields, truth = [], [], []
+    for (x, y), delta in zip(track, geometry["delta_au"], strict=True):
+        r = np.hypot(xx - x, yy - y)
+        coma = np.where(r < 50, 2000.0 / delta / np.maximum(r, 1.0), 0.0)  # A ∝ 1/Δ: Afρ the same on every frame
+        frames.append(100.0 + coma + _stars(shape, stars, mags, zp))
+        fields.append([(a, b, m) for (a, b), m in zip(stars, mags, strict=True)])
+        f, _, _ = comet_flux(100.0 + coma, (x, y), 10000.0, delta, scale, 45000.0, 55000.0)
+        truth.append(afrho_mag(zp - 2.5 * np.log10(f), m_sun, 1.5, delta, 10000.0))
+    rows = moving_lc.comet(frames, track, fields, (5.0, 10.0, 15.0), geometry, refine=False)
+    value = np.array([row["afrho_cm"] for row in rows])
+    assert value == pytest.approx(truth, rel=0.015)  # zero point from its stars (a 5 px circle holds 99 % of a star)
+    assert value.max() / value.min() - 1 < 0.02
+    assert rows[0]["aperture_px"] > rows[-1]["aperture_px"]  # the circle shrinks as the comet recedes
+
+
+def _stars(shape, xy, mags, zp, sigma=1.6):
+    yy, xx = np.indices(shape)
+    img = np.zeros(shape)
+    for (x, y), m in zip(xy, mags, strict=True):
+        f = 10 ** (-0.4 * (m - zp))
+        img += f / (2 * np.pi * sigma**2) * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * sigma**2))
+    return img

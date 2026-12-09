@@ -74,6 +74,12 @@ PROFILE_FIELDS = {
         (0, 20, 1),
         "″",
     ),
+    ("site", "scintillation_c_y"): (
+        QT_TRANSLATE_NOOP("SettingsWindow", "Scintillation coefficient"),
+        QT_TRANSLATE_NOOP("SettingsWindow", "The site's C_Y of Osborn et al. 2015; 0: their median, 1.5"),
+        (0, 10, 2),
+        "",
+    ),
     ("camera", "gain"): (
         QT_TRANSLATE_NOOP("SettingsWindow", "Gain"),
         QT_TRANSLATE_NOOP("SettingsWindow", "Electrons per ADU"),
