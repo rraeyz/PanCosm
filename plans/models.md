@@ -588,7 +588,21 @@ the Torres-layout table, AI Phe.
 - **Files:** `models/absolute.py` (from `fit.absolute_dimensions`, re-exported), `core/constants.py`, `stars/` (bolometric corrections), `tests/test_absolute.py`
 
 ### MOD-16. Seeing the system  (P1)
-**open**
+**partial** — done (2026-12-09): `models/roche_render.py` (no Qt, no new dependency: a painter's-algorithm 2-D
+projection): `corners` (each roche_lc cell as a quadrilateral on the model's own surface, roche.radius with the
+neck cut; neck-plane faces left out as the model leaves them dark), `scene` (faces at a phase, views observer and
+top, back faces culled by winding, sorted far to near, shaded by the model's emergent intensity i0 · limb(μ), so
+gravity darkening and spots.spotted show; faces eclipsed for the observer flagged by roche_lc's sight-line test).
+`ui/models_system.py`: `SystemView` (QPainter, colours from kit/tokens, eclipsed faces dimmed in the top view)
+under the light-curve plot on the Models page, following the mouse over the plot (x is the phase), view choice,
+`save_picture` (PNG of the widget). The page draws its fitted spheres (r1, r2, J, quadratic limb darkening) on a
+circular orbit. Tests (`tests/test_roche_render.py`): the painted silhouette (rasterised) equals roche_lc's
+projected visible area (unit intensity, no limb darkening) at 50 phases within 1 % for a detached and a contact
+system (q = 0.6; the inscribed faces fall 0.2–0.9 % short); a contact system covers L1's sky position at
+quadrature, a detached one leaves a gap; two spheres at quadrature give π(r₁² + r₂²) within 1 %; a cool spot darkens
+its faces; the page's view follows the plot's cursor and saves a PNG. Left: a Roche fit on the page (the page fits
+spheres, so the neck shows only for Roche stars given to the view), eccentric positions, the side view, play and
+animation export (PNG/GIF), the equipotential cross-section tab with L1–L3, the 30 fps measurement.
 - **Ours now:** nothing; `models/fit.roche_check` gives the fill-out only.
 - **Reference:** Binary Maker 3 (the star-shape animation is why observers use it); PyWD2015 "star positions";
   PHOEBE mesh plots.

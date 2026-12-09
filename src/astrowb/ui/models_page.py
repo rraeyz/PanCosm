@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..models.fit import DEFAULT_FREE, NAMES
-from . import models_bounds, models_priors
+from . import models_bounds, models_priors, models_system
 from .kit import tokens
 from .kit.help import help_line
 from .kit.table_view import DataTable
@@ -219,7 +219,7 @@ class ModelsPage(Undoable, QWidget):
                                         "binaries: PHOEBE or WD."), "orbits-models-model", self))  # fmt: skip
         split.addWidget(left)
         box, self.plot = plot_box(self, "models")
-        split.addWidget(box)
+        split.addWidget(models_system.with_system(self, box))
         split.setSizes([430, 770])
         from .visual_orbit_tab import VisualOrbitTab
 
@@ -539,6 +539,8 @@ class ModelsPage(Undoable, QWidget):
 
     def _draw(self):
         r = self.result
+        models_system.set_result(self.system, r)
+        self.system_panel.setVisible(bool(r))
         if not r:
             return self.plot.set_figure(FigureSpec([]))
         red, green = tokens.role("saturated"), tokens.role("target")
