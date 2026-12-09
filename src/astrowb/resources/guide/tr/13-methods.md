@@ -98,6 +98,16 @@ Her yıldızın ikinci dereceden kenar kararması vardır, I(μ) = I₀ [1 − u
 
 Model akısı F = (1 − L₃)(F₁ + F₂ − ΔF)/(F₁ + F₂) + L₃ (örtme dışında 1; üçüncü ışık L₃ toplamın bir kesri) en küçük karelerle uydurulur (istenirse MCMC ile). Yansıma, gelgit bozulması ve kütle çekim kararması modellenmez; yakın çiftler için PHOEBE ya da WD gerekir (dışa aktarma düğmeleri).
 
+Lekeler, bu pencereye eklenmekte olan Roche modelinde: dairesel bir lekenin bir eş enlemi (yıldızın dönme kutbundan), bir boylamı, bir açısal yarıçapı ve bir sıcaklık çarpanı (1'den küçükse soğuk, büyükse sıcak) vardır. Boylam yıldız üzerinde eşine doğru olan çizgiden ölçülür ve yörüngenin ve yıldızın döndüğü yönde artar; yörünge düzleminin üstünden, yörüngenin saat yönünün tersine aktığı yerden bakıldığında (WD'deki gibi):
+
+                 90°
+                  ↑
+       180° ←  yıldız  → 0°  (eşine doğru)
+                  ↓
+                 270°
+
+Yörüngeden F kat hızlı dönen bir yıldız lekelerini her çevrimde 360° (F − 1) taşır; bir kayma (çevrim başına derece, fit edilebilen bir parametre) onları ayrıca kaydırır.
+
 ## Dikine hızlar ve tayfsal yörüngeler {#methods-radial-velocities-spectroscopic-orbits}
 **Çapraz ilişki** (Tonry & Davis 1979, AJ 84, 1511). Tayf ve şablon bir ln λ ızgarasındadır; orada hız bir kaymadır: Δln λ = v/c. Normalleştirilmiş ilişki C(v) hızda tepe yapar; en yüksek üç noktadan geçen parabol hızı verir; hata Zucker'a (2003, MNRAS 342, 1291) göre:
 

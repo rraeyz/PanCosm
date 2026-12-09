@@ -52,6 +52,45 @@ def _anonymous(values):
     return values
 
 
+def _private(value):
+    """A step's inputs without the observer's codes, a site's name, and with a site's latitude / longitude to 0.1°
+    (a target's name stays: it is needed to redo the step)."""
+    if isinstance(value, dict):
+        site = "lat" in value or "lon" in value
+        out = {}
+        for k, v in value.items():
+            if k in PERSONAL and (site or k != "name"):
+                out[k] = "(removed)"
+            elif site and k in ("lat", "lon") and isinstance(v, int | float):
+                out[k] = round(v, 1)
+            else:
+                out[k] = _private(v)
+        return out
+    if isinstance(value, (list, tuple)):
+        return [_private(v) for v in value]
+    return value
+
+
+def _folders(value):
+    """The folders (with their last separator) of every path in a step's inputs or settings."""
+    if isinstance(value, str):
+        return {value[: max(value.rfind("/"), value.rfind("\\")) + 1]} if _PATHLIKE.match(value) else set()
+    if isinstance(value, dict):
+        value = list(value.values())
+    return set().union(*map(_folders, value)) if isinstance(value, (list, tuple)) else set()
+
+
+def _step(run):
+    """One run for last_steps.json; its input files' folders are cut from its error too (a message names the file
+    it could not read with its whole path)."""
+    out = {k: _scrub(_private(run.get(k))) for k in ("step", "params", "inputs", "status", "started", "finished")}
+    error = run.get("error")
+    for folder in sorted(_folders([run.get("inputs"), run.get("params")]), key=len, reverse=True):
+        if error and not re.fullmatch(r"[A-Za-z]:[\\/]|[/\\~]+", folder):  # never a bare root
+            error = error.replace(folder, "")
+    return out | {"error": _scrub(error)}
+
+
 def system_text():
     from .. import __version__, compute
 
@@ -83,7 +122,8 @@ def system_text():
 
 def make_report(settings, out_path, runs=None, session=None):
     """Write the zip: error.log (newest part), system.txt, settings.json and last_steps.json (step, settings,
-    status, error and times of the last runs, without their input files). Returns the path."""
+    inputs, status, error and times of the last runs; input files by their names only, so a failure is redone from
+    the same files in data/). Returns the path."""
     out_path = Path(out_path)
     log = settings.path.parent / "error.log"
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -97,8 +137,7 @@ def make_report(settings, out_path, runs=None, session=None):
         from ..core import log
 
         z.writestr("app.log", _home(log.tail(settings.path.parent)))
-        keep = ("step", "params", "status", "error", "started", "finished")
-        steps = [{k: _scrub(r.get(k)) for k in keep} for r in (runs or [])][-30:]
+        steps = [_step(r) for r in (runs or [])][-30:]
         z.writestr("last_steps.json", json.dumps(steps, indent=1, default=str))
         gpu = settings.path.parent / "gpu-report.json"  # Help → Check the GPU (ARC-10)
         if gpu.exists():
@@ -128,10 +167,9 @@ def report_dialog(parent, settings, engine=None, path=None, session=None):
     project = getattr(engine, "project", None)
     from .messages import guarded
 
-    if (
-        guarded(parent, make_report, settings, path, project.runs(full=False) if project is not None else [], session)
-        is None
-    ):
+    # the last 30 runs with their inputs (a long history's inputs and outputs are not all read)
+    runs = [project.run(r["id"]) for r in project.runs(full=False)[-30:]] if project is not None else []
+    if guarded(parent, make_report, settings, path, runs, session) is None:
         return None
     QMessageBox.information(
         parent,

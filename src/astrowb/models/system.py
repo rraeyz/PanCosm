@@ -95,6 +95,8 @@ def default_system(q=0.8, r1=0.25, r2=0.2, incl=85.0, period=1.0, t0=0.0, t1=600
         "fillout": Parameter("fillout", 0.0), "e": Parameter("e", 0.0, False, 0, 0.99),
         "w": Parameter("w", 90.0, unit="deg"), "t1": Parameter("t1", t1, unit="K"),
         "t2": Parameter("t2", t2, True, unit="K"), "l3": Parameter("l3", 0.0, False, 0, 1),
+        # MOD-8: each star's spot longitudes drift by this per cycle (models.spots.longitude_at); fixed unless freed
+        "drift1": Parameter("drift1", 0.0, unit="deg/cycle"), "drift2": Parameter("drift2", 0.0, unit="deg/cycle"),
     })  # fmt: skip
     s.apply()
     return s

@@ -98,6 +98,16 @@ Each star has quadratic limb darkening I(μ) = I₀ [1 − u₁(1 − μ) − u�
 
 The model flux, F = (1 − L₃)(F₁ + F₂ − ΔF)/(F₁ + F₂) + L₃ (1 outside eclipses, third light L₃ a fraction of the total), is fitted by least squares (and MCMC on request). Reflection, tidal distortion and gravity darkening are not modelled; close binaries need PHOEBE or WD (export buttons).
 
+Spots, in the Roche model being added to this window: a circular spot has a colatitude (from the star's rotation pole), a longitude, an angular radius and a temperature factor (below 1 cool, above 1 hot). The longitude is measured on the star from the line towards the companion and grows in the sense the orbit and the star turn; seen from above the orbital plane, where the orbit runs counter-clockwise (as in WD):
+
+                 90°
+                  ↑
+       180° ←  star  → 0°  (towards the companion)
+                  ↓
+                 270°
+
+A star that turns F times as fast as the orbit carries its spots by 360° (F − 1) per cycle, and a drift (degrees per cycle, a parameter that can be fitted) moves them further.
+
 ## Radial velocities and spectroscopic orbits {#methods-radial-velocities-spectroscopic-orbits}
 **Cross-correlation** (Tonry & Davis 1979, AJ 84, 1511). Spectrum and template on a ln λ grid, where a velocity is a shift: Δln λ = v/c. The normalised correlation C(v) peaks at the velocity; a parabola through the top three points gives it, and the error follows Zucker (2003, MNRAS 342, 1291):
 

@@ -171,7 +171,7 @@ def test_report_a_problem_holds_what_is_needed_and_nothing_personal(qtbot, tmp_p
         steps = json.loads(z.read("last_steps.json"))
         assert "ValueError: x" in z.read("error.log").decode() and "application " in z.read("system.txt").decode()
     assert home not in text and "/data/owner" not in text and "/x/y.fits" not in text
-    assert steps[0]["params"] == {"radius": 5.0, "dark": "dark.fits"} and "inputs" not in steps[0]
+    assert steps[0]["params"] == {"radius": 5.0, "dark": "dark.fits"} and steps[0]["inputs"] == {"images": ["y.fits"]}
     sent = json.loads(zipfile.ZipFile(out).read("settings.json"))
     assert sent["photometry.last_folder"] == "2026-11-02"
     assert "Ayşe" not in text and "AGZ" not in text and "Bahçe" not in text  # ARC-17: no names, no codes
@@ -590,6 +590,51 @@ def test_the_main_button_waits_while_its_work_runs(qtbot, tmp_path):
     assert run.text() == "Measure"
     qtbot.mouseClick(run, Qt.LeftButton)
     assert pressed == [1]
+
+
+def test_loading_line_and_error_banner_with_try_again(qtbot, tmp_path):
+    """UI-6: an empty view shows a thin progress line while work runs (gone with the data or the end); a failed
+    task puts an error banner over the view whose Try again presses the stage's main button again."""
+    from types import SimpleNamespace
+
+    from PySide6.QtWidgets import QProgressBar, QPushButton, QWidget
+
+    from astrowb.ui.kit.anatomy import Stage
+    from astrowb.ui.kit.view_states import busy_line
+
+    view = QWidget()
+    qtbot.addWidget(view)
+    view.is_empty = lambda: True
+    busy_line(view, 0.3)
+    line = view.findChild(QProgressBar, "busy_line")
+    assert line.value() == 30 and not line.isHidden() and line.height() == 3
+    view.is_empty = lambda: False
+    busy_line(view, 0.5)
+    assert line.isHidden()  # data on screen: no skeleton over it
+    busy_line(view, None)
+    assert line.isHidden()
+
+    win = AreaWindow("demo", "Demo", Settings(tmp_path), QLabel("view"))
+    qtbot.addWidget(win)
+    run = QPushButton("Measure")
+    run.setProperty("primary", True)
+    win.set_stages([Stage("measure", "Measure", run)])
+    win.show()
+    run.setFocus()
+    qtbot.waitUntil(run.hasFocus)
+    task = SimpleNamespace(id=3, name="photometry.measure", state="running", progress=0.1, message="", finished=False,
+                           cancel=lambda: None, error="Traceback\nValueError: no stars found")  # fmt: skip
+    win.track(task)
+    task.state, task.finished = "failed", True
+    win.task_update(task)
+    banner = win.error_banner
+    assert banner.kind == "error" and "no stars found" in banner.text() and banner.isVisible()
+    assert banner.geometry().top() >= win.centralWidget().geometry().top()
+    pressed = []
+    run.clicked.connect(lambda: pressed.append(1))
+    try_again = next(b for b in banner.buttons if b.text() == "Try again")
+    try_again.click()
+    assert pressed == [1] and win.error_banner is None
 
 
 def test_two_windows_two_tasks_one_cancelled(qtbot, tmp_path, monkeypatch):

@@ -370,8 +370,15 @@ analytic small-spot curve within 0.8 % of its amplitude (limit 2 %); a cool spot
 the maxima of a contact system (q = 0.4, fillout 0.3) and a fit from 30° away recovers its longitude within 0.5°
 and factor within 0.002. Contact stars now end at the plane through L1 (`roche.radius(neck=True)`); cells the
 rays cross badly (the neck's rim, steep cells) are measured as 6 × 6 quadrilaterals on the surface, the neck plane
-left dark: a contact envelope's projected area equals an independent pixel count within 1e-3. Left: the parameter
-table flag for the drift (MOD-10); the guide picture.
+left dark: a contact envelope's projected area equals an independent pixel count within 1e-3. Done (2026-12-09):
+the drift per star is a parameter of the table (`system.default_system`: `drift1`, `drift2`, deg/cycle, fixed
+unless freed) fed to `spots.flux(drift=…)`; a light curve made with a drift of 9°/cycle (1 % noise) is fitted back
+from 5° by `fitting.fit(…, "powell")` within 2σ of its χ²-curvature error
+(`test_a_spot_drift_is_a_parameter_a_fit_recovers_within_its_error`); the guide's methods chapter (English,
+Turkish) draws the longitude convention as text (the guide's pictures are only window screenshots). Left: the
+tooltip, with the spot rows of MOD-W's Stars panel (no spot control exists yet); "lm" and the formal errors see a
+flat χ² in a spot's longitude or drift (the spot's edge is sampled by sub-points), so those fits use Powell,
+Nelder–Mead or DE.
 - **Read first:** the WD spot parameters (latitude, longitude, radius, temperature factor); Eker 1994 and Budding
   1977 (analytic spot curves for tests); Prša et al. 2016 §3 (spots on meshes).
 - **Build:** up to 8 circular spots per star: colatitude, longitude (0 towards the companion, increasing in the
