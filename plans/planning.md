@@ -240,9 +240,16 @@ comparisons.
 the camera turns, the angle that keep the target well inside and the most comparison-star weight inside the
 frame's margins; the target nearer the middle breaks ties) and `inside`. Tests (tests/test_framing.py): eight good
 stars east of NY Vir — centred keeps fewer than 6, the suggestion keeps ≥ 6 and moves east; a north–south line of
-stars needs the camera turned. Left: the comparison stars from PHO-17's rules on the field, the survey image, the
-bad columns, writing the pointing into the target's plan; the exposure part (zero points from the user's frames,
-the Moon's sky, the noise budget, defocus) and its real-night checks.
+stars needs the camera turned. Done (2026-12-09): `planning/exposure.py` `photometry_exposure` (the exposure whose
+brightest pixel reaches 60 % of the linearity limit, its S/N from the CCD equation and the scintillation of
+`photometry.aperture.scintillation`, in quadrature); the Planning inspector's "Exposure and precision…"
+(`ui/plan_target_tools.py` `PrecisionDialog`: linearity × gain, read noise, dark, aperture, site height and seeing ÷
+pixel scale from the profile; magnitude, zero point, sky, aperture radius typed; airmass at the target's highest
+tonight). Tests (tests/ui/test_plan_target_tools.py): the answer equals the CCD equation and Osborn's formula written
+out in the test; the dialog reads the profile. Left: the comparison stars from PHO-17's rules on the field, the
+survey image, the bad columns, writing the pointing into the target's plan; zero points from the user's frames (the
+profile's `filters.zero_points` has no stated unit yet, so the zero point is typed), the Moon's sky, defocus,
+precision per transit, and the real-night checks.
 - **Read first:** Howell 2006 ch. 4; Young 1967 and Osborn et al. 2015 (scintillation); Southworth et al. 2009
   (defocused photometry: why and how much); Collins et al. 2017 §appendix (what limits ground-based precision).
 - **Ours now:** `planning/exposure.py` (S/N and exposure from a typed zero point), a dialog.
@@ -323,8 +330,12 @@ the phase wheel and bar, "Add the best three windows", the RV quadratures and Fi
 **partial** — done (2026-11-14): `planning/framing.mosaic` (rows × columns on one tangent plane about the centre,
 the chosen overlap and rotation, each panel's camera angle turned by the plane's north there) and `_unplane`.
 Test (tests/test_framing.py): a 2 × 3 mosaic at declinations 10° and 85° overlaps by 15 % within 1 % between every
-pair of neighbours in their own planes, not slid sideways; near the pole the panels turn. Left: the survey image
-with the footprints, guider footprint, bright-star warnings, guide stars, the panels as targets, printable charts.
+pair of neighbours in their own planes, not slid sideways; near the pole the panels turn. Done (2026-12-09): the
+Planning inspector's "Finder chart…" (`ui/plan_target_tools.py` `finder_chart`: the chosen target's DSS chart through
+the `image.finder_chart` step, saved as PNG or PDF and shown). Test (tests/ui/test_plan_target_tools.py
+`test_finder_chart_of_the_chosen_target`: the survey cut-out is asked at the target's coordinates, the chart is
+written and shown). Left: the survey image with the footprints, guider footprint, bright-star warnings, guide stars,
+the panels as targets, the target's name on the chart.
 - **Build:** the Inspector's field view: survey image with the sensor footprint (and guider / off-axis-guider
   footprint from the profile), rotation handle, bright-star warnings (glare, diffraction, saturation trails for the
   camera), guide-star availability; mosaic panels for large objects (rows × columns, overlap, rotation) each

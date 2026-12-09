@@ -1,7 +1,8 @@
 """The Planning window's inspector (plans/interface.md UI-16.8): the target chosen in the targets table, with what the
 row and tonight's computed night already hold (coordinates, ephemeris and its σ, the night's events, when it is above
 the limit, the Moon's distance). Nothing is computed here but a lookup and the span above the limit. Left out: the
-field view with the sensor footprint, the exposure calculator and the last observation."""
+field view with the sensor footprint and the last observation. Under the rows: the target's exposure and precision
+and its finder chart (plan_target_tools)."""
 
 import numpy as np
 from astropy.time import Time
@@ -94,9 +95,14 @@ def plan_inspector(win, page):
     panel = Inspector(translate("PlanWindow", "Target"))
     dock = win.set_inspector(panel)
     dock.hide()  # a small window has no room beside the stages until a target is chosen (F10 shows it)
+    from .plan_target_tools import target_tools
+
+    target_tools(win, page, panel)  # PLN-6, PLN-10: exposure and precision, finder chart
 
     def refresh(*_):
         row = page.table.currentRow()
+        for button in (panel.precision_button, panel.finder_button):
+            button.setEnabled(0 <= row < page.table.rowCount())
         if 0 <= row < page.table.rowCount():
             panel.set_rows(target_rows(page, row))
             dock.show()
