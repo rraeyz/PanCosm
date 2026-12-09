@@ -34,6 +34,7 @@ class PeriodPage(Undoable, QWidget):
 
     search_requested = Signal(list, list, dict)  # time, flux, params
     archive_requested = Signal(str, str)  # target, mission
+    products_requested = Signal(str, str)  # target, mission: the table of MAST's light curves first (PER-7)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -118,7 +119,7 @@ class PeriodPage(Undoable, QWidget):
         self.archive_target.returnPressed.connect(self._fetch)
         for w in (self.archive_target, self.mission, fetch):
             row.addWidget(w)
-        lay.addLayout(row)
+        self._archive_rows(lay, row)
         grid = QGridLayout()
         self.method = QComboBox(self)
         self.method.addItem(self.tr("Lomb–Scargle (pulsating stars)"), "lomb-scargle")
@@ -241,6 +242,21 @@ class PeriodPage(Undoable, QWidget):
             source = {"ZTF": "IRSA", "AAVSO": "AAVSO"}.get(self.mission.currentText(), "MAST")
             self.source.setText(self.tr("Downloading from {source}…").format(source=source))
             self.archive_requested.emit(self.archive_target.text().strip(), self.mission.currentText())
+
+    def _archive_rows(self, lay, row):
+        """The archive row and, under it (beside it the column grew too wide), the Choose button."""
+        lay.addLayout(row)
+        choose = self.choose_button = QPushButton(self.tr("Choose…"), self)
+        choose.setToolTip(
+            self.tr("TESS / Kepler / K2: the light curves MAST has, to choose one per sector, the flux and the flags")
+        )
+        choose.clicked.connect(self._choose)
+        self.mission.currentTextChanged.connect(lambda m: choose.setEnabled(m in ("TESS", "Kepler", "K2")))
+        lay.addWidget(choose)
+
+    def _choose(self):
+        if self.archive_target.text().strip() and self.choose_button.isEnabled():
+            self.products_requested.emit(self.archive_target.text().strip(), self.mission.currentText())
 
     def undo_state(self):
         return {

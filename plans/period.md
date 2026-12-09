@@ -356,7 +356,19 @@ campaign check, the interface (items 1–2, 6), the native DFT (item 8).
   panel, tests, guide 07.
 
 ### PER-7. Data from the missions, handled as lightkurve does  (P1)
-**open**
+**partial** — done (2026-12-09): `timeseries/archive.py`: `QUALITY_BITMASKS` (none / default / hard, the bits of
+lightkurve 2.6.0's `TessQualityFlags` / `KeplerQualityFlags`, MIT), `read_mission_lc(path, flux, quality)` (PDCSAP /
+SAP; divided by the median of the kept fluxes as `normalize()`; CROWDSAP / FLFRCSAP read, `low_fraction_warnings`
+below 0.8), `join` (stitch: concatenated, sorted; crowding and warnings carried), `product_table` (author, exposure,
+sector of each light curve MAST has; `services/mast.with_obs` adds t_exptime / sequence_number by obs_id as
+lightkurve's search does), `download(chosen=…)`; step `timeseries.mission_products`, `timeseries.mission_lc` takes
+quality and products; `ui/mission_products.py`: `ProductsDialog` (one per sector, flux, flags) behind the period
+page's Choose button, the crowding line under the light curve. Tests (`tests/test_archive.py`):
+`test_quality_masks_are_lightkurves`, `test_quality_choice_flux_column_and_crowding`,
+`test_stitch_equals_lightkurves_rule` (synthetic files, 1e-6), `test_product_table_and_a_chosen_product_per_sector`
+(a recorded answer), `test_products_dialog_ticks_one_per_sector`. Left: the W UMa reference made with lightkurve
+itself, momentum-dump and scattered-light shading, "Make my own from the pixels" (PHO-32), the smearing note, the
+Kepler quarter from the description when MAST leaves sequence_number empty, the move to `timeseries/missions.py`.
 - **Ours now:** `timeseries/archive.py` (`read_mission_lc`, `join`, `download`: PDCSAP / SAP, quality ≠ 0 dropped, sectors joined).
 - **Build:** in the Data stage for TESS / Kepler / K2: the choice of product per sector (author SPOC 120 s / 20 s,
   TESS-SPOC FFI, QLP, and others on MAST) with a table of what exists; flux column choice (PDCSAP default, SAP);

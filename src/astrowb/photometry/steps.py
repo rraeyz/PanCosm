@@ -510,18 +510,20 @@ def _aavso_catalog(wcs, stars, filt):
     return {"target": None, "comps": out[1:], "filter": filt, "chart": seq["chart"]}
 
 
-@step("timeseries.mission_lc", inputs=("target", "folder"), outputs=("light_curve",), mission="TESS", flux="PDCSAP")
+@step("timeseries.mission_lc", inputs=("target", "folder"), outputs=("light_curve",), mission="TESS", flux="PDCSAP",
+      quality="default", products=None)  # fmt: skip
 def mission_lc_step(inputs, params, ctx):
-    """TESS / Kepler / K2 pipeline light curves of a target from MAST, joined (needs the internet)."""
+    """TESS / Kepler / K2 pipeline light curves of a target from MAST, each divided by its median and joined (needs
+    the internet); products: the obs_ids chosen from timeseries.mission_products, else the usual pipeline."""
     from ..timeseries import archive
 
     ctx.progress(0.05, "MAST")
-    paths = archive.download(inputs["target"], params["mission"], inputs["folder"])
+    paths = archive.download(inputs["target"], params["mission"], inputs["folder"], chosen=params["products"])
     curves = []
     for i, p in enumerate(paths):
         ctx.check()
         ctx.progress(0.5 + 0.5 * i / len(paths), "reading")
-        curves.append(archive.read_mission_lc(p, params["flux"]))
+        curves.append(archive.read_mission_lc(p, params["flux"], params["quality"]))
     return {"light_curve": archive.join(curves)}
 
 
@@ -792,10 +794,28 @@ describe(
     ),
     P(
         "flux",
-        "text",
+        "choice",
         "PDCSAP",
+        choices=("PDCSAP", "SAP"),
         label=QT_TRANSLATE_NOOP("Steps", "Flux"),
         help=QT_TRANSLATE_NOOP("Steps", "PDCSAP: corrected for the spacecraft; SAP: as measured"),
+    ),
+    P(
+        "quality",
+        "choice",
+        "default",
+        choices=("default", "hard", "none"),
+        label=QT_TRANSLATE_NOOP("Steps", "Flagged points left out"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "default: points the pipeline marks as useless; hard: also those that may be good; none: keep all"
+        ),
+    ),
+    P(
+        "products",
+        "object",
+        None,
+        label=QT_TRANSLATE_NOOP("Steps", "Products"),
+        help=QT_TRANSLATE_NOOP("Steps", "The archive's light curves chosen per sector; empty: the usual pipeline"),
     ),
 )
 

@@ -113,6 +113,29 @@ def frequencies_step(inputs, params, ctx):
 
 
 @step(
+    "timeseries.mission_products",
+    inputs=("target",),
+    outputs=("products",),
+    params=(
+        P(
+            "mission",
+            "choice",
+            "TESS",
+            choices=("TESS", "Kepler", "K2"),
+            label=QT_TRANSLATE_NOOP("Steps", "Mission"),
+            help=QT_TRANSLATE_NOOP("Steps", "The space telescope whose light curves are listed"),
+        ),
+    ),
+)
+def mission_products_step(inputs, params, ctx):
+    """The light curves MAST has of a target (author, exposure, sector), to choose one per sector (PER-7)."""
+    from . import archive
+
+    ctx.progress(0.1, "MAST")
+    return {"products": archive.product_table(inputs["target"], params["mission"])}
+
+
+@step(
     "timeseries.survey_lc",
     inputs=("target",),
     outputs=("light_curve",),

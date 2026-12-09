@@ -12,7 +12,23 @@ def products(target, mission, observations=None):
         )
     if len(obs) == 0:
         raise ValueError(f"no {mission} light curves for {target}")
-    return observations.get_product_list(obs)
+    out = observations.get_product_list(obs)
+    with_obs(out, obs)
+    return out
+
+
+def with_obs(products, obs):
+    """The observations' exposure time and sector / quarter / campaign (t_exptime, sequence_number) added to each
+    product, matched on obs_id as lightkurve's search does; NaN where the archive leaves them empty."""
+    import numpy as np
+
+    if "obs_id" not in products.colnames or "obs_id" not in obs.colnames:
+        return
+    by_id = {str(o["obs_id"]): o for o in obs}
+    for col in ("t_exptime", "sequence_number"):
+        if col in obs.colnames:
+            vals = [by_id[i][col] if i in by_id else np.ma.masked for i in map(str, products["obs_id"])]
+            products[col] = [np.nan if np.ma.is_masked(v) else float(v) for v in vals]
 
 
 def download(table, folder, observations=None):
