@@ -213,3 +213,26 @@ def icon(kind, widget, size=SIZE):
     ):
         out.addPixmap(_pixmap(kind, pal.color(role).name(), size, ratio), mode, state)
     return out
+
+
+_THEMED = []  # (widget, paint) painted again by repaint_all()
+
+
+def themed(widget, paint):
+    """paint() now and again on every theme change (theme.apply calls repaint_all): icons follow at run time (UI-1)."""
+    paint()
+    if len(_THEMED) % 256 == 255:  # windows opened and closed without a theme change: drop the deleted ones
+        from shiboken6 import isValid
+
+        _THEMED[:] = [(w, p) for w, p in _THEMED if isValid(w)]
+    _THEMED.append((widget, paint))
+
+
+def repaint_all():
+    """Paint every themed icon again in the theme now applied; widgets deleted since are dropped. (A palette event is
+    not enough: a widget with its own style sheet does not get one.)"""
+    from shiboken6 import isValid
+
+    _THEMED[:] = [(w, p) for w, p in _THEMED if isValid(w)]
+    for _w, paint in _THEMED:
+        paint()

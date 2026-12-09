@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .icons import icon
+from .icons import icon, themed
 
 NARROW, WIDE = 48, 150
 MARKS = {"empty": "", "current": "", "done": "✓", "attention": "!"}
@@ -56,7 +56,7 @@ class StageRail(QWidget):
         self.pin = QToolButton(self)
         self.pin.setCheckable(True)
         self.pin.setAutoRaise(True)
-        self.pin.setIcon(icon("next", self, 16))
+        themed(self.pin, lambda: self.pin.setIcon(icon("next", self, 16)))
         self.pin.setToolTip(self.tr("Keep the names shown"))
         self.pin.toggled.connect(self.set_pinned)
         lay.addWidget(self.pin)
@@ -107,7 +107,7 @@ class StagePanel(QWidget):
         head.addWidget(self.title, 1)
         if help:
             ask = QToolButton(self)
-            ask.setIcon(icon("help", self, 16))
+            themed(ask, lambda: ask.setIcon(icon("help", ask, 16)))
             ask.setAutoRaise(True)
             ask.setToolTip(self.tr("Help on this stage"))
             ask.clicked.connect(lambda: self.help_requested.emit(self.help))

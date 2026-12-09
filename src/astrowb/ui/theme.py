@@ -26,9 +26,109 @@ def colors(name):
     }  # fmt: skip
 
 
-def style_sheet(c, font_pt=FONT_PT):
-    big, small = f"{font_pt * 1.1:g}pt", f"{font_pt * 0.8:g}pt"
+MARKS = Path(__file__).resolve().parents[1] / "resources" / "icons" / "own"  # arrow_up, arrow_down, check_mark
+_marks_dir = []
+
+
+def marks(c):
+    """{"arrow_up.text": path, …}: the spin box, combo box and check box marks in the theme's colours as files (a
+    style sheet takes images only by path); {} when they cannot be written (Qt's own marks are drawn then)."""
+    import os
+    import tempfile
+
+    # shortcut: tinted copies in the temporary folder, one folder per process; a Qt resource would avoid the files
+    try:
+        if not _marks_dir:
+            _marks_dir.append(Path(tempfile.gettempdir()) / f"astrowb-marks-{os.getpid()}")
+        folder = _marks_dir[0]
+        folder.mkdir(exist_ok=True)
+        out = {}
+        for name in ("arrow_up", "arrow_down", "check_mark"):
+            svg = (MARKS / f"{name}.svg").read_text(encoding="utf-8")
+            for key in ("text", "faint", "accent_text"):
+                path = folder / f"{name}-{c[key].lstrip('#')}.svg"
+                if not path.exists():
+                    path.write_text(svg.replace("currentColor", c[key]), encoding="utf-8")
+                out[f"{name}.{key}"] = path.as_posix()
+        return out
+    except OSError:
+        return {}
+
+
+def _controls(c, m):
+    """The kit's inputs, choices, sliders and boxes (UI-1 item 2); the marks `m` from marks()."""
+    url = lambda key: f"image: url({m[key]});" if key in m else ""  # noqa: E731
+    spin = "QSpinBox, QDoubleSpinBox, QDateTimeEdit, QDateEdit, QTimeEdit"
     return f"""
+{spin}, QComboBox {{
+    background: {c["panel"]}; border: 1px solid {c["border"]}; border-radius: 6px; padding: 2px 6px;
+    min-height: 22px; selection-background-color: {c["accent"]}; selection-color: {c["accent_text"]};
+}}
+QSpinBox:hover, QDoubleSpinBox:hover, QComboBox:hover {{ border-color: {c["border_strong"]}; }}
+QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus, QComboBox:focus {{ border-color: {c["accent"]}; }}
+QSpinBox:disabled, QDoubleSpinBox:disabled, QDateTimeEdit:disabled, QComboBox:disabled {{
+    color: {c["faint"]}; background: {c["window"]};
+}}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {{
+    subcontrol-origin: border; width: 16px; border: none; border-left: 1px solid {c["border"]};
+}}
+QAbstractSpinBox::up-button {{ subcontrol-position: top right; border-top-right-radius: 6px; }}
+QAbstractSpinBox::down-button {{ subcontrol-position: bottom right; border-bottom-right-radius: 6px; }}
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover {{ background: {c["hover"]}; }}
+QAbstractSpinBox::up-arrow {{ {url("arrow_up.text")} width: 10px; height: 10px; }}
+QAbstractSpinBox::down-arrow {{ {url("arrow_down.text")} width: 10px; height: 10px; }}
+QAbstractSpinBox::up-arrow:disabled, QAbstractSpinBox::up-arrow:off {{ {url("arrow_up.faint")} }}
+QAbstractSpinBox::down-arrow:disabled, QAbstractSpinBox::down-arrow:off {{ {url("arrow_down.faint")} }}
+QComboBox::drop-down {{ subcontrol-origin: padding; subcontrol-position: center right; width: 18px; border: none; }}
+QComboBox::down-arrow {{ {url("arrow_down.text")} width: 12px; height: 12px; }}
+QComboBox::down-arrow:disabled {{ {url("arrow_down.faint")} }}
+QComboBox QAbstractItemView {{
+    background: {c["panel"]}; border: 1px solid {c["border"]}; outline: 0;
+    selection-background-color: {c["accent"]}; selection-color: {c["accent_text"]};
+}}
+QCheckBox::indicator, QRadioButton::indicator {{
+    width: 14px; height: 14px; border: 1px solid {c["border_strong"]}; background: {c["panel"]};
+}}
+QCheckBox::indicator {{ border-radius: 4px; }}
+QRadioButton::indicator {{ border-radius: 8px; }}
+QCheckBox::indicator:hover, QRadioButton::indicator:hover {{ border-color: {c["accent"]}; }}
+QCheckBox::indicator:checked {{
+    background: {c["accent"]}; border-color: {c["accent"]}; {url("check_mark.accent_text")}
+}}
+QCheckBox::indicator:indeterminate {{ background: {c["accent_pressed"]}; border-color: {c["accent"]}; }}
+QRadioButton::indicator:checked {{ background: {c["accent_text"]}; border: 4px solid {c["accent"]}; width: 8px;
+    height: 8px; }}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{
+    background: {c["window"]}; border-color: {c["border"]};
+}}
+QCheckBox:disabled, QRadioButton:disabled {{ color: {c["faint"]}; }}
+QSlider::groove:horizontal {{ height: 4px; background: {c["border"]}; border-radius: 2px; }}
+QSlider::groove:vertical {{ width: 4px; background: {c["border"]}; border-radius: 2px; }}
+QSlider::sub-page:horizontal, QSlider::add-page:vertical {{ background: {c["accent"]}; border-radius: 2px; }}
+QSlider::handle {{ background: {c["accent"]}; border: 2px solid {c["panel"]}; border-radius: 8px; }}
+QSlider::handle:horizontal {{ width: 12px; margin: -6px 0; }}
+QSlider::handle:vertical {{ height: 12px; margin: 0 -6px; }}
+QSlider::handle:hover {{ background: {c["accent_hover"]}; }}
+QSlider::handle:disabled, QSlider::sub-page:disabled {{ background: {c["faint"]}; }}
+QGroupBox {{ border: 1px solid {c["border"]}; border-radius: 8px; margin-top: 10px; padding-top: 4px; }}
+QGroupBox::title {{ subcontrol-origin: margin; left: 10px; padding: 0 4px; color: {c["muted"]}; }}
+QToolButton {{ border: 1px solid transparent; border-radius: 6px; padding: 2px; }}
+QToolButton:hover {{ background: {c["hover"]}; }}
+QToolButton:checked, QToolButton:pressed {{ background: {c["raised"]}; border-color: {c["border_strong"]}; }}
+QScrollBar::handle:hover {{ background: {c["border_strong"]}; }}
+QScrollBar::add-page, QScrollBar::sub-page {{ background: none; }}
+QMenu::separator {{ height: 1px; background: {c["border"]}; margin: 4px 8px; }}
+QMenu::item:disabled {{ color: {c["faint"]}; }}
+QTableCornerButton::section {{ background: {c["raised"]}; border: none; }}
+QDockWidget {{ color: {c["muted"]}; }}
+"""
+
+
+def style_sheet(c, font_pt=FONT_PT, m=None):
+    big, small = f"{font_pt * 1.1:g}pt", f"{font_pt * 0.8:g}pt"
+    return (
+        _controls(c, m or {})
+        + f"""
 * {{ font-size: {font_pt:g}pt; }}
 QWidget {{ color: {c["text"]}; }}
 QMainWindow, QDialog {{ background: {c["window"]}; }}
@@ -61,7 +161,6 @@ QPushButton[kind="quiet"]:hover {{ background: {c["hover"]}; }}
 QPushButton[kind="danger"] {{ color: {c["error"]}; border-color: {c["error"]}; }}
 QPushButton[kind="danger"]:disabled {{ color: {c["faint"]}; border-color: {c["raised"]}; }}
 QPushButton[kind="quiet"]:disabled {{ color: {c["faint"]}; border-color: transparent; }}
-QSpinBox, QDoubleSpinBox, QComboBox {{ min-height: 24px; }}  /* frames and arrows: Fusion + palette */
 QLineEdit, QPlainTextEdit, QTextEdit, QTextBrowser {{
     background: {c["panel"]}; border: 1px solid {c["border"]}; border-radius: 6px; padding: 4px 6px;
     selection-background-color: {c["accent"]}; selection-color: {c["accent_text"]};
@@ -104,6 +203,7 @@ QCheckBox::indicator, QRadioButton::indicator {{ width: 15px; height: 15px; }}
 QDockWidget::title {{ background: {c["panel"]}; padding: 5px; }}
 QGraphicsView {{ background: {c["image"]}; border: none; }}
 """
+    )
 
 
 FONTS = Path(__file__).resolve().parents[1] / "resources" / "fonts"  # Inter, JetBrains Mono (SIL OFL 1.1)
@@ -192,7 +292,10 @@ def apply(app, name=DEFAULT, font_pt=FONT_PT):
     pal.setColor(QPalette.Disabled, QPalette.Text, QColor(c["faint"]))
     pal.setColor(QPalette.Disabled, QPalette.ButtonText, QColor(c["faint"]))
     app.setPalette(pal)
-    app.setStyleSheet(style_sheet(c, font_pt))
+    app.setStyleSheet(style_sheet(c, font_pt, marks(c)))
+    from .kit.icons import repaint_all
+
+    repaint_all()
     cycle = [*tokens.SERIES, c["muted"]]  # the plot series palette of the design system
     mpl.rcParams.update(
         {

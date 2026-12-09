@@ -5,6 +5,7 @@ import numpy as np
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
+from .empty_texts import empty_text
 from .messages import translate as message
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 from .plot.view import PlotView
@@ -84,6 +85,7 @@ def show(win, page, dia):
                                         "(reference units), not total fluxes."), tab)  # fmt: skip
             tab.note.setWordWrap(True)
             tab.plot = PlotView(parent=tab)
+            tab.plot.set_empty_hint(empty_text("dia"))
             lay = QVBoxLayout(tab)
             lay.setContentsMargins(0, 0, 0, 0)
             lay.addWidget(tab.note)

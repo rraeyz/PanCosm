@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..display import COLOUR_MAPS, display_limits
+from .empty_texts import empty_text
 from .kit import tokens
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 
@@ -29,6 +30,7 @@ class LevelsDialog(QDialog):
         self.resize(560, 460)
         lay = QVBoxLayout(self)
         self.plot = PlotView(parent=self)
+        self.plot.set_empty_hint(empty_text("levels"))
         lay.addWidget(PlotToolbar(self.plot, self))
         lay.addWidget(self.plot, 1)
         grid = QGridLayout()

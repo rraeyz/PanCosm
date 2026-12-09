@@ -259,10 +259,11 @@ def make_oc_page(main):
         )
     )
 
-    def oc_background(model, text, t0, period, steps, minima, p3_range=None):
+    def oc_background(model, text, t0, period, steps, minima, p3_range=None, priors=None):
+        from ..timeseries.oc_models import from_dict
         from .messages import translate
 
-        params = {"model": model, "t0": t0, "period": period, "mcmc_steps": steps}
+        params = {"model": model, "t0": t0, "period": period, "mcmc_steps": steps, "priors": priors}
         if p3_range:
             params["p3_min"], params["p3_max"] = p3_range
         fail = QCoreApplication.translate("MainWindow", "Cannot fit: {error}")
@@ -271,7 +272,7 @@ def make_oc_page(main):
             "timeseries.oc_fit",
             {"minima": text},
             params,
-            on_done=lambda out: oc.show_fit(out["fit"], minima),
+            on_done=lambda out: oc.show_fit(from_dict(out["fit"]), minima),
             on_fail=lambda msg: oc.result.setText(fail.format(error=translate(msg))),
         )
 

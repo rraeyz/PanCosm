@@ -230,12 +230,12 @@ class PlotCanvas(QWidget):
         data = toolbar.addAction(self.tr("Export data (CSV)…"), self.export_data)
         data.setToolTip(self.tr("The numbers of every plotted series (axis, series, x, y) in a CSV file"))
         window = toolbar.addAction(self.tr("Open in a new window"), self.open_window)
-        from .icons import icon
+        from .icons import icon, themed
 
         # icons with their names as tooltips (as the plot's own buttons): the three names cut the toolbar in a
-        # narrow side panel (Remote sensing at 1366 px); shortcut: painted once, not again on a theme change
+        # narrow side panel (Remote sensing at 1366 px); painted again on a theme change
         for act, kind in ((publication, "publication"), (data, "export"), (window, "new_window")):
-            act.setIcon(icon(kind, toolbar))
+            themed(toolbar, lambda act=act, kind=kind: act.setIcon(icon(kind, toolbar)))
             if act is not data:
                 act.setToolTip(act.text())
         lay.addWidget(toolbar)

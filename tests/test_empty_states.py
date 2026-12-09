@@ -90,3 +90,21 @@ def test_a_plot_box_with_a_key_says_its_words_then_data_then_busy(qtbot):
     assert not plot.is_empty() and not plot.hint.isVisible()
     with pytest.raises(KeyError):
         empty_text("no such plot")
+
+
+def test_levels_and_photometry_checks_say_their_own_words(qtbot):
+    """The plots shown only with data have their own words too: Levels before an image, the night's checks."""
+    from types import SimpleNamespace
+
+    from PySide6.QtWidgets import QWidget
+
+    from astrowb.ui.empty_texts import empty_text
+    from astrowb.ui.levels_dialog import LevelsDialog
+
+    viewer = SimpleNamespace(data=None, cmap="gray", invert=False, limits=None, interval="zscale")
+    parent = QWidget()
+    qtbot.addWidget(parent)
+    levels = LevelsDialog(viewer, parent)
+    assert levels.plot.hint.text() == empty_text("levels")
+    for key in ("checks", "rms", "dia"):
+        assert empty_text(key) and "Nothing to show yet" not in empty_text(key)

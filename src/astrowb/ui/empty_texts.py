@@ -45,6 +45,14 @@ def empty_text(key):
         "photometry": translate("EmptyPlot", "The light curve appears here: press Measure light curve"),
         "observe": translate("EmptyPlot", "The camera temperature and the focuser position are drawn here while the "
                              "observatory runs"),
+        "checks": translate("EmptyPlot", "The night at a glance appears here: comparison counts, sky, FWHM, the "
+                            "field's x and y and airmass per frame, flagged frames marked; press Measure light curve"),
+        "rms": translate("EmptyPlot", "The RMS against bin size of a constant star appears here after Measure light "
+                         "curve (a check star gives the fairest one)"),
+        "dia": translate("EmptyPlot", "The flux change of the target against time appears here: press Difference "
+                         "imaging (crowded field)… in the Measure stage"),
+        "levels": translate("EmptyPlot", "The histogram of the image with its black and white levels appears here: "
+                            "open an image"),
         "coefficients": translate("EmptyPlot", "The extinction or transformation fit appears here: press one of the "
                                   "buttons above"),
     }[key]  # fmt: skip

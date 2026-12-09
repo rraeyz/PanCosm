@@ -1238,6 +1238,14 @@
            ],
            "minimum": 0.0
           },
+          "scint_c_y": {
+           "description": "Scintillation coefficient: The site's C_Y (Osborn et al. 2015); empty: their median 1.5",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
           "camera": {
            "description": "Camera: Read noise, dark current and linearity when the header lacks them"
           },
@@ -1414,6 +1422,14 @@
           },
           "aperture_m": {
            "description": "Telescope aperture (m): For the scintillation noise (Young 1967); empty: left out",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "scint_c_y": {
+           "description": "Scintillation coefficient: The site's C_Y (Osborn et al. 2015); empty: their median 1.5",
            "type": [
             "number",
             "null"
@@ -3113,6 +3129,9 @@
             "null"
            ],
            "minimum": 0.0
+          },
+          "priors": {
+           "description": "Priors: The MCMC's priors {parameter: (\"uniform\", lower, upper) or (\"gaussian\", mean, sigma)}; none: flat"
           }
          },
          "additionalProperties": false

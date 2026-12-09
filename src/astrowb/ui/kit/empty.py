@@ -13,11 +13,12 @@ class EmptyState(QWidget):
     def __init__(self, icon, title, text, primary, secondary=None, sample=None, parent=None):
         super().__init__(parent)
         from .icons import icon as kit_icon
+        from .icons import themed
 
         lay = QVBoxLayout(self)
         lay.addStretch(1)
         picture = QLabel(self)
-        picture.setPixmap(kit_icon(icon, self, 48).pixmap(48, 48))
+        themed(picture, lambda: picture.setPixmap(kit_icon(icon, picture, 48).pixmap(48, 48)))
         self.title = QLabel(f"<b>{title}</b>", self)
         self.text = QLabel(text, self)
         self.text.setWordWrap(True)

@@ -13,7 +13,7 @@ class StatusSegments(QStatusBar):
     def __init__(self, parent=None):
         super().__init__(parent)
         from ..theme import mono_font
-        from .icons import icon
+        from .icons import icon, themed
 
         self.readout = QLabel(self)
         self.readout.setFont(mono_font(self.font().pointSize()))
@@ -22,7 +22,7 @@ class StatusSegments(QStatusBar):
         self.progress.setMaximumWidth(140)
         self.progress.setRange(0, 100)
         self.cancel = QToolButton(self)
-        self.cancel.setIcon(icon("close", self, 14))
+        themed(self.cancel, lambda: self.cancel.setIcon(icon("close", self, 14)))
         self.cancel.setAutoRaise(True)
         self.cancel.setToolTip(self.tr("Cancel"))
         self.addPermanentWidget(self.progress)

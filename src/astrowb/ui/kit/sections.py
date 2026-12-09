@@ -9,7 +9,7 @@ existing Collapsible so the interface mode still opens and folds it.
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QHBoxLayout, QToolButton
 
-from .icons import icon
+from .icons import icon, themed
 from .widgets import Collapsible
 
 
@@ -23,7 +23,7 @@ class Section(Collapsible):
         self.setProperty("help_anchor", help)  # F1 on a control inside opens this topic (kit/help.anchor_for)
         if help:
             self.help_button = QToolButton(self)
-            self.help_button.setIcon(icon("help", self, 16))
+            themed(self.help_button, lambda: self.help_button.setIcon(icon("help", self, 16)))
             self.help_button.setAutoRaise(True)
             self.help_button.setToolTip(self.tr("Help on this part"))
             self.help_button.setAccessibleName(self.tr("Help on this part"))

@@ -261,12 +261,13 @@ class AreaWindow(Anatomy, QMainWindow):
             return
         from ..messages import translate
         from ..names import step_name
+        from .view_states import failed, show_busy
 
         name = step_name(task.name)
         self.task_chip.update_task(task)
         running = [t for t in self._tasks.values() if not t.finished]
         now = running[-1] if running else None
-        self._show_busy(f"{step_name(now.name)} — {int(now.progress * 100)} %" if now else None)
+        show_busy(self, now)
         if task.finished and task.state == "done":
             from .toast import Toast
 
@@ -274,6 +275,8 @@ class AreaWindow(Anatomy, QMainWindow):
         held = self._held.pop(task.id, None) if task.finished else self._held.get(task.id)
         if held is not None:
             held.show(task)
+        if task.finished and task.state == "failed":
+            failed(self, task, name, held)
         if task.finished:
             self._tasks.pop(task.id, None)
             ends = {
@@ -312,14 +315,6 @@ class AreaWindow(Anatomy, QMainWindow):
 
         when = QDateTime.fromSecsSinceEpoch(int(min(times))).toString("yyyy-MM-dd HH:mm")
         return self.tr(" · from the cache, fetched on {date}").format(date=when)
-
-    def _show_busy(self, text):
-        """Empty plots of the window say what is running instead of "nothing to show" (UI-6)."""
-        from ..plot.view import PlotView
-        from .widgets import PlotCanvas
-
-        for plot in [*self.findChildren(PlotCanvas), *self.findChildren(PlotView)]:
-            plot.set_busy(self.tr("Working: {task}").format(task=text) if text else None)
 
     def cancel_tasks(self):
         for task in list(self._tasks.values()):

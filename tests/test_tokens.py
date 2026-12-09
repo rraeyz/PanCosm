@@ -68,3 +68,54 @@ def test_tabular_figures_with_either_tag_constructor(monkeypatch):
     assert theme._tabular_figures(QFont())
     del OldTag.fromString  # PySide 6.8: no way to name a tag
     assert theme._tabular_figures(QFont()) is False
+
+
+def test_the_style_sheet_covers_every_kit_control_with_its_own_marks():
+    """UI-1 item 2: every control the kit wraps has rules, spin and combo arrows and the check mark are our SVGs in
+    the theme's colours, and no colour in the sheet is outside the theme's tokens."""
+    from astrowb.ui import theme
+
+    for name in ("dark", "light"):
+        c = theme.colors(name)
+        m = theme.marks(c)
+        sheet = theme.style_sheet(c, theme.FONT_PT, m)
+        controls = ("QPushButton", "QLineEdit", "QAbstractSpinBox::up-arrow", "QComboBox::down-arrow",
+                    "QCheckBox::indicator:checked", "QRadioButton::indicator", "QSlider::handle", "QTabBar::tab",
+                    "QTableView", "QHeaderView::section", "QScrollBar::handle", "QMenu::item", "QToolTip",
+                    "QDockWidget::title", "QSplitter::handle", "QProgressBar::chunk", "QGroupBox::title")  # fmt: skip
+        for control in controls:
+            assert control in sheet, (name, control)
+        assert set(re.findall(r"#[0-9a-fA-F]{6}", sheet)) <= set(c.values())
+        up = Path(m["arrow_up.text"]).read_text(encoding="utf-8")
+        assert c["text"] in up and "currentColor" not in up and f"url({m['arrow_up.text']})" in sheet
+
+
+def test_kit_icons_are_painted_again_when_the_theme_changes(qtbot):
+    """UI-1 item 5: a kit icon (tool button, banner, empty state) takes the new theme's text colour at once."""
+    from PySide6.QtWidgets import QApplication
+
+    from astrowb.ui import theme
+    from astrowb.ui.kit.banners import InfoBanner
+    from astrowb.ui.kit.buttons import ToolButton
+
+    app = QApplication.instance()
+    button = ToolButton("zoom_in", "Zoom in")
+    banner = InfoBanner("error", "x")
+    for w in (button, banner):
+        qtbot.addWidget(w)
+
+    def ink(icon):
+        image = icon.pixmap(20, 20).toImage()
+        return {
+            image.pixelColor(x, y).name() for x in range(20) for y in range(20) if image.pixelColor(x, y).alpha() == 255
+        }
+
+    try:
+        theme.apply(app, "dark")
+        dark = ink(button.icon())
+        dark_sheet = banner.styleSheet()
+        theme.apply(app, "light")
+        assert theme.colors("light")["text"] in ink(button.icon()) and ink(button.icon()) != dark
+        assert banner.styleSheet() != dark_sheet and theme.colors("light")["error"] in banner.styleSheet()
+    finally:
+        theme.apply(app, "dark")

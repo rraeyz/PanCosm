@@ -820,126 +820,126 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="273"/>
-        <location filename="../../ui/kit/window.py" line="280"/>
+        <location filename="../../ui/kit/window.py" line="274"/>
+        <location filename="../../ui/kit/window.py" line="283"/>
         <source>{name}: finished</source>
         <translation>{name}: terminado</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="281"/>
+        <location filename="../../ui/kit/window.py" line="284"/>
         <source>{name}: failed (see the message)</source>
         <translation>{name}: falló (vea el mensaje)</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="282"/>
+        <location filename="../../ui/kit/window.py" line="285"/>
         <source>{name}: cancelled</source>
         <translation>{name}: cancelado</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="303"/>
+        <location filename="../../ui/kit/window.py" line="306"/>
         <source>%p % (+{n} more)</source>
         <translation>%p % (+{n} más)</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="314"/>
+        <location filename="../../ui/kit/window.py" line="317"/>
         <source> · from the cache, fetched on {date}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="322"/>
+        <location filename="../../ui/kit/view_states.py" line="87"/>
         <source>Working: {task}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="327"/>
+        <location filename="../../ui/kit/window.py" line="322"/>
         <source>Stopping…</source>
         <translation>Deteniendo…</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="344"/>
+        <location filename="../../ui/kit/window.py" line="339"/>
         <source>(none yet)</source>
         <translation>(ninguno aún)</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="347"/>
+        <location filename="../../ui/kit/window.py" line="342"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="378"/>
+        <location filename="../../ui/kit/window.py" line="373"/>
         <source>Session saved: {path}</source>
         <translation>Sesión guardada: {path}</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="387"/>
+        <location filename="../../ui/kit/window.py" line="382"/>
         <source>{file} is not a session file, or it is damaged.</source>
         <translation>{file} no es un archivo de sesión o está dañado.</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="390"/>
+        <location filename="../../ui/kit/window.py" line="385"/>
         <source>{file} is a session of another window ({area}): open it there.</source>
         <translation>{file} es una sesión de otra ventana ({area}): ábrala allí.</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="395"/>
+        <location filename="../../ui/kit/window.py" line="390"/>
         <source>{file} was saved by a newer version of the application: update it to open this session.</source>
         <translation>{file} se guardó con una versión más nueva de la aplicación: actualícela para abrir esta sesión.</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="399"/>
+        <location filename="../../ui/kit/window.py" line="394"/>
         <source>Session opened: {path}</source>
         <translation>Sesión abierta: {path}</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="401"/>
-        <location filename="../../ui/kit/window.py" line="414"/>
+        <location filename="../../ui/kit/window.py" line="396"/>
+        <location filename="../../ui/kit/window.py" line="409"/>
         <source>Open session</source>
         <translation>Abrir sesión</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="406"/>
+        <location filename="../../ui/kit/window.py" line="401"/>
         <source>Save session</source>
         <translation>Guardar sesión</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="406"/>
-        <location filename="../../ui/kit/window.py" line="414"/>
+        <location filename="../../ui/kit/window.py" line="401"/>
+        <location filename="../../ui/kit/window.py" line="409"/>
         <source>Session (*.session.json)</source>
         <translation>Sesión (*.session.json)</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="424"/>
+        <location filename="../../ui/kit/window.py" line="419"/>
         <source>Text size: {pt:g} pt</source>
         <translation>Tamaño del texto: {pt:g} pt</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="498"/>
+        <location filename="../../ui/kit/window.py" line="493"/>
         <source>Main window</source>
         <translation>Ventana principal</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="556"/>
+        <location filename="../../ui/kit/window.py" line="551"/>
         <source>Find an action (Ctrl+K)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="698"/>
+        <location filename="../../ui/kit/window.py" line="693"/>
         <source>Tile side by side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="699"/>
+        <location filename="../../ui/kit/window.py" line="694"/>
         <source>Bring all windows to this screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/report.py" line="122"/>
-        <location filename="../../ui/report.py" line="138"/>
+        <location filename="../../ui/report.py" line="161"/>
+        <location filename="../../ui/report.py" line="176"/>
         <source>Report a problem</source>
         <translation>Informar de un problema</translation>
     </message>
     <message>
-        <location filename="../../ui/report.py" line="139"/>
+        <location filename="../../ui/report.py" line="177"/>
         <source>The report is saved:
 {path}
 
@@ -3106,12 +3106,12 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>CommandSearch</name>
     <message>
-        <location filename="../../ui/kit/window.py" line="651"/>
+        <location filename="../../ui/kit/window.py" line="646"/>
         <source>Type what you want to do…</source>
         <translation>Escriba lo que quiere hacer…</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/window.py" line="652"/>
+        <location filename="../../ui/kit/window.py" line="647"/>
         <source>Words in any order; ↑ ↓ choose, Enter runs, Esc closes</source>
         <translation>Palabras en cualquier orden; ↑ ↓ eligen, Intro ejecuta, Esc cierra</translation>
     </message>
@@ -4067,6 +4067,26 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="48"/>
+        <source>The night at a glance appears here: comparison counts, sky, FWHM, the field&apos;s x and y and airmass per frame, flagged frames marked; press Measure light curve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="50"/>
+        <source>The RMS against bin size of a constant star appears here after Measure light curve (a check star gives the fairest one)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="52"/>
+        <source>The flux change of the target against time appears here: press Difference imaging (crowded field)… in the Measure stage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="54"/>
+        <source>The histogram of the image with its black and white levels appears here: open an image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="56"/>
         <source>The extinction or transformation fit appears here: press one of the buttons above</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4074,7 +4094,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>EmptyState</name>
     <message>
-        <location filename="../../ui/kit/empty.py" line="33"/>
+        <location filename="../../ui/kit/empty.py" line="34"/>
         <source>Try with practice data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6126,8 +6146,8 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>InfoBanner</name>
     <message>
-        <location filename="../../ui/kit/banners.py" line="60"/>
-        <location filename="../../ui/kit/banners.py" line="61"/>
+        <location filename="../../ui/kit/banners.py" line="57"/>
+        <location filename="../../ui/kit/banners.py" line="58"/>
         <source>Dismiss</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6143,92 +6163,92 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>LevelsDialog</name>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="28"/>
+        <location filename="../../ui/levels_dialog.py" line="29"/>
         <source>Display levels and colours</source>
         <translation>Niveles de visualización y colores</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="41"/>
-        <location filename="../../ui/levels_dialog.py" line="114"/>
-        <location filename="../../ui/levels_dialog.py" line="132"/>
+        <location filename="../../ui/levels_dialog.py" line="43"/>
+        <location filename="../../ui/levels_dialog.py" line="116"/>
+        <location filename="../../ui/levels_dialog.py" line="134"/>
         <source>Black level</source>
         <translation>Nivel de negro</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="43"/>
-        <location filename="../../ui/levels_dialog.py" line="115"/>
-        <location filename="../../ui/levels_dialog.py" line="133"/>
+        <location filename="../../ui/levels_dialog.py" line="45"/>
+        <location filename="../../ui/levels_dialog.py" line="117"/>
+        <location filename="../../ui/levels_dialog.py" line="135"/>
         <source>White level</source>
         <translation>Nivel de blanco</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="47"/>
+        <location filename="../../ui/levels_dialog.py" line="49"/>
         <source>Pixel value shown as white; higher values are white too. Only the display changes, never the data.</source>
         <translation>Valor de píxel que se muestra blanco; los valores mayores también son blancos. Solo cambia la visualización, nunca los datos.</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="50"/>
+        <location filename="../../ui/levels_dialog.py" line="52"/>
         <source>Pixel value shown as black; lower values are black too</source>
         <translation>Valor de píxel que se muestra negro; los valores menores también son negros</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="51"/>
+        <location filename="../../ui/levels_dialog.py" line="53"/>
         <source>Automatic (from the interval)</source>
         <translation>Automático (según el intervalo)</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="54"/>
+        <location filename="../../ui/levels_dialog.py" line="56"/>
         <source>Black and white levels chosen from the image (zscale or the interval set in the View menu)</source>
         <translation>Niveles de negro y blanco elegidos a partir de la imagen (zscale o el intervalo fijado en el menú Ver)</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="58"/>
+        <location filename="../../ui/levels_dialog.py" line="60"/>
         <source>Grey</source>
         <translation>Gris</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="59"/>
+        <location filename="../../ui/levels_dialog.py" line="61"/>
         <source>Heat</source>
         <translation>Calor</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="64"/>
+        <location filename="../../ui/levels_dialog.py" line="66"/>
         <source>Cool</source>
         <translation>Frío</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="65"/>
+        <location filename="../../ui/levels_dialog.py" line="67"/>
         <source>Rainbow</source>
         <translation>Arcoíris</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="74"/>
+        <location filename="../../ui/levels_dialog.py" line="76"/>
         <source>Colour table of the display; grey is best for judging faint detail, others make small differences stand out</source>
         <translation>Tabla de colores de la visualización; el gris es el mejor para juzgar detalles débiles, los demás resaltan pequeñas diferencias</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="78"/>
+        <location filename="../../ui/levels_dialog.py" line="80"/>
         <source>Colours</source>
         <translation>Colores</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="80"/>
+        <location filename="../../ui/levels_dialog.py" line="82"/>
         <source>Inverted (black stars on white)</source>
         <translation>Invertido (estrellas negras sobre blanco)</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="85"/>
+        <location filename="../../ui/levels_dialog.py" line="87"/>
         <source>Black stars on a white sky, as on photographic plates and finding charts; faint objects are often easier to see</source>
         <translation>Estrellas negras sobre cielo blanco, como en las placas fotográficas y las cartas de búsqueda; los objetos débiles suelen verse mejor</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="117"/>
+        <location filename="../../ui/levels_dialog.py" line="119"/>
         <source>Pixel value</source>
         <translation>Valor del píxel</translation>
     </message>
     <message>
-        <location filename="../../ui/levels_dialog.py" line="108"/>
-        <location filename="../../ui/levels_dialog.py" line="117"/>
+        <location filename="../../ui/levels_dialog.py" line="110"/>
+        <location filename="../../ui/levels_dialog.py" line="119"/>
         <source>Number of pixels</source>
         <translation>Número de píxeles</translation>
     </message>
@@ -6414,13 +6434,13 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Guardar &amp;imagen (PNG / JPEG / TIFF)…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="578"/>
+        <location filename="../../ui/area_windows.py" line="542"/>
         <location filename="../../ui/main_menus.py" line="32"/>
         <source>&amp;Convert many images (PNG / JPEG / TIFF)…</source>
         <translation>&amp;Convertir muchas imágenes (PNG / JPEG / TIFF)…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="574"/>
+        <location filename="../../ui/area_windows.py" line="538"/>
         <location filename="../../ui/main_menus.py" line="34"/>
         <source>&amp;Close image</source>
         <translation>&amp;Cerrar imagen</translation>
@@ -6561,97 +6581,102 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="386"/>
+        <location filename="../../ui/area_windows.py" line="387"/>
         <source>target</source>
         <translation>objetivo</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="386"/>
+        <location filename="../../ui/area_windows.py" line="387"/>
         <source>comparison</source>
         <translation>comparación</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="387"/>
+        <location filename="../../ui/area_windows.py" line="388"/>
         <source>check star</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="389"/>
+        <location filename="../../ui/area_windows.py" line="390"/>
         <source>not marked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="390"/>
+        <location filename="../../ui/area_windows.py" line="391"/>
         <source>saturated</source>
         <translation>saturado</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="392"/>
+        <location filename="../../ui/area_windows.py" line="393"/>
         <source>Role</source>
         <translation>Papel</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="393"/>
+        <location filename="../../ui/area_windows.py" line="394"/>
         <source>x, y (FITS pixels)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="394"/>
+        <location filename="../../ui/area_windows.py" line="395"/>
         <source>Peak</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="395"/>
+        <location filename="../../ui/area_windows.py" line="396"/>
         <source>Sky per pixel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="396"/>
+        <location filename="../../ui/area_windows.py" line="397"/>
         <source>Net counts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="397"/>
+        <location filename="../../ui/area_windows.py" line="398"/>
         <source>Signal-to-noise</source>
         <translation>Señal-ruido</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="429"/>
+        <location filename="../../ui/photometry_noise.py" line="39"/>
         <source>star</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="429"/>
+        <location filename="../../ui/photometry_noise.py" line="39"/>
         <source>sky</source>
         <translation>cielo</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="430"/>
+        <location filename="../../ui/photometry_noise.py" line="40"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="430"/>
+        <location filename="../../ui/photometry_noise.py" line="40"/>
         <source>read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="436"/>
+        <location filename="../../ui/photometry_noise.py" line="41"/>
+        <source>scintillation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_noise.py" line="48"/>
         <source>Noise from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="436"/>
+        <location filename="../../ui/photometry_noise.py" line="48"/>
         <source>Predicted error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="444"/>
+        <location filename="../../ui/area_windows.py" line="408"/>
         <source>Star</source>
         <translation>Estrella</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="576"/>
+        <location filename="../../ui/area_windows.py" line="540"/>
         <location filename="../../ui/main_menus.py" line="35"/>
         <source>Close &amp;all images</source>
         <translation>Cerrar &amp;todas las imágenes</translation>
@@ -6840,7 +6865,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Exportar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="668"/>
+        <location filename="../../ui/area_windows.py" line="632"/>
         <source>&amp;Measure</source>
         <translation>&amp;Medir</translation>
     </message>
@@ -6861,69 +6886,69 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/area_menus.py" line="92"/>
-        <location filename="../../ui/area_windows.py" line="640"/>
+        <location filename="../../ui/area_windows.py" line="604"/>
         <source>F&amp;rames</source>
         <translation>T&amp;omas</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="654"/>
+        <location filename="../../ui/area_windows.py" line="618"/>
         <source>&amp;Stars</source>
         <translation>E&amp;strellas</translation>
     </message>
     <message>
         <location filename="../../ui/area_menus.py" line="440"/>
-        <location filename="../../ui/area_windows.py" line="548"/>
-        <location filename="../../ui/area_windows.py" line="681"/>
+        <location filename="../../ui/area_windows.py" line="512"/>
+        <location filename="../../ui/area_windows.py" line="645"/>
         <source>&amp;Analyse</source>
         <translation>A&amp;nalizar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="526"/>
+        <location filename="../../ui/area_windows.py" line="490"/>
         <source>Split into colour channels (R, G, B)</source>
         <translation>Separar en canales de color (R, G, B)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="528"/>
+        <location filename="../../ui/area_windows.py" line="492"/>
         <source>A colour camera&apos;s raw image as three half-size images, one per colour (no interpolation)</source>
         <translation>La imagen en bruto de una cámara de color como tres imágenes de la mitad de tamaño, una por color (sin interpolación)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="534"/>
+        <location filename="../../ui/area_windows.py" line="498"/>
         <source>Stack the open images…</source>
         <translation>Apilar las imágenes abiertas…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="536"/>
+        <location filename="../../ui/area_windows.py" line="500"/>
         <source>The open images aligned on their stars and averaged with outliers rejected</source>
         <translation>Las imágenes abiertas alineadas en sus estrellas y promediadas rechazando los valores atípicos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="539"/>
+        <location filename="../../ui/area_windows.py" line="503"/>
         <source>Drizzle the open images…</source>
         <translation>Combinar las imágenes abiertas con drizzle…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="541"/>
+        <location filename="../../ui/area_windows.py" line="505"/>
         <source>Dithered images onto a grid twice as fine (sharper for undersampled stars)</source>
         <translation>Imágenes desplazadas sobre una rejilla el doble de fina (más nítida para estrellas submuestreadas)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="552"/>
+        <location filename="../../ui/area_windows.py" line="516"/>
         <source>A&amp;strometry</source>
         <translation>Astro&amp;metría</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="553"/>
+        <location filename="../../ui/area_windows.py" line="517"/>
         <source>&amp;Colour</source>
         <translation>&amp;Color</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="554"/>
+        <location filename="../../ui/area_windows.py" line="518"/>
         <source>S&amp;tack</source>
         <translation>A&amp;pilar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="564"/>
+        <location filename="../../ui/area_windows.py" line="528"/>
         <source>Copy the header</source>
         <translation>Copiar la cabecera</translation>
     </message>
@@ -7359,7 +7384,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Guardar el espectro como…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_windows.py" line="486"/>
+        <location filename="../../ui/area_windows.py" line="450"/>
         <source>&amp;Job</source>
         <translation>Tra&amp;bajo</translation>
     </message>
@@ -7384,7 +7409,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Haga clic en el objetivo en la primera imagen en el tiempo, mostrada en la ventana Fotometría.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_pages.py" line="268"/>
+        <location filename="../../ui/area_pages.py" line="269"/>
         <source>Cannot fit: {error}</source>
         <translation>No se puede ajustar: {error}</translation>
     </message>
@@ -10541,7 +10566,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/messages.py" line="688"/>
+        <location filename="../../ui/messages.py" line="689"/>
         <source>Cannot save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10638,6 +10663,21 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     <message>
         <location filename="../../ui/period_messages.py" line="14"/>
         <source>its double is also plausible: check the folded curve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_messages.py" line="7"/>
+        <source>no parameter {name} to put a prior on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_messages.py" line="8"/>
+        <source>unknown prior {kind}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_messages.py" line="9"/>
+        <source>the prior of {name} needs two numbers</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12107,7 +12147,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="345"/>
+        <location filename="../../ui/oc_page.py" line="348"/>
         <source>Errors: the larger side of the MCMC 68 % intervals (at most {s} steps).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12147,135 +12187,145 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>{name}: T0 y período de {source}. Pulse Ajustar y dibujar O-C.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="309"/>
+        <location filename="../../ui/oc_page.py" line="312"/>
         <source>Fit the O−C diagram first.</source>
         <translation>Ajuste primero el diagrama O−C.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="324"/>
+        <location filename="../../ui/oc_page.py" line="327"/>
         <source>light-travel time in a third-body orbit (Irwin 1952)</source>
         <translation>tiempo de viaje de la luz en la órbita de un tercer cuerpo (Irwin 1952)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="334"/>
+        <location filename="../../ui/oc_page.py" line="337"/>
         <source>apsidal motion of an eccentric orbit</source>
         <translation>movimiento apsidal de una órbita excéntrica</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="339"/>
+        <location filename="../../ui/oc_page.py" line="342"/>
         <source>quadratic ephemeris</source>
         <translation>efemérides cuadráticas</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="339"/>
+        <location filename="../../ui/oc_page.py" line="342"/>
         <source>linear ephemeris</source>
         <translation>efemérides lineales</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="342"/>
+        <location filename="../../ui/oc_page.py" line="345"/>
         <source>O−C fit to {n} times of minimum: {model}; weighted least squares, 1σ errors (scaled by √χ²ᵣ when χ²ᵣ &gt; 1).</source>
         <translation>Ajuste O−C a {n} tiempos de mínimo: {model}; mínimos cuadrados ponderados, errores 1σ (escalados por √χ²ᵣ cuando χ²ᵣ &gt; 1).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="370"/>
+        <location filename="../../ui/oc_page.py" line="352"/>
+        <source>The MCMC did not converge: the errors are provisional.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_page.py" line="376"/>
         <source>Give the period in days, or the star&apos;s name and Look up.</source>
         <translation>Indique el período en días, o el nombre de la estrella y Buscar.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="378"/>
+        <location filename="../../ui/oc_page.py" line="385"/>
         <source>Fitting, then the MCMC ({s} steps) runs as a task…</source>
         <translation>Ajustando; después la MCMC ({s} pasos) se ejecuta como tarea…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="388"/>
+        <location filename="../../ui/oc_page.py" line="395"/>
         <source>Cannot fit: {error}</source>
         <translation>No se puede ajustar: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="403"/>
+        <location filename="../../ui/oc_page.py" line="410"/>
         <source>T0 = {t0:.6f} ± {e:.6f}</source>
         <translation>T0 = {t0:.6f} ± {e:.6f}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="404"/>
+        <location filename="../../ui/oc_page.py" line="411"/>
         <source>P = {p:.8f} ± {e:.8f} d</source>
         <translation>P = {p:.8f} ± {e:.8f} d</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="408"/>
+        <location filename="../../ui/oc_page.py" line="415"/>
         <source>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/yr</source>
         <translation>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/año</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="412"/>
+        <location filename="../../ui/oc_page.py" line="419"/>
         <source>χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>χ²ᵣ = {c:.2f}, {n} mínimos</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="421"/>
+        <location filename="../../ui/oc_page.py" line="428"/>
         <source>model</source>
         <translation>modelo</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="507"/>
+        <location filename="../../ui/oc_page.py" line="511"/>
+        <source>⚠ The MCMC did not converge (R̂ {r:.3f}, ESS {n:.0f}; needs R̂ &lt; 1.01 and ESS &gt; 1000): these intervals are provisional, not final. Run more steps.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_page.py" line="521"/>
         <location filename="../../ui/oc_symbols.py" line="25"/>
         <source>primary</source>
         <translation>primario</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="507"/>
+        <location filename="../../ui/oc_page.py" line="521"/>
         <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>secondary</source>
         <translation>secundario</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="437"/>
+        <location filename="../../ui/oc_page.py" line="444"/>
         <source>O−C (min)</source>
         <translation>O−C (min)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="438"/>
+        <location filename="../../ui/oc_page.py" line="445"/>
         <source>Year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="440"/>
+        <location filename="../../ui/oc_page.py" line="447"/>
         <source>Epoch</source>
         <translation>Época</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="434"/>
-        <location filename="../../ui/oc_page.py" line="440"/>
+        <location filename="../../ui/oc_page.py" line="441"/>
+        <location filename="../../ui/oc_page.py" line="447"/>
         <source>Residual (min)</source>
         <translation>Residuo (min)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="447"/>
+        <location filename="../../ui/oc_page.py" line="454"/>
         <source>Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</source>
         <translation>Tercer cuerpo: P3 = {p:.2f} ± {pe:.2f} años, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="456"/>
+        <location filename="../../ui/oc_page.py" line="463"/>
         <source>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} mínimos</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="471"/>
+        <location filename="../../ui/oc_page.py" line="478"/>
         <source>⚠ The third star is close: its dynamical delay ({dyn:.1f} min) is {r:.0%} of the light-time one ({lt:.1f} min, for M1 + M2 = 2 M☉): a light-time fit alone does not describe it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="479"/>
+        <location filename="../../ui/oc_page.py" line="486"/>
         <source>Apsidal motion: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/cycle, U = {u:.1f} yr</source>
         <translation>Movimiento apsidal: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/ciclo, U = {u:.1f} años</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="481"/>
+        <location filename="../../ui/oc_page.py" line="488"/>
         <source>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} mínimos</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="494"/>
+        <location filename="../../ui/oc_page.py" line="501"/>
         <source>MCMC (acceptance {a:.2f}): </source>
         <translation>MCMC (aceptación {a:.2f}): </translation>
     </message>
@@ -14051,6 +14101,49 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
 </context>
 <context>
+    <name>OcPriors</name>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="35"/>
+        <source>Parameter</source>
+        <translation type="unfinished">Parámetro</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="36"/>
+        <source>Prior</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="37"/>
+        <source>Lower / mean</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="38"/>
+        <source>Upper / σ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="41"/>
+        <source>Priors of the MCMC per parameter, in the units shown; Flat: none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="56"/>
+        <source>Flat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="56"/>
+        <source>Uniform</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_priors.py" line="56"/>
+        <source>Gaussian</source>
+        <translation type="unfinished">Gaussiana</translation>
+    </message>
+</context>
+<context>
     <name>OcToPlanning</name>
     <message>
         <location filename="../../ui/oc_minima_ahead.py" line="39"/>
@@ -14077,43 +14170,43 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>OcWindow</name>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
-        <location filename="../../ui/oc_stages.py" line="39"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
+        <location filename="../../ui/oc_stages.py" line="40"/>
         <source>Minima</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="23"/>
+        <location filename="../../ui/oc_stages.py" line="24"/>
         <source>Ephemeris</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="24"/>
+        <location filename="../../ui/oc_stages.py" line="25"/>
         <source>Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="24"/>
+        <location filename="../../ui/oc_stages.py" line="25"/>
         <source>Uncertainty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="25"/>
+        <location filename="../../ui/oc_stages.py" line="26"/>
         <source>Fit and report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="40"/>
+        <location filename="../../ui/oc_stages.py" line="41"/>
         <source>Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="59"/>
+        <location filename="../../ui/oc_stages.py" line="60"/>
         <source>Models</source>
         <translation type="unfinished">Modelos</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="76"/>
+        <location filename="../../ui/oc_stages.py" line="78"/>
         <source>Periodogram</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14124,7 +14217,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/oc_correlations.py" line="23"/>
-        <location filename="../../ui/oc_stages.py" line="70"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Parameter</source>
         <translation type="unfinished">Parámetro</translation>
     </message>
@@ -14134,18 +14227,23 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="70"/>
+        <location filename="../../ui/oc_stages.py" line="71"/>
         <source>Value</source>
         <translation type="unfinished">Valor</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="71"/>
+        <location filename="../../ui/oc_stages.py" line="72"/>
         <source>Error</source>
         <translation type="unfinished">Error</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_stages.py" line="71"/>
+        <location filename="../../ui/oc_stages.py" line="72"/>
         <source>Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_corner.py" line="23"/>
+        <source>Corner</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14973,6 +15071,80 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
 </context>
 <context>
+    <name>PeriodReport</name>
+    <message>
+        <location filename="../../ui/period_report.py" line="24"/>
+        <source>Magnitude</source>
+        <translation type="unfinished">Magnitud</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="24"/>
+        <source>Flux</source>
+        <translation type="unfinished">Flujo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="26"/>
+        <source>Frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="32"/>
+        <source>Time</source>
+        <translation type="unfinished">Tiempo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="34"/>
+        <location filename="../../ui/period_report.py" line="61"/>
+        <source>data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="40"/>
+        <source>periodogram</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="42"/>
+        <source>Power</source>
+        <translation type="unfinished">Potencia</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="48"/>
+        <source>Window</source>
+        <translation type="unfinished">Ventana</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="49"/>
+        <source>window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="58"/>
+        <source>Phase</source>
+        <translation type="unfinished">Fase</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="63"/>
+        <source>binned mean</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="71"/>
+        <source>Amplitude</source>
+        <translation type="unfinished">Amplitud</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="75"/>
+        <source>before prewhitening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_report.py" line="78"/>
+        <source>after prewhitening</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PeriodWindow</name>
     <message>
         <location filename="../../ui/stage_boxes.py" line="228"/>
@@ -15179,284 +15351,289 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>PhotometryChecks</name>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="18"/>
+        <location filename="../../ui/photometry_checks.py" line="21"/>
         <source>behind cloud</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="19"/>
+        <location filename="../../ui/photometry_checks.py" line="22"/>
         <source>bad seeing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="20"/>
+        <location filename="../../ui/photometry_checks.py" line="23"/>
         <source>the field jumped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="21"/>
+        <location filename="../../ui/photometry_checks.py" line="24"/>
         <source>near saturation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="22"/>
+        <location filename="../../ui/photometry_checks.py" line="25"/>
         <source>cosmic ray or hot pixel in an aperture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="23"/>
+        <location filename="../../ui/photometry_checks.py" line="26"/>
         <source>satellite or aircraft trail across an aperture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="24"/>
+        <location filename="../../ui/photometry_checks.py" line="27"/>
         <source>saturated pixel in an aperture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="25"/>
+        <location filename="../../ui/photometry_checks.py" line="28"/>
         <source>bad pixel or no data in an aperture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="32"/>
+        <location filename="../../ui/photometry_checks.py" line="35"/>
         <source>Expose {suggest:.0f} s instead of {now:.0f} s: the highest peak reached {peak:.0f} of the limit {limit:.0f}; this puts it at 60 %.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="37"/>
+        <location filename="../../ui/photometry_checks.py" line="40"/>
         <source>Defocus a little: the brightest pixel holds {percent:.0f} % of the target&apos;s light, so flat-field errors weigh on every point.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="42"/>
+        <location filename="../../ui/photometry_checks.py" line="45"/>
         <source>Comparison {star} was missing on {percent:.0f} % of the frames: point so that it stays well inside the frame, or choose another.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="47"/>
+        <location filename="../../ui/photometry_checks.py" line="50"/>
         <source>Only {points} points over the ingress at a {cadence_s:.0f} s cadence: shorter exposures resolve it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="52"/>
+        <location filename="../../ui/photometry_checks.py" line="55"/>
         <source>{term} is {percent:.0f} % of the target&apos;s noise: {remedy}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="53"/>
+        <location filename="../../ui/photometry_checks.py" line="56"/>
         <source>Point {dx:+d} px in x and {dy:+d} px in y on the frame: every star&apos;s path over the night then stays inside it with its sky ring.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="58"/>
+        <location filename="../../ui/photometry_checks.py" line="61"/>
         <source>The target moved about {px:.0f} px over the night: flat-field errors then enter the light curve; guide better, or take flats the same night.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="63"/>
+        <location filename="../../ui/photometry_checks.py" line="66"/>
         <source>The stars spread wider than the frame over the night: choose comparison stars nearer the target.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="68"/>
+        <location filename="../../ui/photometry_checks.py" line="71"/>
         <source>The sky</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="69"/>
+        <location filename="../../ui/photometry_checks.py" line="72"/>
         <source>a smaller aperture, a narrower filter or a darker sky lowers it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="70"/>
+        <location filename="../../ui/photometry_checks.py" line="73"/>
         <source>Scintillation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="71"/>
+        <location filename="../../ui/photometry_checks.py" line="74"/>
         <source>longer exposures or a larger telescope lower it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="72"/>
+        <location filename="../../ui/photometry_checks.py" line="75"/>
         <source>Read noise</source>
         <translation>Ruido de lectura</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="73"/>
+        <location filename="../../ui/photometry_checks.py" line="76"/>
         <source>longer exposures or binning lower it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="74"/>
+        <location filename="../../ui/photometry_checks.py" line="77"/>
         <source>Dark current</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="75"/>
+        <location filename="../../ui/photometry_checks.py" line="78"/>
         <source>a colder camera lowers it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="94"/>
+        <location filename="../../ui/photometry_checks.py" line="97"/>
         <source>Measure the light curve to check the night.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="96"/>
+        <location filename="../../ui/photometry_checks.py" line="99"/>
         <source>Leave out the flagged points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="98"/>
+        <location filename="../../ui/photometry_checks.py" line="101"/>
         <source>Their points leave the light curve; Undo brings them back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="102"/>
+        <location filename="../../ui/photometry_checks.py" line="105"/>
         <source>Leave out only…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="103"/>
+        <location filename="../../ui/photometry_checks.py" line="106"/>
         <source>The frames of one kind of flag, the others kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="114"/>
+        <location filename="../../ui/photometry_checks.py" line="117"/>
         <source>Reports and files then carry the scaled errors too (rel_flux_err_scaled); the formal ones stay</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="169"/>
+        <location filename="../../ui/photometry_checks.py" line="172"/>
         <source>For next time:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="181"/>
+        <location filename="../../ui/photometry_checks.py" line="184"/>
         <source>Scatter from point to point: {r:.2f} × the predicted errors.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="184"/>
+        <location filename="../../ui/photometry_checks.py" line="187"/>
         <source> The errors are too small: scale them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="192"/>
+        <location filename="../../ui/photometry_checks.py" line="195"/>
         <source>Use the formal errors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="194"/>
+        <location filename="../../ui/photometry_checks.py" line="197"/>
         <source>Scale the errors by {f:.2f}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="222"/>
+        <location filename="../../ui/photometry_checks.py" line="225"/>
         <source>Comparison counts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="223"/>
+        <location filename="../../ui/photometry_checks.py" line="226"/>
         <source>Sky</source>
         <translation>Cielo</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="224"/>
+        <location filename="../../ui/photometry_checks.py" line="227"/>
         <source>Ellipticity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="225"/>
+        <location filename="../../ui/photometry_checks.py" line="228"/>
         <source>Airmass</source>
         <translation>Masa de aire</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="231"/>
+        <location filename="../../ui/photometry_checks.py" line="234"/>
         <source>Target peak / limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="236"/>
+        <location filename="../../ui/photometry_checks.py" line="239"/>
         <source>Comparison − check (mag)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="246"/>
-        <location filename="../../ui/photometry_checks.py" line="334"/>
+        <location filename="../../ui/photometry_checks.py" line="249"/>
+        <location filename="../../ui/photometry_checks.py" line="337"/>
         <source>Flagged</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="276"/>
+        <location filename="../../ui/photometry_checks.py" line="279"/>
         <source>measured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="278"/>
+        <location filename="../../ui/photometry_checks.py" line="281"/>
         <source>white noise</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="272"/>
+        <location filename="../../ui/photometry_checks.py" line="275"/>
         <source>check star</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="274"/>
+        <location filename="../../ui/photometry_checks.py" line="277"/>
         <source>T1 (no check star)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="279"/>
+        <location filename="../../ui/photometry_checks.py" line="282"/>
         <source>RMS against bin size, {who}: β = {beta:.2f}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="280"/>
+        <location filename="../../ui/photometry_checks.py" line="283"/>
         <source>Points per bin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="312"/>
+        <location filename="../../ui/photometry_checks.py" line="315"/>
         <source>errors from the VAR plane</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="348"/>
+        <location filename="../../ui/photometry_checks.py" line="338"/>
+        <source>Spoiled pixel in an aperture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_checks.py" line="354"/>
         <source>leave out the flagged points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="362"/>
+        <location filename="../../ui/photometry_checks.py" line="368"/>
         <source>{kind} ({n})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="367"/>
+        <location filename="../../ui/photometry_checks.py" line="373"/>
         <source>Flagged frames: {list}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="369"/>
+        <location filename="../../ui/photometry_checks.py" line="375"/>
         <source>No frame flagged: no cloud, seeing jump, field jump or saturation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="248"/>
-        <location filename="../../ui/photometry_checks.py" line="380"/>
+        <location filename="../../ui/photometry_checks.py" line="251"/>
+        <location filename="../../ui/photometry_checks.py" line="386"/>
         <source>Frame</source>
         <translation>Imagen</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="380"/>
+        <location filename="../../ui/photometry_checks.py" line="386"/>
         <source>File</source>
         <translation>Archivo</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_checks.py" line="381"/>
+        <location filename="../../ui/photometry_checks.py" line="387"/>
         <source>Flags</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15477,77 +15654,77 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>PhotometryDia</name>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="23"/>
+        <location filename="../../ui/photometry_dia.py" line="24"/>
         <source>Difference imaging (crowded field)…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="25"/>
+        <location filename="../../ui/photometry_dia.py" line="26"/>
         <source>For fields too crowded for apertures and PSF fitting: the target&apos;s flux change on every frame against a reference made of the sharpest frames (needs the radii chosen first, for the FWHM)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="34"/>
+        <location filename="../../ui/photometry_dia.py" line="35"/>
         <source>How many of the sharpest frames make the reference</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="38"/>
+        <location filename="../../ui/photometry_dia.py" line="39"/>
         <source>Frames in the reference</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="56"/>
+        <location filename="../../ui/photometry_dia.py" line="57"/>
         <source>Choose the images and mark the target first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="58"/>
+        <location filename="../../ui/photometry_dia.py" line="59"/>
         <source>Difference imaging needs at least two frames.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="61"/>
+        <location filename="../../ui/photometry_dia.py" line="62"/>
         <source>Choose the radii from the star profiles first: they give the FWHM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="64"/>
+        <location filename="../../ui/photometry_dia.py" line="65"/>
         <source>Making the reference and measuring {n} frames…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="76"/>
+        <location filename="../../ui/photometry_dia.py" line="77"/>
         <source>Time since the first frame</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="77"/>
+        <location filename="../../ui/photometry_dia.py" line="78"/>
         <source>Flux change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="77"/>
+        <location filename="../../ui/photometry_dia.py" line="78"/>
         <source>reference units</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="78"/>
+        <location filename="../../ui/photometry_dia.py" line="79"/>
         <source>target</source>
         <translation type="unfinished">objetivo</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="83"/>
+        <location filename="../../ui/photometry_dia.py" line="84"/>
         <source>The values are flux changes relative to the reference (reference units), not total fluxes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="91"/>
+        <location filename="../../ui/photometry_dia.py" line="93"/>
         <source>Difference imaging</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_dia.py" line="94"/>
+        <location filename="../../ui/photometry_dia.py" line="96"/>
         <source>Done: {n} frames.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -21102,507 +21279,517 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="78"/>
-        <source>Gain</source>
-        <translation>Ganancia</translation>
+        <source>Scintillation coefficient</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="79"/>
-        <source>Electrons per ADU</source>
+        <source>The site&apos;s C_Y of Osborn et al. 2015; 0: their median, 1.5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="84"/>
-        <source>Read noise</source>
-        <translation>Ruido de lectura</translation>
+        <source>Gain</source>
+        <translation>Ganancia</translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="85"/>
-        <source>Noise of one read-out</source>
+        <source>Electrons per ADU</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="90"/>
-        <source>Dark current</source>
-        <translation type="unfinished"></translation>
+        <source>Read noise</source>
+        <translation>Ruido de lectura</translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="91"/>
-        <source>Electrons per second per pixel</source>
+        <source>Noise of one read-out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="96"/>
-        <source>Linear up to</source>
+        <source>Dark current</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="97"/>
-        <source>Where the response stops being linear (0: unknown)</source>
+        <source>Electrons per second per pixel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="102"/>
-        <source>Saturation</source>
+        <source>Linear up to</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="103"/>
-        <source>The largest value a pixel holds (0: unknown)</source>
+        <source>Where the response stops being linear (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="108"/>
-        <source>Pixel size</source>
+        <source>Saturation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="109"/>
-        <source>With binning, as XPIXSZ in the header (0: unknown)</source>
+        <source>The largest value a pixel holds (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="114"/>
-        <source>Aperture</source>
+        <source>Pixel size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="115"/>
-        <source>Diameter of the telescope (0: unknown)</source>
+        <source>With binning, as XPIXSZ in the header (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="120"/>
-        <source>Focal length</source>
+        <source>Aperture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="121"/>
-        <source>With a reducer or Barlow if one is used (0: unknown)</source>
+        <source>Diameter of the telescope (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="126"/>
-        <source>Spectrograph</source>
+        <source>Focal length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="127"/>
-        <source>Kind, e.g. long-slit, echelle, slitless</source>
+        <source>With a reducer or Barlow if one is used (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="132"/>
-        <source>Slit width</source>
+        <source>Spectrograph</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="133"/>
-        <source>On the sky (0: unknown)</source>
+        <source>Kind, e.g. long-slit, echelle, slitless</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="138"/>
-        <source>Grating</source>
+        <source>Slit width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="139"/>
-        <source>Lines per millimetre (0: unknown)</source>
+        <source>On the sky (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="144"/>
-        <source>Resolving power</source>
+        <source>Grating</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="145"/>
-        <source>λ / Δλ (0: unknown)</source>
+        <source>Lines per millimetre (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="150"/>
-        <source>Observer</source>
-        <translation>Observador</translation>
+        <source>Resolving power</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="151"/>
-        <source>Your name, in reports and FITS headers</source>
+        <source>λ / Δλ (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="156"/>
-        <source>AAVSO code</source>
-        <translation type="unfinished"></translation>
+        <source>Observer</source>
+        <translation>Observador</translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="157"/>
-        <source>Your observer code for AAVSO reports</source>
+        <source>Your name, in reports and FITS headers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="162"/>
-        <source>MPC code</source>
+        <source>AAVSO code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="163"/>
+        <source>Your observer code for AAVSO reports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="168"/>
+        <source>MPC code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="169"/>
         <source>Your observatory code for minor-planet reports</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="191"/>
-        <location filename="../../ui/settings_window.py" line="358"/>
+        <location filename="../../ui/settings_window.py" line="197"/>
+        <location filename="../../ui/settings_window.py" line="364"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="195"/>
+        <location filename="../../ui/settings_window.py" line="201"/>
         <source>Find a setting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="256"/>
+        <location filename="../../ui/settings_window.py" line="262"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="260"/>
+        <location filename="../../ui/settings_window.py" line="266"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="260"/>
+        <location filename="../../ui/settings_window.py" line="266"/>
         <source>The language of the program (after a restart)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="262"/>
+        <location filename="../../ui/settings_window.py" line="268"/>
         <source>Dark</source>
         <translation>Oscuridad</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="262"/>
+        <location filename="../../ui/settings_window.py" line="268"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="265"/>
+        <location filename="../../ui/settings_window.py" line="271"/>
         <source>Look</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="265"/>
+        <location filename="../../ui/settings_window.py" line="271"/>
         <source>Dark or light windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="270"/>
+        <location filename="../../ui/settings_window.py" line="276"/>
         <source>Text size</source>
         <translation>Tamaño del texto</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="270"/>
+        <location filename="../../ui/settings_window.py" line="276"/>
         <source>The size of the text in every window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="273"/>
+        <location filename="../../ui/settings_window.py" line="279"/>
         <source>Toolbar text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="273"/>
+        <location filename="../../ui/settings_window.py" line="279"/>
         <source>The names beside the toolbar&apos;s icons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="276"/>
+        <location filename="../../ui/settings_window.py" line="282"/>
         <source>A desktop notification when work longer than a minute ends while the program is not in front</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="277"/>
+        <location filename="../../ui/settings_window.py" line="283"/>
         <source>Notifications</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="280"/>
+        <location filename="../../ui/settings_window.py" line="286"/>
         <source>Hints</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="280"/>
+        <location filename="../../ui/settings_window.py" line="286"/>
         <source>A short hint the first time a stage of a window is opened</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="285"/>
+        <location filename="../../ui/settings_window.py" line="291"/>
         <source>Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="287"/>
+        <location filename="../../ui/settings_window.py" line="293"/>
         <source>Show unfinished areas (experimental)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="288"/>
+        <location filename="../../ui/settings_window.py" line="294"/>
         <source>Every option open; in Basic mode the rarely changed ones are folded (nothing is removed)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="289"/>
+        <location filename="../../ui/settings_window.py" line="295"/>
         <source>Expert mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="308"/>
+        <location filename="../../ui/settings_window.py" line="314"/>
         <source>Profiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="312"/>
+        <location filename="../../ui/settings_window.py" line="318"/>
         <source>Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="312"/>
+        <location filename="../../ui/settings_window.py" line="318"/>
         <source>Each site or camera can have its own profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="313"/>
+        <location filename="../../ui/settings_window.py" line="319"/>
         <source>Fill from a FITS header…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="315"/>
+        <location filename="../../ui/settings_window.py" line="321"/>
         <source>Site, camera and observer as an image&apos;s header gives them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="332"/>
+        <location filename="../../ui/settings_window.py" line="338"/>
         <source>Pixel scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="332"/>
+        <location filename="../../ui/settings_window.py" line="338"/>
         <source>From the pixel size and the focal length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="339"/>
+        <location filename="../../ui/settings_window.py" line="345"/>
         <source>{s:.3f} ″/px</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="339"/>
+        <location filename="../../ui/settings_window.py" line="345"/>
         <source>Give both to see it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="347"/>
+        <location filename="../../ui/settings_window.py" line="353"/>
         <source>An image of your telescope and camera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="370"/>
+        <location filename="../../ui/settings_window.py" line="376"/>
         <source>Processing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="373"/>
+        <location filename="../../ui/settings_window.py" line="379"/>
         <source>Automatic (GPU when useful)</source>
         <translation>Automático (GPU cuando conviene)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="373"/>
+        <location filename="../../ui/settings_window.py" line="379"/>
         <source>CPU only</source>
         <translation>Solo CPU</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="374"/>
+        <location filename="../../ui/settings_window.py" line="380"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="376"/>
+        <location filename="../../ui/settings_window.py" line="382"/>
         <source>Processing device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="376"/>
+        <location filename="../../ui/settings_window.py" line="382"/>
         <source>Where the heavy computations run</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="383"/>
+        <location filename="../../ui/settings_window.py" line="389"/>
         <source>Files</source>
         <translation>Archivos</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="388"/>
+        <location filename="../../ui/settings_window.py" line="394"/>
         <source>Where frames fetched from the observatory&apos;s computer are kept, one folder per night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="389"/>
+        <location filename="../../ui/settings_window.py" line="395"/>
         <source>Download folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="393"/>
+        <location filename="../../ui/settings_window.py" line="399"/>
         <source>Calibrated images carry a variance and a quality plane as extensions. Programs that read only the first image (AstroImageJ, the default view of DS9) see the calibrated image in extension 1; off: plain single-image FITS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="397"/>
+        <location filename="../../ui/settings_window.py" line="403"/>
         <source>Write variance and quality planes (multi-extension FITS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="405"/>
+        <location filename="../../ui/settings_window.py" line="411"/>
         <source>auto: bias avsigclip (under 10 frames) or sigclip; dark sigclip on the high side, ccdclip when gain and read noise are known; flat minmax (under 5 frames) or sigclip. as before: clipped mean about the median</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="408"/>
+        <location filename="../../ui/settings_window.py" line="414"/>
         <source>Combine the masters by</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="415"/>
+        <location filename="../../ui/settings_window.py" line="421"/>
         <source>Where the masters of past nights are kept; a night without its own darks, bias or flats uses them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="417"/>
+        <location filename="../../ui/settings_window.py" line="423"/>
         <source>Library of masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="420"/>
+        <location filename="../../ui/settings_window.py" line="426"/>
         <source>After a calibration run the masters it made are filed in the library of masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="421"/>
+        <location filename="../../ui/settings_window.py" line="427"/>
         <source>Add the masters of each run to the library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="427"/>
+        <location filename="../../ui/settings_window.py" line="433"/>
         <source>Automatic steps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="436"/>
+        <location filename="../../ui/settings_window.py" line="442"/>
         <source>Time</source>
         <translation>Tiempo</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="442"/>
+        <location filename="../../ui/settings_window.py" line="448"/>
         <source>The camera&apos;s clock minus UTC, for camera raw files and pictures without a UTC time (DSLR)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="443"/>
+        <location filename="../../ui/settings_window.py" line="449"/>
         <source>Camera clock − UTC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="446"/>
+        <location filename="../../ui/settings_window.py" line="452"/>
         <source>Online services</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="448"/>
+        <location filename="../../ui/settings_window.py" line="454"/>
         <source>Catalogues, archives and name look-ups answer only from what was fetched before</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="449"/>
+        <location filename="../../ui/settings_window.py" line="455"/>
         <source>Work offline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="450"/>
+        <location filename="../../ui/settings_window.py" line="456"/>
         <source>Kept up to date once a week when online (about 3 MB from the IERS)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="451"/>
+        <location filename="../../ui/settings_window.py" line="457"/>
         <source>Earth-rotation tables</source>
         <translation>Tablas de rotación terrestre</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="460"/>
+        <location filename="../../ui/settings_window.py" line="466"/>
         <source>Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="468"/>
+        <location filename="../../ui/settings_window.py" line="474"/>
         <source>Click the field and press the keys; the dot puts the program&apos;s keys back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="483"/>
+        <location filename="../../ui/settings_window.py" line="489"/>
         <source>Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="488"/>
+        <location filename="../../ui/settings_window.py" line="494"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="490"/>
+        <location filename="../../ui/settings_window.py" line="496"/>
         <source>Plugins folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="490"/>
+        <location filename="../../ui/settings_window.py" line="496"/>
         <source>Python files put here add steps and menu entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="494"/>
+        <location filename="../../ui/settings_window.py" line="500"/>
         <source>New or changed plugins run only once you allow them: they run with your rights</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="495"/>
+        <location filename="../../ui/settings_window.py" line="501"/>
         <source>Waiting to be allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="501"/>
+        <location filename="../../ui/settings_window.py" line="507"/>
         <source>Allow…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="501"/>
+        <location filename="../../ui/settings_window.py" line="507"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="515"/>
+        <location filename="../../ui/settings_window.py" line="521"/>
         <source>Advanced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="516"/>
+        <location filename="../../ui/settings_window.py" line="522"/>
         <source>The settings, app.log and error.log: what a problem report is made from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="517"/>
+        <location filename="../../ui/settings_window.py" line="523"/>
         <source>Settings and logs folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="523"/>
+        <location filename="../../ui/settings_window.py" line="529"/>
         <source>Open the folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -23522,17 +23709,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../timeseries/steps.py" line="272"/>
+        <location filename="../../timeseries/steps.py" line="251"/>
+        <source>The MCMC&apos;s priors {parameter: (&quot;uniform&quot;, lower, upper) or (&quot;gaussian&quot;, mean, sigma)}; none: flat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../timeseries/steps.py" line="286"/>
         <source>Bootstrap draws</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../timeseries/steps.py" line="273"/>
+        <location filename="../../timeseries/steps.py" line="287"/>
         <source>Draws for the errors of the disappearance and reappearance times</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="771"/>
+        <location filename="../../photometry/steps.py" line="774"/>
         <location filename="../../timeseries/steps.py" line="156"/>
         <source>Band</source>
         <translation>Banda</translation>
@@ -23553,7 +23745,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="638"/>
+        <location filename="../../photometry/steps.py" line="641"/>
         <location filename="../../timeseries/steps.py" line="200"/>
         <source>Reference T0</source>
         <translation>T0 de referencia</translation>
@@ -23564,57 +23756,57 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="586"/>
+        <location filename="../../photometry/steps.py" line="589"/>
         <source>Most stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="587"/>
+        <location filename="../../photometry/steps.py" line="590"/>
         <source>The brightest stars of the field that are measured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="594"/>
-        <location filename="../../photometry/steps.py" line="626"/>
-        <location filename="../../photometry/steps.py" line="666"/>
+        <location filename="../../photometry/steps.py" line="597"/>
+        <location filename="../../photometry/steps.py" line="629"/>
+        <location filename="../../photometry/steps.py" line="669"/>
         <location filename="../../spectroscopy/step_params.py" line="75"/>
         <location filename="../../spectroscopy/step_params.py" line="152"/>
         <source>Method</source>
         <translation>Método</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="595"/>
+        <location filename="../../photometry/steps.py" line="598"/>
         <source>Aperture photometry, or PSF fitting for crowded fields</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="602"/>
+        <location filename="../../photometry/steps.py" line="605"/>
         <source>Threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="603"/>
+        <location filename="../../photometry/steps.py" line="606"/>
         <source>How many times its expected scatter a star must vary to be listed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="613"/>
+        <location filename="../../photometry/steps.py" line="616"/>
         <source>Rule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="614"/>
+        <location filename="../../photometry/steps.py" line="617"/>
         <source>snr: the radius of the best signal-to-noise; aij: AstroImageJ&apos;s, from the FWHM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="639"/>
+        <location filename="../../photometry/steps.py" line="642"/>
         <source>With the period: every eclipse in the curve gets its own time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="27"/>
-        <location filename="../../photometry/steps.py" line="647"/>
+        <location filename="../../photometry/steps.py" line="650"/>
         <location filename="../../timeseries/steps.py" line="209"/>
         <source>Period</source>
         <translation type="unfinished"></translation>
@@ -23838,163 +24030,163 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="648"/>
+        <location filename="../../photometry/steps.py" line="651"/>
         <location filename="../../timeseries/steps.py" line="210"/>
         <source>Period of the ephemeris used to count the cycles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="46"/>
-        <location filename="../../photometry/steps.py" line="654"/>
+        <location filename="../../photometry/steps.py" line="657"/>
         <source>Detrend against</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="655"/>
+        <location filename="../../photometry/steps.py" line="658"/>
         <source>Airmass, sky, position… fitted with the transit (trapezoid only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="52"/>
-        <location filename="../../photometry/steps.py" line="679"/>
+        <location filename="../../photometry/steps.py" line="682"/>
         <source>Shortest period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="680"/>
+        <location filename="../../photometry/steps.py" line="683"/>
         <source>The search starts here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="61"/>
-        <location filename="../../photometry/steps.py" line="688"/>
+        <location filename="../../photometry/steps.py" line="691"/>
         <source>Longest period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="689"/>
+        <location filename="../../photometry/steps.py" line="692"/>
         <source>Empty: half the time span</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="31"/>
-        <location filename="../../photometry/steps.py" line="700"/>
+        <location filename="../../photometry/steps.py" line="703"/>
         <source>Outer sky radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="419"/>
+        <location filename="../../photometry/steps.py" line="422"/>
         <source>Ask the catalogues again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="420"/>
+        <location filename="../../photometry/steps.py" line="423"/>
         <source>Not the answers saved from an earlier look-up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="701"/>
+        <location filename="../../photometry/steps.py" line="704"/>
         <source>No other star may fall inside it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="709"/>
+        <location filename="../../photometry/steps.py" line="712"/>
         <source>Comparison stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="710"/>
+        <location filename="../../photometry/steps.py" line="713"/>
         <source>How many to suggest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="727"/>
+        <location filename="../../photometry/steps.py" line="730"/>
         <source>FWHM limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="728"/>
+        <location filename="../../photometry/steps.py" line="731"/>
         <source>A frame whose FWHM exceeds this times the median is bad (focus, trails)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="736"/>
+        <location filename="../../photometry/steps.py" line="739"/>
         <source>Star fraction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="737"/>
+        <location filename="../../photometry/steps.py" line="740"/>
         <source>A frame that finds fewer than this share of the stars is bad (clouds)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="744"/>
+        <location filename="../../photometry/steps.py" line="747"/>
         <source>Sky limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="745"/>
+        <location filename="../../photometry/steps.py" line="748"/>
         <source>A frame whose sky exceeds this times the median is bad (Moon, twilight)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="754"/>
+        <location filename="../../photometry/steps.py" line="757"/>
         <source>First band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="755"/>
+        <location filename="../../photometry/steps.py" line="758"/>
         <source>The filter of the first image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="761"/>
+        <location filename="../../photometry/steps.py" line="764"/>
         <source>Second band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="762"/>
+        <location filename="../../photometry/steps.py" line="765"/>
         <source>The filter of the second image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="772"/>
+        <location filename="../../photometry/steps.py" line="775"/>
         <source>The band of the standard magnitudes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="780"/>
+        <location filename="../../photometry/steps.py" line="783"/>
         <source>auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field&apos;s AAVSO sequence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="792"/>
+        <location filename="../../photometry/steps.py" line="795"/>
         <location filename="../../timeseries/steps.py" line="125"/>
         <source>Mission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="793"/>
+        <location filename="../../photometry/steps.py" line="796"/>
         <source>The space telescope whose light curves are fetched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="808"/>
+        <location filename="../../photometry/steps.py" line="811"/>
         <source>Flagged points left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="809"/>
+        <location filename="../../photometry/steps.py" line="812"/>
         <source>default: points the pipeline marks as useless; hard: also those that may be good; none: keep all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="817"/>
+        <location filename="../../photometry/steps.py" line="820"/>
         <source>Products</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="818"/>
+        <location filename="../../photometry/steps.py" line="821"/>
         <source>The archive&apos;s light curves chosen per sector; empty: the usual pipeline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24111,7 +24303,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../engine/io.py" line="42"/>
-        <location filename="../../photometry/steps.py" line="800"/>
+        <location filename="../../photometry/steps.py" line="803"/>
         <source>Flux</source>
         <translation>Flujo</translation>
     </message>
@@ -24626,32 +24818,32 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="627"/>
+        <location filename="../../photometry/steps.py" line="630"/>
         <source>Kwee–van Woerden for eclipses, a trapezoid for transits; or Mikulášek&apos;s eclipse model, a Gaussian, a Lorentzian, the bisector or a polynomial (each with its three errors)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="667"/>
+        <location filename="../../photometry/steps.py" line="670"/>
         <source>Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="716"/>
+        <location filename="../../photometry/steps.py" line="719"/>
         <source>Comparison-star rules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="717"/>
+        <location filename="../../photometry/steps.py" line="720"/>
         <source>The rules&apos; settings; each star left out is given its reason (with a field)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="779"/>
+        <location filename="../../photometry/steps.py" line="782"/>
         <source>Magnitudes from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="801"/>
+        <location filename="../../photometry/steps.py" line="804"/>
         <source>PDCSAP: corrected for the spacecraft; SAP: as measured</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24835,82 +25027,92 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="170"/>
-        <source>Camera</source>
+        <location filename="../../photometry/measure_params.py" line="171"/>
+        <source>Scintillation coefficient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="172"/>
-        <source>Read noise, dark current and linearity when the header lacks them</source>
+        <source>The site&apos;s C_Y (Osborn et al. 2015); empty: their median 1.5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="179"/>
-        <source>Sky</source>
-        <translation>Cielo</translation>
-    </message>
-    <message>
-        <location filename="../../photometry/measure_params.py" line="180"/>
-        <source>How the sky level is read</source>
+        <source>Camera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="186"/>
-        <source>Fixed positions</source>
+        <location filename="../../photometry/measure_params.py" line="181"/>
+        <source>Read noise, dark current and linearity when the header lacks them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="188"/>
-        <source>Stars measured where marked, not re-centred</source>
+        <source>Sky</source>
+        <translation>Cielo</translation>
+    </message>
+    <message>
+        <location filename="../../photometry/measure_params.py" line="189"/>
+        <source>How the sky level is read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="195"/>
+        <source>Fixed positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../photometry/measure_params.py" line="197"/>
+        <source>Stars measured where marked, not re-centred</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../photometry/measure_params.py" line="204"/>
         <source>Header time marks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="196"/>
+        <location filename="../../photometry/measure_params.py" line="205"/>
         <source>What the header&apos;s time marks: the start, middle or end of the exposure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="203"/>
+        <location filename="../../photometry/measure_params.py" line="212"/>
         <source>Shutter delay</source>
         <translation>Retardo del obturador</translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="205"/>
+        <location filename="../../photometry/measure_params.py" line="214"/>
         <source>Added to the header time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="211"/>
+        <location filename="../../photometry/measure_params.py" line="220"/>
         <source>Other radii</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/measure_params.py" line="213"/>
+        <location filename="../../photometry/measure_params.py" line="222"/>
         <source>More aperture radii measured at the same time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="830"/>
+        <location filename="../../photometry/steps.py" line="833"/>
         <source>Colour coefficient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="831"/>
+        <location filename="../../photometry/steps.py" line="834"/>
         <source>T_ab of the transformation; with the comparison colour, a standard colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="838"/>
+        <location filename="../../photometry/steps.py" line="841"/>
         <source>Comparison colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="839"/>
+        <location filename="../../photometry/steps.py" line="842"/>
         <source>The comparison ensemble&apos;s catalogue colour</source>
         <translation type="unfinished"></translation>
     </message>
@@ -25029,6 +25231,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="96"/>
+        <location filename="../../timeseries/steps.py" line="249"/>
         <source>Priors</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27381,6 +27584,14 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     <message>
         <location filename="../../ui/velocity_table.py" line="62"/>
         <source>The times mix scales ({s}): convert them before fitting an orbit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ViewStates</name>
+    <message>
+        <location filename="../../ui/kit/view_states.py" line="65"/>
+        <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

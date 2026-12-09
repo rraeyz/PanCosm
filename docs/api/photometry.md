@@ -177,6 +177,7 @@ parameters (default):
   aperture_shape = null  (object)  Aperture shape: Empty: circles; {"kind": "ellipse", "ratio", "angle"} or {"kind": "racetrack", "length", "angle"} for stretched or trailed stars
   trails = false  (bool)  Look for trails: Flag the frames where a satellite or aircraft trail crosses an aperture (2-3 s more per 2k frame)
   psf_exclude = []  (table)  Stars left out of the PSF: Positions [x, y] on the reference frame; a PSF star within 2 px is not used
+  scint_c_y = null  (float, >= 0.0)  Scintillation coefficient: The site's C_Y (Osborn et al. 2015); empty: their median 1.5
 ```
 
 ## photometry.multifilter
@@ -223,6 +224,7 @@ parameters (default):
   aperture_shape = null  (object)  Aperture shape: Empty: circles; {"kind": "ellipse", "ratio", "angle"} or {"kind": "racetrack", "length", "angle"} for stretched or trailed stars
   trails = false  (bool)  Look for trails: Flag the frames where a satellite or aircraft trail crosses an aperture (2-3 s more per 2k frame)
   psf_exclude = []  (table)  Stars left out of the PSF: Positions [x, y] on the reference frame; a PSF star within 2 px is not used
+  scint_c_y = null  (float, >= 0.0)  Scintillation coefficient: The site's C_Y (Osborn et al. 2015); empty: their median 1.5
   t_ab = null  (float)  Colour coefficient: T_ab of the transformation; with the comparison colour, a standard colour
   comp_colour = null  (float, mag)  Comparison colour: The comparison ensemble's catalogue colour
 ```

@@ -2044,6 +2044,33 @@ def test_every_settings_key_is_shown_or_internal():
     assert not unknown, unknown
 
 
+@pytest.mark.parametrize("lang", ["en", "tr", "de", "es"])
+def test_settings_search_finds_a_setting_by_any_word_in_every_language(qapp, qtbot, tmp_path, lang):
+    """UI-13 Accept: search finds a setting by any word of its label, as shown in the interface language."""
+    from PySide6.QtCore import QCoreApplication
+
+    from astrowb.ui import i18n
+    from astrowb.ui.main_window import MainWindow
+
+    translators = i18n.install(qapp, lang)
+    s = Settings(tmp_path)
+    s.set("ui.language", lang)
+    win = MainWindow(s)
+    qtbot.addWidget(win)
+    try:
+        settings = win.show_settings()
+        qtbot.addWidget(settings)
+        label = QCoreApplication.translate("SettingsWindow", "Work offline")
+        row = next(r for _c, r, _n, _w in settings.rows if r.label.text() == label)
+        for word in label.split():
+            assert settings.filter(word) >= 1 and not row.isHidden(), (lang, word)
+        settings.filter("")
+    finally:
+        win.engine.shutdown()
+        for t in translators:
+            qapp.removeTranslator(t)
+
+
 def test_live_cancelled_does_not_loop(window, monkeypatch):
     """Live, then Cancel in the folder dialog: the button unchecks itself while it is being checked; its menu
     mirror used to check it again for ever and the program crashed (a stack overflow)."""

@@ -106,7 +106,8 @@ parameters (default):
 timeseries.oc_fit  (Fit the O−C diagram)
 
 Third-body or apsidal-motion fit to "time [error] [I/II]" lines, with MCMC errors when mcmc_steps > 0: a task,
-so the page stays usable during the chain and it can be cancelled.
+so the page stays usable during the chain and it can be cancelled. The fit is oc_models.to_dict's (JSON for the
+project log, the thinned chain included: a corner plot reopens from it without sampling again).
 
 inputs:      minima
 outputs:     fit
@@ -119,6 +120,7 @@ parameters (default):
   mcmc_steps = 0  (int, >= 0, <= 1000000)  MCMC steps: The most steps of the Markov chains for the errors (they stop earlier once converged); 0: none
   p3_min = 0.0  (float, d, >= 0.0)  Shortest P3: Third body: the shortest orbital period searched; 0: from the data
   p3_max = 0.0  (float, d, >= 0.0)  Longest P3: Third body: the longest orbital period searched; 0: from the data
+  priors = null  (object)  Priors: The MCMC's priors {parameter: ("uniform", lower, upper) or ("gaussian", mean, sigma)}; none: flat
 ```
 
 ## timeseries.occultation

@@ -9,7 +9,7 @@ import time
 from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtWidgets import QMenu, QToolButton
 
-from .icons import icon
+from .icons import icon, themed
 
 SEEN = []  # every task of this run, all windows: {area, task, wall, mono, ended} (Project → Tasks)
 SEEN_MAX = 200  # the oldest go first
@@ -35,7 +35,7 @@ class TaskChip(QToolButton):
         self.name_of = name_of  # step id -> words (ui/names.step_name)
         self.report = report  # Help → Report a problem…, offered under a failed task
         self.tasks, self.started = {}, {}  # id -> task, id -> monotonic start
-        self.setIcon(icon("tasks", self, 16))
+        themed(self, lambda: self.setIcon(icon("tasks", self, 16)))
         self.setAutoRaise(True)
         self.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         self.setPopupMode(QToolButton.InstantPopup)

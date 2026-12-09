@@ -23,8 +23,9 @@ class Button(QPushButton):
         self.setProperty("primary", kind == "primary")  # the theme's primary style
         if icon is not None:
             from .icons import icon as kit_icon
+            from .icons import themed
 
-            self.setIcon(kit_icon(icon, self, 16))
+            themed(self, lambda: self.setIcon(kit_icon(icon, self, 16)))
         self._text, self._turn = text, 0
         self._timer = QTimer(self)  # no property keywords: the packaged PySide6 refused them
         self._timer.setInterval(150)
@@ -56,10 +57,10 @@ class ToolButton(QToolButton):
 
     def __init__(self, kind, text, shortcut=None, checkable=False, parent=None):
         super().__init__(parent)
-        from .icons import icon
+        from .icons import icon, themed
 
         self.kind = kind
-        self.setIcon(icon(kind, self))
+        themed(self, lambda: self.setIcon(icon(self.kind, self)))
         self.setText(text)
         self.setAccessibleName(text)
         self.setAutoRaise(True)

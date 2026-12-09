@@ -289,7 +289,7 @@ stage S4. UI steps depend on ARC-4.7 (kit location); UI-16.x depend on ARC-5, AR
 for the window concerned.
 
 ### UI-1. Tokens and theme  (P1)
-**partial** — items 1, 2 (partly), 6 and the grep test done by agent3 (2026-11-11); mono font and ratchet lowered (2026-11-27)
+**partial** — items 1, 2 (partly), 6 and the grep test done by agent3 (2026-11-11); mono font and ratchet lowered (2026-11-27); item 2 and item 5 for the kit (2026-12-09); left: the start window's area icons on a theme change, the dark / light gallery look of the Accept
 - **Progress (agent3):** `ui/kit/tokens.py`: DARK, LIGHT (the table above), NIGHT prepared (red on black, not
   offered), data ROLES, the SERIES palette, FILTERS with `filter_colour()` (Rc → R, SG → g′, CV → clear …),
   `contrast()`; `ui/theme.py` builds its palette, style sheet (hover, focus ring, primary hover, disabled faint,
@@ -304,7 +304,16 @@ for the window concerned.
   `DataTable` numeric cells, the pixel read-outs (main window, Images window, Remote sensing) and the kit table,
   status bar and inspector; colour literals in `photometry_page`, `spectro_page`, `overlay_actions`, `viewer`
   mapped to `tokens.role()` (ratchet lowered); test `test_numeric_cells_use_the_mono_family_and_the_helper_falls_back`.
-  Pending: the full style sheet for every kit control (item 2), live theme change of icons (5).
+  (2026-12-09) Item 2: `ui/theme._controls` styles spin boxes (own up / down arrows `resources/icons/own/arrow_up`,
+  `arrow_down`), combo boxes and their lists, check boxes and toggles (own `check_mark`), radio buttons, sliders, group
+  boxes, tool buttons, scroll-bar hover, menu separators, the table corner; `theme.marks` writes the marks tinted
+  with the theme's tokens (a style sheet takes images by path; Qt's own marks when they cannot be written). Item 5:
+  `kit/icons.themed(widget, paint)` paints again on every palette change — the kit's tool buttons, buttons, section
+  and stage help, rail pin, plot toolbar, status bar, task chip, empty-state picture, banner marks and the banner and
+  badge colours (`InfoBanner._restyle`, `Badge._restyle`); windows' actions already followed (`_paint_icons`,
+  `_paint_glyphs`). Tests `test_the_style_sheet_covers_every_kit_control_with_its_own_marks`,
+  `test_kit_icons_are_painted_again_when_the_theme_changes`. Left: the start window's area blocks (`start_page`)
+  keep the icons they were made with until reopened; the gallery screenshots of the Accept are to be looked at.
 - **Ours now:** `ui/theme.py`: eight colours per theme in a tuple, one style sheet, Matplotlib rcParams.
 - **Build:**
   1. `ui/kit/tokens.py`: the tables above as data (`DARK`, `LIGHT`), with `role()` and `filter_colour()` helpers; a
@@ -454,9 +463,16 @@ one thing to do: Period search, Frequencies, Variable search, Occultation, O−C
 Mid-times, Plan and its Weather, Remote sensing pixel and histogram, Calibration frame histogram, Spectroscopy reduce,
 echelle, telluric, velocity, cube and spectrum tools, Models, Visual orbit, Photometry, Observing graphs,
 Coefficients); `plot_box(parent, key)` sets them; `test_every_shown_plot_has_its_own_words`,
-`test_a_plot_box_with_a_key_says_its_words_then_data_then_busy`. Left: plots shown only with data keep the general
-words (Photometry checks, DIA, Astrometry light curve, Levels); the skeleton loading view and the error `InfoBanner`
-with "Try again"; the primary action as a button and the practice set per view; screenshots in four languages.
+`test_a_plot_box_with_a_key_says_its_words_then_data_then_busy`. (2026-12-09) Own words for Photometry's checks panels and RMS plot (`photometry_checks`: `plot_box(self, "checks")`,
+`"rms"`), Difference imaging (`photometry_dia.show`: `"dia"`) and Levels (`levels_dialog`: `"levels"`); the skeleton:
+`kit/view_states.show_busy` (called by `AreaWindow.task_update`) writes step, % and the task's phase over every empty
+plot of the window with a thin progress line along its top (`busy_line`, hidden once data is drawn); the error state:
+`kit/view_states.failed` / `error_banner` lays an error `InfoBanner` (the error's line, `messages.task_error`) over the
+top of the window's main view, "Try again" presses the stage's main button that started the work (beside the error
+box, which stays); tests `test_loading_line_and_error_banner_with_try_again`,
+`test_levels_and_photometry_checks_say_their_own_words`. Left: Astrometry's light curve words (deferred); the primary
+action as a button inside each empty view and the practice set per view (each area's page wires its own action);
+screenshots in four languages.
 - **Build:** a table in this step (filled by the agent) of every main view and result tab of every window with its
   `EmptyState` text, primary action and practice set; loading states (skeleton: the view's frame with a thin
   progress line and the task's phase text); error states (the `InfoBanner` with the error's what / do and "Try
@@ -556,7 +572,7 @@ with "Try again"; the primary action as a button and the practice set per view; 
 - **Files:** `resources/shortcuts.toml`, `ui/kit/shortcuts.py`, tests.
 
 ### UI-13. Settings in one place  (P1)
-**partial** — done: Settings → All settings… (Ctrl+,) — `ui/settings_window.py`: General (language, look, text size, Expert mode), Profiles (site, camera, observer), Processing (device), Online services (offline, Earth-rotation tables); a search field over labels and descriptions; changes apply at once and the menus agree. Time (the camera clock's offset from UTC, through Calibration's own field). Plugins (the folder, the plugins waiting to be allowed, asked about one by one) and Advanced (the settings and logs folder) added. Shortcuts added (UI-12). Left: Files, units, Data packs; Reset per setting for the settings with a program default (a dot while changed, a click resets; `FormRow(default=…)`). A test checks that every settings key read is shown or listed as internal (`INTERNAL`, `SHOWN`); Toolbar text added to General. (2026-11-20) A Files category (the observing download folder), Hints, reset dots on numeric profile fields. Left: units and data packs (nothing reads them yet).
+**done** (2026-12-09) — Data packs are in Settings → Data (`ui/settings_data.build`: size, place, source, Remove per pack; ARC-20). Units are left to ARC-15 (the one units policy): no setting is built that nothing reads; the same holds for the Build's threads, memory cap, cache sizes, mirrors, output naming patterns and FITS compression (no code reads them yet) and for in-window undo (each row's reset dot is the way back). Accept met: `test_every_settings_key_is_shown_or_internal`; `test_settings_search_finds_a_setting_by_any_word_in_every_language` (en / tr / de / es: every word of the shown label of "Work offline" finds its row). Earlier: done: Settings → All settings… (Ctrl+,) — `ui/settings_window.py`: General (language, look, text size, Expert mode), Profiles (site, camera, observer), Processing (device), Online services (offline, Earth-rotation tables); a search field over labels and descriptions; changes apply at once and the menus agree. Time (the camera clock's offset from UTC, through Calibration's own field). Plugins (the folder, the plugins waiting to be allowed, asked about one by one) and Advanced (the settings and logs folder) added. Shortcuts added (UI-12). Left: Files, units, Data packs; Reset per setting for the settings with a program default (a dot while changed, a click resets; `FormRow(default=…)`). A test checks that every settings key read is shown or listed as internal (`INTERNAL`, `SHOWN`); Toolbar text added to General. (2026-11-20) A Files category (the observing download folder), Hints, reset dots on numeric profile fields. Left: units and data packs (nothing reads them yet).
 - **Ours now:** a Settings menu (language, look, processing device) and settings scattered in pages.
 - **Build:** one Settings window (Ctrl+,) with a search field and categories: General (language, look, text size,
   Basic / Expert, hints), Profiles (ARC-16: sites, equipment, observer), Processing (CPU / GPU, threads, memory cap,
