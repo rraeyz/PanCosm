@@ -107,6 +107,45 @@ def parse_text(text, standard="HJD unknown", source=""):
     return rows
 
 
+ROLES = ("time", "error", "kind", "source", "method", "ignore")  # what a column can be (the mapping dialog)
+SEPARATORS = {"whitespace": None, "comma": ",", "semicolon": ";", "tab": "\t"}
+
+
+def split_line(line, separator, n=None):
+    """The cells of one line; with `n` the last cell keeps the rest of the line (a source with spaces)."""
+    sep = SEPARATORS[separator]
+    cells = line.split(sep, -1 if n is None else max(n - 1, 0))
+    return [c.strip() for c in cells]
+
+
+def read_with_mapping(text, mapping):
+    """Rows from text whose columns the user named (OC-1.3, the column-mapping dialog). mapping: {"columns": a role
+    of ROLES per column, "standard": one of STANDARDS, "separator": a key of SEPARATORS}. Blank and "#" lines are
+    skipped, and lines before the first time that does not read (a header); any later one raises ValueError."""
+    roles = list(mapping["columns"])
+    if "time" not in roles:
+        raise ValueError("no column is the time of minimum")
+    rows = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        cells = dict(zip(roles, split_line(line, mapping["separator"], len(roles)), strict=False))
+        try:
+            t = _time(float(cells.get("time", "").replace(",", ".")))
+            err = cells.get("error", "").replace(",", ".")
+            err = float(err) if err else None
+        except ValueError:
+            if not rows:
+                continue
+            raise ValueError(f"line {n}: '{line.strip()}' does not read as the columns chosen") from None
+        kind = _KIND.get(cells.get("kind", "").lower().strip("()."), "I")
+        method = _METHOD.get(cells.get("method", "").lower().strip("().")) or "unknown"
+        rows.append(record(t, err, kind, mapping["standard"], method, source=cells.get("source", "")))
+    if not rows:
+        raise ValueError("no line reads as the columns chosen")
+    return rows
+
+
 # --- time standards ---------------------------------------------------------------------------------------------
 def _tt_minus_utc(jd):
     from astropy.time import Time

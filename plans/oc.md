@@ -116,8 +116,17 @@ footnote marks), its error (plain, `±`, `(3)` in units of the last digits), the
 method (CCD, pe, pg, vis, DSLR, TESS / Kepler → space) and a filter; default errors by method with `error_assumed`;
 `add_bjd` (core.units): every standard to BJD_TDB, "HJD unknown" read as HJD_UTC with TT − UTC at its date added in
 quadrature and noted; `mark_duplicates`, `mark_epoch_conflicts`; ECSV (exact round trip), CSV, LaTeX. Tests: ten
-texts in the common styles, HJD_UTC → BJD_TDB against Astropy within 0.1 s for 1900–2030. Left: the column-mapping
-dialog, the services' layouts (OC-4), the OEJV / IBVS / BAV / B.R.N.O. writers, the O−C window on these records.
+texts in the common styles, HJD_UTC → BJD_TDB against Astropy within 0.1 s for 1900–2030. (2026-12-10) The
+column-mapping dialog: `minima_table.read_with_mapping(text, mapping)` (a role per column of `ROLES`: time, error,
+kind, source, method, ignore; a standard of `STANDARDS`; a separator of `SEPARATORS`; a header before the first time
+skipped, a later unreadable line, no time column or no line read → ValueError, templates in `ui/oc_messages.py`);
+`ui/oc_columns.py`: Load file opens it when `parse_minima` finds no minimum or stops (`needs_mapping`): the first ten
+lines as a table, a combo per column, the time standard and the separator; Read the file merges the records
+(`oc_databases.merged`, `# times:` line written); the last mapping kept (`dialog.oc_columns.mapping`);
+`tests/test_oc_columns.py` (`test_a_four_column_hjd_file_reads_as_the_typed_records_in_bjd_tdb`,
+`test_a_mapping_without_a_time_column_or_with_text_for_a_number_raises`,
+`test_the_dialog_loads_the_file_with_the_chosen_columns`). Left: the services' layouts (OC-4), the OEJV / IBVS /
+BAV / B.R.N.O. writers, the O−C window on these records.
 - **Ours now:** `ephemeris.Minimum(time, error, kind, source)`; `parse_minima(text)`.
 - **Build:**
   1. `timeseries/minima_table.py`: columns `time_original`, `standard_original` (HJD_UTC | HJD_TT | HJD unknown |

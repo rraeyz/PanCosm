@@ -210,11 +210,17 @@ class OCPage(Undoable, QWidget):
             return
         if path:
             try:
-                self.text.setPlainText(Path(path).read_text(encoding="utf-8", errors="replace"))
+                text = Path(path).read_text(encoding="utf-8", errors="replace")
             except OSError as e:  # a file that is gone or cannot be read
                 error = e.strerror or str(e)
                 self.result.setText(self.tr("Cannot read {file}: {error}").format(file=Path(path).name, error=error))
                 return
+            from .oc_columns import load, needs_mapping
+
+            if needs_mapping(text):  # OC-1.3: the user names the columns
+                load(self, path, text)
+                return
+            self.text.setPlainText(text)
             self._say_hjd_scale(self.text.toPlainText())
 
     def _say_hjd_scale(self, text):
