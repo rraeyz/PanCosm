@@ -2,6 +2,8 @@
 (stellar, planetary, wavelength, transit…), each with its symbol, description and units, the median and the 68 %
 interval as ^{+a}_{−b} with the digits of the smaller error (core.inference.results.rounded)."""
 
+import io
+
 from ..core.inference.results import rounded
 
 # name -> (symbol, description with units) of the transit fit's parameters (photometry.transitfit), for the tables
@@ -51,3 +53,29 @@ def markdown(rows):
         v, a, b = rounded(m, lo, hi)
         out.append(f"| {sym} | {desc} | {v} +{b} −{a} |")
     return "\n".join(out)
+
+
+def fit_rows(out):
+    """The table rows of a transit fit (photometry.transitfit): each fitted parameter with the posterior's median and
+    68 % interval when MCMC ran, else value ± error; "Transit" for the model's parameters, "Detrending" for the
+    coefficients."""
+    post = (out.get("mcmc") or {}).get("params", {})
+    rows = []
+    for name, err in out["errors"].items():
+        m, lo, hi = post.get(name) or (out["values"][name], err, err)
+        rows.append(("Transit" if name in SYMBOLS else "Detrending", *symbol(name), (float(m), float(lo), float(hi))))
+    return rows
+
+
+def ecsv(rows):
+    """The parameter table as ECSV: group, symbol, description, median, minus, plus."""
+    from astropy.table import Table
+
+    t = Table()
+    for i, c in enumerate(("group", "symbol", "description")):
+        t[c] = [r[i] for r in rows]
+    for i, c in enumerate(("median", "minus", "plus")):
+        t[c] = [float(r[3][i]) for r in rows]
+    buf = io.StringIO()
+    t.write(buf, format="ascii.ecsv")
+    return buf.getvalue()

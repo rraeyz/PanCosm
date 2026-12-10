@@ -469,9 +469,13 @@ Markdown; the posterior file is core.inference.results' NPZ (reload tested in EX
 table: `exoplanets/prior_table.py` (`used`, `latex` A&A/AASTeX, `markdown`, `ecsv`): every parameter of the transit
 fit with the prior it used (uniform limits, Gaussian inside them, flat, fixed) and its source, recorded by
 `photometry.transitfit` as the fit's "priors" (the archive and limb-darkening priors carry their source from the
-window); labels from `report.SYMBOLS`; `tests/test_exo_prior_table.py`. Left: the ECSV parameter table, a save
-action for the tables in the Exoplanets window, the figures, the methods text, the HAT-P-3 table, the ExoClock /
-AAVSO / TFOP files.
+window); labels from `report.SYMBOLS`; `tests/test_exo_prior_table.py`. Done (2026-12-10), saving them:
+`report.fit_rows` (each fitted parameter, the posterior's median and 68 % interval when MCMC ran, else value ± error;
+"Transit" / "Detrending") and `report.ecsv` (group, symbol, description, median, minus, plus);
+`ui/exoplanets_tables.py` (`add`, `texts`, `save`): Results → "Tables for a paper…" (also File → Export), enabled
+after a fit, writes `parameters` and `priors` as `.tex` (A&A), `_aastex.tex`, `.md` and `.ecsv` into a folder;
+`tests/test_exo_tables.py`. Left: the figures, the methods text, the HAT-P-3 table, the ExoClock / AAVSO / TFOP
+files.
 - **Build:** the parameter table in EXOFAST's familiar layout (stellar, planetary, wavelength, telescope and
   transit parameters; symbol, description with units, median and 68 % interval) as LaTeX (AASTeX and A&A), ECSV and
   Markdown, with the right number of digits; a prior table (what was assumed, with sources); figures through

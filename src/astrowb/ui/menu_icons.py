@@ -55,6 +55,7 @@ KINDS = {  # (the item's English text, its kind): the text is the test's check t
     "exoplanets": (
         ("ExoClock file…", "export"),
         ("ETD file…", "export"),
+        ("Tables for a paper…", "export"),
     ),
     "spectroscopy": (
         ("Save the spectrum as…", "save"),

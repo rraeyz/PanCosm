@@ -4506,7 +4506,7 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
 <context>
     <name>ExoplanetsPage</name>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="190"/>
+        <location filename="../../ui/exoplanets_page.py" line="191"/>
         <source>auto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4682,77 +4682,78 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="173"/>
+        <location filename="../../ui/exoplanets_page.py" line="174"/>
         <source>Open a light curve to begin.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="199"/>
+        <location filename="../../ui/exoplanets_page.py" line="200"/>
         <source>Open light curves</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="210"/>
+        <location filename="../../ui/exoplanets_page.py" line="211"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} kann nicht gelesen werden: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="219"/>
+        <location filename="../../ui/exoplanets_page.py" line="220"/>
         <source>File</source>
         <translation>Datei</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="220"/>
+        <location filename="../../ui/exoplanets_page.py" line="221"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="221"/>
+        <location filename="../../ui/exoplanets_page.py" line="222"/>
         <source>Time span (d)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="222"/>
+        <location filename="../../ui/exoplanets_page.py" line="223"/>
         <source>Time scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="240"/>
-        <location filename="../../ui/exoplanets_page.py" line="282"/>
+        <location filename="../../ui/exoplanets_page.py" line="241"/>
+        <location filename="../../ui/exoplanets_page.py" line="283"/>
         <location filename="../../ui/exoplanets_ways.py" line="108"/>
         <source>Open a light curve first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="250"/>
+        <location filename="../../ui/exoplanets_page.py" line="251"/>
         <source>Fitting the transit…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="258"/>
+        <location filename="../../ui/exoplanets_page.py" line="259"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Parameter</source>
         <translation>Parameter</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="259"/>
+        <location filename="../../ui/exoplanets_page.py" line="260"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Value</source>
         <translation>Wert</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="260"/>
+        <location filename="../../ui/exoplanets_page.py" line="261"/>
         <location filename="../../ui/exoplanets_ways.py" line="124"/>
         <source>Error</source>
         <translation>Fehler</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="286"/>
+        <location filename="../../ui/exoplanets_page.py" line="287"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="297"/>
+        <location filename="../../ui/exoplanets_page.py" line="298"/>
+        <location filename="../../ui/exoplanets_tables.py" line="51"/>
         <source>Saved {name}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4764,6 +4765,26 @@ Senden Sie diese Datei mit ein paar Worten dazu, was Sie getan haben und was sch
     <message>
         <location filename="../../ui/exoplanets_density.py" line="17"/>
         <source>{n:.1f}σ from the expected {exp:.2f} g/cm³.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="17"/>
+        <source>Tables for a paper…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="19"/>
+        <source>Parameter and prior tables as LaTeX (A&amp;A, AASTeX), Markdown and ECSV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="40"/>
+        <source>Fit the transit first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="42"/>
+        <source>Folder for the tables</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14464,42 +14485,42 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>OcPeriodogram</name>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="30"/>
+        <location filename="../../ui/oc_periodogram.py" line="31"/>
         <source>Too few minima for a periodogram.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="34"/>
+        <location filename="../../ui/oc_periodogram.py" line="36"/>
         <source>power</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="35"/>
+        <location filename="../../ui/oc_periodogram.py" line="37"/>
         <source>highest peak</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="41"/>
+        <location filename="../../ui/oc_periodogram.py" line="43"/>
         <source>Period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="42"/>
+        <location filename="../../ui/oc_periodogram.py" line="44"/>
         <source>Power</source>
         <translation type="unfinished">Leistung</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="49"/>
-        <source>Highest peak of the residuals: {p:.1f} d ({y:.2f} yr), false-alarm probability {fap:.2g}</source>
+        <location filename="../../ui/oc_periodogram.py" line="51"/>
+        <source>Highest peak of the residuals: {y:.2f} yr ({p:.1f} d, {c:.0f} cycles), false-alarm probability {fap:.2g}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="70"/>
+        <location filename="../../ui/oc_periodogram.py" line="73"/>
         <source>Fit the highest peak as LTTE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="71"/>
+        <location filename="../../ui/oc_periodogram.py" line="74"/>
         <source>Fits a third body (light-travel time) with its orbital period searched around the highest peak of the residuals</source>
         <translation type="unfinished"></translation>
     </message>

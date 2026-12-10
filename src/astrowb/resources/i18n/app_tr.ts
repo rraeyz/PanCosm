@@ -4506,7 +4506,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>ExoplanetsPage</name>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="190"/>
+        <location filename="../../ui/exoplanets_page.py" line="191"/>
         <source>auto</source>
         <translation>otomatik</translation>
     </message>
@@ -4682,77 +4682,78 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>g/cm³; girilirse yıldız yoğunluğu satırı kaç σ uzakta olduğunu söyler</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="173"/>
+        <location filename="../../ui/exoplanets_page.py" line="174"/>
         <source>Open a light curve to begin.</source>
         <translation>Başlamak için bir ışık eğrisi açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="199"/>
+        <location filename="../../ui/exoplanets_page.py" line="200"/>
         <source>Open light curves</source>
         <translation>Işık eğrilerini aç</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="210"/>
+        <location filename="../../ui/exoplanets_page.py" line="211"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="219"/>
+        <location filename="../../ui/exoplanets_page.py" line="220"/>
         <source>File</source>
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="220"/>
+        <location filename="../../ui/exoplanets_page.py" line="221"/>
         <source>Points</source>
         <translation>Nokta</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="221"/>
+        <location filename="../../ui/exoplanets_page.py" line="222"/>
         <source>Time span (d)</source>
         <translation>Zaman aralığı (g)</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="222"/>
+        <location filename="../../ui/exoplanets_page.py" line="223"/>
         <source>Time scale</source>
         <translation>Zaman ölçeği</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="240"/>
-        <location filename="../../ui/exoplanets_page.py" line="282"/>
+        <location filename="../../ui/exoplanets_page.py" line="241"/>
+        <location filename="../../ui/exoplanets_page.py" line="283"/>
         <location filename="../../ui/exoplanets_ways.py" line="108"/>
         <source>Open a light curve first.</source>
         <translation>Önce bir ışık eğrisi açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="250"/>
+        <location filename="../../ui/exoplanets_page.py" line="251"/>
         <source>Fitting the transit…</source>
         <translation>Geçiş uyduruluyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="258"/>
+        <location filename="../../ui/exoplanets_page.py" line="259"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="259"/>
+        <location filename="../../ui/exoplanets_page.py" line="260"/>
         <location filename="../../ui/exoplanets_ways.py" line="123"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="260"/>
+        <location filename="../../ui/exoplanets_page.py" line="261"/>
         <location filename="../../ui/exoplanets_ways.py" line="124"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="286"/>
+        <location filename="../../ui/exoplanets_page.py" line="287"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_page.py" line="297"/>
+        <location filename="../../ui/exoplanets_page.py" line="298"/>
+        <location filename="../../ui/exoplanets_tables.py" line="51"/>
         <source>Saved {name}</source>
         <translation>{name} kaydedildi</translation>
     </message>
@@ -4765,6 +4766,26 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <location filename="../../ui/exoplanets_density.py" line="17"/>
         <source>{n:.1f}σ from the expected {exp:.2f} g/cm³.</source>
         <translation>Beklenen {exp:.2f} g/cm³ değerinden {n:.1f}σ uzakta.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="17"/>
+        <source>Tables for a paper…</source>
+        <translation>Makale için tablolar…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="19"/>
+        <source>Parameter and prior tables as LaTeX (A&amp;A, AASTeX), Markdown and ECSV</source>
+        <translation>Parametre ve önsel tabloları LaTeX (A&amp;A, AASTeX), Markdown ve ECSV olarak</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="40"/>
+        <source>Fit the transit first.</source>
+        <translation>Önce geçişi uydurun.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_tables.py" line="42"/>
+        <source>Folder for the tables</source>
+        <translation>Tabloların klasörü</translation>
     </message>
 </context>
 <context>
@@ -14466,42 +14487,42 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcPeriodogram</name>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="30"/>
+        <location filename="../../ui/oc_periodogram.py" line="31"/>
         <source>Too few minima for a periodogram.</source>
         <translation>Periyodogram için minimum sayısı çok az.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="34"/>
+        <location filename="../../ui/oc_periodogram.py" line="36"/>
         <source>power</source>
         <translation>güç</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="35"/>
+        <location filename="../../ui/oc_periodogram.py" line="37"/>
         <source>highest peak</source>
         <translation>en yüksek tepe</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="41"/>
+        <location filename="../../ui/oc_periodogram.py" line="43"/>
         <source>Period</source>
         <translation>Periyot</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="42"/>
+        <location filename="../../ui/oc_periodogram.py" line="44"/>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="49"/>
-        <source>Highest peak of the residuals: {p:.1f} d ({y:.2f} yr), false-alarm probability {fap:.2g}</source>
-        <translation>Artıkların en yüksek tepesi: {p:.1f} g ({y:.2f} yıl), yanlış alarm olasılığı {fap:.2g}</translation>
+        <location filename="../../ui/oc_periodogram.py" line="51"/>
+        <source>Highest peak of the residuals: {y:.2f} yr ({p:.1f} d, {c:.0f} cycles), false-alarm probability {fap:.2g}</source>
+        <translation>Artıkların en yüksek tepesi: {y:.2f} yıl ({p:.1f} g, {c:.0f} çevrim), yanlış alarm olasılığı {fap:.2g}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="70"/>
+        <location filename="../../ui/oc_periodogram.py" line="73"/>
         <source>Fit the highest peak as LTTE</source>
         <translation>En yüksek tepeyi ışık-zaman etkisi olarak fit et</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_periodogram.py" line="71"/>
+        <location filename="../../ui/oc_periodogram.py" line="74"/>
         <source>Fits a third body (light-travel time) with its orbital period searched around the highest peak of the residuals</source>
         <translation>Yörünge periyodu artıkların en yüksek tepesi çevresinde aranan bir üçüncü cisim (ışık-zaman etkisi) fit eder</translation>
     </message>
@@ -24491,7 +24512,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../photometry/fit_steps.py" line="56"/>
         <source>A centre, a width and optionally the source for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat</source>
-        <translation>tc, k, a_rs ya da b için bir merkez, bir genişlik ve isteğe bağlı olarak kaynağı (örn. NASA Ötegezegen Arşivi'nden); yok: düz</translation>
+        <translation>tc, k, a_rs ya da b için bir merkez, bir genişlik ve isteğe bağlı olarak kaynağı (örn. NASA Ötegezegen Arşivi&apos;nden); yok: düz</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="102"/>

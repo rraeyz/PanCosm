@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import exoplanets_archive, exoplanets_limbdark, exoplanets_ways
+from . import exoplanets_archive, exoplanets_limbdark, exoplanets_tables, exoplanets_ways
 from . import photometry_transit as transit
 from .exoplanets_density import density_line
 from .kit.table_view import DataTable
@@ -156,6 +156,7 @@ class ExoplanetsPage(QWidget):
         self.expected_rho.valueChanged.connect(self._density)
         for b in (self.exoclock_button, self.etd_button):
             self.stage_boxes["results"].layout().addWidget(b)
+        exoplanets_tables.add(self)
         self.exoclock_button.clicked.connect(lambda: self.export("exoclock"))
         self.etd_button.clicked.connect(lambda: self.export("etd"))
         for box in self.stage_boxes.values():

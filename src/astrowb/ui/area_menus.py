@@ -248,7 +248,7 @@ def exoplanets(main, page, win):
 
     fit = _mirror(page.fit_button, page, QCoreApplication.translate("MainWindow", "Fit"))
     exports = [_mirror(b, page, QCoreApplication.translate("MainWindow", "Export")) for b in
-               (page.exoclock_button, page.etd_button)]  # fmt: skip
+               (page.exoclock_button, page.etd_button, page.tables_button)]  # fmt: skip
     win.add_menus(
         [(QCoreApplication.translate("MainWindow", "F&it"), [fit])], toolbar=[win.file_menu.actions()[0], None, fit]
     )
