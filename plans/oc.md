@@ -217,8 +217,12 @@ points cut into chunks of ≥ 10 in time order, each moved to its middle cycle).
 a 30 s wave: 84 eclipses in 0.5 s, the scatter about the wave equal to the reported errors; 1200 survey points over
 8 years with a 0.01 d, 1500 d light-travel-time wave: amplitude and P₃ within 2 σ. **Changed from the plan:** with
 300 points (the plan's figure) only ten chunks come out and the seven-parameter LTTE fit aliases its period
-(measured on six seeds); 1200 points are the test. Left: cadence integration of the template for 30-min data, the
-odd/even averaging, KIC 6525196 against the stored solution, the Light curves window job.
+(measured on six seeds); 1200 points are the test. (2026-12-10) Odd/even averaging (Borkovits et al. 2016):
+`etv.odd_even_average(cycles, times, errors, kinds)`: cycles 2n and 2n+1 of one kind as one point, the
+inverse-variance mean of the two times at the same weighted cycle (2n+½ for equal errors), error
+1/√(1/e₁²+1/e₂²), a cycle without its partner dropped and counted; engine only (no UI path feeds `eclipse_times`
+yet). Test: `test_odd_even_average_cancels_an_alternating_shift` (±30 s alternating shift + 5 s noise: gone after
+averaging). Left: cadence integration of the template for 30-min data, KIC 6525196 against the stored solution, the Light curves window job.
 - **Reference:** Zasche et al. 2014 (template fitted to data chunks); Gies et al. 2012 and Conroy et al. 2014
   (Kepler eclipse timing with a template per star); Borkovits et al. 2016 (odd / even averaging to suppress spots).
 - **Ours now:** `minima.each_minimum(t, y, t0, period, timer, window)`.

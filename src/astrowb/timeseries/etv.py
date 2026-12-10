@@ -9,6 +9,8 @@ shifting the template, scaling its depth and fitting a straight baseline under i
 fit's covariance scaled by χ²ᵣ). Dense data are timed twice: the template is rebuilt from the curve folded on the
 first pass's own times, so a varying period does not blur it. Returns [(time, error, kind)] like
 minima.each_minimum.
+
+    pairs = odd_even_average(cycles, times, errors, kinds)        # cycles 2n and 2n+1 as one point (Borkovits+ 2016)
 """
 
 import numpy as np
@@ -139,3 +141,27 @@ def chunk_times(t, y, t0, period, window=0.08, kinds=("I", "II"), min_points=10)
                 continue
             out.append((tm, e, kind))
     return sorted(out)
+
+
+def odd_even_average(cycles, times, errors, kinds=None):
+    """Borkovits et al. 2016: the times of cycles 2n and 2n+1 (same kind) averaged into one point, so a spot's timing
+    shift that alternates from one cycle to the next cancels. The inverse-variance mean of the two times, its cycle
+    the same weighted mean (2n+½ for equal errors, so its O−C is the weighted mean O−C), its error
+    1/sqrt(1/e₁² + 1/e₂²). A cycle whose partner is missing is dropped and counted.
+    Returns {"cycle", "time", "error", "kind": lists, "dropped": int}."""
+    c, t, e = (np.asarray(v, float) for v in (cycles, times, errors))
+    k = [None] * len(c) if kinds is None else list(kinds)
+    groups = {}
+    for i in range(len(c)):
+        groups.setdefault((k[i], int(np.floor(c[i]) // 2)), []).append(i)
+    out = {"cycle": [], "time": [], "error": [], "kind": [], "dropped": 0}
+    for (kind, _n), idx in sorted(groups.items(), key=lambda g: c[g[1][0]]):
+        if len(idx) != 2 or np.floor(c[idx[0]]) == np.floor(c[idx[1]]):
+            out["dropped"] += len(idx)
+            continue
+        w = 1 / e[idx] ** 2
+        out["cycle"].append(float(np.sum(w * c[idx]) / w.sum()))
+        out["time"].append(float(np.sum(w * t[idx]) / w.sum()))
+        out["error"].append(float(1 / np.sqrt(w.sum())))
+        out["kind"].append(kind)
+    return out

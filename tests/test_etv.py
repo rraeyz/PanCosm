@@ -5,7 +5,7 @@ import time
 import numpy as np
 
 from astrowb.timeseries.ephemeris import Minimum
-from astrowb.timeseries.etv import chunk_times, eclipse_times
+from astrowb.timeseries.etv import chunk_times, eclipse_times, odd_even_average
 from astrowb.timeseries.oc_models import fit_ltte
 
 P, T0 = 1.3, 2459000.3
@@ -50,3 +50,23 @@ def test_sparse_survey_chunks_recover_a_third_body():
     fit = fit_ltte([Minimum(tm, e, k) for tm, e, k in chunks], T0, P, p3_range=(300, 3000))
     assert abs(fit.amplitude - 0.01) < 2 * fit.errors["amplitude"]
     assert abs(fit.p3 - 1500) < 2 * fit.errors["p3"]
+
+
+def test_odd_even_average_cancels_an_alternating_shift():
+    """A ±30 s shift that flips sign every cycle (a spot) plus 5 s noise: the raw O−C carries it, the odd/even
+    averages do not; each error is the inverse-variance error of its pair; a missing cycle drops only its pair."""
+    sigma, shift = 5 / 86400, 30 / 86400
+    cycles = np.arange(40.0)
+    rng = np.random.default_rng(3)
+    times = T0 + cycles * P + np.where(cycles % 2 == 0, shift, -shift) + rng.normal(0, sigma, cycles.size)
+    errors = np.where(cycles % 2 == 0, sigma, 2 * sigma)
+    assert np.mean(np.abs(times - (T0 + cycles * P))) > 3 * sigma
+    keep = cycles != 7
+    avg = odd_even_average(cycles[keep], times[keep], errors[keep], ["I"] * int(keep.sum()))
+    assert len(avg["time"]) == 19 and avg["dropped"] == 1 and 6.5 not in np.round(avg["cycle"], 1)
+    assert np.isclose(avg["cycle"][0], 0.2)  # weights 1 : ¼
+    np.testing.assert_allclose(avg["error"], sigma / np.sqrt(1.25))
+    same = odd_even_average(cycles[keep], times[keep], np.full(keep.sum(), sigma))
+    oc = np.array(same["time"]) - (T0 + np.array(same["cycle"]) * P)
+    assert np.mean(np.abs(oc)) < 3 * sigma and same["cycle"][0] == 0.5 and same["kind"][0] is None
+    np.testing.assert_allclose(same["error"], sigma / np.sqrt(2))
