@@ -50,7 +50,7 @@ def test_every_reason():
     assert cr.most_common_reasons(rows)[0] == "neighbour"
 
 
-def test_suggest_on_a_4k_frame_with_5000_stars_is_fast():
+def test_suggest_on_a_4k_frame_with_5000_stars_is_fast(request):
     """PHO-17 accept 5: the rules judged on a 4k × 4k frame (ten frames over the night) with 5000 stars, < 1.5 s."""
     import time
 
@@ -66,4 +66,6 @@ def test_suggest_on_a_4k_frame_with_5000_stars_is_fast():
         rows = cr.judge(stars, 0, [frame] * 10, [(0, 0)] * 10, cr.ComparisonRules(saturation=65000, count=8))
         took.append(time.perf_counter() - began)
     limit = 4.5 if os.environ.get("CI") else 1.5  # the plan's 1.5 s; shared CI runners 2-3 times slower (owner)
-    assert len(rows) > 4000 and min(took) < limit, took  # every star within 3 mag of the target judged
+    assert len(rows) > 4000  # every star within 3 mag of the target judged
+    if not request.config.getoption("cov_source", None):  # under coverage the time means nothing (the speed job times)
+        assert min(took) < limit, took
