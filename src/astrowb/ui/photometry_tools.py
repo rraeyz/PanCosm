@@ -46,6 +46,8 @@ def attach(win, page):
     bars = [tools.split.widget(0).layout().itemAt(i).widget() for i in (0, 1)]
     for i, bar in enumerate(bars):  # the tool buttons and their settings row, in the window's toolbar area
         bar.setObjectName(f"image_tools_{i}")
+        if i:  # the settings row on a line of its own: beside the others it overflows at 1366 px in the theme's font
+            win.addToolBarBreak(Qt.TopToolBarArea)
         win.addToolBar(Qt.TopToolBarArea, bar)
     inspector = win.docks["inspector"]
     dock = win._dock("measure", translate("PhotometryTools", "Measurements"), tools.tabs, Qt.RightDockWidgetArea)

@@ -1793,7 +1793,11 @@ def test_every_window_menu_bar_fits_and_has_distinct_keys(window, qtbot):
     import re
     import sys
 
-    from PySide6.QtWidgets import QToolBar, QToolButton
+    from PySide6.QtWidgets import QApplication, QToolBar, QToolButton
+
+    from astrowb.ui import theme
+
+    theme.apply(QApplication.instance())  # measured in the font the program shows, not Qt's default one
 
     def keys(bar):
         found = [
