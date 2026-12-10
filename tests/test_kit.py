@@ -777,6 +777,36 @@ def test_help_panel_shows_the_topics_picture_fitted_to_its_width(qtbot):
     assert picture is not None and not picture.isNull()  # found through the guide folder
 
 
+def test_help_panel_links_glossary_terms_to_their_entries(qtbot):
+    """UI-7 item 4: the first occurrence of each glossary term in a help paragraph links to its glossary entry, the
+    longest term first, not inside code or links; clicking it shows the entry in the same panel."""
+    from PySide6.QtCore import QUrl
+
+    from astrowb.ui import guide_page
+    from astrowb.ui.kit.help import HelpPanel, link_terms
+
+    glossary = {"glossary-star": ("star", "", ""), "glossary-variable-star": ("variable star", "", "")}
+    md = "A Variable star is a star; another star. `star` and [star](x) stay; starlight too."
+    assert link_terms(md, glossary) == (
+        "A [Variable star](#glossary-variable-star) is a [star](#glossary-star); another star. "
+        "`star` and [star](x) stay; starlight too."
+    )
+    panel = HelpPanel("en")
+    qtbot.addWidget(panel)
+    assert panel.show_anchor("photometry-apertures")
+    html = panel.text.toHtml()
+    assert 'href="#glossary-aperture"' in html and html.count('href="#glossary-aperture"') == 1
+    panel.text.anchorClicked.emit(QUrl("#glossary-aperture"))
+    assert panel.title.text().startswith("<b>aperture</b>") and panel.anchor == "glossary-photometry-terms"
+    assert "href" not in panel.text.toHtml()  # the glossary itself links nothing
+    # every glossary entry has its anchor in all four languages; the guide shows no entry anchor
+    english = set(guide_page.terms("en"))
+    assert len(english) > 100 and not english & set(guide_page.anchors("en"))
+    for lang in ("tr", "de", "es"):
+        assert set(guide_page.terms(lang)) == english
+    assert all("{#" not in md for _c, _n, md in guide_page.anchors("en").values())
+
+
 def _blocks(doc):
     block = doc.begin()
     while block.isValid():

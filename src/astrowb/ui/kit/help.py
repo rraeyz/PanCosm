@@ -5,6 +5,8 @@ right of an area window, with "Open the full guide".
     anchor_for(widget)      # the help anchor of the widget or of the nearest section / stage around it
 """
 
+import re
+
 from PySide6.QtCore import QCoreApplication, Qt, Signal
 from PySide6.QtWidgets import (
     QLabel,
@@ -50,7 +52,8 @@ class HelpPanel(QWidget):
         self.related = QLabel(self)
         self.title = QLabel(self)
         self.text = QTextBrowser(self)
-        self.text.setOpenExternalLinks(True)
+        self.text.setOpenLinks(False)  # a glossary term's link shows its entry here; other links open outside
+        self.text.anchorClicked.connect(self._follow)
         self.text.setSearchPaths([str(GUIDE)])
         self.more = QPushButton(self.tr("Open the full guide"), self)
         self.more.clicked.connect(lambda: self.full_guide.emit(self.anchor or ""))
@@ -86,11 +89,24 @@ class HelpPanel(QWidget):
         hits = [(a, n) for a, (_c, n, md) in table.items() if all(w in f"{n} {md}".casefold() for w in words)]
         return self._list(hits)
 
-    def show_anchor(self, anchor):
-        """Show the topic; False (and a short note) when the anchor names no topic."""
-        from ..guide_page import anchors
+    def _follow(self, url):
+        from PySide6.QtGui import QDesktopServices
 
-        found = anchors(self.lang).get(anchor)
+        if url.scheme() or not url.fragment():
+            QDesktopServices.openUrl(url)
+        else:
+            self.show_anchor(url.fragment())
+
+    def show_anchor(self, anchor):
+        """Show the topic, or a glossary term's entry; False (and a short note) when the anchor names neither. The
+        topic's glossary terms link to their entries (not in the glossary itself)."""
+        from ..guide_page import anchors, terms
+
+        table, glossary = anchors(self.lang), terms(self.lang)
+        found = table.get(anchor)
+        if found is None and anchor in glossary:  # an entry: shown under its glossary topic
+            term, entry, topic = glossary[anchor]
+            found, anchor = (table[topic][0], term, entry), topic
         self.anchor = anchor if found else None
         if found is None:
             self.title.setText("")
@@ -99,10 +115,33 @@ class HelpPanel(QWidget):
             return False
         category, name, md = found
         self.title.setText(f"<b>{name}</b><br><span style='color:gray'>{category}</span>")
-        self.text.setMarkdown(md.split("\n", 1)[1] if md.startswith("## ") else md)
+        md = md.split("\n", 1)[1] if md.startswith("## ") else md
+        self.text.setMarkdown(md if anchor.startswith("glossary-") else link_terms(md, glossary))
         fit_pictures(self.text)
         self.find(self.search.text())  # the related topics, or still the search's hits
         return True
+
+
+KEEP = re.compile(r"((?s:```.*?```)|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|https?://\S+)")
+
+
+def link_terms(md, glossary):
+    """The first occurrence of each glossary term ({anchor: (term, …)}) in the markdown as a link to its entry: whole
+    words in any case, the longest term first ("variable star" before "star"), never inside code, a link or a tag."""
+    names = sorted(((t, a) for a, (t, *_r) in glossary.items()), key=lambda p: -len(p[0]))
+    if not names:
+        return md
+    by_name, done = {t.casefold(): a for t, a in names}, set()
+    pattern = re.compile(r"(?<!\w)(" + "|".join(re.escape(t) for t, _a in names) + r")(?!\w)", re.I)
+
+    def link(m):
+        anchor = by_name.get(m.group(1).casefold())
+        if anchor is None or anchor in done:
+            return m.group(1)
+        done.add(anchor)
+        return f"[{m.group(1)}](#{anchor})"
+
+    return "".join(p if i % 2 else pattern.sub(link, p) for i, p in enumerate(KEEP.split(md)))
 
 
 def fit_pictures(browser):

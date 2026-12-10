@@ -27,6 +27,7 @@ GUIDE = Path(__file__).resolve().parents[1] / "resources" / "guide"
 
 
 ANCHOR = re.compile(r"\s*\{#([a-z0-9-]+)\}\s*$")
+ENTRY = re.compile(r"[ \t]*\{#[a-z0-9-]+\}[ \t]*$", re.M)  # a glossary entry's anchor, at the end of its line
 
 
 def load(lang="en"):
@@ -44,6 +45,21 @@ def anchors(lang="en"):
     return out
 
 
+def terms(lang="en"):
+    """{anchor: (term, entry markdown, glossary topic anchor)} of the glossary chapter (15-glossary.md), the term
+    as written in that language; an entry line ends in its anchor "{#glossary-variable-star}" (all languages alike)."""
+    path = GUIDE / lang / "15-glossary.md"
+    text = (path if path.exists() else GUIDE / "en" / path.name).read_text(encoding="utf-8")
+    out, topic = {}, None
+    for line in text.splitlines():
+        if m := ANCHOR.search(line):
+            if line.startswith("## "):
+                topic = m.group(1)
+            elif line.startswith("- **"):
+                out[m.group(1)] = (line[4 : line.index("**", 4)], ANCHOR.sub("", line)[2:], topic)
+    return out
+
+
 def _parse(lang):
     out = []
     for path in sorted((GUIDE / "en").glob("*.md")):
@@ -56,7 +72,7 @@ def _parse(lang):
             first, _, body = s.partition("\n")
             m = ANCHOR.search(first)
             name = ANCHOR.sub("", first).strip()
-            topics.append((name, f"## {name}\n{body}", m.group(1) if m else None))
+            topics.append((name, f"## {name}\n{ENTRY.sub('', body)}", m.group(1) if m else None))
         out.append((title.strip(), intro.strip(), topics))
     return out
 
