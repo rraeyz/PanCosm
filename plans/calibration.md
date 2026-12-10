@@ -505,9 +505,16 @@ sees it); gain and read noise from the header (EGAIN/GAIN, RDNOISE) then the pro
 line; saturated, bad-pixel (BAD+REPAIRED) and cosmic-ray (COSMIC+REPAIRED) bits; colour-split frames and the setting
 off: plain FITS with a HISTORY line. Tests (tests/test_calibration_planes.py): the VAR on the sky equals the scatter
 of 30 repeated frames within 1 %, a saturated pixel flagged, setting off, no gain, Photometry and `read_image` open the
-output, an old plain file reads. Left: the stacks carrying the planes (stacks read SCI through `find_image_hdu` and
-write plain), the live calibration, non-linear bits and planes of split colour frames, masters' variance saved in
-their files, inverse-variance weights, overscan errors, the check tool. Photometry uses VAR and DQ (2026-11-27, PHO-36: `photometry/planes_use.py`, `aperture.measure(var=)`, test_photometry_planes).
+output, an old plain file reads. Done (2026-12-10), item 3's stacks: the stack carries the planes (CAL-16's
+`calibration/stack_planes.py`: VAR resampled with the squared shift weights, DQ nearest-pixel, bits common to every
+kept frame, NODATA where none; the median's VAR (π/2)·mean, said in VARMTH); `stack_planes.choose` (a mix of frames
+with and without VAR stacks SCI as before, writes no VAR and says so in HISTORY), inverse-variance weights
+(`stack(weighting="inverse_variance")`, per pixel 1 / VAR via `stack_planes.var_block` / `ivar_weights`, VAR of
+the stack 1 / Σw; without VAR in every frame equal weights and a HISTORY line; the step's and the window's Weights
+choice). Tests (tests/test_stack_planes.py): five shifted frames' VAR is σ²/5 within 5 % and the stack's scatter
+√VAR within 10 %, DQ through the shifts, plain frames bit-identical to the old path, the mix, inverse-variance VAR
+and lower noise. Left: the live calibration, non-linear bits and planes of split colour frames, masters' variance
+saved in their files, overscan errors, the check tool. Photometry uses VAR and DQ (2026-11-27, PHO-36: `photometry/planes_use.py`, `aperture.measure(var=)`, test_photometry_planes).
 - **Why:** AD-8.
 - **Reference:** Astropy `CCDData` (data, `StdDevUncertainty` / `VarianceUncertainty`, mask, flags), ccdproc's
   propagation through `subtract_bias`, `subtract_dark`, `flat_correct`; ESO pipelines' ERR and DQ extensions; HST

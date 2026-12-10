@@ -136,7 +136,7 @@ def _run_shifts(run):
 METHODS = ("mean", "median", "sum")
 REJECTIONS = ("none", "sigma", "mad", "winsorized", "minmax", "percentile")
 NORMALISATIONS = ("none", "additive", "multiplicative")
-WEIGHTINGS = ("none", "noise")
+WEIGHTINGS = ("none", "noise", "inverse_variance")
 
 
 def align_transforms(paths, method="translation", ctx=None, stars=()):
@@ -320,7 +320,7 @@ def combine(block, method="mean", rejection="sigma", sigma=3.0, low=1, high=1, w
         if method == "median":
             return _median0(vals).astype(np.float32)
         w = np.ones(len(block)) if weights is None else np.asarray(weights, float)
-        w = np.where(keep, w[:, None, None], 0.0)
+        w = np.where(keep, w if w.ndim == 3 else w[:, None, None], 0.0)
         mean = np.nansum(np.nan_to_num(vals) * w, axis=0) / w.sum(axis=0)
         return (mean * len(block) if method == "sum" else mean).astype(np.float32)
 
@@ -329,13 +329,17 @@ def _stack_band(job):
     """Rows r0..r1 of a stack: (image, coverage) of that band, block by block within its memory budget."""
     paths, transforms, how, r0, r1 = job
     fast, method, rejection, sigma, low, high, scale, shift, weights, budget, on_gpu, planes = how
+    from . import stack_planes
+
+    ivar = isinstance(weights, str)  # "inverse_variance": per-pixel weights 1 / VAR, block by block
     hduls = [fits.open(readable(p)) for p in paths]
     try:
         hdus = [h[find_image_hdu(h)] for h in hduls]
-        pl = {k: [h[k] for h in hduls] if planes and planes[i] else None for i, k in enumerate(("VAR", "DQ"))}
+        pl = {k: [h[k] for h in hduls] if (planes and planes[i]) or (ivar and k == "VAR") else None
+              for i, k in enumerate(("VAR", "DQ"))}  # fmt: skip
         ny, nx = hdus[0].shape[-2:]
         # masks and sorts need more; IRAF's clipping also a sorted copy and two float64 running sums
-        factor = (1 if fast or on_gpu else 8 if rejection == "sigma" else 4) * (2 if planes else 1)
+        factor = (1 if fast or on_gpu else 8 if rejection == "sigma" else 4) * (2 if planes or ivar else 1)
         rows = max(1, budget // (len(paths) * nx * 4 * factor))
         out, cnt = np.empty((r1 - r0, nx), np.float32), np.empty((r1 - r0, nx), np.int32)
         pout = [np.empty((r1 - r0, nx), np.float32), np.empty((r1 - r0, nx), np.uint8)] if planes else None
@@ -358,11 +362,14 @@ def _stack_band(job):
                 sub = np.asarray(hdu.section[lo_c:hi_c, :], dtype=np.float32)
                 block.append(map_coordinates(sub, [ysrc - lo_c, xsrc], order=1, cval=np.nan, prefilter=False))
             block = np.stack(block)
+            geometry = (b0, b1, ny, nx)
+            var = None if pl["VAR"] is None else stack_planes.var_block(pl["VAR"], transforms, geometry, scale)
+            w = stack_planes.ivar_weights(var) if ivar else weights
             if fast:
                 out[b0 - r0 : b1 - r0] = clipped_mean(block, sigma, use_gpu=on_gpu)[0]
             else:
                 block = block * scale[:, None, None].astype(np.float32) + shift[:, None, None].astype(np.float32)
-                args = (method, rejection, sigma, low, high, weights)
+                args = (method, rejection, sigma, low, high, w)
                 done = gpu_combine(block, *args, force=True) if on_gpu else None
                 if done is None and not on_gpu:
                     done = combine(block, *args)
@@ -374,30 +381,26 @@ def _stack_band(job):
                 out[b0 - r0 : b1 - r0] = done
             cnt[b0 - r0 : b1 - r0] = np.isfinite(block).sum(axis=0)  # coverage: frames that cover the pixel
             if planes:
-                _plane_rows(pout, pl, transforms, how, block, (b0 - r0, b1 - r0), (b0, b1, ny, nx))
+                _plane_rows(pout, pl["DQ"], transforms, how, block, (b0 - r0, b1 - r0), geometry, var, w)
     finally:
         for h in hduls:
             h.close()
     return (out, cnt, *pout) if planes else (out, cnt)
 
 
-def _plane_rows(pout, pl, transforms, how, block, rows, geometry):
-    """VAR and DQ of the rows of a block that `block` (normalised, as combined) holds."""
+def _plane_rows(pout, dq_hdus, transforms, how, block, rows, geometry, var, weights):
+    """VAR and DQ of the rows of a block that `block` (normalised, as combined) holds; var: the frames' VAR rows
+    already warped and scaled (or None)."""
     from . import stack_planes
 
-    method, rejection, sigma, low, high, scale, weights = how[1], how[2], how[3], how[4], how[5], how[6], how[8]
+    method, rejection, sigma, low, high = how[1], how[2], how[3], how[4], how[5]
     keep = reject(block, rejection, sigma, low, high)
-    got = [
-        None
-        if pl[k] is None
-        else np.stack(
-            [stack_planes.warp(h, m, t, *geometry, k.lower()) for h, (m, t) in zip(pl[k], transforms, strict=True)]
-        )  # fmt: skip
-        for k in ("VAR", "DQ")
-    ]
-    if got[0] is not None:
-        got[0] = got[0] * (scale**2)[:, None, None].astype(np.float32)
-    v, d = stack_planes.combine(keep, got[0], got[1], weights, method)
+    dq = None
+    if dq_hdus is not None:
+        dq = np.stack(
+            [stack_planes.warp(h, m, t, *geometry, "dq") for h, (m, t) in zip(dq_hdus, transforms, strict=True)]
+        )
+    v, d = stack_planes.combine(keep, var, dq, weights, method)
     a, b = rows
     pout[0][a:b], pout[1][a:b] = (np.full(d.shape, np.nan, np.float32) if v is None else v), d
 
@@ -467,10 +470,9 @@ def stack(
     # the masters' clipped mean (median / MAD, GPU-ready): the old default, now "mad"
     from . import stack_planes
 
-    planes = stack_planes.available(paths) if with_planes else None
-    planes = planes if planes and any(planes) else None
+    planes, ivar, notes = stack_planes.choose(paths, with_planes, weighting)
     fast = planes is None and (method, rejection, normalize, weighting) == ("mean", "mad", "none", "none")
-    stats = frame_stats(paths) if normalize != "none" or weighting != "none" else None
+    stats = frame_stats(paths) if normalize != "none" or weighting == "noise" else None
     scale, shift, weights = np.ones(len(paths)), np.zeros(len(paths)), None
     if stats:
         med = np.array([m for m, _ in stats])
@@ -493,8 +495,9 @@ def stack(
     n = min(workers(), max(1, ny // 64)) if len(paths) * ny * nx > 50_000_000 else 1
     edges = np.linspace(0, ny, 2 * n + 1).round().astype(int)
     # decided here once: the bands do not each look for a GPU (0.4 s per process without one)
-    on_gpu = _gpu_combine_wanted(len(paths), (edges[1] - edges[0]) * nx)
-    how = (fast, method, rejection, sigma, low, high, scale, shift, weights, STACK_BUDGET // n, on_gpu, planes)
+    on_gpu = not ivar and _gpu_combine_wanted(len(paths), (edges[1] - edges[0]) * nx)
+    band_weights = "inverse_variance" if ivar else weights
+    how = (fast, method, rejection, sigma, low, high, scale, shift, band_weights, STACK_BUDGET // n, on_gpu, planes)
     jobs = [(paths, transforms, how, a, b) for a, b in zip(edges[:-1], edges[1:], strict=True) if b > a]
     parts = pmap(_stack_band, jobs, ctx, "stacking", min_items=2)
     out = np.concatenate([p[0] for p in parts])
@@ -512,6 +515,8 @@ def stack(
         angle, scale = describe(m)
         turn = f" rot={angle:+.2f} scale={scale:.4f}" if abs(angle) > 1e-6 or abs(scale - 1) > 1e-9 else ""
         header.add_history(ascii_card(f"stacked {Path(p).name} dx={t[0]:+.2f} dy={t[1]:+.2f}{turn}{w}"))
+    for note in notes:
+        header.add_history(note)
     if not planes:
         return (out, cnt, header, None) if with_planes else (out, cnt, header)
     header["VARMTH"] = stack_planes.NOTE

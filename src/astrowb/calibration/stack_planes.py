@@ -18,14 +18,44 @@ NOTE = "VAR exact for shifts, approx. for rotation / median (pi/2 x mean)"
 
 
 def available(paths):
-    """(every frame has VAR, every frame has DQ) from the extension names."""
+    """(every frame has VAR, every frame has DQ, some frame has VAR) from the extension names."""
     have = []
     for p in paths:
         from ..io.lzw import readable
 
         with fits.open(readable(p)) as h:
             have.append({x.name for x in h})
-    return all("VAR" in n for n in have), all("DQ" in n for n in have)
+    return all("VAR" in n for n in have), all("DQ" in n for n in have), any("VAR" in n for n in have)
+
+
+def choose(paths, with_planes, weighting):
+    """(planes to write: (VAR, DQ) or None, inverse-variance weights used, HISTORY notes). Inverse-variance weights
+    (CAL-13 item 3) need a VAR plane in every frame; otherwise the frames get equal weights and a note."""
+    ivar_asked = weighting == "inverse_variance"
+    if not with_planes and not ivar_asked:
+        return None, False, []
+    has_var, has_dq, some_var = available(paths)
+    notes = []
+    if with_planes and some_var and not has_var:
+        notes.append("VAR not written: only some frames carry a VAR plane")
+    if ivar_asked and not has_var:
+        notes.append("inverse-variance weights not used: not every frame has a VAR plane; equal weights")
+    planes = (has_var, has_dq) if with_planes and (has_var or has_dq) else None
+    return planes, ivar_asked and has_var, notes
+
+
+def var_block(hdus, transforms, geometry, scale):
+    """The frames' VAR rows (frames x rows x columns) under the data's transforms, times the normalisation's scale²."""
+    got = np.stack([warp(h, m, t, *geometry, "var") for h, (m, t) in zip(hdus, transforms, strict=True)])
+    return got * (np.asarray(scale) ** 2)[:, None, None].astype(np.float32)
+
+
+def ivar_weights(var):
+    """Per-pixel weights 1 / VAR (0 where the variance is not positive or a frame does not cover); a pixel where no
+    frame has a usable variance falls back to equal weights."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        w = np.where(np.isfinite(var) & (var > 0), 1.0 / var, 0.0)
+    return np.where(w.sum(axis=0) > 0, w, 1.0)
 
 
 def warp(hdu, m, t, b0, b1, ny, nx, kind):
@@ -48,9 +78,9 @@ def warp(hdu, m, t, b0, b1, ny, nx, kind):
 
 def combine(keep, var, dq, weights, method):
     """(VAR, DQ) of one block from the kept mask (frames x rows x columns), the frames' variance (or None) and DQ
-    (or None) blocks, the weights and the method."""
+    (or None) blocks, the weights (one per frame, or per pixel like the block) and the method."""
     w = np.ones(len(keep)) if weights is None or method == "median" else np.asarray(weights, float)
-    wk = np.where(keep, w[:, None, None], 0.0)
+    wk = np.where(keep, w if w.ndim == 3 else w[:, None, None], 0.0)
     out_var = None
     if var is not None:
         with np.errstate(invalid="ignore", divide="ignore"):

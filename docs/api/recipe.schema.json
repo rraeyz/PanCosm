@@ -2838,6 +2838,7 @@
            "enum": [
             "none",
             "noise",
+            "inverse_variance",
             null
            ]
           },

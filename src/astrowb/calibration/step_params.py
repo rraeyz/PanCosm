@@ -242,7 +242,7 @@ describe(
         "weighting",
         "choice",
         "none",
-        choices=("none", "noise"),
+        choices=("none", "noise", "inverse_variance"),
         label=QT_TRANSLATE_NOOP("Steps", "Weights"),
         help=QT_TRANSLATE_NOOP("Steps", "noise: 1/σ² weights"),
     ),

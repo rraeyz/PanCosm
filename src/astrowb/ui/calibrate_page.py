@@ -328,7 +328,14 @@ class CalibratePage(Undoable, QWidget):
                     "additive": self.tr("additive (shift to the first frame)"),
                 },
             ),
-            "weighting": (self.tr("Weights"), {"none": self.tr("equal"), "noise": self.tr("by noise (1 / σ²)")}),
+            "weighting": (
+                self.tr("Weights"),
+                {
+                    "none": self.tr("equal"),
+                    "noise": self.tr("by noise (1 / σ²)"),
+                    "inverse_variance": self.tr("per pixel, by the variance planes (1 / VAR)"),
+                },
+            ),
             "align": (
                 self.tr("Align"),
                 {
