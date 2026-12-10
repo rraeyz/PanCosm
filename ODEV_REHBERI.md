@@ -48,6 +48,109 @@ LCO dosyaları `.fits.fz` biçimindedir (sıkıştırılmış). Astropy bunları
 
 **Dikkat:** Arşivin "kalibre edilmiş" (reduced) ürünlerini alırsan kalibrasyon adımını göstermiş olmazsın. Ödev ham veriden başlamayı istiyor; **Raw** seç.
 
+### 0.1b Hazır ışık eğrilerini kodla indirmek (TESS, ZTF, AAVSO)
+
+Bunlar ham kare değil, **hazır ışık eğrisidir**. Kalibrasyon ve fotometri adımlarını atlarlar. Kendi ışık eğrini bunlarla karşılaştırmak, periyot bulmak ya da fite ek veri koymak için kullanılır. Gereken paketler: `pip install astroquery requests` (A.0'dakilere ek).
+
+**TESS (MAST arşivi, astroquery ile):** 2 dakikalık SPOC ışık eğrisi. Zaman sütunu `TIME`, BJD_TDB − 2457000'dir (BTJD). Yani +2457000 eklemek yeter, ayrıca çevirmen gerekmez.
+
+```python
+import numpy as np
+from astropy.io import fits
+from astroquery.mast import Observations
+
+obs = Observations.query_criteria(
+    objectname="WASP-12",
+    radius="0.001 deg",
+    obs_collection="TESS",
+    dataproduct_type="timeseries",
+    provenance_name="SPOC",
+)
+print(len(obs), "sektör/gözlem bulundu")
+urunler = Observations.get_product_list(obs)
+lc = Observations.filter_products(urunler, productSubGroupDescription="LC")  # ışık eğrisi dosyaları
+yollar = Observations.download_products(lc[:1], download_dir="tess")["Local Path"]  # ilkini indir
+
+with fits.open(yollar[0]) as f:
+    d = f[1].data
+    print("Sektör", f[0].header["SECTOR"])
+    iyi = (d["QUALITY"] == 0) & np.isfinite(d["PDCSAP_FLUX"])  # kaliteli noktalar
+    bjd = d["TIME"][iyi] + 2457000.0  # BJD_TDB
+    aki = d["PDCSAP_FLUX"][iyi] / np.nanmedian(d["PDCSAP_FLUX"][iyi])  # normalize akı
+    aki_hata = d["PDCSAP_FLUX_ERR"][iyi] / np.nanmedian(d["PDCSAP_FLUX"][iyi])
+```
+
+Hepsini indirmek için `lc[:1]` yerine `lc` yaz. Her sektör ayrı dosyadır. `PDCSAP_FLUX` sistematikleri temizlenmiş akıdır; ham akı `SAP_FLUX`'tur. Hedefin 2 dakikalık verisi yoksa liste boş gelir. O zaman programın "TESS kesitlerini al" düğmesiyle tam çerçeve kesitlerinden (FFI) kendi fotometrini yapabilirsin. Alternatif olarak `lightkurve` paketi (`pip install lightkurve`) de aynı veriyi indirir: `lightkurve.search_lightcurve("WASP-12", author="SPOC").download()`.
+
+**ZTF (IRSA ışık eğrisi servisi):** Kuzey göğü, g/r/i bantları, birkaç günde bir nokta. **Uyarı:** ZTF yaklaşık 13 kadirden parlak yıldızlarda doyar. Parlak hedeflerde (ör. WASP-12, V ≈ 11.7) hedefin kendisi gelmez, yalnızca sönük komşuları gelir. ZTF'yi **sönük** (≈ 13–20 kadir) değişen yıldızlar için kullan.
+
+```python
+import csv
+import io
+
+import numpy as np
+import requests
+from astropy.coordinates import SkyCoord
+
+hedef = SkyCoord.from_name("HEDEFIN_ADI")  # ya da SkyCoord("06h30m32.8s +29d40m20s"); sönük (13–20 kadir) bir yıldız
+url = "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves"
+param = {
+    "POS": f"CIRCLE {hedef.ra.deg} {hedef.dec.deg} 0.0006",  # yarıçap derece (≈ 2")
+    "FORMAT": "csv",
+    "BAD_CATFLAGS_MASK": "32768",
+}
+metin = requests.get(url, params=param, timeout=120).text
+satirlar = [r for r in csv.DictReader(io.StringIO(metin)) if r["catflags"] == "0"]  # bayraklı noktalar atılır
+r_bandi = [r for r in satirlar if r["filtercode"] == "zr"]  # "zg", "zr" ya da "zi"
+print(len(satirlar), "nokta;", len(r_bandi), "tanesi r bandında")
+hjd = np.array([float(r["hjd"]) for r in r_bandi])  # HJD (UTC)
+kadir = np.array([float(r["mag"]) for r in r_bandi])
+kadir_hata = np.array([float(r["magerr"]) for r in r_bandi])
+```
+
+Bantları **karıştırma**: her bandı ayrı ışık eğrisi olarak kullan. Yarıçap içinde birden çok nesne varsa `oid` sütunu her nesneyi ayırır; hedefe en yakın `ra`/`dec`'e sahip `oid`'i seç.
+
+ZTF zamanı **HJD (UTC)**'dir. BJD_TDB'ye çevir (fark yaklaşık 70 s; çoğu TDB−UTC'den gelir):
+
+```python
+import astropy.units as u
+from astropy.coordinates import EarthLocation
+from astropy.time import Time
+
+palomar = EarthLocation(lat=33.3563 * u.deg, lon=-116.8650 * u.deg, height=1712 * u.m)  # ZTF'nin yeri
+t = Time(hjd, format="jd", scale="utc", location=palomar)
+t = t - t.light_travel_time(hedef, "heliocentric")  # HJD → gözlem anı (UTC)
+bjd = (t.tdb + t.light_travel_time(hedef, "barycentric")).jd  # BJD_TDB
+```
+
+AAVSO'nun JD (UTC) zamanları için aynı kodu `heliocentric` satırı **olmadan** kullan (yer olarak gözlemcinin yeri bilinmez; yerin merkezi alınırsa hata en çok ~0.02 s olur, ödev için önemsizdir).
+
+**AAVSO Uluslararası Veritabanı (görsel ve CCD gözlemleri):** Parlak değişen yıldızlar için en uzun kayıt. Zaman JD'dir (UTC). AAVSO'nun veri kullanım koşullarına uy ve raporda AAVSO gözlemcilerine teşekkür et.
+
+```python
+import csv
+import io
+
+import numpy as np
+import requests
+
+param = {"view": "api.delim", "ident": "RR Lyr", "delimiter": ","}
+# İstersen tarih aralığı: param["fromjd"] = "2459000"; param["tojd"] = "2460000"
+metin = requests.get("https://www.aavso.org/vsx/index.php", params=param, timeout=120).text
+# sütun adlarını küçük harfe çevir (AAVSO'da büyük/küçük harf değişebilir)
+satirlar = [
+    {k.strip().lower(): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(io.StringIO(metin))
+]
+print(len(satirlar), "gözlem; sütunlar:", list(satirlar[0].keys()) if satirlar else "yok")
+v_bandi = [r for r in satirlar if r.get("band") == "V" and r.get("fainterthan", "0") in ("0", "")]
+jd = np.array([float(r["jd"]) for r in v_bandi])  # JD (UTC)
+kadir = np.array([float(r["mag"]) for r in v_bandi])
+```
+
+`Vis.` bandı **göz kestirimidir** (çok daha hatalı), CCD verisiyle karıştırma. `fainterthan` işaretli satırlar ölçüm değil üst sınırdır ("bundan sönük"); ışık eğrisine koyma. Sütun adı beklenenden farklıysa (ör. `magnitude`), yukarıdaki `print` çıktısına bakıp kodu ona göre düzelt.
+
+**Aynısı bizim programla:** **Işık eğrileri** penceresi → araç çubuğunda **İndir** ("Bir ışık eğrisi indir (TESS, Kepler, ZTF, AAVSO)"). Hedef adını yaz, kaynağı seç, indir. Program bandı ayırır, bayraklı noktaları ve üst sınırları ayrı tutar, zamanları BJD_TDB'ye çevirir. Elle indirdiğin bir CSV'yi (AAVSO, ZTF, ASAS-SN) **Yükle** ("CSV / AAVSO / ZTF / ASAS-SN yükle…") ile açabilirsin. Sonra **Periyot arama** ile periyodu bulursun.
+
 ### 0.2 Klasör düzeni
 
 ```
