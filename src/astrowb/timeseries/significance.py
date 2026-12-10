@@ -5,6 +5,7 @@ its frequency.
     fap = fap_baluev(t, y, err, power, f_min, f_max)  # LS-type periodograms: Baluev 2008 (MNRAS 385, 1279), via Astropy
     fap = fap_shuffled(t, y, search, best_power) # any method: the share of shuffled light curves that score as high
     sigma_f = frequency_error(t, amplitude, noise)   # Montgomery & O'Donoghue 1999 (DSSN 13, 28)
+    rows = window_peaks(t, grid)                 # the sampling's own peaks: 1 d⁻¹, 1 yr⁻¹, gaps
 
 Frequencies are in cycles per day.
 """
@@ -54,6 +55,16 @@ def peak_table(periods, power, t, n=8):
         rows.append({"rank": rank, "frequency": float(freqs[i]), "period": float(1 / freqs[i]),
                      "power": float(power[i]), "note": note})  # fmt: skip
     return rows
+
+
+def window_peaks(t, grid, n=5):
+    """[{frequency, amplitude}] of the n highest local maxima of the spectral window on grid (amplitude 1 at f = 0),
+    highest first: the frequencies at which the sampling alone makes peaks (1 d⁻¹, 1 yr⁻¹, the gaps)."""
+    from .fourier import spectral_window
+
+    grid = np.sort(np.asarray(grid, float))
+    window = spectral_window(t, grid)
+    return [{"frequency": float(grid[i]), "amplitude": float(window[i])} for i in local_peaks(grid, window, n)]
 
 
 def fap_baluev(t, y, err, power, f_min, f_max):

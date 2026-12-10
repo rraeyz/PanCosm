@@ -15427,451 +15427,451 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>PeriodPage</name>
     <message>
-        <location filename="../../ui/period_page.py" line="107"/>
+        <location filename="../../ui/period_page.py" line="109"/>
         <source>star name, e.g. AI Dra or TIC 12345678</source>
         <translation>yıldız adı, ör. AI Dra ya da TIC 12345678</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="114"/>
+        <location filename="../../ui/period_page.py" line="116"/>
         <source>Download</source>
         <translation>İndir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="57"/>
+        <location filename="../../ui/period_page.py" line="59"/>
         <source>Clean it if needed: outliers, bad points, binning</source>
         <translation>Gerekirse temizleyin: aykırı noktalar, kötü noktalar, gruplama</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="59"/>
+        <location filename="../../ui/period_page.py" line="61"/>
         <source>Remove outliers (σ) or Delete points by clicking; Bin in time for dense data. Skip this when the curve looks clean.</source>
         <translation>Aykırı noktaları at (σ) ya da Tıklayarak nokta sil; yoğun veride Zamanda grupla. Eğri temiz görünüyorsa bu adımı atlayın.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="64"/>
+        <location filename="../../ui/period_page.py" line="66"/>
         <source>Search for the period</source>
         <translation>Periyodu arayın</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="66"/>
+        <location filename="../../ui/period_page.py" line="68"/>
         <source>Choose the method (Lomb–Scargle for pulsating stars, BLS for transits and Algol-type eclipses, PDM or ANOVA for any shape) and the period range, then press Search.</source>
         <translation>Yöntemi (zonklayan yıldızlar için Lomb–Scargle, geçişler ve Algol türü örtülmeler için BLS, her biçim için PDM ya da ANOVA) ve periyot aralığını seçin, sonra Ara düğmesine basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="71"/>
+        <location filename="../../ui/period_page.py" line="73"/>
         <source>Check the periodogram and the folded light curve</source>
         <translation>Periyodogramı ve evrelenmiş ışık eğrisini denetleyin</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="73"/>
+        <location filename="../../ui/period_page.py" line="75"/>
         <source>A right period gives a clean fold. For an eclipsing binary the true period is often twice the strongest Lomb–Scargle peak; check the aliases too. Then go on to Frequency analysis or the O-C diagram.</source>
         <translation>Doğru periyot temiz bir evre eğrisi verir. Örten çift yıldızda gerçek periyot çoğu zaman en güçlü Lomb–Scargle tepesinin iki katıdır; yansımalara (alias) da bakın. Sonra Frekans analizi ya da O-C diyagramı ile devam edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="90"/>
+        <location filename="../../ui/period_page.py" line="92"/>
         <source>Any table with a time column and a brightness column; files downloaded from AAVSO, ZTF and ASAS-SN are recognised</source>
         <translation>Zaman sütunu ve parlaklık sütunu olan herhangi bir tablo; AAVSO, ZTF ve ASAS-SN&apos;den indirilen dosyalar tanınır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="95"/>
+        <location filename="../../ui/period_page.py" line="97"/>
         <source>Save light curve (CSV)…</source>
         <translation>Işık eğrisini kaydet (CSV)…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="50"/>
+        <location filename="../../ui/period_page.py" line="52"/>
         <source>Get a light curve: from the Photometry window, a CSV file or an archive</source>
         <translation>Bir ışık eğrisi alın: Fotometri penceresinden, bir CSV dosyasından ya da bir arşivden</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="52"/>
+        <location filename="../../ui/period_page.py" line="54"/>
         <source>Load a CSV file, or type the star&apos;s name, choose the archive (TESS, Kepler, K2, ZTF, AAVSO) and press Download. A light curve measured in the Photometry window arrives here by itself.</source>
         <translation>Bir CSV dosyası yükleyin ya da yıldızın adını yazıp arşivi seçin (TESS, Kepler, K2, ZTF, AAVSO) ve İndir düğmesine basın. Fotometri penceresinde ölçülen ışık eğrisi buraya kendiliğinden gelir.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="83"/>
+        <location filename="../../ui/period_page.py" line="85"/>
         <source>No light curve yet: measure one in the Photometry window or load a CSV file.</source>
         <translation>Henüz ışık eğrisi yok: Fotometri penceresinde ölçün ya da bir CSV dosyası yükleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="87"/>
+        <location filename="../../ui/period_page.py" line="89"/>
         <source>Load CSV / AAVSO / ZTF / ASAS-SN…</source>
         <translation>CSV / AAVSO / ZTF / ASAS-SN yükle…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="98"/>
+        <location filename="../../ui/period_page.py" line="100"/>
         <source>The light curve as shown (downloaded, edited) in a CSV file: open it in the Models window or in another program</source>
         <translation>Işık eğrisi gösterildiği haliyle (indirilmiş, düzenlenmiş) bir CSV dosyasına: Modeller penceresinde ya da başka bir programda açın</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="109"/>
+        <location filename="../../ui/period_page.py" line="111"/>
         <source>The star&apos;s name or catalogue number as the archive knows it; Enter starts the download</source>
         <translation>Yıldızın arşivdeki adı ya da katalog numarası; Enter indirmeyi başlatır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="113"/>
+        <location filename="../../ui/period_page.py" line="115"/>
         <source>The archive to download the light curve from</source>
         <translation>Işık eğrisinin indirileceği arşiv</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="116"/>
+        <location filename="../../ui/period_page.py" line="118"/>
         <source>TESS / Kepler / K2 from MAST, ZTF from IRSA, AAVSO observations (needs the internet)</source>
         <translation>MAST&apos;tan TESS / Kepler / K2, IRSA&apos;dan ZTF, AAVSO gözlemleri (internet gerekir)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="125"/>
+        <location filename="../../ui/period_page.py" line="127"/>
         <source>Lomb–Scargle (pulsating stars)</source>
         <translation>Lomb–Scargle (zonklayan yıldızlar)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="126"/>
+        <location filename="../../ui/period_page.py" line="128"/>
         <source>BLS (transits, Algol-type eclipses)</source>
         <translation>BLS (geçişler, Algol türü örtmeler)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="127"/>
+        <location filename="../../ui/period_page.py" line="129"/>
         <source>PDM (any shape)</source>
         <translation>PDM (her biçim)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="128"/>
+        <location filename="../../ui/period_page.py" line="130"/>
         <source>ANOVA (multi-harmonic, any smooth shape)</source>
         <translation>ANOVA (çok harmonikli, her düzgün biçim)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="131"/>
+        <location filename="../../ui/period_page.py" line="133"/>
         <source>Fits a sine wave at every trial period; the power is the share of the variance the sine explains (Lomb 1976, Scargle 1982).</source>
         <translation>Her deneme periyodunda bir sinüs dalgası uydurur; güç, sinüsün açıkladığı varyans payıdır (Lomb 1976, Scargle 1982).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="133"/>
+        <location filename="../../ui/period_page.py" line="135"/>
         <source>Fits a box-shaped dip (depth, duration, phase) at every trial period (Kovács, Zucker &amp; Mazeh 2002).</source>
         <translation>Her deneme periyodunda kutu biçimli bir düşüş (derinlik, süre, evre) uydurur (Kovács, Zucker &amp; Mazeh 2002).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="135"/>
+        <location filename="../../ui/period_page.py" line="137"/>
         <source>Folds the data on every trial period and compares the scatter inside phase bins with the total scatter (Stellingwerf 1978).</source>
         <translation>Veriyi her deneme periyoduyla katlar ve evre kutularının içindeki saçılımı toplam saçılımla karşılaştırır (Stellingwerf 1978).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="137"/>
+        <location filename="../../ui/period_page.py" line="139"/>
         <source>Fits a Fourier series of two harmonics at every trial period; the F statistic of that fit (Schwarzenberg-Czerny 1996).</source>
         <translation>Her deneme periyodunda iki harmonikli bir Fourier serisi uydurur; o fitin F istatistiği (Schwarzenberg-Czerny 1996).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="144"/>
+        <location filename="../../ui/period_page.py" line="146"/>
         <source>Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, Mathematics of the methods</source>
         <translation>Lomb–Scargle: sinüs benzeri eğriler (zonklamalar, lekeler); BLS: kısa, kutu biçimli düşüşler; PDM ve ANOVA: her biçimdeki eğriler, örneğin iki minimumlu örten çiftler. Formüller: Kılavuz, Yöntemlerin matematiği</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="154"/>
+        <location filename="../../ui/period_page.py" line="156"/>
         <source>Method</source>
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="156"/>
+        <location filename="../../ui/period_page.py" line="158"/>
         <source>Shortest period (d)</source>
         <translation>En kısa periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="159"/>
+        <location filename="../../ui/period_page.py" line="161"/>
         <source>Shortest period searched; shorter than twice the time between points cannot be found</source>
         <translation>Aranan en kısa periyot; noktalar arası sürenin iki katından kısa periyotlar bulunamaz</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="161"/>
+        <location filename="../../ui/period_page.py" line="163"/>
         <source>Longest period (d)</source>
         <translation>En uzun periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="163"/>
+        <location filename="../../ui/period_page.py" line="165"/>
         <source>Longest period searched; the data should cover at least two cycles of it</source>
         <translation>Aranan en uzun periyot; veri bunun en az iki çevrimini kapsamalıdır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="169"/>
+        <location filename="../../ui/period_page.py" line="171"/>
         <source>off</source>
         <translation>kapalı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="170"/>
+        <location filename="../../ui/period_page.py" line="172"/>
         <source>Mean curve in this many phase bins on the folded plot</source>
         <translation>Katlanmış grafikte bu kadar evre aralığında ortalama eğri</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="172"/>
+        <location filename="../../ui/period_page.py" line="174"/>
         <source>Phase bins</source>
         <translation>Evre aralıkları</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="179"/>
+        <location filename="../../ui/period_page.py" line="181"/>
         <source>Limit in standard deviations for Remove outliers</source>
         <translation>Aykırı noktaları at için standart sapma cinsinden sınır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="180"/>
+        <location filename="../../ui/period_page.py" line="182"/>
         <source>Remove outliers (σ)</source>
         <translation>Aykırı noktaları at (σ)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="181"/>
+        <location filename="../../ui/period_page.py" line="183"/>
         <source>remove outliers</source>
         <translation>aykırı noktaları atma</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="184"/>
+        <location filename="../../ui/period_page.py" line="186"/>
         <source>Removes points further than this many standard deviations from the median of their neighbours in time (cosmic rays, bad frames); Ctrl+Z brings them back</source>
         <translation>Zamandaki komşularının medyanından bu kadar standart sapmadan uzak noktaları siler (kozmik ışın, kötü kare); Ctrl+Z geri getirir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="191"/>
+        <location filename="../../ui/period_page.py" line="193"/>
         <source>Length of a time bin in minutes for Bin in time</source>
         <translation>Zamanda grupla için bir zaman aralığının dakika cinsinden uzunluğu</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="192"/>
+        <location filename="../../ui/period_page.py" line="194"/>
         <source>Bin in time (min)</source>
         <translation>Zamanda grupla (dk)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="193"/>
+        <location filename="../../ui/period_page.py" line="195"/>
         <source>bin in time</source>
         <translation>zamanda gruplama</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="196"/>
+        <location filename="../../ui/period_page.py" line="198"/>
         <source>Averages the points in time bins of this length: less noise, fewer points; keep the bins much shorter than an eclipse</source>
         <translation>Noktaları bu uzunluktaki zaman aralıklarında ortalar: daha az gürültü, daha az nokta; aralıklar bir tutulmadan çok daha kısa olmalı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="200"/>
+        <location filename="../../ui/period_page.py" line="202"/>
         <source>Delete points by clicking</source>
         <translation>Tıklayarak nokta sil</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="205"/>
+        <location filename="../../ui/period_page.py" line="207"/>
         <source>Flux ↔ magnitude</source>
         <translation>Akı ↔ kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="206"/>
+        <location filename="../../ui/period_page.py" line="208"/>
         <source>flux / magnitude</source>
         <translation>akı / kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="207"/>
+        <location filename="../../ui/period_page.py" line="209"/>
         <source>Converts relative flux to magnitudes (−2.5 log) or back</source>
         <translation>Göreli akıyı kadire (−2,5 log) ya da tersine çevirir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="208"/>
+        <location filename="../../ui/period_page.py" line="210"/>
         <source>Undo edits</source>
         <translation>Düzenlemeleri geri al</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="209"/>
+        <location filename="../../ui/period_page.py" line="211"/>
         <source>undo edits</source>
         <translation>düzenlemeleri geri alma</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="210"/>
+        <location filename="../../ui/period_page.py" line="212"/>
         <source>Back to the light curve as it was loaded (Ctrl+Z takes back one step at a time)</source>
         <translation>Işık eğrisinin yüklendiği hâline döner (Ctrl+Z her seferinde bir adım geri alır)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="219"/>
+        <location filename="../../ui/period_page.py" line="221"/>
         <source>Search</source>
         <translation>Ara</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="224"/>
+        <location filename="../../ui/period_page.py" line="226"/>
         <source>Computes the periodogram between the shortest and longest period and folds the curve on the best period; check the folded plot by eye</source>
         <translation>En kısa ve en uzun periyot arasında periyodogramı hesaplar ve eğriyi en iyi periyoda göre katlar; katlanmış grafiği gözle kontrol edin</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="243"/>
+        <location filename="../../ui/period_page.py" line="245"/>
         <source>Downloading from {source}…</source>
         <translation>{source} kaynağından indiriliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="249"/>
+        <location filename="../../ui/period_page.py" line="251"/>
         <source>Choose…</source>
         <translation>Seç…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="251"/>
+        <location filename="../../ui/period_page.py" line="253"/>
         <source>TESS / Kepler / K2: the light curves MAST has, to choose one per sector, the flux and the flags</source>
         <translation>TESS / Kepler / K2: MAST&apos;taki ışık eğrileri; her sektör için biri, akı ve bayraklar seçilir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="294"/>
+        <location filename="../../ui/period_page.py" line="296"/>
         <source>{n} points from {source}</source>
         <translation>{n} nokta, kaynak: {source}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="313"/>
+        <location filename="../../ui/period_page.py" line="315"/>
         <source>upper limits</source>
         <translation>üst sınırlar</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="341"/>
+        <location filename="../../ui/period_page.py" line="343"/>
         <source>outliers removed</source>
         <translation>aykırılar atıldı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="347"/>
+        <location filename="../../ui/period_page.py" line="349"/>
         <source>binned</source>
         <translation>gruplandı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="356"/>
+        <location filename="../../ui/period_page.py" line="358"/>
         <source>Fluxes must be positive to convert to magnitudes.</source>
         <translation>Kadire çevirmek için akılar pozitif olmalı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="365"/>
+        <location filename="../../ui/period_page.py" line="367"/>
         <source>magnitudes</source>
         <translation>kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="365"/>
+        <location filename="../../ui/period_page.py" line="367"/>
         <source>flux</source>
         <translation>akı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="415"/>
+        <location filename="../../ui/period_page.py" line="418"/>
         <source>Left out</source>
         <translation>Dışarıda bırakılan</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="425"/>
+        <location filename="../../ui/period_page.py" line="428"/>
         <source>points deleted</source>
         <translation>noktalar silindi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="426"/>
+        <location filename="../../ui/period_page.py" line="429"/>
         <source>delete a point</source>
         <translation>nokta silme</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="442"/>
+        <location filename="../../ui/period_page.py" line="445"/>
         <source>bring back points</source>
         <translation>noktaları geri getir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="442"/>
+        <location filename="../../ui/period_page.py" line="445"/>
         <source>points brought back</source>
         <translation>noktalar geri getirildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="459"/>
-        <location filename="../../ui/period_page.py" line="493"/>
+        <location filename="../../ui/period_page.py" line="462"/>
+        <location filename="../../ui/period_page.py" line="491"/>
         <source>Folded at {p:.6f} d (clicked peak).</source>
         <translation>{p:.6f} günde katlandı (tıklanan tepe).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="477"/>
+        <location filename="../../ui/period_page.py" line="475"/>
         <source>Folded at {p:.6f} d.</source>
         <translation>{p:.6f} günde katlandı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="526"/>
+        <location filename="../../ui/period_page.py" line="527"/>
         <source>Time − {t:.0f} (d)</source>
         <translation>Zaman − {t:.0f} (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="526"/>
+        <location filename="../../ui/period_page.py" line="527"/>
         <source>Time (d)</source>
         <translation>Zaman (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="402"/>
+        <location filename="../../ui/period_page.py" line="405"/>
         <location filename="../../ui/period_page.py" line="516"/>
         <source>Magnitude</source>
         <translation>Kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="203"/>
+        <location filename="../../ui/period_page.py" line="205"/>
         <source>Click a point on the light-curve plot to leave it out; click a hollow point to bring it back</source>
         <translation>Işık eğrisi grafiğinde bir noktaya tıklayarak onu dışarıda bırakın; içi boş bir noktaya tıklayarak geri getirin</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="535"/>
+        <location filename="../../ui/period_page.py" line="536"/>
         <source>Load light curve</source>
         <translation>Işık eğrisi yükle</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="547"/>
-        <location filename="../../ui/period_page.py" line="579"/>
+        <location filename="../../ui/period_page.py" line="548"/>
+        <location filename="../../ui/period_page.py" line="580"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="593"/>
+        <location filename="../../ui/period_page.py" line="594"/>
         <source>No light curve to save yet.</source>
         <translation>Henüz kaydedilecek ışık eğrisi yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="596"/>
+        <location filename="../../ui/period_page.py" line="597"/>
         <source>Save light curve</source>
         <translation>Işık eğrisini kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="602"/>
+        <location filename="../../ui/period_page.py" line="603"/>
         <source>Saved {n} points to {file}</source>
         <translation>{n} nokta {file} dosyasına kaydedildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="605"/>
+        <location filename="../../ui/period_page.py" line="606"/>
         <source>Searching…</source>
         <translation>Aranıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="618"/>
+        <location filename="../../ui/period_page.py" line="619"/>
         <source>Best period: {p:.6f} d</source>
         <translation>En iyi periyot: {p:.6f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="631"/>
+        <location filename="../../ui/period_page.py" line="632"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Veri birbirinden {g:.0f} gün uzak parçalardan oluşuyor: boşluk boyunca bir döngü fazla ya da eksik sayan periyotlar ({p1:.6f} ya da {p2:.6f} gün) neredeyse aynı iyilikte uyar. Minimum zamanlarıyla (O−C) kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="644"/>
+        <location filename="../../ui/period_page.py" line="645"/>
         <source>(out of date: points were left out)</source>
         <translation>(güncel değil: bazı noktalar çıkarıldı)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="656"/>
+        <location filename="../../ui/period_page.py" line="658"/>
         <source>best period</source>
         <translation>en iyi periyot</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="658"/>
+        <location filename="../../ui/period_page.py" line="660"/>
         <source>aliases</source>
         <translation>takma ad periyotları</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="666"/>
+        <location filename="../../ui/period_page.py" line="669"/>
         <source>binned mean</source>
         <translation>bin ortalaması</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="642"/>
+        <location filename="../../ui/period_page.py" line="643"/>
         <source>Period (d)</source>
         <translation>Periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="386"/>
-        <location filename="../../ui/period_page.py" line="651"/>
+        <location filename="../../ui/period_page.py" line="389"/>
+        <location filename="../../ui/period_page.py" line="653"/>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="671"/>
+        <location filename="../../ui/period_page.py" line="674"/>
         <source>Phase</source>
         <translation>Evre</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="402"/>
+        <location filename="../../ui/period_page.py" line="405"/>
         <location filename="../../ui/period_page.py" line="516"/>
         <source>Relative flux</source>
         <translation>Göreli akı</translation>
@@ -16024,7 +16024,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>S/N 4&apos;ün altında: anlamlı değil (Breger ve ark. 1993)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="124"/>
+        <location filename="../../ui/lightcurve_fold.py" line="125"/>
         <source>Refine period</source>
         <translation>Periyodu iyileştir</translation>
     </message>
@@ -16034,69 +16034,204 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Tepenin daha yüksek bir tepeden nasıl doğduğu: örneklemenin takma adı ya da bir harmonik</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="126"/>
+        <location filename="../../ui/lightcurve_fold.py" line="127"/>
         <source>Fits a mean and harmonics (as many as the BIC asks for) with the period free: the refined period with its error, and for an eclipsing binary the phases of both minima</source>
         <translation>Periyot serbest bırakılarak bir ortalama ve harmonikler (BIC&apos;in istediği kadar) uydurulur: hatasıyla iyileştirilmiş periyot ve örten çift için iki minimumun evreleri</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="135"/>
-        <source>Folds at the next peak towards longer periods (→)</source>
-        <translation>Daha uzun periyotlara doğru bir sonraki tepede katlar (→)</translation>
-    </message>
-    <message>
         <location filename="../../ui/lightcurve_fold.py" line="136"/>
-        <source>Folds at the next peak towards shorter periods (←)</source>
-        <translation>Daha kısa periyotlara doğru bir sonraki tepede katlar (←)</translation>
+        <source>Folds at the next peak towards longer periods (Ctrl+→)</source>
+        <translation>Daha uzun periyotlara doğru sonraki tepede katlar (Ctrl+→)</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="139"/>
+        <location filename="../../ui/lightcurve_fold.py" line="137"/>
+        <source>Folds at the next peak towards shorter periods (Ctrl+←)</source>
+        <translation>Daha kısa periyotlara doğru sonraki tepede katlar (Ctrl+←)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/lightcurve_fold.py" line="140"/>
         <source>Next peak</source>
         <translation>Sonraki tepe</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="140"/>
+        <location filename="../../ui/lightcurve_fold.py" line="141"/>
         <source>Previous peak</source>
         <translation>Önceki tepe</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="156"/>
+        <location filename="../../ui/lightcurve_fold.py" line="160"/>
         <source>Copy the peak table</source>
         <translation>Tepe tablosunu kopyala</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="157"/>
+        <location filename="../../ui/lightcurve_fold.py" line="161"/>
         <source>The peaks of the periodogram, as shown, as tab-separated text</source>
         <translation>Periyodogramın tepeleri, gösterildiği gibi, sekmeyle ayrılmış metin olarak</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="162"/>
+        <location filename="../../ui/lightcurve_fold.py" line="166"/>
         <source>Period report…</source>
         <translation>Periyot raporu…</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="164"/>
+        <location filename="../../ui/lightcurve_fold.py" line="168"/>
         <source>Writes the report&apos;s figures and its text (peaks table, methods) into a folder</source>
         <translation>Raporun şekillerini ve metnini (tepe tablosu, yöntemler) bir klasöre yazar</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="175"/>
+        <location filename="../../ui/lightcurve_fold.py" line="179"/>
         <source>Search for a period first.</source>
         <translation>Önce bir periyot arayın.</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="180"/>
+        <location filename="../../ui/lightcurve_fold.py" line="184"/>
         <source>Folder for the period report</source>
         <translation>Periyot raporunun klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="193"/>
+        <location filename="../../ui/lightcurve_fold.py" line="197"/>
         <source>Wrote {n} files to {folder}</source>
         <translation>{folder} klasörüne {n} dosya yazıldı</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_fold.py" line="204"/>
+        <location filename="../../ui/lightcurve_fold.py" line="208"/>
         <source>Peaks</source>
         <translation>Tepeler</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="25"/>
+        <source>Cycle</source>
+        <translation>Çevrim</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="69"/>
+        <source>Fine-tunes the folding period by ± 50 resolution elements (1 / time span in frequency); the plot refolds as you drag</source>
+        <translation>Katlama periyodunu ± 50 çözünürlük öğesi (frekansta 1 / zaman aralığı) içinde ince ayarlar; sürükledikçe grafik yeniden katlanır</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="102"/>
+        <source>Folded at {p:.6f} d.</source>
+        <translation>{p:.6f} günde katlandı.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="142"/>
+        <source>P or 2P? Folded on 2P the odd and even minima differ by {d:.3g} ({z:.1f} σ).</source>
+        <translation>P mi 2P mi? 2P'de katlanınca tek ve çift minimumlar {d:.3g} farklı ({z:.1f} σ).</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="144"/>
+        <source>Beyond 3 σ: the orbital period is 2P = {p:.6f} d.</source>
+        <translation>3 σ'dan büyük: yörünge periyodu 2P = {p:.6f} gün.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="146"/>
+        <source>Within 3 σ: P = {p:.6f} d stands.</source>
+        <translation>3 σ içinde: P = {p:.6f} gün geçerli.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="156"/>
+        <source>Period</source>
+        <translation>Periyot</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="157"/>
+        <source>Set / band</source>
+        <translation>Küme / bant</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="158"/>
+        <source>Cycle number</source>
+        <translation>Çevrim numarası</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="159"/>
+        <source>Colours the folded points by their cycle number: a wrong period shows as a drift of colour across the phase</source>
+        <translation>Katlanmış noktaları çevrim numaralarına göre renklendirir: yanlış periyot, evre boyunca renk kayması olarak görünür</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="161"/>
+        <source>Colour by</source>
+        <translation>Renklendirme</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="162"/>
+        <source>Faintest point</source>
+        <translation>En sönük nokta</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="163"/>
+        <source>Time of minimum</source>
+        <translation>Minimum zamanı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="164"/>
+        <source>Time of maximum</source>
+        <translation>Maksimum zamanı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="165"/>
+        <source>Typed</source>
+        <translation>Yazılan</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="166"/>
+        <source>Phase 0: the faintest point, the primary minimum of the folded curve, its binned maximum, or the time typed below</source>
+        <translation>Evre 0: en sönük nokta, katlanmış eğrinin birincil minimumu, gruplanmış maksimumu ya da aşağıya yazılan zaman</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="168"/>
+        <source>T0</source>
+        <translation>T0</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="170"/>
+        <source>The time of phase 0 when T0 is “Typed” (the data&apos;s time scale)</source>
+        <translation>T0 “Yazılan” olduğunda evre 0'ın zamanı (verinin zaman ölçeği)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="171"/>
+        <source>Typed T0</source>
+        <translation>Yazılan T0</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="173"/>
+        <source>P or 2P?</source>
+        <translation>P mi 2P mi?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="174"/>
+        <source>Folds on twice the period and compares the odd and even minima: different depths (beyond 3 σ) make 2P the orbital period</source>
+        <translation>İki kat periyotta katlar ve tek ile çift minimumları karşılaştırır: farklı derinlikler (3 σ'dan büyük) 2P'yi yörünge periyodu yapar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="176"/>
+        <source>Use 2P</source>
+        <translation>2P kullan</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_controls.py" line="177"/>
+        <source>Folds on twice the period, as &quot;P or 2P?&quot; advised</source>
+        <translation>“P mi 2P mi?” önerdiği gibi iki kat periyotta katlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_window.py" line="17"/>
+        <source>Show the spectral window</source>
+        <translation>Tayfsal pencereyi göster</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_window.py" line="19"/>
+        <source>Draws the periodogram of the sampling alone, moved to the best peak and scaled to its height: peaks of the data that it also has (1 d⁻¹, 1 yr⁻¹, gaps) are aliases of the best peak, not new periods</source>
+        <translation>Yalnızca örneklemenin periyodogramını en iyi tepeye kaydırıp onun yüksekliğine ölçekleyerek çizer: verinin bununla ortak tepeleri (1 d⁻¹, 1 yr⁻¹, boşluklar) en iyi tepenin örtüşmeleridir, yeni periyotlar değil</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_window.py" line="51"/>
+        <source>spectral window</source>
+        <translation>tayfsal pencere</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_window.py" line="54"/>
+        <source>(sampling peaks at {f} d⁻¹)</source>
+        <translation>(örnekleme tepeleri: {f} d⁻¹)</translation>
     </message>
 </context>
 <context>
@@ -26815,7 +26950,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../calibration/step_params.py" line="101"/>
         <source>L.A.Cosmic&apos;s detection limit in noise units (imaging 4.5, spectra 5)</source>
-        <translation>L.A.Cosmic'in gürültü birimi cinsinden algılama sınırı (görüntüleme 4.5, tayflar 5)</translation>
+        <translation>L.A.Cosmic&apos;in gürültü birimi cinsinden algılama sınırı (görüntüleme 4.5, tayflar 5)</translation>
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="110"/>

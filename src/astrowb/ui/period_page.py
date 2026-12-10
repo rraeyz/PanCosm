@@ -18,9 +18,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .fold_controls import colourbar_label, fold_key, folded_series
 from .kit import tokens
 from .kit.widgets import StepGuide
 from .messages import save_failed, translate
+from .period_window import window_checkbox, window_series
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 from .undo import Undoable
 
@@ -374,6 +376,7 @@ class PeriodPage(Undoable, QWidget):
         from .plot.toolbar import plot_box  # pyqtgraph is imported when a plot is first needed
 
         box, self.plot = plot_box(self, "period")
+        window_checkbox(self, box.layout().itemAt(0).widget().layout())  # PER-4: on the plot's toolbar row
         self.plot.point_clicked.connect(self._picked)
         self.plot.points_selected.connect(self._lassoed)
         self.plot.key_pressed.connect(self._plot_key)
@@ -461,18 +464,13 @@ class PeriodPage(Undoable, QWidget):
         return self.best
 
     def eventFilter(self, obj, event):
-        keys = (Qt.Key_Left, Qt.Key_Right)
         if obj is self.plot and event.type() == QEvent.KeyPress and self.best:
-            if event.key() in (Qt.Key_2, Qt.Key_H):
-                self.fold_times(2.0 if event.key() == Qt.Key_2 else 0.5)
-                return True
-            if event.key() in keys and getattr(self, "periodogram", None):
-                self.step_peak(1 if event.key() == Qt.Key_Right else -1)
+            if fold_key(self, event.key(), event.modifiers()):  # ← → 2 H 3 (PER-5)
                 return True
         return super().eventFilter(obj, event)
 
     def fold_times(self, factor):
-        """Fold at twice or half the current period (the commonest alias of an eclipsing binary)."""
+        """Fold at factor × the current period (twice or half: the commonest alias of an eclipsing binary)."""
         self.best *= factor
         self.result.setText(self.tr("Folded at {p:.6f} d.").format(p=self.best))
         self._plot_phase()
@@ -495,6 +493,8 @@ class PeriodPage(Undoable, QWidget):
         return self.best
 
     def _t0(self):
+        if getattr(self, "fold_t0", None) and self.fold_t0[0] is self.original:  # the Fold stage's T0 choice
+            return self.fold_t0[1]
         t, f = np.asarray(self.time), np.asarray(self.flux)
         return t[np.argmax(f) if self.magnitudes else np.argmin(f)]
 
@@ -515,7 +515,8 @@ class PeriodPage(Undoable, QWidget):
         flux_axis = AxisSpec(
             self.tr("Magnitude") if self.magnitudes else self.tr("Relative flux"), invert=self.magnitudes
         )
-        figure = FigureSpec([PanelSpec(x, y or flux_axis, series) for x, series, y in panels], shared_x=False)
+        panels = [PanelSpec(x, y or flux_axis, series, colourbar=colourbar_label(series)) for x, series, y in panels]
+        figure = FigureSpec(panels, shared_x=False)
         self.plot.set_figure(figure)
 
     def _plot_light_curve(self):
@@ -644,9 +645,10 @@ class PeriodPage(Undoable, QWidget):
             label += " " + self.tr("(out of date: points were left out)")
         return label
 
-    def _plot_phase(self):
+    def _plot_phase(self, stride=1):
+        """stride: fold every stride-th point only (while the Fold stage's period slider is dragged)."""
         out = self.periodogram
-        t, f = np.asarray(self.time), np.asarray(self.flux)
+        t, f = np.asarray(self.time)[::stride], np.asarray(self.flux)[::stride]
         ph = fold_phase(t, self.best, self._t0())
         power, red = self.tr("Power"), tokens.role("saturated")
         periods = np.asarray(out["periods"], float)
@@ -657,7 +659,8 @@ class PeriodPage(Undoable, QWidget):
             # the aliases an eclipsing binary or a pulsator is most often mistaken for
             SeriesSpec(self.tr("aliases"), [self.best * 0.5, self.best * 2.0], kind="vline", colour=red, alpha=0.6),
         ]
-        folded = [self._data_series(ph, 0.5 if self.phase_bins.value() else 1, 4)]
+        curve += window_series(self, periods, out["power"])
+        folded = [folded_series(self, ph, stride)]
         folded += self._left_out_series(lambda x: fold_phase(x, self.best, self._t0()))
         folded += self._upper_series(lambda x: fold_phase(x, self.best, self._t0()))
         if self.phase_bins.value():

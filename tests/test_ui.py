@@ -1287,7 +1287,7 @@ def test_a_click_on_a_periodogram_peak_folds_at_once(qtbot):
     pick = next(e for e in page.plot.items if e["spec"].pickable and e["spec"].name == "Power")
     page._picked("Power", int(np.argmin(np.abs(periods - 2.33))))  # a little off the second peak
     assert abs(page.best - 2.3) < 0.01 and "clicked peak" in page.result.text() and pick
-    QTest.keyClick(page.plot, Qt.Key_Left)  # ← folds at the next shorter peak
+    QTest.keyClick(page.plot, Qt.Key_Left, Qt.ControlModifier)  # Ctrl+← folds at the next shorter peak
     assert abs(page.best - 0.7) < 0.01 and page.step_peak(-1) is None
     QTest.keyClick(page.plot, Qt.Key_2)  # 2 folds at twice the period, H at half
     assert abs(page.best - 1.4) < 0.02

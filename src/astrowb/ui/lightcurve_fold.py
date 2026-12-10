@@ -107,7 +107,8 @@ def peak_marks(table):
 
 
 def fold_stage(page):
-    """Phase bins (moved from the Search stage) and the neighbouring-peak steps (the ← → keys)."""
+    """Phase bins (moved from the Search stage), "Refine period", the neighbouring-peak steps (Ctrl+← →) and the
+    fold controls of fold_controls."""
     column = page.guide.parentWidget().layout()  # the controls column, before its boxes are cut
     grid = next(
         sub
@@ -132,8 +133,8 @@ def fold_stage(page):
     refine.clicked.connect(lambda: page.best and getattr(page, "periodogram", None) and refine_text(page))
     lay.addWidget(refine)
     longer, shorter = (
-        translate("PeriodWindow", "Folds at the next peak towards longer periods (→)"),
-        translate("PeriodWindow", "Folds at the next peak towards shorter periods (←)"),
+        translate("PeriodWindow", "Folds at the next peak towards longer periods (Ctrl+→)"),
+        translate("PeriodWindow", "Folds at the next peak towards shorter periods (Ctrl+←)"),
     )
     for text, tip, step in (
         (translate("PeriodWindow", "Next peak"), longer, 1),
@@ -143,6 +144,9 @@ def fold_stage(page):
         button.setToolTip(tip)
         button.clicked.connect(lambda _=False, s=step: getattr(page, "periodogram", None) and page.step_peak(s))
         lay.addWidget(button)
+    from .fold_controls import add_fold_controls  # PER-5: slider, keys, colour by cycle, T0, "P or 2P?"
+
+    add_fold_controls(page, lay, box)
     lay.addStretch(1)
     return box
 

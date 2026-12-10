@@ -249,12 +249,18 @@ method), `frequency_error` (Montgomery & O'Donoghue 1999), `verdict` (the top pe
 returns `peaks` and, for LS-type power, `fap`. Tests: nightly sampling with P = 0.3719 d at S/N 1 per point: the
 daily aliases labelled and the true peak first in ≥ 90 % (20 of 20 measured); pure noise: the analytic 1 % level
 exceeded in 1.25 % of 400 realisations; shuffled and analytic FAP within a factor 2 near 1 %; M&O's error within
-20 % of the scatter of 200 fitted frequencies. Left: the window overlay, the sampling's own window peaks, S/N of DFT
-peaks with selectable criteria, SDE for BLS / TLS, bootstrap / MCMC frequency errors, red-noise levels,
+20 % of the scatter of 200 fitted frequencies. Left: a second S/N criterion (Baran & Koen 2021: their thresholds
+are not written in the repo, so the Breger 1993 one, ±1 d⁻¹ and 4, stays the only one and no criterion combo), SDE for BLS / TLS, bootstrap / MCMC frequency errors, red-noise levels,
 `period_warnings` as notes, the shuffled FAP in the window (no step option yet). Done (2026-12-09): the peak table and verdict in the window: `ui/lightcurve_fold.peak_table`
 gains the engine's note column (`peak_note`; `timeseries.period` lists the notes of all 10 rows), `peak_verdict`
 under the best period (Baluev FAP for LS-type, the alias note); templates in `ui/period_messages.py`. Test:
 `tests/test_period_verdict.py` (nightly sinusoid: FAP < 1e-10, "alias by 1 d⁻¹ of peak 1" in the table).
+Done (2026-12-10): `significance.window_peaks` (the highest peaks of the spectral window on the search grid: the
+sampling's own 1 d⁻¹, 1 yr⁻¹, gaps); "Show the spectral window" on the Period search plot's toolbar
+(`ui/period_window.py`: window(|f − f_best|) scaled to the best peak, a comparison-colour line named with the three
+highest window peaks); the S/N of the peak table (`significance.peak_snrs`, Lomb–Scargle / GLS) checked. Tests:
+`tests/test_spectral_window.py` (nightly sampling: the window's top peak within 1/T of 1 d⁻¹; the overlay peaks at
+the best frequency at its height; a sinusoid at S/N 8: the mean of 10 within 20 %; pure noise: ≤ 2 of 50 pass 4).
 - **Read first:** Baluev 2008 (MNRAS 385, 1279: analytic false-alarm bound); VanderPlas 2018 §7 (window, aliases,
   failure modes); Breger et al. 1993 (A&A 271, 482: S/N ≥ 4), Baran & Koen 2021 (AcA 71, 113: thresholds for TESS
   lengths); Montgomery & O'Donoghue 1999 (DSSN 13, 28: errors of f, A, φ), Kovács 1981 (period error); Loumos &
@@ -298,7 +304,14 @@ choices, "P or 2P?" in the window, "Send to O−C / Models / Exoplanets", the 10
 and both minima's phases, depths and e cos ω (`fold.eclipses`), folded on the refined period; `fold.harmonics_by_bic`
 picks the number of harmonics (`refine(n_harmonics=None)`): 4 harmonics on a sinusoid in nightly data gave pulls with
 σ ≈ 1.6, BIC gives 0.69 within 1σ over 100 seeds. Test: `tests/test_period_verdict.py` (≥ 10 of 20 within 1σ,
-≥ 18 within 2.5σ; the page refines and folds).
+≥ 18 within 2.5σ; the page refines and folds). Done (2026-12-10): the fold panel (`ui/fold_controls.py`): a period
+slider of ± 50 resolution elements (`resolution_step`, P² / T) refolding live on at most 20 000 points (every k-th,
+`PeriodPage._plot_phase(stride)`) and on all of them on release; keys ← → one element, Shift a tenth, Ctrl the
+neighbouring peak (was ← →), `2` / `H` / `3` × 2, ÷ 2, × 3 ("thirds" read as three times the period: a harmonic
+found at P/3) (`fold_key`); colour by set / band or cycle number (`folded_series`, the plot's `values` with a colour
+bar); T0 choices (`t0_choice`): faintest point, the primary minimum (`fold.eclipses`), the binned maximum, typed;
+"P or 2P?" (`p_or_2p_text`: the odd / even depth difference and its σ) and "Use 2P". Test:
+`tests/test_fold_controls.py`. Left: "Send to …", the 10⁶-point speed check.
 - **Ours now:** `timeseries/period.fold`, the folded plot of the Period search tab (`ui/period_page.py`, `ui/workspaces.fold_phase`).
 - **Build:** the folded plot: phase −0.25 … 1.25 (or 0 … 2), points coloured by set / band / time (cycle number as
   a colour scale to see period error as a drift), binned median with error bars, optional harmonic model; a period
