@@ -70,6 +70,7 @@ parameters (default):
   saturation = 0.0  (float, ADU, >= 0.0)  Saturation: Raw values from here on are flagged saturated when the header lacks it (0: none)
   library_folder = ""  (folder)  Library of masters: A light whose night has no master of a kind takes the library's within its validity; empty: none
   name_pattern = "{name}"  (text)  Name of calibrated files: Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders
+  data_type = "float32"  (choice, one of float32, float32_rice, int16)  Calibrated files written as: float32: exact; float32_rice: compressed, floats quantised far below the noise; int16: 16-bit for other programs, values rounded. Masters and files with planes stay float32
 ```
 
 ## calibration.scan

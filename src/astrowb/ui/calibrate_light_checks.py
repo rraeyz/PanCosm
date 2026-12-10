@@ -35,3 +35,10 @@ def trail_lines(out):
         translate("CalibratePage", "{file}: satellite trail across the frame (angle {angle:.1f}°)").format(**t)
         for t in out.get("trails") or []
     ]
+
+
+def rounding_lines(out):
+    """CAL-14: 16-bit files lose what lies below their BSCALE; said once for the run."""
+    if not out.get("rounded_adu"):
+        return []
+    return [translate("CalibratePage", "16-bit: values rounded to {bscale:.3g} ADU").format(bscale=out["rounded_adu"])]

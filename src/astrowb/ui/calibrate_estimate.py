@@ -19,8 +19,8 @@ def add_estimate_label(page, layout):
 
 
 def _need(page):
-    split = page.split_colour.isChecked()
-    return estimate(used(page), split, page._camera_params()["write_planes"]), split
+    split, params = page.split_colour.isChecked(), page._camera_params()
+    return estimate(used(page), split, params["write_planes"], params["data_type"]), split
 
 
 def refresh(page):
@@ -30,10 +30,17 @@ def refresh(page):
         page.estimate.setText("")
         return
     need, split = _need(page)
-    page.estimate.setText(
+    text = (
         translate(
+            "CalibrateEstimate", "This run writes {n} files, at most {size} GB, to {folder}; free space {free} GB"
+        )
+        if page._camera_params()["data_type"] == "float32_rice"  # compressed: the float32 size is the upper bound
+        else translate(
             "CalibrateEstimate", "This run writes about {n} files, {size} GB, to {folder}; free space {free} GB"
-        ).format(
+        )
+    )
+    page.estimate.setText(
+        text.format(
             n=count_files(used(page), split),
             size=f"{need / 1e9:.1f}",
             folder=folder,

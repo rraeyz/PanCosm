@@ -1,6 +1,6 @@
 """What a calibration run writes and how much disk it needs (plans/calibration.md CAL-14).
 
-need = estimate(frames)           bytes: every light as float32 (each colour half the size for a split mosaic),
+need = estimate(frames)           bytes: every light as float32 or int16 (each colour half the size for a split mosaic),
                                   one master per group of calibration frames, FITS headers and blocks
 check_space(folder, need)         ValueError naming both numbers when the disk cannot hold it (with 10 % spare)
 """
@@ -19,15 +19,17 @@ def _fits_bytes(ny, nx, bytes_per_pixel=4):
     return HEADER + -(-data // BLOCK) * BLOCK
 
 
-def estimate(frames, split_colour=False, planes=False):
+def estimate(frames, split_colour=False, planes=False, data_type="float32"):
     """Bytes the run will write: frames are scan records (dicts with kind, shape). planes: a light also carries
-    its variance (float32) and DQ (uint8) extensions (an overestimate when there is no gain: no variance then)."""
+    its variance (float32) and DQ (uint8) extensions (an overestimate when there is no gain: no variance then).
+    data_type "int16": plain lights take 2 bytes a pixel; "float32_rice" is counted as float32 (an upper bound)."""
+    bpp = 2 if data_type == "int16" and (split_colour or not planes) else 4  # planes files stay float32
     total = 0
     groups = set()
     for f in frames:
         ny, nx = f.get("shape") or (0, 0)
         if f.get("kind") in ("light", "arc"):
-            total += 4 * _fits_bytes(ny // 2, nx // 2) if split_colour else _fits_bytes(ny, nx)
+            total += 4 * _fits_bytes(ny // 2, nx // 2, bpp) if split_colour else _fits_bytes(ny, nx, bpp)
             if planes:
                 total += _fits_bytes(ny, nx) + _fits_bytes(ny, nx, 1)
         elif f.get("kind") in ("bias", "dark", "flat"):

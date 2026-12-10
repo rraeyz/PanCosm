@@ -595,7 +595,17 @@ characters "_", an unknown token refused before anything is written, a repeated 
 parameter `name_pattern` of `calibration.run` (default "{name}": the names of before, so no one's files move; the
 colour suffix appended as before; `extensions.write_back` keeps the folders), Settings → Files "Name of calibrated
 files" (`calibration.name_pattern`, passed by `CalibratePage._camera_params`). Tests:
-tests/test_calibration_naming.py. Left: compression and 16-bit choices, resuming.
+tests/test_calibration_naming.py. Done (2026-12-10): compression and 16-bit choices: `calibration/data_type.py`
+(`save` from `planes_out.save`'s plain branch: "float32" the file of before byte for byte; "float32_rice" an empty
+primary and a RICE_1 `CompImageHDU`, quantize_level 16, dither seed from the data's checksum; "int16" BITPIX 16,
+BSCALE / BZERO spanning the finite range on -32767…32767, NaN → BLANK -32768, HISTORY "16-bit: values rounded to
+<BSCALE> ADU"; `rounding` → the result's `rounded_adu`, shown as an amber line by
+`calibrate_light_checks.rounding_lines`), step parameter `data_type` of `calibration.run`, Settings → Files
+"Calibrated files written as" (`calibration.data_type`, passed by `CalibratePage._camera_params`); masters, planes
+files and multi-extension merges (`extensions.write_back`) stay float32; `output.estimate` counts 2 bytes a pixel
+for 16-bit, the float32 size for RICE ("at most" in the estimate line). The readers (`masters.load`,
+`io.fits.read_image`, the stack's and photometry's) already take the first image HDU: none changed. Tests:
+tests/test_calibration_data_type.py. Left: resuming.
 - **Ours now:** `masters.save`, calibrated files written next to a chosen output folder as float32 FITS with HISTORY lines.
 - **Build:** output naming pattern (Settings → Files; default `<output>/<night>/<type>/<original name>_cal.fits`
   with tokens for object, filter, date, sequence number); data type choices: float32 (default), float32 RICE /

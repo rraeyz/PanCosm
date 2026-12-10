@@ -1936,6 +1936,11 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <name>CalibrateEstimate</name>
     <message>
         <location filename="../../ui/calibrate_estimate.py" line="34"/>
+        <source>This run writes {n} files, at most {size} GB, to {folder}; free space {free} GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_estimate.py" line="38"/>
         <source>This run writes about {n} files, {size} GB, to {folder}; free space {free} GB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2229,6 +2234,11 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/calibrate_light_checks.py" line="44"/>
+        <source>16-bit: values rounded to {bscale:.3g} ADU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/calibrate_page.py" line="226"/>
         <source>Scale the dark to each light (dark optimisation)</source>
         <translation>Escalar el dark a cada toma (optimización del dark)</translation>
@@ -2501,19 +2511,19 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="465"/>
-        <location filename="../../ui/calibrate_page.py" line="675"/>
+        <location filename="../../ui/calibrate_page.py" line="676"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="466"/>
-        <location filename="../../ui/calibrate_page.py" line="675"/>
+        <location filename="../../ui/calibrate_page.py" line="676"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="467"/>
-        <location filename="../../ui/calibrate_page.py" line="675"/>
+        <location filename="../../ui/calibrate_page.py" line="676"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
@@ -2628,37 +2638,37 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="617"/>
+        <location filename="../../ui/calibrate_page.py" line="618"/>
         <source>Calibrating…</source>
         <translation>Calibrando…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="631"/>
+        <location filename="../../ui/calibrate_page.py" line="632"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Corrección de linealidad: escriba números c0 c1 c2 …, p. ej. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="643"/>
+        <location filename="../../ui/calibrate_page.py" line="644"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Hecho: {n} imágenes calibradas, {m} maestras escritas en {folder}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="647"/>
+        <location filename="../../ui/calibrate_page.py" line="648"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} tomas de lámpara de arco calibradas (solo bias y dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="653"/>
+        <location filename="../../ui/calibrate_page.py" line="654"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark escalado por {lo:.3f}–{hi:.3f} (DARKSCAL en la cabecera de cada archivo).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="667"/>
+        <location filename="../../ui/calibrate_page.py" line="668"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} grupos de tomas de calibración no corresponden a ninguna imagen y no se combinaron (p. ej. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="677"/>
+        <location filename="../../ui/calibrate_page.py" line="678"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>No se pudo crear el máster {kind} con {n} tomas (p. ej. {file}); se calibró sin él: {why}</translation>
     </message>
@@ -11805,6 +11815,11 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/period_messages.py" line="17"/>
+        <source>fluxes must be positive to convert to magnitudes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="18"/>
         <source>the multiband search needs a band for each point and at least two bands</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16493,89 +16508,79 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="278"/>
+        <location filename="../../ui/period_page.py" line="281"/>
         <source>{n} points from {source}</source>
         <translation>{n} puntos de {source}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="300"/>
+        <location filename="../../ui/period_page.py" line="303"/>
         <source>upper limits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/period_page.py" line="328"/>
-        <source>outliers removed</source>
-        <translation>atípicos quitados</translation>
-    </message>
-    <message>
-        <location filename="../../ui/period_page.py" line="334"/>
-        <source>binned</source>
-        <translation>agrupada</translation>
-    </message>
-    <message>
-        <location filename="../../ui/period_page.py" line="343"/>
-        <source>Fluxes must be positive to convert to magnitudes.</source>
-        <translation>Los flujos deben ser positivos para pasar a magnitudes.</translation>
-    </message>
-    <message>
-        <location filename="../../ui/period_page.py" line="352"/>
         <source>magnitudes</source>
         <translation>magnitudes</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="352"/>
+        <location filename="../../ui/period_page.py" line="328"/>
         <source>flux</source>
         <translation>flujo</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="403"/>
+        <location filename="../../ui/period_page.py" line="378"/>
         <source>Left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="413"/>
-        <source>points deleted</source>
-        <translation>puntos borrados</translation>
+        <location filename="../../ui/clean_history.py" line="117"/>
+        <source>{n} points left out</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="414"/>
+        <location filename="../../ui/clean_history.py" line="126"/>
         <source>delete a point</source>
         <translation>borrar un punto</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="430"/>
+        <location filename="../../ui/clean_history.py" line="139"/>
         <source>bring back points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="430"/>
-        <source>points brought back</source>
+        <location filename="../../ui/clean_history.py" line="147"/>
+        <source>Every cleaning step in order; untick one to see the curve without it (the steps after it run again), tick it to bring it back. Nothing is lost</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="447"/>
-        <location filename="../../ui/period_page.py" line="476"/>
+        <location filename="../../ui/clean_history.py" line="174"/>
+        <source>switch a cleaning step</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_page.py" line="406"/>
+        <location filename="../../ui/period_page.py" line="435"/>
         <source>Folded at {p:.6f} d (clicked peak).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="460"/>
+        <location filename="../../ui/period_page.py" line="419"/>
         <source>Folded at {p:.6f} d.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="512"/>
+        <location filename="../../ui/period_page.py" line="471"/>
         <source>Time − {t:.0f} (d)</source>
         <translation>Tiempo − {t:.0f} (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="512"/>
+        <location filename="../../ui/period_page.py" line="471"/>
         <source>Time (d)</source>
         <translation>Tiempo (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="390"/>
-        <location filename="../../ui/period_page.py" line="501"/>
+        <location filename="../../ui/period_page.py" line="365"/>
+        <location filename="../../ui/period_page.py" line="460"/>
         <source>Magnitude</source>
         <translation>Magnitud</translation>
     </message>
@@ -16585,136 +16590,145 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="521"/>
+        <location filename="../../ui/period_page.py" line="318"/>
+        <source>outliers removed ({sigma:g} σ)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_page.py" line="324"/>
+        <source>binned ({minutes:g} min)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_page.py" line="480"/>
         <source>Load light curve</source>
         <translation>Cargar curva de luz</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="533"/>
-        <location filename="../../ui/period_page.py" line="561"/>
+        <location filename="../../ui/period_page.py" line="492"/>
+        <location filename="../../ui/period_page.py" line="520"/>
         <source>Cannot read {file}: {error}</source>
         <translation>No se puede leer {file}: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="575"/>
+        <location filename="../../ui/period_page.py" line="534"/>
         <source>No light curve to save yet.</source>
         <translation>Todavía no hay curva de luz que guardar.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="578"/>
+        <location filename="../../ui/period_page.py" line="537"/>
         <source>Save light curve</source>
         <translation>Guardar curva de luz</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="584"/>
+        <location filename="../../ui/period_page.py" line="543"/>
         <source>Saved {n} points to {file}</source>
         <translation>{n} puntos guardados en {file}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="587"/>
+        <location filename="../../ui/period_page.py" line="546"/>
         <source>Searching…</source>
         <translation>Buscando…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="602"/>
+        <location filename="../../ui/period_page.py" line="561"/>
         <source>Best period: {p:.6f} d</source>
         <translation>Mejor período: {p:.6f} d</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="615"/>
+        <location filename="../../ui/period_page.py" line="574"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Los datos vienen en tramos separados {g:.0f} d: un ciclo más o menos a través del hueco ({p1:.6f} o {p2:.6f} d) ajusta casi igual de bien. Compruébelo con los tiempos de mínimo (O−C).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="628"/>
+        <location filename="../../ui/period_page.py" line="587"/>
         <source>(out of date: points were left out)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="641"/>
+        <location filename="../../ui/period_page.py" line="600"/>
         <source>best period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="643"/>
+        <location filename="../../ui/period_page.py" line="602"/>
         <source>aliases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="654"/>
+        <location filename="../../ui/period_page.py" line="613"/>
         <source>binned mean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="626"/>
+        <location filename="../../ui/period_page.py" line="585"/>
         <source>Period (d)</source>
         <translation>Período (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="374"/>
-        <location filename="../../ui/period_page.py" line="636"/>
+        <location filename="../../ui/period_page.py" line="349"/>
+        <location filename="../../ui/period_page.py" line="595"/>
         <source>Power</source>
         <translation>Potencia</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="659"/>
+        <location filename="../../ui/period_page.py" line="618"/>
         <source>Phase</source>
         <translation>Fase</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="390"/>
-        <location filename="../../ui/period_page.py" line="501"/>
+        <location filename="../../ui/period_page.py" line="365"/>
+        <location filename="../../ui/period_page.py" line="460"/>
         <source>Relative flux</source>
         <translation>Flujo relativo</translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="20"/>
+        <location filename="../../ui/period_clean.py" line="19"/>
         <source>Cut-off frequency of High-pass in cycles per day</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="21"/>
+        <location filename="../../ui/period_clean.py" line="20"/>
         <source>High-pass (d⁻¹)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="23"/>
+        <location filename="../../ui/period_clean.py" line="22"/>
         <source>Removes variations slower than the cut-off (drifts, slow trends) in each part of the curve between gaps; pulsations well above it stay. Ctrl+Z brings the trend back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="29"/>
-        <location filename="../../ui/period_clean.py" line="80"/>
+        <location filename="../../ui/period_clean.py" line="28"/>
         <source>high-pass</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="32"/>
+        <location filename="../../ui/period_clean.py" line="31"/>
         <source>default flags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="33"/>
+        <location filename="../../ui/period_clean.py" line="32"/>
         <source>hard flags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="34"/>
+        <location filename="../../ui/period_clean.py" line="33"/>
         <source>any flag set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="38"/>
+        <location filename="../../ui/period_clean.py" line="37"/>
         <source>Which pipeline flags remove a point: default (cadences that are certainly bad, as lightkurve&apos;s default bitmask), hard (also flags that may mark useful ones), or any flag set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="44"/>
+        <location filename="../../ui/period_clean.py" line="43"/>
         <source>Remove flagged (mission quality)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="45"/>
+        <location filename="../../ui/period_clean.py" line="44"/>
         <source>remove flagged points</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16729,8 +16743,13 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_clean.py" line="91"/>
-        <source>flagged points removed</source>
+        <location filename="../../ui/period_clean.py" line="72"/>
+        <source>high-pass ({cutoff:g} d⁻¹)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_clean.py" line="79"/>
+        <source>flagged points removed ({flags})</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -23608,157 +23627,182 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="413"/>
+        <location filename="../../ui/settings_window.py" line="414"/>
         <source>auto: bias avsigclip (under 10 frames) or sigclip; dark sigclip on the high side, ccdclip when gain and read noise are known; flat minmax (under 5 frames) or sigclip. as before: clipped mean about the median</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="416"/>
+        <location filename="../../ui/settings_window.py" line="417"/>
         <source>Combine the masters by</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="423"/>
+        <location filename="../../ui/settings_window.py" line="424"/>
         <source>Where the masters of past nights are kept; a night without its own darks, bias or flats uses them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="425"/>
+        <location filename="../../ui/settings_window.py" line="426"/>
         <source>Library of masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="428"/>
+        <location filename="../../ui/settings_window.py" line="429"/>
         <source>After a calibration run the masters it made are filed in the library of masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="429"/>
+        <location filename="../../ui/settings_window.py" line="430"/>
         <source>Add the masters of each run to the library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="438"/>
+        <location filename="../../ui/settings_window.py" line="439"/>
         <source>Tokens: {name} the original name, {object}, {filter}, {date}, {night}, {exptime}, {n} the number, {type}; / makes sub-folders, e.g. {night}/{object}/{name}_cal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="441"/>
+        <location filename="../../ui/settings_window.py" line="442"/>
         <source>Name of calibrated files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/settings_window.py" line="446"/>
+        <source>float32</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="446"/>
+        <source>float32, compressed (RICE, quantised)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/settings_window.py" line="447"/>
-        <source>Automatic steps</source>
+        <source>16-bit integers (for other programs)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="452"/>
+        <source>float32: exact. Compressed (RICE): smaller files; floats quantised to 1/16 of each tile&apos;s noise (not lossless, far below the noise). 16-bit: half the size, values rounded to the range / 65534 (a loss; the run warns). Masters and files with variance and quality planes stay float32</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="456"/>
-        <source>Time</source>
-        <translation>Tiempo</translation>
+        <source>Calibrated files written as</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="462"/>
-        <source>The camera&apos;s clock minus UTC, for camera raw files and pictures without a UTC time (DSLR)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/settings_window.py" line="463"/>
-        <source>Camera clock − UTC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/settings_window.py" line="466"/>
-        <source>Online services</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/settings_window.py" line="468"/>
-        <source>Catalogues, archives and name look-ups answer only from what was fetched before</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/settings_window.py" line="469"/>
-        <source>Work offline</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/settings_window.py" line="470"/>
-        <source>Kept up to date once a week when online (about 3 MB from the IERS)</source>
+        <source>Automatic steps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/settings_window.py" line="471"/>
+        <source>Time</source>
+        <translation>Tiempo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="477"/>
+        <source>The camera&apos;s clock minus UTC, for camera raw files and pictures without a UTC time (DSLR)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="478"/>
+        <source>Camera clock − UTC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="481"/>
+        <source>Online services</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="483"/>
+        <source>Catalogues, archives and name look-ups answer only from what was fetched before</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="484"/>
+        <source>Work offline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="485"/>
+        <source>Kept up to date once a week when online (about 3 MB from the IERS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="486"/>
         <source>Earth-rotation tables</source>
         <translation>Tablas de rotación terrestre</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="480"/>
+        <location filename="../../ui/settings_window.py" line="495"/>
         <source>Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="488"/>
+        <location filename="../../ui/settings_window.py" line="503"/>
         <source>Click the field and press the keys; the dot puts the program&apos;s keys back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="503"/>
+        <location filename="../../ui/settings_window.py" line="518"/>
         <source>Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="508"/>
+        <location filename="../../ui/settings_window.py" line="523"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="510"/>
+        <location filename="../../ui/settings_window.py" line="525"/>
         <source>Plugins folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="510"/>
+        <location filename="../../ui/settings_window.py" line="525"/>
         <source>Python files put here add steps and menu entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="514"/>
+        <location filename="../../ui/settings_window.py" line="529"/>
         <source>New or changed plugins run only once you allow them: they run with your rights</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="515"/>
+        <location filename="../../ui/settings_window.py" line="530"/>
         <source>Waiting to be allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="521"/>
+        <location filename="../../ui/settings_window.py" line="536"/>
         <source>Allow…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="521"/>
+        <location filename="../../ui/settings_window.py" line="536"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="535"/>
+        <location filename="../../ui/settings_window.py" line="550"/>
         <source>Advanced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="536"/>
+        <location filename="../../ui/settings_window.py" line="551"/>
         <source>The settings, app.log and error.log: what a problem report is made from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="537"/>
+        <location filename="../../ui/settings_window.py" line="552"/>
         <source>Settings and logs folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="543"/>
+        <location filename="../../ui/settings_window.py" line="558"/>
         <source>Open the folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27820,130 +27864,140 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="227"/>
+        <location filename="../../calibration/step_params.py" line="228"/>
+        <source>Calibrated files written as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="229"/>
+        <source>float32: exact; float32_rice: compressed, floats quantised far below the noise; int16: 16-bit for other programs, values rounded. Masters and files with planes stay float32</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="240"/>
         <source>Linearity correction</source>
         <translation type="unfinished">Corrección de linealidad</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="228"/>
+        <location filename="../../calibration/step_params.py" line="241"/>
         <source>Coefficients c0, c1, c2… of the camera&apos;s linearity curve; empty: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="235"/>
+        <location filename="../../calibration/step_params.py" line="248"/>
         <source>Masters chosen by hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="236"/>
+        <location filename="../../calibration/step_params.py" line="249"/>
         <source>{filter or *: {bias / dark / flat: a file of the group, or none}}; empty: matched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="257"/>
+        <location filename="../../calibration/step_params.py" line="270"/>
         <source>Combine</source>
         <translation>Combinar</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="258"/>
+        <location filename="../../calibration/step_params.py" line="271"/>
         <location filename="../../spectroscopy/step_params.py" line="76"/>
         <source>mean: the least noise; median: robust; sum: keeps the counts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="265"/>
+        <location filename="../../calibration/step_params.py" line="278"/>
         <location filename="../../spectroscopy/step_params.py" line="83"/>
         <source>Rejection</source>
         <translation type="unfinished">Rechazo</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="266"/>
+        <location filename="../../calibration/step_params.py" line="279"/>
         <source>Pixels left out before combining (satellites, cosmic rays)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="273"/>
+        <location filename="../../calibration/step_params.py" line="286"/>
         <source>Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="275"/>
+        <location filename="../../calibration/step_params.py" line="288"/>
         <source>Frames or percent dropped at the low end (min / max, percentile)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="282"/>
+        <location filename="../../calibration/step_params.py" line="295"/>
         <source>High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="284"/>
+        <location filename="../../calibration/step_params.py" line="297"/>
         <source>Frames or percent dropped at the high end (min / max, percentile)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="291"/>
+        <location filename="../../calibration/step_params.py" line="304"/>
         <source>Normalise</source>
         <translation>Normalizar</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="292"/>
+        <location filename="../../calibration/step_params.py" line="305"/>
         <source>Each frame shifted or scaled to the first before combining</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="300"/>
+        <location filename="../../calibration/step_params.py" line="313"/>
         <source>noise: 1/σ² weights</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="307"/>
+        <location filename="../../calibration/step_params.py" line="320"/>
         <location filename="../../engine/step_params.py" line="276"/>
         <source>Align</source>
         <translation>Alinear</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="308"/>
+        <location filename="../../calibration/step_params.py" line="321"/>
         <source>Shift only, star patterns, none (aligned already) or on the stars picked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="314"/>
+        <location filename="../../calibration/step_params.py" line="327"/>
         <source>Stars to align on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="315"/>
+        <location filename="../../calibration/step_params.py" line="328"/>
         <source>Positions on the first frame (x y) for the picked alignment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="321"/>
+        <location filename="../../calibration/step_params.py" line="334"/>
         <source>Variance and mask planes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="323"/>
+        <location filename="../../calibration/step_params.py" line="336"/>
         <source>When the frames carry them, the stack gets VAR and DQ extensions too</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="334"/>
+        <location filename="../../calibration/step_params.py" line="347"/>
         <source>Scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="335"/>
+        <location filename="../../calibration/step_params.py" line="348"/>
         <source>The output pixels are this many times finer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="343"/>
+        <location filename="../../calibration/step_params.py" line="356"/>
         <source>Drop size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="344"/>
+        <location filename="../../calibration/step_params.py" line="357"/>
         <source>The share of each input pixel that is dropped (pixfrac)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27954,7 +28008,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="46"/>
-        <location filename="../../calibration/step_params.py" line="249"/>
+        <location filename="../../calibration/step_params.py" line="262"/>
         <location filename="../../spectroscopy/step_params.py" line="91"/>
         <source>Sigma</source>
         <translation type="unfinished"></translation>
@@ -27995,7 +28049,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="250"/>
+        <location filename="../../calibration/step_params.py" line="263"/>
         <location filename="../../spectroscopy/step_params.py" line="92"/>
         <source>Rejection limit in standard deviations</source>
         <translation type="unfinished"></translation>
@@ -28011,7 +28065,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="299"/>
+        <location filename="../../calibration/step_params.py" line="312"/>
         <location filename="../../spectroscopy/step_params.py" line="107"/>
         <source>Weights</source>
         <translation>Pesos</translation>

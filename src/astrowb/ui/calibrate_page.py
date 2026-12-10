@@ -35,7 +35,7 @@ from .calibrate_estimate import refresh as refresh_estimate
 from .calibrate_folders import add_folder_checks
 from .calibrate_follow import add_follow_button
 from .calibrate_library import library_line, library_text
-from .calibrate_light_checks import add_light_checks, trail_lines
+from .calibrate_light_checks import add_light_checks, rounding_lines, trail_lines
 from .kit.table_view import DataTable
 from .kit.widgets import Collapsible, StepGuide, _title
 from .master_choice import add_button as add_masters_button
@@ -611,7 +611,8 @@ class CalibratePage(Undoable, QWidget):
         return {"write_planes": bool(settings.get("calibration.write_planes", True)),
                 "gain": float(camera["gain"] or 0.0), "saturation": float(camera["saturation"] or 0.0),
                 "library_folder": library_folder(settings),
-                "name_pattern": pattern} | from_settings(settings, camera)  # fmt: skip
+                "name_pattern": pattern, "data_type": settings.get("calibration.data_type", "float32"),
+                } | from_settings(settings, camera)  # fmt: skip
 
     def _run(self):
         self.result.setText(self.tr("Calibrating…"))
@@ -682,6 +683,7 @@ class CalibratePage(Undoable, QWidget):
             self.warnings.setPlainText("\n".join(lines + [self.warnings.toPlainText()]).strip())
         amber = (
             trail_lines(out)
+            + rounding_lines(out)
             + self._quality_lines(out.get("quality") or {})
             + self._glow_lines(out.get("scaled_glow") or [])
         )

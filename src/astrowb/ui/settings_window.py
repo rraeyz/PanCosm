@@ -189,7 +189,7 @@ SHOWN = (
     "profile", "compute.device", "observatory.download_dir", "services.offline", "time.auto_refresh",
     "camera.clock_utc_offset", "areas.show_experimental", "calibration.write_planes",
     "calibration.master_combine", "calibration.library_folder", "calibration.add_to_library",
-    "calibration.name_pattern",
+    "calibration.name_pattern", "calibration.data_type",
 )  # fmt: skip
 
 
@@ -403,6 +403,7 @@ class SettingsWindow(Dialog):
         )
         self._row(c, self.tr("Write variance and quality planes (multi-extension FITS)"), planes, note, default=True)
         self._name_pattern(c)
+        self._data_type(c)
         from ..calibration.library_use import library_folder
         from ..calibration.master_method import CHOICES, DEFAULT
 
@@ -439,6 +440,20 @@ class SettingsWindow(Dialog):
             "{type}; / makes sub-folders, e.g. {night}/{object}/{name}_cal"
         )
         self._row(c, self.tr("Name of calibrated files"), pattern, note, default=DEFAULT)
+
+    def _data_type(self, c):
+        """CAL-14: how the calibrated lights are written; masters and planes files stay float32."""
+        names = [("float32", self.tr("float32")), ("float32_rice", self.tr("float32, compressed (RICE, quantised)")),
+                 ("int16", self.tr("16-bit integers (for other programs)"))]  # fmt: skip
+        current = self.settings.get("calibration.data_type", "float32")
+        kind = ChoiceField(names, current if current in dict(names) else "float32", self)
+        kind.currentIndexChanged.connect(lambda _i: self.settings.set("calibration.data_type", kind.value()))
+        note = self.tr(
+            "float32: exact. Compressed (RICE): smaller files; floats quantised to 1/16 of each tile's noise "
+            "(not lossless, far below the noise). 16-bit: half the size, values rounded to the range / 65534 "
+            "(a loss; the run warns). Masters and files with variance and quality planes stay float32"
+        )
+        self._row(c, self.tr("Calibrated files written as"), kind, note, default="float32")
 
     def _automatic(self):
         """What the program does without a press (ui/automatic.py): each step on or off; its button stays."""

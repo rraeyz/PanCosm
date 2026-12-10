@@ -11,6 +11,7 @@ from ..io import bayer
 from ..io.lzw import readable
 from . import (
     badpix,
+    data_type,
     extensions,
     iraf_keys,
     library_use,
@@ -160,13 +161,15 @@ def _unused_groups(plan, reps, temp_tol):
     saturation=0.0,
     library_folder="",
     name_pattern="{name}",
+    data_type="float32",
 )
 def run_step(inputs, params, ctx):
     """Build every master the plan needs, then calibrate every light. Missing corrections are skipped and listed.
     linearity: coefficients c0, c1, c2... of the camera's linearity correction (masters.linearity), or empty."""
     from .output import check_space, estimate
 
-    need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True))
+    need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True),
+                    params.get("data_type", "float32"))  # fmt: skip
     naming.check(params.get("name_pattern"))  # CAL-14: a wrong pattern refused before anything is written
     check_space(inputs["output_dir"], need)  # CAL-14: refused before anything is written, with the numbers
     _cosmic_noise_known(inputs["frames"], params)
@@ -174,6 +177,8 @@ def run_step(inputs, params, ctx):
         out = extensions.run(inputs, params, ctx, _run)  # CAL-4: a multi-extension night extension by extension
     out["estimated_bytes"] = need
     out["scaled_glow"] = _scaled_glow(out, inputs["frames"])
+    if params.get("data_type") == "int16":  # CAL-14: the loss said with the result
+        out["rounded_adu"] = data_type.rounding(out["calibrated"] + out["arcs"])
     return out
 
 

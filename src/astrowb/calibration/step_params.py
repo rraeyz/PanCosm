@@ -2,7 +2,7 @@
 
 from ..engine.params import QT_TRANSLATE_NOOP, P
 from ..engine.steps import describe
-from . import master_method
+from . import data_type, master_method
 from . import steps as _steps  # noqa: F401  (the steps first, whichever module is imported first)
 
 describe(
@@ -217,6 +217,19 @@ describe(
         label=QT_TRANSLATE_NOOP("Steps", "Name of calibrated files"),
         help=QT_TRANSLATE_NOOP(
             "Steps", "Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders"
+        ),
+        advanced=True,
+    ),
+    P(
+        "data_type",
+        "choice",
+        "float32",
+        choices=data_type.CHOICES,
+        label=QT_TRANSLATE_NOOP("Steps", "Calibrated files written as"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps",
+            "float32: exact; float32_rice: compressed, floats quantised far below the noise; int16: 16-bit for other "
+            "programs, values rounded. Masters and files with planes stay float32",
         ),
         advanced=True,
     ),

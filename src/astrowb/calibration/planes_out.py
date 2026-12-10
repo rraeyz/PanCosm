@@ -6,7 +6,7 @@ import numpy as np
 
 from ..core import planes
 from ..hdr import get
-from . import masters
+from . import data_type, masters
 
 
 def camera(header, params):
@@ -75,7 +75,7 @@ def save(path, data, header, params, light=None, exptime=0.0, used=None, k=1.0, 
     are split: the planes would need the same split) or Settings → Files turned the planes off."""
     if light is None or not params.get("write_planes", True):
         header.add_history("planes: not written (" + ("setting is off" if light is not None else "colour split") + ")")
-        return masters.save(path, data, header)
+        return data_type.save(path, data, header, params.get("data_type", "float32"))  # CAL-14
     fr = frame(data, light, header, exptime, params, used or {}, k, defects)
     if cosmic is not None:
         fr.dq[cosmic] |= planes.COSMIC | planes.REPAIRED
