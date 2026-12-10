@@ -60,5 +60,6 @@ def test_one_transit_with_archive_and_table_priors(window, qtbot, tmp_path, monk
     folder = tmp_path / "tables"
     folder.mkdir()
     assert exoplanets_tables.save(page, str(folder)) == str(folder)
-    assert len(list(folder.iterdir())) == 8 and "a/R" in (folder / "priors.md").read_text()
+    assert len(list(folder.iterdir())) == 10 and "a/R" in (folder / "priors.md").read_text()
+    assert "a synthetic table" in (folder / "methods.txt").read_text()
     win.close()

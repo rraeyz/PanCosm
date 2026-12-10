@@ -11,7 +11,9 @@ from astrowb.settings import Settings
 
 P, TC, K, A, B = 1.42, 2459500.6123, 0.145, 6.3, 0.5
 NAMES = ("parameters", "priors")
-FILES = sorted(f"{s}{e}" for s in NAMES for e in (".tex", "_aastex.tex", ".md", ".ecsv"))
+FILES = sorted(
+    [f"{s}{e}" for s in NAMES for e in (".tex", "_aastex.tex", ".md", ".ecsv")] + ["methods.tex", "methods.txt"]
+)
 
 
 def light_curve():
@@ -84,6 +86,9 @@ def test_tables_for_a_paper_are_saved_from_the_window(window, tmp_path, monkeypa
     assert list(table["group"]) == ["Transit"] * 5 + ["Detrending"]
     assert table["median"][1] == pytest.approx(page.fits[0]["values"]["k"])
     assert "deluxetable" in (folder / "priors_aastex.tex").read_text()
+    assert (
+        "least squares" in (folder / "methods.txt").read_text() and "\\mathcal" in (folder / "methods.tex").read_text()
+    )
     monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: str(tmp_path / "missing"))
     action.trigger()  # a folder that is not there: said, not a crash
     assert "Saved" not in page.result.text()

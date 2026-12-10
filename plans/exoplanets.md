@@ -494,8 +494,15 @@ window); labels from `report.SYMBOLS`; `tests/test_exo_prior_table.py`. Done (20
 "Transit" / "Detrending") and `report.ecsv` (group, symbol, description, median, minus, plus);
 `ui/exoplanets_tables.py` (`add`, `texts`, `save`): Results → "Tables for a paper…" (also File → Export), enabled
 after a fit, writes `parameters` and `priors` as `.tex` (A&A), `_aastex.tex`, `.md` and `.ecsv` into a folder;
-`tests/test_exo_tables.py`. Left: the figures, the methods text, the HAT-P-3 table, the ExoClock / AAVSO / TFOP
-files.
+`tests/test_exo_tables.py`. Done (2026-12-10), the methods text: `exoplanets/methods_text.py` (`methods`, plain or
+LaTeX-escaped) written only from the fit's record: the model (Mandel & Agol from the bundled BibTeX, left out when
+missing), detrending, limb-darkening coefficients and their prior source, β, every prior with its source, the sampler
+(chains, generations, burn-in, converged; `photometry.transit_chains.chain_summary` now records "steps", "burn",
+"ess_tail") with the largest R-hat and smallest bulk / tail ESS, else least squares with covariance errors, and the
+"services" the record lists; "Tables for a paper…" also writes `methods.txt` and `methods.tex`;
+`tests/test_exo_methods_text.py`, `tests/test_exo_tables.py`. Left: the figures, the HAT-P-3 table, the ExoClock /
+AAVSO / TFOP files; the transit fit's record does not carry "services" yet (the archive and limb-darkening sources
+reach the text through the priors).
 - **Build:** the parameter table in EXOFAST's familiar layout (stellar, planetary, wavelength, telescope and
   transit parameters; symbol, description with units, median and 68 % interval) as LaTeX (AASTeX and A&A), ECSV and
   Markdown, with the right number of digits; a prior table (what was assumed, with sources); figures through

@@ -117,6 +117,7 @@ def test_mcmc_posterior_brackets_the_least_squares_answer():
     walkers = np.asarray(m["chains"])  # [walker][draw][param], at most 2000 draws kept in all
     assert walkers.shape[2] == len(m["names"]) and walkers.shape[0] * walkers.shape[1] <= 2000
     assert set(m["rhat"]) == set(m["ess_bulk"]) == set(m["names"]) and max(m["rhat"].values()) < 1.2
+    assert set(m["ess_tail"]) == set(m["names"]) and 0 <= m["burn"] < m["steps"] <= 3000
     import sys
 
     if sys.gettrace() is None:  # coverage (the Linux CI job) traces every line and makes this much slower
