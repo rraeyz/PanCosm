@@ -43,6 +43,12 @@ def eb_fit_step(inputs, params, ctx):
         "residual": (flux / r["scale"] - fit.model(t, p, params["ld1"], params["ld2"])).tolist(),
         "absolute": None,
     }
+    from .residuals_check import diagnose
+
+    e = None if err is None else np.asarray(err, float) / r["scale"]
+    out["residual_checks"] = [
+        diagnose(phase, out["residual"], e, time=t, n_free=len(r["free"]) + 1)
+    ]  # +1: the flux scale
     if params["mcmc_steps"]:  # posterior uncertainties: slower, more honest for correlated parameters
         out["mcmc"] = fit.mcmc(
             t,

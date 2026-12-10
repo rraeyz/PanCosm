@@ -497,7 +497,14 @@ exactly inside; optimisers lm, nelder_mead, powell, de, basin (kicked local fits
 parameters, then lm); every run a History row (optimiser, free, χ² before / after, time, values, formal errors)
 restored exactly. Tests on the analytic eclipse model with an unknown flux scale: lm, Nelder–Mead and basin recover
 r₁, r₂, i, J within 4σ; careful from a poor start reaches i within 0.3°; the history restores the earlier row.
-Left: per-iteration sub-rows, live feedback, residual diagnostics, the 40-system test with Roche models, speed.
+Done (2026-12-10), item 7: `models/residuals_check.py:diagnose` per data set (rms, χ²ᵣ with errors, lag-1…20
+autocorrelation and Durbin–Watson in time order, Shapiro–Wilk below 5000 points else D'Agostino–Pearson, phase
+ranges whose binned mean is off zero by > 3 standard errors, adjacent bins of one sign merged, named by phase and
+sign only), computed in `models.eb_fit` (`residual_checks`), and the Models window's "Residual checks" result tab
+(`ui/models_residuals.py`: O−C with binned means and flagged ranges shaded, the ACF, a table per data set). Tests:
+`test_white_noise_shows_no_pattern`, `test_a_bump_is_flagged_by_its_phase_and_sign`,
+`test_red_noise_is_autocorrelated`, `test_residual_checks_show_one_row_per_data_set`.
+Left: per-iteration sub-rows, live feedback, the 40-system test with Roche models, speed.
 - **Ours now:** `models/fit.fit_light_curve` (bounded least squares, covariance errors) — kept as the Simple-level fitter and migrated into `models/fitting.py`.
 - **Read first:** the WD documentation on differential corrections (subsets, damping, why solutions oscillate);
   Conroy et al. 2020 §4.2 (optimisers; differential corrections as a Levenberg–Marquardt variant); Prša & Zwitter
