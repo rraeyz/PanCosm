@@ -12,4 +12,5 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "not significant (FAP {fap})"),
     QT_TRANSLATE_NOOP("Messages", "not an alias of the sampling"),
     QT_TRANSLATE_NOOP("Messages", "its double is also plausible: check the folded curve"),
+    QT_TRANSLATE_NOOP("Messages", "fewer than 3 points with a time and a brightness"),  # PER-17 folder input
 )

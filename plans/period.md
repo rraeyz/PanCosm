@@ -545,7 +545,12 @@ bound for Lomb–Scargle-type searches; the Frequencies tab's spectra when analy
 ### PER-17. Period search for many stars  (P2)
 **partial** — done (2026-11-12): `timeseries/batch.py`: GLS over a list of curves in threads, a row per star (best
 period, power, Baluev's FAP, the second peak and its ratio to the first): 20 stars found, a flat one left
-insignificant. Left: the class suggestion column, thumbnails, the folder input, the GPU batch and its timing.
+insignificant. Folder input and thumbnails done (2026-12-10): `timeseries/curve_files.py` `read_folder` (Load's
+readers, one star per file, the file stem as the name, unreadable files listed with the reason) and
+`ui/period_many.py` `ManyStarsTab` (Light curves → Many stars: the batch in a thread, a folded-curve picture per row,
+drawn only for the rows in view above 200 rows; a double-click opens the star in Period search):
+`test_folder_reads_every_star_and_lists_the_unreadable`, `test_many_stars_tab_rows_and_thumbnails`. Left: the class
+suggestion column (after PER-10), the GPU batch and its timing.
 - **Build:** batch mode behind PHO-30 and for a folder of light-curve files: one GPU / threaded batch across stars,
   a results table (best period, FAP, second peak, class suggestion) with thumbnails; export.
 - **Accept:** 2000 curves × 300 points × 20 000 frequencies < 2 min CPU, < 20 s GPU.

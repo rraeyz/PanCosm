@@ -25,6 +25,10 @@ class LightCurvePage(QTabWidget):
         self.addTab(self.period_page, self.tr("Period search"))
         self.addTab(self.frequency_page, self.tr("Frequency analysis"))
         self.addTab(self.varfind_page, self.tr("Variable star search"))
+        from .period_many import ManyStarsTab
+
+        self.many_stars = ManyStarsTab(self.period_page, self)
+        self.addTab(self.many_stars, self.tr("Many stars"))
         self.occultation_tab = OccultationTab(self)
         self.addTab(self.occultation_tab, self.tr("Occultation"))
         from .eclipse_times_tab import EclipseTimesTab

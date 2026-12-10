@@ -568,14 +568,10 @@ class PeriodPage(Undoable, QWidget):
             except ValueError:
                 pass  # not enough points in one band: read it as a plain table
         try:
-            data = np.genfromtxt(
-                path,
-                delimiter="," if path.endswith(".csv") else None,
-                names=None,
-                skip_header=1 if not Path(path).read_text().lstrip()[:1].isdigit() else 0,
-            )
-            err = data[:, 2] if data.ndim == 2 and data.shape[1] >= 3 else None  # a third column: the errors
-            self.set_light_curve(data[:, 0], data[:, 1], Path(path).name, err=err)
+            from ..timeseries.curve_files import plain_table
+
+            t, y, err = plain_table(path)
+            self.set_light_curve(t, y, Path(path).name, err=err)
         except (OSError, ValueError, IndexError) as e:
             self.source.setText(self.tr("Cannot read {file}: {error}").format(file=Path(path).name, error=translate(e)))
 
