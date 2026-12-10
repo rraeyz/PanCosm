@@ -189,6 +189,7 @@ SHOWN = (
     "profile", "compute.device", "observatory.download_dir", "services.offline", "time.auto_refresh",
     "camera.clock_utc_offset", "areas.show_experimental", "calibration.write_planes",
     "calibration.master_combine", "calibration.library_folder", "calibration.add_to_library",
+    "calibration.name_pattern",
 )  # fmt: skip
 
 
@@ -401,6 +402,7 @@ class SettingsWindow(Dialog):
             "off: plain single-image FITS"
         )
         self._row(c, self.tr("Write variance and quality planes (multi-extension FITS)"), planes, note, default=True)
+        self._name_pattern(c)
         from ..calibration.library_use import library_folder
         from ..calibration.master_method import CHOICES, DEFAULT
 
@@ -425,6 +427,18 @@ class SettingsWindow(Dialog):
         add.toggled.connect(lambda _on: self.settings.set("calibration.add_to_library", add.isChecked()))
         note = self.tr("After a calibration run the masters it made are filed in the library of masters")
         self._row(c, self.tr("Add the masters of each run to the library"), add, note, default=True)
+
+    def _name_pattern(self, c):
+        from ..calibration.naming import DEFAULT
+
+        pattern = QLineEdit(self)
+        pattern.setText(self.settings.get("calibration.name_pattern", DEFAULT) or DEFAULT)
+        pattern.textChanged.connect(lambda text: self.settings.set("calibration.name_pattern", text.strip()))
+        note = self.tr(
+            "Tokens: {name} the original name, {object}, {filter}, {date}, {night}, {exptime}, {n} the number, "
+            "{type}; / makes sub-folders, e.g. {night}/{object}/{name}_cal"
+        )
+        self._row(c, self.tr("Name of calibrated files"), pattern, note, default=DEFAULT)
 
     def _automatic(self):
         """What the program does without a press (ui/automatic.py): each step on or off; its button stays."""

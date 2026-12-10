@@ -584,7 +584,13 @@ section) in `masters._corrected_header`, CRCOR (pixels replaced) beside CRCLEAN;
 `steps._save_master` records the master's provenance itself, so the step's later marking no longer rewrites it
 and the checksums stay true. OVERSCAN (level, section in its comment) and ILLUMCOR (`skyflat_step`) kept as they
 were; FRINGCOR waits for a fringe correction in the run. Tests: tests/test_calibration_iraf_keys.py.
-Left: the naming pattern, compression and 16-bit choices, resuming.
+Done (2026-12-10): the naming pattern: `calibration/naming.py` (`check`, `file_name`, `path`; tokens {name}
+{object} {filter} {date} {night} {exptime} {n} {type}, "/" makes sub-folders, a missing value "unknown", unsafe
+characters "_", an unknown token refused before anything is written, a repeated name gets _2, _3 …), step
+parameter `name_pattern` of `calibration.run` (default "{name}": the names of before, so no one's files move; the
+colour suffix appended as before; `extensions.write_back` keeps the folders), Settings → Files "Name of calibrated
+files" (`calibration.name_pattern`, passed by `CalibratePage._camera_params`). Tests:
+tests/test_calibration_naming.py. Left: compression and 16-bit choices, resuming.
 - **Ours now:** `masters.save`, calibrated files written next to a chosen output folder as float32 FITS with HISTORY lines.
 - **Build:** output naming pattern (Settings → Files; default `<output>/<night>/<type>/<original name>_cal.fits`
   with tokens for object, filter, date, sequence number); data type choices: float32 (default), float32 RICE /

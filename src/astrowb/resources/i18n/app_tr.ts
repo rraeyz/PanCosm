@@ -2478,19 +2478,19 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="470"/>
-        <location filename="../../ui/calibrate_page.py" line="678"/>
+        <location filename="../../ui/calibrate_page.py" line="680"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="471"/>
-        <location filename="../../ui/calibrate_page.py" line="678"/>
+        <location filename="../../ui/calibrate_page.py" line="680"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="472"/>
-        <location filename="../../ui/calibrate_page.py" line="678"/>
+        <location filename="../../ui/calibrate_page.py" line="680"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
@@ -2605,37 +2605,37 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>{dark} karesinde yükselteç parlaması var: onu {t:g} s&apos;den {others} s&apos;ye ölçeklemek parlamayı yanlış bırakır; ışık karelerinin pozunda dark çekin ya da kalıntıyı kabul edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="620"/>
+        <location filename="../../ui/calibrate_page.py" line="622"/>
         <source>Calibrating…</source>
         <translation>Kalibre ediliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="634"/>
+        <location filename="../../ui/calibrate_page.py" line="636"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Doğrusallık düzeltmesi: c0 c1 c2 … sayılarını yazın, ör. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="646"/>
+        <location filename="../../ui/calibrate_page.py" line="648"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Bitti: {n} görüntü kalibre edildi, {m} master kare {folder} klasörüne yazıldı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="650"/>
+        <location filename="../../ui/calibrate_page.py" line="652"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} ark lambası karesi kalibre edildi (yalnızca bias ve dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="656"/>
+        <location filename="../../ui/calibrate_page.py" line="658"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark {lo:.3f}–{hi:.3f} ile ölçeklendi (her dosyanın başlığında DARKSCAL).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="672"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} kalibrasyon karesi grubu hiçbir bilim karesine uymadığı için birleştirilmedi (örn. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="680"/>
+        <location filename="../../ui/calibrate_page.py" line="682"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>{n} kareden (örn. {file}) master {kind} yapılamadı, onsuz kalibre edildi: {why}</translation>
     </message>
@@ -6214,7 +6214,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>HeldButton</name>
     <message>
-        <location filename="../../ui/kit/tasks.py" line="136"/>
+        <location filename="../../ui/kit/tasks.py" line="140"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
@@ -10079,6 +10079,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/calibration_messages.py" line="20"/>
+        <source>unknown token in the file name pattern: {token} (known: {tokens})</source>
+        <translation>dosya adı kalıbında bilinmeyen simge: {token} (bilinenler: {tokens})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_messages.py" line="22"/>
         <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them from biases and flats) or turn cosmic-ray cleaning off</source>
         <translation>kozmik ışın temizliği için kameranın kazanç ve okuma gürültüsü değerleri gerekir: karenin başlığında (EGAIN, RDNOISE) da kamera profilinde de yok. Bunları kamera profiline girin (Kamerayı ölç… onları bias ve flat karelerinden bulur) ya da kozmik ışın temizliğini kapatın</translation>
     </message>
@@ -15358,49 +15363,84 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcMinimaAhead</name>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="18"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="20"/>
         <source>Next {nights} nights at {site}: {n} observable minima ({d} in the dark).</source>
         <translation>{site} için önümüzdeki {nights} gece: gözlenebilir {n} minimum (karanlıkta {d}).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="19"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="21"/>
         <source>your site</source>
         <translation>konumunuz</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="21"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="23"/>
         <source>{when} UTC  {kind}  ± {s:.1f} min  altitude {alt:.0f}°</source>
         <translation>{when} UTC  {kind}  ± {s:.1f} dk  yükseklik {alt:.0f}°</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="26"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="28"/>
         <source>… and {n} more</source>
         <translation>… ve {n} tane daha</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="42"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="36"/>
+        <source>Kind</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="36"/>
+        <source>Epoch</source>
+        <translation>Dönem</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="37"/>
+        <source>Time ({standard})</source>
+        <translation>Zaman ({standard})</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="38"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="38"/>
+        <source>Altitude (°)</source>
+        <translation>Yükseklik (°)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="39"/>
+        <source>σ (min)</source>
+        <translation>σ (dk)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="58"/>
         <source>Press Look up for the star&apos;s coordinates first.</source>
         <translation>Yıldızın koordinatları için önce Bul&apos;a basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="45"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="61"/>
         <source>Set up your site in Settings → Profiles first.</source>
         <translation>Önce Ayarlar → Profiller&apos;de konumunuzu girin.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="64"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="81"/>
         <source>Predicting the next minima…</source>
         <translation>Sonraki minimumlar öngörülüyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="82"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="106"/>
         <source>Next minima at my site</source>
         <translation>Konumumdaki sonraki minimumlar</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="83"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="107"/>
         <source>The fitted ephemeris&apos; minima in the coming nights with their uncertainty, and which are observable from your site (needs Look up for the coordinates)</source>
         <translation>Uydurulan efemerin önümüzdeki gecelerdeki minimumları belirsizlikleriyle ve hangilerinin konumunuzdan gözlenebildiği (koordinatlar için Bul gerekir)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_minima_ahead.py" line="119"/>
+        <source>Right-click to copy or export the predictions as CSV or LaTeX</source>
+        <translation>Tahminleri kopyalamak ya da CSV veya LaTeX olarak dışa aktarmak için sağ tıklayın</translation>
     </message>
 </context>
 <context>
@@ -15555,7 +15595,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcToPlanning</name>
     <message>
-        <location filename="../../ui/oc_minima_ahead.py" line="39"/>
+        <location filename="../../ui/oc_minima_ahead.py" line="55"/>
         <location filename="../../ui/oc_to_planning.py" line="26"/>
         <source>Fit a linear or quadratic ephemeris first.</source>
         <translation>Önce doğrusal veya ikinci dereceden bir efemer uydurun.</translation>
@@ -23306,358 +23346,368 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Küçük gezegen raporları için gözlemevi kodunuz</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="197"/>
-        <location filename="../../ui/settings_window.py" line="364"/>
+        <location filename="../../ui/settings_window.py" line="198"/>
+        <location filename="../../ui/settings_window.py" line="365"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="201"/>
+        <location filename="../../ui/settings_window.py" line="202"/>
         <source>Find a setting</source>
         <translation>Bir ayar bulun</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="262"/>
+        <location filename="../../ui/settings_window.py" line="263"/>
         <source>General</source>
         <translation>Genel</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="266"/>
+        <location filename="../../ui/settings_window.py" line="267"/>
         <source>Language</source>
         <translation>Dil</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="266"/>
+        <location filename="../../ui/settings_window.py" line="267"/>
         <source>The language of the program (after a restart)</source>
         <translation>Programın dili (yeniden başlatınca)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="268"/>
+        <location filename="../../ui/settings_window.py" line="269"/>
         <source>Dark</source>
         <translation>Karanlık (gece)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="268"/>
+        <location filename="../../ui/settings_window.py" line="269"/>
         <source>Light</source>
         <translation>Aydınlık</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="271"/>
+        <location filename="../../ui/settings_window.py" line="272"/>
         <source>Look</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="271"/>
+        <location filename="../../ui/settings_window.py" line="272"/>
         <source>Dark or light windows</source>
         <translation>Karanlık ya da aydınlık pencereler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="276"/>
+        <location filename="../../ui/settings_window.py" line="277"/>
         <source>Text size</source>
         <translation>Yazı boyutu</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="276"/>
+        <location filename="../../ui/settings_window.py" line="277"/>
         <source>The size of the text in every window</source>
         <translation>Tüm pencerelerdeki yazının boyutu</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="279"/>
+        <location filename="../../ui/settings_window.py" line="280"/>
         <source>Toolbar text</source>
         <translation>Araç çubuğu yazıları</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="279"/>
+        <location filename="../../ui/settings_window.py" line="280"/>
         <source>The names beside the toolbar&apos;s icons</source>
         <translation>Araç çubuğundaki simgelerin yanındaki adlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="282"/>
+        <location filename="../../ui/settings_window.py" line="283"/>
         <source>A desktop notification when work longer than a minute ends while the program is not in front</source>
         <translation>Program önde değilken bir dakikadan uzun süren bir iş bitince masaüstü bildirimi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="283"/>
+        <location filename="../../ui/settings_window.py" line="284"/>
         <source>Notifications</source>
         <translation>Bildirimler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="286"/>
+        <location filename="../../ui/settings_window.py" line="287"/>
         <source>Hints</source>
         <translation>İpuçları</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="286"/>
+        <location filename="../../ui/settings_window.py" line="287"/>
         <source>A short hint the first time a stage of a window is opened</source>
         <translation>Bir pencerenin bir aşaması ilk kez açıldığında kısa bir ipucu</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="291"/>
+        <location filename="../../ui/settings_window.py" line="292"/>
         <source>Spectroscopy, Remote sensing, Astrometry, Observing and Automation are not finished and may change</source>
         <translation>Tayf, Uzaktan algılama, Astrometri, Gözlem ve Otomasyon henüz bitmedi ve değişebilir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="293"/>
+        <location filename="../../ui/settings_window.py" line="294"/>
         <source>Show unfinished areas (experimental)</source>
         <translation>Bitmemiş alanları göster (deneysel)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="294"/>
+        <location filename="../../ui/settings_window.py" line="295"/>
         <source>Every option open; in Basic mode the rarely changed ones are folded (nothing is removed)</source>
         <translation>Tüm seçenekler açık; Temel modda seyrek değişenler katlanır (hiçbiri kaldırılmaz)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="295"/>
+        <location filename="../../ui/settings_window.py" line="296"/>
         <source>Expert mode</source>
         <translation>Uzman modu</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="314"/>
+        <location filename="../../ui/settings_window.py" line="315"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="318"/>
+        <location filename="../../ui/settings_window.py" line="319"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="318"/>
+        <location filename="../../ui/settings_window.py" line="319"/>
         <source>Each site or camera can have its own profile</source>
         <translation>Her site ya da kameranın kendi profili olabilir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="319"/>
+        <location filename="../../ui/settings_window.py" line="320"/>
         <source>Fill from a FITS header…</source>
         <translation>Bir FITS başlığından doldur…</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="321"/>
+        <location filename="../../ui/settings_window.py" line="322"/>
         <source>Site, camera and observer as an image&apos;s header gives them</source>
         <translation>Bir görüntünün başlığındaki konum, kamera ve gözlemci bilgileri</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="338"/>
+        <location filename="../../ui/settings_window.py" line="339"/>
         <source>Pixel scale</source>
         <translation>Piksel ölçeği</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="338"/>
+        <location filename="../../ui/settings_window.py" line="339"/>
         <source>From the pixel size and the focal length</source>
         <translation>Piksel boyutu ve odak uzunluğundan</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="345"/>
+        <location filename="../../ui/settings_window.py" line="346"/>
         <source>{s:.3f} ″/px</source>
         <translation>{s:.3f} ″/piksel</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="345"/>
+        <location filename="../../ui/settings_window.py" line="346"/>
         <source>Give both to see it</source>
         <translation>Görmek için ikisini de girin</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="353"/>
+        <location filename="../../ui/settings_window.py" line="354"/>
         <source>An image of your telescope and camera</source>
         <translation>Teleskobunuzla ve kameranızla çekilmiş bir görüntü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="376"/>
+        <location filename="../../ui/settings_window.py" line="377"/>
         <source>Processing</source>
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="379"/>
+        <location filename="../../ui/settings_window.py" line="380"/>
         <source>Automatic (GPU when useful)</source>
         <translation>Otomatik (yararlıysa GPU)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="379"/>
+        <location filename="../../ui/settings_window.py" line="380"/>
         <source>CPU only</source>
         <translation>Yalnızca işlemci (CPU)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="380"/>
+        <location filename="../../ui/settings_window.py" line="381"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="382"/>
+        <location filename="../../ui/settings_window.py" line="383"/>
         <source>Processing device</source>
         <translation>İşlem birimi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="382"/>
+        <location filename="../../ui/settings_window.py" line="383"/>
         <source>Where the heavy computations run</source>
         <translation>Ağır hesapların yapıldığı yer</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="389"/>
+        <location filename="../../ui/settings_window.py" line="390"/>
         <source>Files</source>
         <translation>Dosyalar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="394"/>
+        <location filename="../../ui/settings_window.py" line="395"/>
         <source>Where frames fetched from the observatory&apos;s computer are kept, one folder per night</source>
         <translation>Gözlemevi bilgisayarından alınan kareler burada saklanır; her gece için bir klasör</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="395"/>
+        <location filename="../../ui/settings_window.py" line="396"/>
         <source>Download folder</source>
         <translation>İndirme klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="399"/>
+        <location filename="../../ui/settings_window.py" line="400"/>
         <source>Calibrated images carry a variance and a quality plane as extensions. Programs that read only the first image (AstroImageJ, the default view of DS9) see the calibrated image in extension 1; off: plain single-image FITS</source>
         <translation>Kalibre görüntüler eklenti olarak bir varyans ve bir kalite düzlemi taşır. Yalnızca ilk görüntüyü okuyan programlar (AstroImageJ, DS9&apos;un varsayılan görünümü) kalibre görüntüyü 1. eklentide görür; kapalı: düz tek görüntülü FITS</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="403"/>
+        <location filename="../../ui/settings_window.py" line="404"/>
         <source>Write variance and quality planes (multi-extension FITS)</source>
         <translation>Varyans ve kalite düzlemlerini yaz (çok eklentili FITS)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="411"/>
+        <location filename="../../ui/settings_window.py" line="413"/>
         <source>auto: bias avsigclip (under 10 frames) or sigclip; dark sigclip on the high side, ccdclip when gain and read noise are known; flat minmax (under 5 frames) or sigclip. as before: clipped mean about the median</source>
         <translation>auto: bias avsigclip (10 kareden az) ya da sigclip; dark yüksek taraf sigclip, kazanç ve okuma gürültüsü biliniyorsa ccdclip; flat minmax (5 kareden az) ya da sigclip. as before: ortancaya göre kırpılmış ortalama</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="414"/>
+        <location filename="../../ui/settings_window.py" line="416"/>
         <source>Combine the masters by</source>
         <translation>Ana kareleri birleştirme yöntemi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="421"/>
+        <location filename="../../ui/settings_window.py" line="423"/>
         <source>Where the masters of past nights are kept; a night without its own darks, bias or flats uses them</source>
         <translation>Geçmiş gecelerin ana karelerinin tutulduğu yer; kendi dark, bias veya flat kareleri olmayan gece bunları kullanır</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="423"/>
+        <location filename="../../ui/settings_window.py" line="425"/>
         <source>Library of masters</source>
         <translation>Ana kare kütüphanesi</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="426"/>
+        <location filename="../../ui/settings_window.py" line="428"/>
         <source>After a calibration run the masters it made are filed in the library of masters</source>
         <translation>Kalibrasyon çalıştırmasından sonra ürettiği ana kareler ana kare kütüphanesine eklenir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="427"/>
+        <location filename="../../ui/settings_window.py" line="429"/>
         <source>Add the masters of each run to the library</source>
         <translation>Her çalıştırmanın ana karelerini kütüphaneye ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="433"/>
+        <location filename="../../ui/settings_window.py" line="438"/>
+        <source>Tokens: {name} the original name, {object}, {filter}, {date}, {night}, {exptime}, {n} the number, {type}; / makes sub-folders, e.g. {night}/{object}/{name}_cal</source>
+        <translation>Simgeler: {name} özgün ad, {object}, {filter}, {date}, {night} gecenin tarihi, {exptime}, {n} sıra numarası, {type}; / alt klasör açar, örn. {night}/{object}/{name}_cal</translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="441"/>
+        <source>Name of calibrated files</source>
+        <translation>Kalibre edilmiş dosyaların adı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/settings_window.py" line="447"/>
         <source>Automatic steps</source>
         <translation>Otomatik adımlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="442"/>
+        <location filename="../../ui/settings_window.py" line="456"/>
         <source>Time</source>
         <translation>Zaman</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="448"/>
+        <location filename="../../ui/settings_window.py" line="462"/>
         <source>The camera&apos;s clock minus UTC, for camera raw files and pictures without a UTC time (DSLR)</source>
         <translation>Kamera saatinin UTC&apos;den farkı; UTC zamanı olmayan ham kamera dosyaları ve resimler için (DSLR)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="449"/>
+        <location filename="../../ui/settings_window.py" line="463"/>
         <source>Camera clock − UTC</source>
         <translation>Kamera saati − UTC</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="452"/>
+        <location filename="../../ui/settings_window.py" line="466"/>
         <source>Online services</source>
         <translation>Çevrimiçi hizmetler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="454"/>
+        <location filename="../../ui/settings_window.py" line="468"/>
         <source>Catalogues, archives and name look-ups answer only from what was fetched before</source>
         <translation>Kataloglar, arşivler ve ad sorguları yalnızca daha önce indirilenlerden yanıt verir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="455"/>
+        <location filename="../../ui/settings_window.py" line="469"/>
         <source>Work offline</source>
         <translation>Çevrimdışı çalış</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="456"/>
+        <location filename="../../ui/settings_window.py" line="470"/>
         <source>Kept up to date once a week when online (about 3 MB from the IERS)</source>
         <translation>Çevrimiçiyken haftada bir güncellenir (IERS&apos;ten yaklaşık 3 MB)</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="457"/>
+        <location filename="../../ui/settings_window.py" line="471"/>
         <source>Earth-rotation tables</source>
         <translation>Dünya dönme tabloları</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="466"/>
+        <location filename="../../ui/settings_window.py" line="480"/>
         <source>Shortcuts</source>
         <translation>Kısayollar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="474"/>
+        <location filename="../../ui/settings_window.py" line="488"/>
         <source>Click the field and press the keys; the dot puts the program&apos;s keys back</source>
         <translation>Alana tıklayıp tuşlara basın; nokta programın kendi tuşlarını geri getirir</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="489"/>
+        <location filename="../../ui/settings_window.py" line="503"/>
         <source>Data</source>
         <translation>Veri</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="494"/>
+        <location filename="../../ui/settings_window.py" line="508"/>
         <source>Plugins</source>
         <translation>Eklentiler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="496"/>
+        <location filename="../../ui/settings_window.py" line="510"/>
         <source>Plugins folder</source>
         <translation>Eklenti klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="496"/>
+        <location filename="../../ui/settings_window.py" line="510"/>
         <source>Python files put here add steps and menu entries</source>
         <translation>Buraya konan Python dosyaları adım ve menü girdisi ekler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="500"/>
+        <location filename="../../ui/settings_window.py" line="514"/>
         <source>New or changed plugins run only once you allow them: they run with your rights</source>
         <translation>Yeni ya da değişmiş eklentiler ancak siz izin verince çalışır: sizin yetkilerinizle çalışırlar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="501"/>
+        <location filename="../../ui/settings_window.py" line="515"/>
         <source>Waiting to be allowed</source>
         <translation>İzin bekleyenler</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="507"/>
+        <location filename="../../ui/settings_window.py" line="521"/>
         <source>Allow…</source>
         <translation>İzin ver…</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="507"/>
+        <location filename="../../ui/settings_window.py" line="521"/>
         <source>None</source>
         <translation>Yok</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="521"/>
+        <location filename="../../ui/settings_window.py" line="535"/>
         <source>Advanced</source>
         <translation>Gelişmiş</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="522"/>
+        <location filename="../../ui/settings_window.py" line="536"/>
         <source>The settings, app.log and error.log: what a problem report is made from</source>
         <translation>Ayarlar, app.log ve error.log: sorun raporunun yapıldığı dosyalar</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="523"/>
+        <location filename="../../ui/settings_window.py" line="537"/>
         <source>Settings and logs folder</source>
         <translation>Ayar ve günlük klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/settings_window.py" line="529"/>
+        <location filename="../../ui/settings_window.py" line="543"/>
         <source>Open the folder</source>
         <translation>Klasörü aç</translation>
     </message>
@@ -26131,33 +26181,43 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Standart kadirlerin bandı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="826"/>
+        <location filename="../../photometry/steps.py" line="822"/>
+        <source>Typed magnitudes</source>
+        <translation>Elle girilen kadirler</translation>
+    </message>
+    <message>
+        <location filename="../../photometry/steps.py" line="823"/>
+        <source>One standard magnitude per comparison star, empty for none (source typed)</source>
+        <translation>Her karşılaştırma yıldızı için bir standart kadir, yoksa boş (kaynak: typed)</translation>
+    </message>
+    <message>
+        <location filename="../../photometry/steps.py" line="834"/>
         <location filename="../../timeseries/steps.py" line="125"/>
         <source>Mission</source>
         <translation>Görev</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="827"/>
+        <location filename="../../photometry/steps.py" line="835"/>
         <source>The space telescope whose light curves are fetched</source>
         <translation>Işık eğrileri alınan uzay teleskobu</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="842"/>
+        <location filename="../../photometry/steps.py" line="850"/>
         <source>Flagged points left out</source>
         <translation>Dışarıda bırakılan bayraklı noktalar</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="843"/>
+        <location filename="../../photometry/steps.py" line="851"/>
         <source>default: points the pipeline marks as useless; hard: also those that may be good; none: keep all</source>
         <translation>default: işlem hattının işe yaramaz dediği noktalar; hard: iyi olabilecekler de; none: hepsi kalır</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="851"/>
+        <location filename="../../photometry/steps.py" line="859"/>
         <source>Products</source>
         <translation>Ürünler</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="852"/>
+        <location filename="../../photometry/steps.py" line="860"/>
         <source>The archive&apos;s light curves chosen per sector; empty: the usual pipeline</source>
         <translation>Arşivin her sektör için seçilen ışık eğrileri; boş: olağan işlem hattı</translation>
     </message>
@@ -26279,7 +26339,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../engine/io.py" line="43"/>
-        <location filename="../../photometry/steps.py" line="834"/>
+        <location filename="../../photometry/steps.py" line="842"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
@@ -26849,7 +26909,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>auto: Gaia GSPC, APASS, Gaia renkleri; apass: önce APASS; aavso: alanın AAVSO dizisi; typed: typed içindeki kadirler (her karşılaştırma yıldızı için bir tane, yoksa boş), arama yok</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="835"/>
+        <location filename="../../photometry/steps.py" line="843"/>
         <source>PDCSAP: corrected for the spacecraft; SAP: as measured</source>
         <translation>PDCSAP: uzay aracı için düzeltilmiş; SAP: ölçüldüğü gibi</translation>
     </message>
@@ -27103,22 +27163,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Aynı anda ölçülen başka açıklık yarıçapları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="864"/>
+        <location filename="../../photometry/steps.py" line="872"/>
         <source>Colour coefficient</source>
         <translation>Renk katsayısı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="865"/>
+        <location filename="../../photometry/steps.py" line="873"/>
         <source>T_ab of the transformation; with the comparison colour, a standard colour</source>
         <translation>Dönüşümün T_ab&apos;si; karşılaştırma rengiyle standart bir renk verir</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="872"/>
+        <location filename="../../photometry/steps.py" line="880"/>
         <source>Comparison colour</source>
         <translation>Karşılaştırma rengi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="873"/>
+        <location filename="../../photometry/steps.py" line="881"/>
         <source>The comparison ensemble&apos;s catalogue colour</source>
         <translation>Karşılaştırma topluluğunun katalog rengi</translation>
     </message>
@@ -27690,129 +27750,139 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="206"/>
+        <source>Name of calibrated files</source>
+        <translation>Kalibre edilmiş dosyaların adı</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="207"/>
+        <source>Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders</source>
+        <translation>Simgeler {name} {object} {filter} {date} {night} (gece) {exptime} {n} {type}; / alt klasör açar</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="216"/>
         <source>Linearity correction</source>
         <translation>Doğrusallık düzeltmesi</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="207"/>
+        <location filename="../../calibration/step_params.py" line="217"/>
         <source>Coefficients c0, c1, c2… of the camera&apos;s linearity curve; empty: none</source>
         <translation>Kameranın doğrusallık eğrisinin c0, c1, c2… katsayıları; boş: yok</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="214"/>
+        <location filename="../../calibration/step_params.py" line="224"/>
         <source>Masters chosen by hand</source>
         <translation>Elle seçilen masterlar</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="215"/>
+        <location filename="../../calibration/step_params.py" line="225"/>
         <source>{filter or *: {bias / dark / flat: a file of the group, or none}}; empty: matched</source>
         <translation>{filtre ya da *: {bias / dark / flat: grubun bir dosyası ya da yok}}; boş: eşleştirilen</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="236"/>
+        <location filename="../../calibration/step_params.py" line="246"/>
         <source>Combine</source>
         <translation>Birleştir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="237"/>
+        <location filename="../../calibration/step_params.py" line="247"/>
         <location filename="../../spectroscopy/step_params.py" line="76"/>
         <source>mean: the least noise; median: robust; sum: keeps the counts</source>
         <translation>ortalama: en az gürültü; ortanca: dayanıklı; toplam: sayımları korur</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="244"/>
+        <location filename="../../calibration/step_params.py" line="254"/>
         <location filename="../../spectroscopy/step_params.py" line="83"/>
         <source>Rejection</source>
         <translation>Ayıklama</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="245"/>
+        <location filename="../../calibration/step_params.py" line="255"/>
         <source>Pixels left out before combining (satellites, cosmic rays)</source>
         <translation>Birleştirmeden önce dışarıda bırakılan pikseller (uydular, kozmik ışınlar)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="252"/>
+        <location filename="../../calibration/step_params.py" line="262"/>
         <source>Low</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="254"/>
+        <location filename="../../calibration/step_params.py" line="264"/>
         <source>Frames or percent dropped at the low end (min / max, percentile)</source>
         <translation>Alt uçta atılan kare ya da yüzde (min / maks, yüzdelik)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="261"/>
+        <location filename="../../calibration/step_params.py" line="271"/>
         <source>High</source>
         <translation>Üst</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="263"/>
+        <location filename="../../calibration/step_params.py" line="273"/>
         <source>Frames or percent dropped at the high end (min / max, percentile)</source>
         <translation>Üst uçta atılan kare ya da yüzde (min / maks, yüzdelik)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="270"/>
+        <location filename="../../calibration/step_params.py" line="280"/>
         <source>Normalise</source>
         <translation>Normalleştir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="271"/>
+        <location filename="../../calibration/step_params.py" line="281"/>
         <source>Each frame shifted or scaled to the first before combining</source>
         <translation>Birleştirmeden önce her kare ilkine kaydırılır ya da ölçeklenir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="279"/>
+        <location filename="../../calibration/step_params.py" line="289"/>
         <source>noise: 1/σ² weights</source>
         <translation>gürültü: 1/σ² ağırlıkları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="286"/>
+        <location filename="../../calibration/step_params.py" line="296"/>
         <location filename="../../engine/step_params.py" line="276"/>
         <source>Align</source>
         <translation>Hizala</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="287"/>
+        <location filename="../../calibration/step_params.py" line="297"/>
         <source>Shift only, star patterns, none (aligned already) or on the stars picked</source>
         <translation>Yalnızca kayma, yıldız desenleri, yok (zaten hizalı) ya da seçilen yıldızlara göre</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="293"/>
+        <location filename="../../calibration/step_params.py" line="303"/>
         <source>Stars to align on</source>
         <translation>Hizalama yıldızları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="294"/>
+        <location filename="../../calibration/step_params.py" line="304"/>
         <source>Positions on the first frame (x y) for the picked alignment</source>
         <translation>Seçilen hizalama için ilk karedeki konumlar (x y)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="300"/>
+        <location filename="../../calibration/step_params.py" line="310"/>
         <source>Variance and mask planes</source>
         <translation>Varyans ve maske katmanları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="302"/>
+        <location filename="../../calibration/step_params.py" line="312"/>
         <source>When the frames carry them, the stack gets VAR and DQ extensions too</source>
         <translation>Karelerde varsa yığına da VAR ve DQ uzantıları yazılır</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="313"/>
+        <location filename="../../calibration/step_params.py" line="323"/>
         <source>Scale</source>
         <translation>Ölçek</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="314"/>
+        <location filename="../../calibration/step_params.py" line="324"/>
         <source>The output pixels are this many times finer</source>
         <translation>Çıktı pikselleri bu kadar kat daha ince</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="322"/>
+        <location filename="../../calibration/step_params.py" line="332"/>
         <source>Drop size</source>
         <translation>Damla boyu</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="323"/>
+        <location filename="../../calibration/step_params.py" line="333"/>
         <source>The share of each input pixel that is dropped (pixfrac)</source>
         <translation>Her girdi pikselinin bırakılan payı (pixfrac)</translation>
     </message>
@@ -27823,7 +27893,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="46"/>
-        <location filename="../../calibration/step_params.py" line="228"/>
+        <location filename="../../calibration/step_params.py" line="238"/>
         <location filename="../../spectroscopy/step_params.py" line="91"/>
         <source>Sigma</source>
         <translation>Sigma</translation>
@@ -27864,7 +27934,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Yüksek değer keskin yıldız merkezlerini korur (az örneklenmiş yıldızlar 10–20), ama sönük izleri kaçırır</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="229"/>
+        <location filename="../../calibration/step_params.py" line="239"/>
         <location filename="../../spectroscopy/step_params.py" line="92"/>
         <source>Rejection limit in standard deviations</source>
         <translation>Standart sapma cinsinden ayıklama sınırı</translation>
@@ -27880,7 +27950,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Her tayf ortak düzeye (ortanca) ya da ortak biçime de</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="278"/>
+        <location filename="../../calibration/step_params.py" line="288"/>
         <location filename="../../spectroscopy/step_params.py" line="107"/>
         <source>Weights</source>
         <translation>Ağırlıklar</translation>

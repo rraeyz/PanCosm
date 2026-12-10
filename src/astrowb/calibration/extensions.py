@@ -61,7 +61,8 @@ def _merged(parts, exts, out):
 def write_back(paths, exts, out):
     """One calibrated light from its per-extension files (paths, in the order of exts): a primary HDU, then each
     extension under its own name, written and read one extension at a time; the per-extension files are removed."""
-    path = out / Path(paths[0]).name
+    path = out.joinpath(*Path(paths[0]).relative_to(out).parts[1:])  # under the name pattern's folders (CAL-14)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".part")
     for n, ((index, name), part) in enumerate(zip(exts, paths, strict=True)):
         with fits.open(part) as hdul:

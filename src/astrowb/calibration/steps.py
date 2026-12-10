@@ -1,6 +1,5 @@
 """Calibration as engine steps (run in worker processes, recorded in the project)."""
 
-import re
 from pathlib import Path
 
 from ..core import provenance
@@ -10,7 +9,7 @@ from ..engine.steps import step
 from ..hdr import get
 from ..io import bayer
 from ..io.lzw import readable
-from . import extensions, iraf_keys, library_use, lights_report, master_method, masters, planes_out, trails_run
+from . import extensions, iraf_keys, library_use, lights_report, master_method, masters, naming, planes_out, trails_run
 from .frames import Frame, scan
 from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
 
@@ -148,6 +147,7 @@ def _unused_groups(plan, reps, temp_tol):
     gain=0.0,
     saturation=0.0,
     library_folder="",
+    name_pattern="{name}",
 )
 def run_step(inputs, params, ctx):
     """Build every master the plan needs, then calibrate every light. Missing corrections are skipped and listed.
@@ -155,6 +155,7 @@ def run_step(inputs, params, ctx):
     from .output import check_space, estimate
 
     need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True))
+    naming.check(params.get("name_pattern"))  # CAL-14: a wrong pattern refused before anything is written
     check_space(inputs["output_dir"], need)  # CAL-14: refused before anything is written, with the numbers
     _cosmic_noise_known(inputs["frames"], params)
     with masters.linearity(params["linearity"]):
@@ -264,7 +265,7 @@ def _run(inputs, params, ctx):
         variances[key] = var
 
     built |= from_library
-    calibrated, arcs, defect_maps, dark_scales, found_trails, seen = [], [], {}, [], [], {}
+    calibrated, arcs, defect_maps, dark_scales, found_trails, seen, taken = [], [], {}, [], [], {}, set()
     lamps = {f.path for f in frames if f.kind == "arc"}  # calibrated, but kept out of the stacks and photometry
     lights = plan.lights
     for n, entry in enumerate(lights):
@@ -293,7 +294,7 @@ def _run(inputs, params, ctx):
         if pattern and defects is not None:  # fill from pixels of the same colour only
             data = bayer.repair_cfa(data, defects, masters.repair)
         _record_masters(header, entry, built, f is not None, params)
-        stem = _stem(entry["light"])
+        stem = naming.path(out, params.get("name_pattern"), header, entry["light"], n + 1, taken)
         # a colour mosaic: each colour its own half-size image (cosmic rays are found per colour, after the split)
         channels, cosmic = bayer.split(data, pattern).items() if pattern else [("", data)], []
         for colour, plane in channels:
@@ -303,7 +304,7 @@ def _run(inputs, params, ctx):
             trail, band = trails_run.search(plane, params, Path(entry["light"]).name)
             found_trails += [trail] if trail else []
             used = planes_out.used_masters(entry, built, variances, f is not None)
-            path = out / f"{stem}{'_' + colour if colour else ''}.fits"
+            path = Path(f"{stem}{'_' + colour if colour else ''}.fits")  # CAL-14: the name pattern
             saved = planes_out.save(path, plane, h, params, None if pattern else light, exptime, used, k, defects,
                                     cosmic[-1] if cosmic else None, band)  # fmt: skip
             (arcs if entry["light"] in lamps else calibrated).append(saved)
@@ -336,12 +337,6 @@ def _read_light(path, seen):
     except (OSError, ValueError) as e:
         lights_report.left_out(seen, path, e)
         return None, None
-
-
-def _stem(path):
-    # shortcut: lights with the same file name in different sub-folders overwrite each other; add the
-    # sub-folder to the name if users keep such layouts
-    return re.sub(r"\.(fits?|fts)(\.gz|\.fz)?$", "", Path(path).name, flags=re.I)
 
 
 def _defects(entry, b, d, dh, f, defect_maps, out, header):

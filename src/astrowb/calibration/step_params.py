@@ -200,6 +200,16 @@ describe(
         advanced=True,
     ),
     P(
+        "name_pattern",
+        "text",
+        "{name}",
+        label=QT_TRANSLATE_NOOP("Steps", "Name of calibrated files"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders"
+        ),
+        advanced=True,
+    ),
+    P(
         "linearity",
         "table",
         (),

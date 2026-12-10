@@ -348,6 +348,13 @@
             "null"
            ]
           },
+          "name_pattern": {
+           "description": "Name of calibrated files: Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders",
+           "type": [
+            "string",
+            "null"
+           ]
+          },
           "linearity": {
            "description": "Linearity correction: Coefficients c0, c1, c2… of the camera's linearity curve; empty: none"
           },
@@ -1031,6 +1038,9 @@
             "typed",
             null
            ]
+          },
+          "typed": {
+           "description": "Typed magnitudes: One standard magnitude per comparison star, empty for none (source typed)"
           }
          },
          "additionalProperties": false
