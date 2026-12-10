@@ -202,8 +202,15 @@ sources: ρ★ ↔ a/R★, b for transit and occultation, T14, T23, transit prob
 function, g_p without the star's mass (Southworth et al. 2007), T_eq with albedo and redistribution, incident flux,
 Safronov number, TSM (Kempton et al. 2018); constants from astropy's IAU 2015 B3 nominal values (a test). Tests:
 the Sun's density and the Earth's flux and 255 K from the Earth's orbit, a hot Jupiter's durations by hand,
-Jupiter's mass and gravity from the Sun's 12.5 m/s. Left: the sampling set and its conversions, observed depth per
-band, T_FWHM and τ, ESM, RM amplitude, occultation timing, the HAT-P-3 b comparison with EXOFASTv2.
+Jupiter's mass and gravity from the Sun's 12.5 m/s. Also done (2026-12-10): `derived.ingress_duration` (τ) and
+`t_fwhm` (Winn 2010 eqs. 18, 19 with eq. 16's √(1 − e²)/(1 + e sin ω): the small-planet approximations Winn gives),
+`occultation_time` (eq. 33, first order in e), `periastron_time` (`models.eb.t_peri_from_t0`), `esm` (Kempton et
+al. 2018 eq. 4, astropy's Planck function at 7.5 μm). Tests (`test_ingress_and_fwhm_durations_winn_eqs_18_19`,
+`test_occultation_and_periastron_times`, `test_esm_kempton_eq_4`): a hot Jupiter (P 3 d, a/R★ 8, k 0.1, b 0.3;
+e 0 and 0.2, ω 60°) by hand, T14 ≥ T_FWHM ≥ T23 and both within 1 % of (T14 ± T23)/2, eq. 33 within e² of the
+exact conjunction phase, Kempton's Table 4 within 3 % (its ESM follow from its Tp column taken as T_day). Left: the
+sampling set and its conversions, observed depth per band, RM amplitude (no formula with its source in the repo
+yet), the HAT-P-3 b comparison with EXOFASTv2.
 - **Read first:** Winn 2010 (equations 14–19, 27–30: durations, probabilities, ρ★); Seager & Mallén-Ornelas 2003;
   Southworth, Wheatley & Sams 2007 (planet surface gravity from K and the light curve without the stellar mass);
   Eastman et al. 2019 table of derived parameters (`derivepars.pro`: the full list and definitions); Kempton et

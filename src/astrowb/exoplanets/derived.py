@@ -7,13 +7,20 @@ Geometry (Winn 2010, in Seager ed. "Exoplanets", eqs. 7, 8, 14, 15, 16, 30, 9):
     T14 = P/π arcsin[ R★/a √((1 + k)² − b²) / sin i ] · √(1 − e²) / (1 + e sin ω),  T23 with (1 − k)²
     ρ★ = 3π (a/R★)³ / (G P²)                                       (Seager & Mallén-Ornelas 2003)
     P_transit = (1 + k) R★/a · (1 + e sin ω) / (1 − e²)
+    T ≈ T0 √(1 − b²), τ ≈ T0 k / √(1 − b²), T0 = R★ P / (π a) · √(1 − e²) / (1 + e sin ω)   (eqs. 18, 19, 16)
+    t_occ − t_c ≈ P/2 · (1 + 4/π e cos ω)                                (eq. 33, first order in e)
 Planet: Mp sin i from the mass function solved for Mp; g_p = 2π/P √(1 − e²) K / ((Rp/a)² sin i) without the
 star's mass (Southworth, Wheatley & Sams 2007, eq. 4); T_eq = T_eff √(R★/a) [f (1 − A)]^¼ with f = ¼ for full
-redistribution; Safronov number Θ = (a/Rp)(Mp/M★) (Hansen & Barman 2007); TSM (Kempton et al. 2018, eq. 1).
+redistribution; Safronov number Θ = (a/Rp)(Mp/M★) (Hansen & Barman 2007); TSM and ESM (Kempton et al. 2018,
+eqs. 1, 4).
 """
 
 import numpy as np
 from astropy import constants as c
+from astropy import units as u
+from astropy.modeling.models import BlackBody
+
+from ..models.eb import t_peri_from_t0
 
 G = c.G.value
 R_SUN, M_SUN = c.R_sun.value, c.M_sun.value  # IAU 2015 B3 nominal (astropy's default)
@@ -95,3 +102,39 @@ def tsm(rp_earth, mp_earth, teq, r_star, j_mag):
     """Transmission spectroscopy metric (Kempton et al. 2018): the scale factor of the planet's size class."""
     scale = np.select([rp_earth < 1.5, rp_earth < 2.75, rp_earth < 4.0], [0.190, 1.26, 1.28], 1.15)
     return scale * rp_earth**3 * teq / (mp_earth * r_star**2) * 10 ** (-j_mag / 5)
+
+
+def _t0(period, a_rs, e, w):
+    """Winn 2010 eq. 19's T0 = R★ P / (π a) with eq. 16's factor √(1 − e²) / (1 + e sin ω) for the transit."""
+    return period / (np.pi * a_rs) * np.sqrt(1 - e * e) / (1 + e * np.sin(np.radians(w)))
+
+
+def ingress_duration(period, a_rs, inc, k, e=0.0, w=90.0):
+    """τ (days), ingress or egress (Winn 2010 eqs. 18, 19, 16): valid for Rp ≪ R★ ≪ a and b ≪ 1 − k."""
+    b = impact_parameter(a_rs, inc, e, w)
+    return _t0(period, a_rs, e, w) * k / np.sqrt(1 - b * b)
+
+
+def t_fwhm(period, a_rs, inc, k, e=0.0, w=90.0):
+    """T = T14 − τ (days), between the halfway points of ingress and egress (Winn 2010 eqs. 18, 19, 16): valid
+    for Rp ≪ R★ ≪ a and b ≪ 1 − k."""
+    b = impact_parameter(a_rs, inc, e, w)
+    return _t0(period, a_rs, e, w) * np.sqrt(1 - b * b)
+
+
+def occultation_time(tc, period, e=0.0, w=90.0):
+    """Mid-time of the secondary eclipse after the transit at tc (Winn 2010 eq. 33, first order in e)."""
+    return tc + period / 2 * (1 + 4 / np.pi * e * np.cos(np.radians(w)))
+
+
+def periastron_time(tc, period, e=0.0, w=90.0):
+    """Time of periastron before tc: the transit at true anomaly 90° − ω, through the eccentric anomaly
+    (models.eb.t_peri_from_t0, the convention of occult.model)."""
+    return t_peri_from_t0(tc, period, e, w)
+
+
+def esm(teq, teff, k, k_mag):
+    """Emission spectroscopy metric (Kempton et al. 2018, eq. 4), T_day = 1.10 T_eq, Planck at 7.5 μm."""
+    lam = 7.5 * u.um
+    ratio = BlackBody(1.10 * np.asarray(teq, float) * u.K)(lam) / BlackBody(np.asarray(teff, float) * u.K)(lam)
+    return 4.29e6 * ratio.to_value(u.dimensionless_unscaled) * k**2 * 10 ** (-np.asarray(k_mag) / 5)
