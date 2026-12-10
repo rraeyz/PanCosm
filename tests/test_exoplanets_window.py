@@ -60,3 +60,27 @@ def test_a_transit_in_a_light_curve_file_is_fitted_in_the_window(window, qtbot, 
     page.add_files([str(tmp_path / "bad.txt")])  # not time, flux, error: said, not a crash
     assert page.table.table.rowCount() == 1 and "Cannot read" in page.result.text()
     win.close()
+
+
+def test_the_rv_residual_periodogram_is_shown_after_a_global_fit(window):
+    """EXO-2: the RV residuals tab: empty words after a fit without velocities, the periodogram after one with."""
+    from astrowb.exoplanets.rv import Planet, model, residual_periodogram
+    from astrowb.ui import exoplanets_ways
+
+    window.open_area("exoplanets")
+    page = window.exoplanets_page
+    g = {"names": ["period_1"], "values": {"period_1": 4.2}, "errors": {}, "nights": 1, "velocities": 0}
+    exoplanets_ways.show_global(page, {"global_fit": g})
+    assert page.rv_plot.is_empty() and "global fit with radial velocities" in page.rv_plot.hint.text()
+    rng = np.random.default_rng(1)
+    t = np.sort(rng.uniform(0, 200, 120))
+    pl = Planet(4.2, 0.5, 0, 0, 50.0)
+    v = model(t, [pl, Planet(17.0, 3.0, 0, 0, 10.0)], np.zeros(t.size, int), [0.0]) + rng.normal(0, 3.0, t.size)
+    g |= {
+        "velocities": t.size,
+        "rv_periodogram": residual_periodogram(t, v, np.full(t.size, 3.0), {"planets": [pl], "gammas": [0.0]}),
+    }
+    exoplanets_ways.show_global(page, {"global_fit": g})
+    assert not page.rv_plot.is_empty() and "17." in page.rv_label.text()
+    kinds = [s.kind for s in page.rv_plot.figure.panels[0].series]
+    assert kinds == ["line", "vline", "vline"]  # power, the highest peak, the fitted planet

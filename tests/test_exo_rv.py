@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from astrowb.exoplanets.rv import Planet, fit_rv, model
+from astrowb.exoplanets.rv import Planet, fit_rv, model, residual_periodogram
 from astrowb.spectroscopy.orbit import rv_model
 
 
@@ -51,3 +51,27 @@ def test_errors_and_jitters_over_twenty_realisations():
         ratios.append(np.array(fit["jitters"]) / jit)
     assert np.mean(np.abs(pulls) < 1.5) > 0.75
     assert np.all(np.abs(np.mean(ratios, axis=0) - 1) < 0.2)
+
+
+def _one_planet_fit(second_k, seed=2):
+    """One planet (K = 50 m/s, P = 4.2 d) fitted to velocities that also hold an unmodelled K, P = 17 d signal."""
+    rng = np.random.default_rng(seed)
+    t = np.sort(rng.uniform(2459000, 2459200, 150))
+    err = np.full(t.size, 3.0)
+    one = np.zeros(t.size, int)
+    v = model(t, [Planet(4.2, 2459000.5, 0, 0, 50.0), Planet(17.0, 2459003.0, 0, 0, second_k)], one, [5.0])
+    v = v + rng.normal(0, err)
+    return t, v, err, fit_rv(t, v, err, one, [Planet(4.2, 2459000.5, 0, 0, 40.0)])
+
+
+def test_residual_periodogram_finds_the_unmodelled_planet():
+    t, v, err, fit = _one_planet_fit(10.0)
+    got = residual_periodogram(t, v, err, fit)
+    assert got["best_period"] == pytest.approx(17.0, rel=0.02)
+    assert got["fap"] < 0.01
+    assert len(got["period"]) == len(got["power"]) and isinstance(got["power"][0], float)
+
+
+def test_residual_periodogram_of_white_noise_is_not_significant():
+    t, v, err, fit = _one_planet_fit(0.0, seed=0)  # under no signal the FAP is near uniform: one fixed draw
+    assert residual_periodogram(t, v, err, fit)["fap"] > 0.1

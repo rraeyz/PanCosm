@@ -1111,32 +1111,32 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>AstrometryWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="298"/>
+        <location filename="../../ui/stage_boxes.py" line="301"/>
         <source>Images</source>
         <translation>Görüntüler</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="298"/>
+        <location filename="../../ui/stage_boxes.py" line="301"/>
         <source>Solve</source>
         <translation>Çöz</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="299"/>
+        <location filename="../../ui/stage_boxes.py" line="302"/>
         <source>Find</source>
         <translation>Bul</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="299"/>
+        <location filename="../../ui/stage_boxes.py" line="302"/>
         <source>Measure</source>
         <translation>Ölç</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="300"/>
+        <location filename="../../ui/stage_boxes.py" line="303"/>
         <source>Light curve</source>
         <translation>Işık eğrisi</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="301"/>
+        <location filename="../../ui/stage_boxes.py" line="304"/>
         <source>Report</source>
         <translation>Rapor</translation>
     </message>
@@ -2239,265 +2239,270 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>toplamsal (ilk kareye kaydır)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="331"/>
+        <location filename="../../ui/calibrate_page.py" line="332"/>
         <source>Weights</source>
         <translation>Ağırlıklar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="331"/>
+        <location filename="../../ui/calibrate_page.py" line="334"/>
         <source>equal</source>
         <translation>eşit</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="331"/>
+        <location filename="../../ui/calibrate_page.py" line="335"/>
         <source>by noise (1 / σ²)</source>
         <translation>gürültüye göre (1 / σ²)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="333"/>
+        <location filename="../../ui/calibrate_page.py" line="336"/>
+        <source>per pixel, by the variance planes (1 / VAR)</source>
+        <translation>piksel piksel, varyans düzlemlerine göre (1 / VAR)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="340"/>
         <source>Align</source>
         <translation>Hizala</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="335"/>
+        <location filename="../../ui/calibrate_page.py" line="342"/>
         <source>shift only</source>
         <translation>yalnızca kaydırma</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="336"/>
+        <location filename="../../ui/calibrate_page.py" line="343"/>
         <source>star patterns (rotation and scale too)</source>
         <translation>yıldız desenleri (döndürme ve ölçek de)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="341"/>
+        <location filename="../../ui/calibrate_page.py" line="348"/>
         <source>mean: the least noise; median: robust without rejection; sum: keeps the counts</source>
         <translation>ortalama: en az gürültü; medyan: reddetme olmadan da sağlam; toplam: sayımları korur</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="343"/>
+        <location filename="../../ui/calibrate_page.py" line="350"/>
         <source>Pixels unlike the others (satellites, cosmic rays, hot pixels) are left out before combining; sigma clipping is IRAF imcombine&apos;s (median ± σ × rms) where ten or more frames cover a pixel and the median / MAD spread where fewer do; min / max and percentile also work with few frames</source>
         <translation>Diğerlerine benzemeyen pikseller (uydular, kozmik ışınlar, sıcak pikseller) birleştirmeden önce dışarıda bırakılır; sigma kırpma, pikseli on ya da daha çok kare kapsıyorsa IRAF imcombine&apos;ınkidir (medyan ± σ × rms), daha az kare kapsıyorsa medyan / MAD yayılımı kullanılır; min / maks ve yüzdelik az kareyle de çalışır</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="348"/>
+        <location filename="../../ui/calibrate_page.py" line="355"/>
         <source>Brings the frames to the same level before rejection: multiplicative when the transparency changed, additive when the sky background changed</source>
         <translation>Reddetmeden önce kareleri aynı düzeye getirir: saydamlık değiştiyse çarpımsal, gökyüzü arka planı değiştiyse toplamsal</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="351"/>
+        <location filename="../../ui/calibrate_page.py" line="358"/>
         <source>By noise: noisier frames (thin cloud, twilight) count less</source>
         <translation>Gürültüye göre: daha gürültülü kareler (ince bulut, alacakaranlık) daha az sayılır</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="353"/>
+        <location filename="../../ui/calibrate_page.py" line="360"/>
         <source>Shift only: an equatorial mount without field rotation; star patterns: the field rotates or the scale differs (alt-az mount, meridian flip, another telescope)</source>
         <translation>Yalnız kaydırma: alan dönmesi olmayan ekvatoral kundak; yıldız desenleri: alan dönüyor ya da ölçek farklı (alt-az kundak, meridyen dönüşü, başka teleskop)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="370"/>
+        <location filename="../../ui/calibrate_page.py" line="377"/>
         <source>min / max: how many values to drop; percentile: the fraction of the median</source>
         <translation>min / maks: kaç değer atılacağı; yüzdelik: medyanın kesri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="371"/>
+        <location filename="../../ui/calibrate_page.py" line="378"/>
         <source>Low / high</source>
         <translation>Alt / üst</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="376"/>
+        <location filename="../../ui/calibrate_page.py" line="383"/>
         <source>Stacking options</source>
         <translation>Yığma seçenekleri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="378"/>
+        <location filename="../../ui/calibrate_page.py" line="385"/>
         <source>Drizzle onto a 2× finer grid (undersampled, dithered frames)</source>
         <translation>2× ince ızgaraya drizzle (az örneklenmiş, dither&apos;lı kareler)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="381"/>
+        <location filename="../../ui/calibrate_page.py" line="388"/>
         <source>For stars only one or two pixels wide (FWHM under about 2 px) in frames shifted a little between exposures: recovers detail on a grid twice as fine (Fruchter &amp; Hook 2002). Needs many frames; otherwise leave it off.</source>
         <translation>Pozlar arasında biraz kaydırılmış karelerde yalnızca bir iki piksel genişliğindeki yıldızlar için (FWHM yaklaşık 2 pikselden küçük): ayrıntıyı iki kat ince bir ızgarada geri kazanır (Fruchter &amp; Hook 2002). Çok kare gerekir; yoksa kapalı bırakın.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="420"/>
+        <location filename="../../ui/calibrate_page.py" line="427"/>
         <source>Stacking…</source>
         <translation>Hizala ve birleştir…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="422"/>
+        <location filename="../../ui/calibrate_page.py" line="429"/>
         <source>Only one frame through {f}: nothing to stack.</source>
         <translation>{f} filtresinde yalnızca bir kare var: yığılacak bir şey yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="435"/>
+        <location filename="../../ui/calibrate_page.py" line="442"/>
         <source>Choose folder</source>
         <translation>Klasör seçin</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="450"/>
+        <location filename="../../ui/calibrate_page.py" line="457"/>
         <source>Add folder</source>
         <translation>Klasör ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="462"/>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="469"/>
+        <location filename="../../ui/calibrate_page.py" line="677"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="463"/>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="470"/>
+        <location filename="../../ui/calibrate_page.py" line="677"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="464"/>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="471"/>
+        <location filename="../../ui/calibrate_page.py" line="677"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="465"/>
+        <location filename="../../ui/calibrate_page.py" line="472"/>
         <source>light</source>
         <translation>light</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="466"/>
+        <location filename="../../ui/calibrate_page.py" line="473"/>
         <source>arc lamp</source>
         <translation>ark lambası</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="467"/>
+        <location filename="../../ui/calibrate_page.py" line="474"/>
         <source>unknown</source>
         <translation>bilinmiyor</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="492"/>
+        <location filename="../../ui/calibrate_page.py" line="499"/>
         <source>remove frames from the list</source>
         <translation>kareleri listeden çıkar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="502"/>
+        <location filename="../../ui/calibrate_page.py" line="509"/>
         <source>clear the frame list</source>
         <translation>kare listesini temizle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="532"/>
+        <location filename="../../ui/calibrate_page.py" line="539"/>
         <source>({n} camera raw files read; times: camera clock − {h} h)</source>
         <translation>({n} kamera ham dosyası okundu; zamanlar: kamera saati − {h} sa)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="537"/>
+        <location filename="../../ui/calibrate_page.py" line="544"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="539"/>
+        <location filename="../../ui/calibrate_page.py" line="546"/>
         <source>Type unknown, ignored: {file}</source>
         <translation>Türü bilinmiyor, atlandı: {file}</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="546"/>
+        <location filename="../../ui/calibrate_page.py" line="553"/>
         <source>No light frames found, so there is nothing to calibrate yet. If the lights are in another folder, choose the folder that holds both (sub-folders are read) or add it with “Add folder…”.</source>
         <translation>Light karesi bulunamadı, bu yüzden henüz kalibre edilecek bir şey yok. Light&apos;lar başka bir klasördeyse ikisini birden içeren klasörü seçin (alt klasörler okunur) ya da “Klasör ekle…” ile ekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="553"/>
+        <location filename="../../ui/calibrate_page.py" line="560"/>
         <source>Needs at least one light frame</source>
         <translation>En az bir light karesi gerekir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="559"/>
+        <location filename="../../ui/calibrate_page.py" line="566"/>
         <source>no flat for filter &apos;{filter}&apos; ({size}); will be calibrated without flat</source>
         <translation>&apos;{filter}&apos; filtresi için flat yok ({size}); flat&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="564"/>
+        <location filename="../../ui/calibrate_page.py" line="571"/>
         <source>no dark for {t} s within {tol} °C of {temp} °C (darks of another exposure need bias frames to be scaled); will be calibrated without dark</source>
         <translation>{t} sn için {temp} °C&apos;nin ±{tol} °C yakınında dark yok (başka pozlamadaki darkların ölçeklenmesi için bias gerekir); dark&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="569"/>
+        <location filename="../../ui/calibrate_page.py" line="576"/>
         <source>no bias ({size}); will be calibrated without bias</source>
         <translation>bias yok ({size}); bias&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="573"/>
+        <location filename="../../ui/calibrate_page.py" line="580"/>
         <source>noise beyond what averaging leaves ({v:.2f} ADU)</source>
         <translation>ortalamanın bırakacağından fazla gürültü ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="574"/>
+        <location filename="../../ui/calibrate_page.py" line="581"/>
         <source>row or column banding ({v:.2f} ADU)</source>
         <translation>satır ya da sütun bantlaşması ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="575"/>
+        <location filename="../../ui/calibrate_page.py" line="582"/>
         <source>{v:.0f} hot pixels</source>
         <translation>{v:.0f} sıcak piksel</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="576"/>
+        <location filename="../../ui/calibrate_page.py" line="583"/>
         <source>an input flat at {v:.0%} of full well (20–80 % advised)</source>
         <translation>tam kuyunun {v:.0%} düzeyinde bir düz alan karesi (%20–80 önerilir)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="577"/>
+        <location filename="../../ui/calibrate_page.py" line="584"/>
         <source>a dust shadow {v:.1%} deep</source>
         <translation>{v:.1%} derinliğinde bir toz gölgesi</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="578"/>
+        <location filename="../../ui/calibrate_page.py" line="585"/>
         <source>an input flat differs from the others by {v:.2%} on large scales</source>
         <translation>bir giriş düz alanı geniş ölçekte diğerlerinden {v:.2%} farklı</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="579"/>
+        <location filename="../../ui/calibrate_page.py" line="586"/>
         <source>{v:.0f} hot pixels in one dark and not in the others</source>
         <translation>{v:.0f} sıcak piksel yalnızca bir karanlık karede var, diğerlerinde yok</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="584"/>
+        <location filename="../../ui/calibrate_page.py" line="591"/>
         <source>{master}: {what}.</source>
         <translation>{master}: {what}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="591"/>
+        <location filename="../../ui/calibrate_page.py" line="598"/>
         <source>{dark} has amplifier glow: scaling it from {t:g} s to {others} s leaves the glow wrong; take darks of the lights&apos; exposure or accept the residual.</source>
         <translation>{dark} karesinde yükselteç parlaması var: onu {t:g} s&apos;den {others} s&apos;ye ölçeklemek parlamayı yanlış bırakır; ışık karelerinin pozunda dark çekin ya da kalıntıyı kabul edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="612"/>
+        <location filename="../../ui/calibrate_page.py" line="619"/>
         <source>Calibrating…</source>
         <translation>Kalibre ediliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="626"/>
+        <location filename="../../ui/calibrate_page.py" line="633"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Doğrusallık düzeltmesi: c0 c1 c2 … sayılarını yazın, ör. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="638"/>
+        <location filename="../../ui/calibrate_page.py" line="645"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Bitti: {n} görüntü kalibre edildi, {m} master kare {folder} klasörüne yazıldı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="642"/>
+        <location filename="../../ui/calibrate_page.py" line="649"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} ark lambası karesi kalibre edildi (yalnızca bias ve dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="648"/>
+        <location filename="../../ui/calibrate_page.py" line="655"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark {lo:.3f}–{hi:.3f} ile ölçeklendi (her dosyanın başlığında DARKSCAL).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="662"/>
+        <location filename="../../ui/calibrate_page.py" line="669"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} kalibrasyon karesi grubu hiçbir bilim karesine uymadığı için birleştirilmedi (örn. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="672"/>
+        <location filename="../../ui/calibrate_page.py" line="679"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>{n} kareden (örn. {file}) master {kind} yapılamadı, onsuz kalibre edildi: {why}</translation>
     </message>
@@ -2505,7 +2510,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>CalibrationWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="190"/>
+        <location filename="../../ui/stage_boxes.py" line="193"/>
         <source>Frames</source>
         <translation>Kareler</translation>
     </message>
@@ -2548,7 +2553,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
         <location filename="../../ui/calibration_checks.py" line="324"/>
-        <location filename="../../ui/stage_boxes.py" line="190"/>
+        <location filename="../../ui/stage_boxes.py" line="193"/>
         <source>Check</source>
         <translation>Denetim</translation>
     </message>
@@ -2715,42 +2720,42 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>{n} dışarıda bırakıldı (okunamadı)</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="191"/>
+        <location filename="../../ui/stage_boxes.py" line="194"/>
         <source>Masters</source>
         <translation>Ana kareler</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="192"/>
+        <location filename="../../ui/stage_boxes.py" line="195"/>
         <source>Calibrate</source>
         <translation>Kalibre et</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="193"/>
+        <location filename="../../ui/stage_boxes.py" line="196"/>
         <source>Review</source>
         <translation>Gözden geçir</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="194"/>
+        <location filename="../../ui/stage_boxes.py" line="197"/>
         <source>Continue</source>
         <translation>Devam</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="201"/>
+        <location filename="../../ui/stage_boxes.py" line="204"/>
         <source>Plan</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="202"/>
+        <location filename="../../ui/stage_boxes.py" line="205"/>
         <source>Report</source>
         <translation>Rapor</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="203"/>
+        <location filename="../../ui/stage_boxes.py" line="206"/>
         <source>Log</source>
         <translation>Günlük</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="200"/>
+        <location filename="../../ui/stage_boxes.py" line="203"/>
         <source>Problems</source>
         <translation>Sorunlar</translation>
     </message>
@@ -4227,111 +4232,116 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="27"/>
+        <source>The periodogram of the radial-velocity residuals appears here after a global fit with radial velocities</source>
+        <translation>Dikine hız artıklarının periyodogramı, dikine hızlarla yapılan bir global fitten sonra burada görünür</translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="29"/>
         <source>The O−C of the mid-transit times appears here once the files are fitted</source>
         <translation>Geçiş ortası zamanlarının O−C&apos;si dosyalar uydurulunca burada görünür</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="28"/>
+        <location filename="../../ui/empty_texts.py" line="30"/>
         <source>The altitude chart of the night appears here: add targets, then press Plan the night</source>
         <translation>Gecenin yükseklik çizelgesi burada görünür: hedef ekleyin, sonra Geceyi planla&apos;ya basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="30"/>
+        <location filename="../../ui/empty_texts.py" line="32"/>
         <source>Cloud cover, humidity and wind appear here: press Get the forecast</source>
         <translation>Bulutluluk, nem ve rüzgâr burada görünür: Hava tahminini al&apos;a basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="31"/>
+        <location filename="../../ui/empty_texts.py" line="33"/>
         <source>The band values of a pixel appear here: open an image and click a pixel</source>
         <translation>Bir pikselin bant değerleri burada görünür: bir görüntü açın ve bir piksele tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="32"/>
+        <location filename="../../ui/empty_texts.py" line="34"/>
         <source>The histogram of the shown band appears here once an image is open</source>
         <translation>Gösterilen bandın histogramı bir görüntü açılınca burada görünür</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="33"/>
+        <location filename="../../ui/empty_texts.py" line="35"/>
         <source>The histogram of the clicked frame appears here</source>
         <translation>Tıklanan karenin histogramı burada görünür</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="34"/>
+        <location filename="../../ui/empty_texts.py" line="36"/>
         <source>The extracted spectrum and its arc lines appear here: choose the frames, then press 3. Extract</source>
         <translation>Çıkarılan tayf ve ark çizgileri burada görünür: kareleri seçin, sonra 3. Çıkar&apos;a basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="36"/>
+        <location filename="../../ui/empty_texts.py" line="38"/>
         <source>The orders and their arc lines appear here: press 4. Extract the orders</source>
         <translation>Mertebeler ve ark çizgileri burada görünür: 4. Mertebeleri çıkar&apos;a basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="37"/>
+        <location filename="../../ui/empty_texts.py" line="39"/>
         <source>The telluric correction appears here: press Correct and save</source>
         <translation>Tellürik düzeltme burada görünür: Düzelt ve kaydet&apos;e basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="38"/>
+        <location filename="../../ui/empty_texts.py" line="40"/>
         <source>Line profiles, radial velocities and the orbit appear here: add spectra (Add…), then press Measure radial velocities</source>
         <translation>Çizgi profilleri, dikine hızlar ve yörünge burada görünür: tayf ekleyin (Ekle…), sonra Dikine hızları ölç&apos;e basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="40"/>
+        <location filename="../../ui/empty_texts.py" line="42"/>
         <source>The spectrum of a spaxel appears here: press Load cube, then click a spaxel</source>
         <translation>Bir spakselin tayfı burada görünür: Küpü yükle&apos;ye basın, sonra bir spaksele tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="41"/>
+        <location filename="../../ui/empty_texts.py" line="43"/>
         <source>The spectrum appears here: press Open spectrum…</source>
         <translation>Tayf burada görünür: Tayf aç…&apos;a basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="42"/>
+        <location filename="../../ui/empty_texts.py" line="44"/>
         <source>The light curve and the fitted model appear here: choose the light curve, then press Fit</source>
         <translation>Işık eğrisi ve uydurulan model burada görünür: ışık eğrisini seçin, sonra Fit et&apos;e basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="44"/>
+        <location filename="../../ui/empty_texts.py" line="46"/>
         <source>The orbit appears here: press Load measures…, then Fit the orbit</source>
         <translation>Yörünge burada görünür: Ölçümleri yükle…&apos;ye, sonra Yörüngeyi uydur&apos;a basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="45"/>
+        <location filename="../../ui/empty_texts.py" line="47"/>
         <source>The light curve appears here: press Measure light curve</source>
         <translation>Işık eğrisi burada görünür: Işık eğrisini ölç&apos;e basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="46"/>
+        <location filename="../../ui/empty_texts.py" line="48"/>
         <source>The camera temperature and the focuser position are drawn here while the observatory runs</source>
         <translation>Gözlemevi çalışırken kamera sıcaklığı ve odaklayıcı konumu burada çizilir</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="48"/>
+        <location filename="../../ui/empty_texts.py" line="50"/>
         <source>The night at a glance appears here: comparison counts, sky, FWHM, the field&apos;s x and y and airmass per frame, flagged frames marked; press Measure light curve</source>
         <translation>Gecenin özeti burada görünür: her kare için karşılaştırma sayımları, gök, FWHM, alanın x ve y&apos;si ve hava kütlesi, işaretli kareler belirgin; Işık eğrisini ölç&apos;e basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="50"/>
+        <location filename="../../ui/empty_texts.py" line="52"/>
         <source>The RMS against bin size of a constant star appears here after Measure light curve (a check star gives the fairest one)</source>
         <translation>Sabit bir yıldızın kutu boyutuna karşı RMS&apos;si Işık eğrisini ölç&apos;ten sonra burada görünür (en adil olanını bir kontrol yıldızı verir)</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="52"/>
+        <location filename="../../ui/empty_texts.py" line="54"/>
         <source>The flux change of the target against time appears here: press Difference imaging (crowded field)… in the Measure stage</source>
         <translation>Hedefin zamana karşı akı değişimi burada görünür: Ölç aşamasında Fark görüntüleme (kalabalık alan)… düğmesine basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="54"/>
+        <location filename="../../ui/empty_texts.py" line="56"/>
         <source>The histogram of the image with its black and white levels appears here: open an image</source>
         <translation>Görüntünün histogramı siyah ve beyaz düzeyleriyle burada görünür: bir görüntü açın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="56"/>
+        <location filename="../../ui/empty_texts.py" line="58"/>
         <source>The night&apos;s frames are listed here with their type, exposure and filter: open the frames, or choose their folders in Frames and press Scan</source>
         <translation>Gecenin kareleri türleri, poz süreleri ve filtreleriyle burada listelenir: kareleri açın ya da Kareler&apos;de klasörlerini seçip Tara&apos;ya basın</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="58"/>
+        <location filename="../../ui/empty_texts.py" line="60"/>
         <source>The extinction or transformation fit appears here: press one of the buttons above</source>
         <translation>Sönümleme ya da dönüşüm uydurması burada görünür: yukarıdaki düğmelerden birine basın</translation>
     </message>
@@ -4786,6 +4796,19 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <location filename="../../ui/exoplanets_tables.py" line="42"/>
         <source>Folder for the tables</source>
         <translation>Tabloların klasörü</translation>
+    </message>
+</context>
+<context>
+    <name>ExoplanetsRv</name>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="42"/>
+        <source>RV residuals</source>
+        <translation>RV artıkları</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="52"/>
+        <source>Highest peak of the RV residuals: {p:.3f} d, false-alarm probability {fap:.2g}</source>
+        <translation>RV artıklarının en yüksek tepesi: {p:.3f} g, yanlış alarm olasılığı {fap:.2g}</translation>
     </message>
 </context>
 <context>
@@ -7142,7 +7165,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <location filename="../../ui/area_menus.py" line="250"/>
         <location filename="../../ui/area_menus.py" line="491"/>
         <location filename="../../ui/area_windows.py" line="48"/>
-        <location filename="../../ui/stage_boxes.py" line="254"/>
+        <location filename="../../ui/stage_boxes.py" line="257"/>
         <source>Export</source>
         <translation>Dışa aktar</translation>
     </message>
@@ -13078,7 +13101,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="125"/>
-        <location filename="../../ui/stage_boxes.py" line="281"/>
+        <location filename="../../ui/stage_boxes.py" line="284"/>
         <source>Connect</source>
         <translation>Bağlan</translation>
     </message>
@@ -13199,7 +13222,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="198"/>
-        <location filename="../../ui/stage_boxes.py" line="282"/>
+        <location filename="../../ui/stage_boxes.py" line="285"/>
         <source>Sequence</source>
         <translation>Çekim sırası</translation>
     </message>
@@ -13721,17 +13744,17 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Henüz kare yok: dizinin klasörü yok</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="281"/>
+        <location filename="../../ui/stage_boxes.py" line="284"/>
         <source>Point</source>
         <translation>Yönelt</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="282"/>
+        <location filename="../../ui/stage_boxes.py" line="285"/>
         <source>Focus</source>
         <translation>Odak</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="283"/>
+        <location filename="../../ui/stage_boxes.py" line="286"/>
         <source>Night</source>
         <translation>Gece</translation>
     </message>
@@ -15604,17 +15627,17 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>PeriodWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="228"/>
+        <location filename="../../ui/stage_boxes.py" line="231"/>
         <source>Data</source>
         <translation>Veri</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="228"/>
+        <location filename="../../ui/stage_boxes.py" line="231"/>
         <source>Clean</source>
         <translation>Temizle</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="229"/>
+        <location filename="../../ui/stage_boxes.py" line="232"/>
         <source>Search</source>
         <translation>Ara</translation>
     </message>
@@ -21510,22 +21533,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>RemoteSensingWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="250"/>
+        <location filename="../../ui/stage_boxes.py" line="253"/>
         <source>Scene</source>
         <translation>Sahne</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="251"/>
+        <location filename="../../ui/stage_boxes.py" line="254"/>
         <source>Display</source>
         <translation>Görünüm</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="252"/>
+        <location filename="../../ui/stage_boxes.py" line="255"/>
         <source>Indices</source>
         <translation>İndisler</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="253"/>
+        <location filename="../../ui/stage_boxes.py" line="256"/>
         <source>Classes</source>
         <translation>Sınıflar</translation>
     </message>

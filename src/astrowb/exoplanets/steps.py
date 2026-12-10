@@ -73,4 +73,21 @@ def global_fit_step(inputs, params, ctx):
         start["K"] = float(np.ptp(rv["rv"]) / 2) or 1.0  # half the velocities' range: a start in their own unit
     ld = {"": ("quadratic", (params["u1"], params["u2"]))}
     got = fit(nights, rv_sets, [start], ld, steps=params["mcmc_steps"])
-    return {"global_fit": table(got) | {"nights": len(nights), "velocities": len(rv_sets[0][0]) if rv else 0}}
+    out = table(got) | {"nights": len(nights), "velocities": len(rv_sets[0][0]) if rv else 0}
+    if rv and len(rv_sets[0][0]) > 5:  # fewer: more parameters than points, a periodogram of nothing (NaN FAP)
+        out["rv_periodogram"] = rv_periodogram(got, *rv_sets[0])
+    return {"global_fit": out}
+
+
+def rv_periodogram(got, t, v, err):
+    """exoplanets.rv.residual_periodogram of the velocities after the global fit's planet; the zero point solved as in
+    the fit (the weighted mean of the residuals), the jitter the posterior's median (none without a posterior)."""
+    from .rv import Planet, model, residual_periodogram
+
+    b, t_ref = got["best"], got["model"].t_ref
+    jit = float(np.exp(got["posterior"].summary()["ln_jitter_1"]["median"])) if got["posterior"] is not None else 0.0
+    pl = [Planet(b["period_1"], b["tc_1"] + t_ref, b["secosw_1"], b["sesinw_1"], b["K_1"])]
+    t, v, err = (np.asarray(a, float) for a in (t, v, err))
+    w = 1 / (err**2 + jit**2)
+    gamma = float(np.sum(w * (v - model(t, pl, np.zeros(len(t), int), [0.0]))) / np.sum(w))
+    return residual_periodogram(t, v, err, {"planets": pl, "gammas": [gamma], "jitters": [jit]})

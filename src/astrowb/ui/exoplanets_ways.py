@@ -128,5 +128,7 @@ def show_global(page, out):
             n=g["nights"], m=g["velocities"]
         )
     )
+    if hasattr(page, "show_rv_periodogram"):  # the window's tab (ui/exoplanets_rv); a bare page has none
+        page.show_rv_periodogram(g)
     for key in ("fit", "results"):
         page.stage_done.emit(key)

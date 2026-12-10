@@ -56,3 +56,4 @@ def test_the_step_gives_the_window_its_terms():
     rv = {"time": rvs[0][0].tolist(), "rv": rvs[0][1].tolist(), "rv_err": rvs[0][2].tolist()}
     g = api.run("exoplanets.global_fit", light_curves=lcs, velocities=rv, period=P, tc=TC)["global_fit"]
     assert g["values"]["K_1"] == pytest.approx(KV, abs=4 * g["errors"]["K_1"]) and g["velocities"] == 18
+    assert set(g["rv_periodogram"]) == {"period", "power", "best_period", "fap"}  # EXO-2: the residual periodogram

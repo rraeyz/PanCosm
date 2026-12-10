@@ -108,6 +108,21 @@ def fit_rv(t, v, err, inst, guesses, trend=False, t_ref=None):
             "log_likelihood": -float(best.fun), "t_ref": t_ref}  # fmt: skip
 
 
+def residual_periodogram(t, v, err, fit, inst=None, p_min=1.0, p_max=None):
+    """GLS of the velocities minus the fitted model (a fit_rv dict), weighted by √(σ² + s_j²), to look for further
+    signals: {"period", "power" (lists), "best_period", "fap" (Baluev, over p_min … p_max)}. p_min 1 d by default
+    (shortcut: shorter planets need it lowered); p_max as timeseries.ltte.residual_periodogram (3 × the span)."""
+    from ..timeseries.ltte import residual_periodogram as gls_of_residuals
+
+    t, v, err = (np.asarray(a, float) for a in (t, v, err))
+    inst = np.zeros(len(t), int) if inst is None else np.asarray(inst, int)
+    r = v - model(t, fit["planets"], inst, fit["gammas"], fit.get("trend") or (0.0, 0.0), fit.get("t_ref", 0.0))
+    jitters = np.asarray(fit.get("jitters", np.zeros(int(inst.max()) + 1)), float)
+    periods, power, best, fap = gls_of_residuals(t, r, np.hypot(err, jitters[inst]), p_min, p_max)
+    return {"period": np.asarray(periods).tolist(), "power": np.asarray(power).tolist(),
+            "best_period": float(best), "fap": float(fap)}  # fmt: skip
+
+
 def _hessian(f, x, rel=1e-5):
     """Central-difference Hessian with steps relative to each parameter's size."""
     h = rel * np.maximum(np.abs(x), 1e-2)

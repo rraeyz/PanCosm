@@ -149,8 +149,14 @@ point per instrument, linear and quadratic trend about t_ref), `log_likelihood` 
 variance), `fit_rv` (weighted least squares with the jitters taken from the residuals, then the likelihood with them
 free; errors from the inverse Hessian). Tests: one planet equals `rv_model` to 1e-9; two planets, two instruments:
 every parameter within 3 σ; over 20 realisations 82 % within 1.5 σ (87 % expected for exact errors) and the
-jitters within 20 % on average. Left: the residual periodogram, `spectroscopy/orbit.py` using it, the 90 % with
-EXO-5's sampler.
+jitters within 20 % on average. Done (2026-12-10): the residual periodogram: `rv.residual_periodogram` (the GLS of
+the velocities minus a fit, weighted by √(σ² + s_j²), Baluev FAP: `timeseries.ltte.residual_periodogram` reused;
+1 d … 3 × the span), in `exoplanets.global_fit`'s output (`steps.rv_periodogram`) and the Exoplanets window's "RV
+residuals" tab (`ui/exoplanets_rv.py`: power against log period, the highest peak and the fitted planets' periods
+marked). Tests: `test_residual_periodogram_finds_the_unmodelled_planet` (an unfitted K = 10 m/s, P = 17 d planet:
+peak within 2 %, FAP < 0.01), `..._of_white_noise_is_not_significant` (FAP > 0.1),
+`test_the_rv_residual_periodogram_is_shown_after_a_global_fit`. Left: `spectroscopy/orbit.py` using it, the 90 %
+with EXO-5's sampler.
 - **Read first:** Fulton et al. 2018 (PASP 130, 044504: bases, the bias of fitting e and ω directly, jitter in the
   likelihood); Eastman et al. 2013 §4; Lucy & Sweeney 1971.
 - **Ours now:** `spectroscopy/orbit.py` (`rv_model`, SB1 and SB2 fits).
