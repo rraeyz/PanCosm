@@ -122,8 +122,10 @@ def calibrate(main, page, win):
         toolbar=[lights, scan, None, run, stack, None, send],
     )
     win.set_icons({lights: "open_folder", scan: "scan", run: "calibrate", stack: "stack", send: "send"})
+    from .calibrate_skyflat import add as add_skyflat
     from .stage_boxes import calibration_stages
 
+    add_skyflat(main, page)  # CAL-11, taken into the Continue stage with the Stack button
     calibration_stages(win, page)  # UI-16.2: the columns as stages beside the list of frames
     empty_actions.wire(main, "calibrate", page, win)  # UI-6: the action inside the empty views
 

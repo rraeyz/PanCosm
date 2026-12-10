@@ -16,6 +16,27 @@ outputs:     minima
   minima  (object)  Times of minimum
 ```
 
+## timeseries.eclipse_times
+
+```text
+timeseries.eclipse_times  (Times of all eclipses)
+
+Times of every eclipse by the star's own template (OC-3, etv.all_eclipses), in the unit of the times.
+
+inputs:      time, flux
+outputs:     eclipses
+  time  (object)  Times
+  flux  (object)  Flux
+  eclipses  (object)  Times of the eclipses (cycle, time, error, kind)
+parameters (default):
+  t0 = 0.0  (time, d)  Reference T0: Time of a primary minimum of the ephemeris
+  period = 1.0  (float, d, >= 0.0)  Period: Period of the ephemeris that places each eclipse
+  mode = "auto"  (choice, one of auto, dense, sparse)  Data: Dense: one time per eclipse; sparse: one per chunk of points; automatic: dense when the points are closer than 1/50 of the period
+  window = 0.08  (float, >= 0.01, <= 0.25)  Window (phase): Half-width of each eclipse's window, as a fraction of the period
+  odd_even = false  (bool)  Average odd and even cycles: Cycles 2n and 2n+1 as one point, so a spot's alternating shift cancels
+  magnitudes = false  (bool)  Magnitudes: The values are magnitudes (an eclipse makes them larger)
+```
+
 ## timeseries.frequencies
 
 ```text

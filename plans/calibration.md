@@ -448,8 +448,17 @@ library per filter, the real I-band set.
 **partial** — done (2026-11-14), the engine: `calibration/skyflat.py` (`check_dithers` refuses with advice when the
 frames moved less than twice a star's size; `super_sky`: the median of the dithered lights, each over its sky, stars
 cut out; `illumination`: the smooth sky / flat ratio). Test (tests/test_skyflat.py): a dome flat lighting one side
-3 % more leaves a star walking across the field 1.2 % off; corrected with the night sky, within 0.3 %. Left: the step
-and the plan's column, twilight flats with star rejection, the check picture.
+3 % more leaves a star walking across the field 1.2 % off; corrected with the night sky, within 0.3 %.
+Done (2026-12-10), the step: `calibration/skyflat_step.py` (`calibration.illumination`: the calibrated lights of one
+filter times their master flat (CALF) → `super_sky` with the offsets from `align_offsets`, its dither refusal kept →
+`illumination`; writes `<flat>_sky.fits` and `<flat>_illum.fits` beside the master with HISTORY, re-flat-fields the
+lights (SCI / illum, VAR / illum², ILLUMCOR; a second pass or another flat refused); outputs paths and the range in %).
+The plan has no per-group column (it is a list of lines), so it is an action: `ui/calibrate_skyflat.py`, "Correct the
+flat with the night sky" after a run (Continue stage), one step per master flat. Tests (tests/test_skyflat_step.py):
+`test_the_step_writes_the_corrected_flat_and_flat_fields_again` (bit for bit), `test_undithered_lights_are_refused_with_the_advice`,
+`test_another_flat_is_refused`, `test_the_calibration_window_button_runs_it`. Left: a run option that does it inside
+calibration.run, colour-split lights (half-size, the flat is not split), twilight flats with star rejection, the
+check picture.
 - **Reference:** IRAF `mkskyflat`, `mkillumflat`, `mkskycor`, `mkillumcor` (large-scale difference between dome /
   twilight flats and the dark-sky response); super-sky flats from dithered science frames; twilight flats with
   changing level and stars (scale by mode, reject high).

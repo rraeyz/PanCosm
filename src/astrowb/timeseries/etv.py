@@ -165,3 +165,26 @@ def odd_even_average(cycles, times, errors, kinds=None):
         out["error"].append(float(1 / np.sqrt(w.sum())))
         out["kind"].append(kind)
     return out
+
+
+def all_eclipses(t, y, t0, period, mode="auto", window=0.08, odd_even=False):
+    """Every eclipse of a light curve (flux) as a table: `mode` "dense" (eclipse_times, one time per eclipse),
+    "sparse" (chunk_times, one time per chunk and kind) or "auto": dense when the median spacing of the points is
+    below 1/50 of the period (an eclipse then has enough points of its own), else sparse. The cycle of a primary is
+    whole, of a secondary whole + ½. With `odd_even`, cycles 2n and 2n+1 are averaged (odd_even_average) and
+    "dropped" counts the cycles without a partner (else 0).
+    Returns {"cycle", "time", "error", "kind": lists, "dropped": int, "mode": the mode used}."""
+    t = np.asarray(t, float)
+    if mode == "auto":
+        mode = "dense" if np.median(np.diff(np.sort(t))) < period / 50 else "sparse"
+    found = (eclipse_times if mode == "dense" else chunk_times)(t, y, t0, period, window)
+    if not found:
+        raise ValueError("no eclipse could be timed with this ephemeris")
+    times, errors, kinds = (list(v) for v in zip(*found, strict=True))
+    shift = np.where(np.array(kinds) == "II", 0.5, 0.0)
+    cycles = (np.round((np.array(times) - t0) / period - shift) + shift).tolist()
+    if odd_even:
+        out = odd_even_average(cycles, times, errors, kinds)
+    else:
+        out = {"cycle": cycles, "time": times, "error": errors, "kind": kinds, "dropped": 0}
+    return {**out, "mode": mode}

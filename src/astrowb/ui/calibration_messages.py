@@ -8,4 +8,12 @@ TEMPLATES = (
         "Messages",
         "{name}: no image in extension {index}: give calibration frames with the same extensions as the lights",
     ),
+    # calibration/skyflat.py check_dithers, calibration/skyflat_step.py (CAL-11)
+    QT_TRANSLATE_NOOP("Messages", "at least five dithered frames are needed for a flat from the sky"),
+    QT_TRANSLATE_NOOP(
+        "Messages",
+        "the frames moved by {apart} px, less than twice a star's size ({size} px): stars would print through",
+    ),
+    QT_TRANSLATE_NOOP("Messages", "{file} is corrected with the night sky already: calibrate the night again first"),
+    QT_TRANSLATE_NOOP("Messages", "{file} was flat-fielded with {used}, not with {flat}"),
 )

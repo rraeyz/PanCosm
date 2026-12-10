@@ -13,4 +13,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "line {n}: '{line}' does not read as the columns chosen"),
     # timeseries/timing_methods.time_minimum's note (OC-2, ui/photometry_minimum_methods)
     QT_TRANSLATE_NOOP("Messages", "one branch only: the time is unreliable"),
+    # timeseries/etv.all_eclipses (OC-3, ui/eclipse_times_tab)
+    QT_TRANSLATE_NOOP("Messages", "no eclipse could be timed with this ephemeris"),
+    QT_TRANSLATE_NOOP("Messages", "eclipses"),  # its progress word
 )

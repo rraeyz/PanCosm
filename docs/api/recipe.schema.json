@@ -143,6 +143,56 @@
       "if": {
        "properties": {
         "step": {
+         "const": "calibration.illumination"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "star_size_px": {
+           "description": "Star size (px): Stars are cut out this wide; the frames must have moved twice as far",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 1.0
+          },
+          "nsigma": {
+           "description": "Star threshold: Pixels this many sky noises above the sky count as stars",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.5
+          },
+          "smooth": {
+           "description": "Smoothing scale (px): Only structure larger than this is corrected; the flat keeps the rest",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 3
+          },
+          "correct_lights": {
+           "description": "Flat-field the lights again: The lights are rewritten as if calibrated with the corrected flat",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "calibration.run"
         }
        }
@@ -2890,6 +2940,72 @@
       "if": {
        "properties": {
         "step": {
+         "const": "timeseries.eclipse_times"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "t0": {
+           "description": "Reference T0 (d): Time of a primary minimum of the ephemeris",
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "period": {
+           "description": "Period (d): Period of the ephemeris that places each eclipse",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "mode": {
+           "description": "Data: Dense: one time per eclipse; sparse: one per chunk of points; automatic: dense when the points are closer than 1/50 of the period",
+           "enum": [
+            "auto",
+            "dense",
+            "sparse",
+            null
+           ]
+          },
+          "window": {
+           "description": "Window (phase): Half-width of each eclipse's window, as a fraction of the period",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.01,
+           "maximum": 0.25
+          },
+          "odd_even": {
+           "description": "Average odd and even cycles: Cycles 2n and 2n+1 as one point, so a spot's alternating shift cancels",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "magnitudes": {
+           "description": "Magnitudes: The values are magnitudes (an eclipse makes them larger)",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "timeseries.frequencies"
         }
        }
@@ -3296,6 +3412,7 @@
        "app.update_time_tables",
        "astrometry.moving",
        "astrometry.solve",
+       "calibration.illumination",
        "calibration.run",
        "calibration.scan",
        "exoplanets.global_fit",
@@ -3347,6 +3464,7 @@
        "stacking.drizzle",
        "stacking.stack",
        "timeseries.bav_minima",
+       "timeseries.eclipse_times",
        "timeseries.frequencies",
        "timeseries.minimum",
        "timeseries.mission_lc",

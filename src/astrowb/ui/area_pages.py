@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication
 
-from . import mission_products
+from . import eclipse_times_tab, mission_products
 from .image_page import ImagePage
 from .lightcurve_page import LightCurvePage
 from .messages import translate
@@ -363,6 +363,7 @@ def make_lightcurve_page(main):
             on_fail=oc.show_error,
         )
     )
+    eclipse_times_tab.connect(main, page.eclipse_times_tab)  # OC-3
     fp = page.frequency_page
     fp.analyse_requested.connect(
         lambda t, y, params: main.run_step_for(

@@ -2,6 +2,30 @@
 
 Python: `from astrowb import api; api.calibration.<step>(…)`; command line: `astrowb-cli run calibration.<step> key=value …`.
 
+## calibration.illumination
+
+```text
+calibration.illumination  (Correct the flat with the night sky)
+
+A flat from the night sky (IRAF mkillumflat): the median of the dithered lights, stars cut out, over the
+flat, smoothed, corrects the flat's large-scale illumination. images: the calibrated lights of one filter,
+flat-fielded with `flat` (or not flat-fielded at all); refused when they moved less than twice a star's size.
+
+inputs:      images, flat
+outputs:     corrected_flat, illumination, illumination_range, calibrated
+  images  (files)  Images
+  flat  (file)  Flat frame
+  corrected_flat  (new_file)  Flat corrected with the night sky
+  illumination  (new_file)  Illumination correction
+  illumination_range  (number)  Range of the illumination correction (%)
+  calibrated  (files)  Calibrated frames
+parameters (default):
+  star_size_px = 10.0  (float, px, >= 1.0)  Star size: Stars are cut out this wide; the frames must have moved twice as far
+  nsigma = 3.0  (float, >= 0.5)  Star threshold: Pixels this many sky noises above the sky count as stars
+  smooth = 31  (int, px, >= 3)  Smoothing scale: Only structure larger than this is corrected; the flat keeps the rest
+  correct_lights = true  (bool)  Flat-field the lights again: The lights are rewritten as if calibrated with the corrected flat
+```
+
 ## calibration.run
 
 ```text

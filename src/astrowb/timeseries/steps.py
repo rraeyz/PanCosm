@@ -297,6 +297,39 @@ def occultation_step(inputs, params, ctx):
     return {"occultation": fit_occultation(inputs["time"], inputs["flux"], nboot=params["nboot"], rng=0)}
 
 
+@step(
+    "timeseries.eclipse_times",
+    inputs=("time", "flux"),
+    outputs=("eclipses",),
+    params=(
+        P("t0", "time", 0.0, unit="d", label=QT_TRANSLATE_NOOP("Steps", "Reference T0"),
+          help=QT_TRANSLATE_NOOP("Steps", "Time of a primary minimum of the ephemeris")),
+        P("period", "float", 1.0, unit="d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Period"),
+          help=QT_TRANSLATE_NOOP("Steps", "Period of the ephemeris that places each eclipse")),
+        P("mode", "choice", "auto", choices=("auto", "dense", "sparse"), label=QT_TRANSLATE_NOOP("Steps", "Data"),
+          help=QT_TRANSLATE_NOOP("Steps", "Dense: one time per eclipse; sparse: one per chunk of points; automatic: "
+                                 "dense when the points are closer than 1/50 of the period")),
+        P("window", "float", 0.08, min=0.01, max=0.25, label=QT_TRANSLATE_NOOP("Steps", "Window (phase)"),
+          help=QT_TRANSLATE_NOOP("Steps", "Half-width of each eclipse's window, as a fraction of the period")),
+        P("odd_even", "bool", False, label=QT_TRANSLATE_NOOP("Steps", "Average odd and even cycles"),
+          help=QT_TRANSLATE_NOOP("Steps", "Cycles 2n and 2n+1 as one point, so a spot's alternating shift cancels")),
+        P("magnitudes", "bool", False, label=QT_TRANSLATE_NOOP("Steps", "Magnitudes"),
+          help=QT_TRANSLATE_NOOP("Steps", "The values are magnitudes (an eclipse makes them larger)")),
+    ),
+)  # fmt: skip
+def eclipse_times_step(inputs, params, ctx):
+    """Times of every eclipse by the star's own template (OC-3, etv.all_eclipses), in the unit of the times."""
+    from .etv import all_eclipses
+
+    y = np.asarray(inputs["flux"], float)
+    if params["magnitudes"]:
+        y = 10 ** (-0.4 * (y - np.median(y)))
+    ctx.progress(0.05, "eclipses")
+    out = all_eclipses(inputs["time"], y, params["t0"], params["period"], params["mode"], params["window"],
+                       params["odd_even"])  # fmt: skip
+    return {"eclipses": out}
+
+
 @step("timeseries.villanova_minima", inputs=("kic",), outputs=("minima",))
 def villanova_minima_step(inputs, params, ctx):
     """Primary and secondary minima of a Kepler eclipsing binary from the Villanova catalogue's ETVs (needs the

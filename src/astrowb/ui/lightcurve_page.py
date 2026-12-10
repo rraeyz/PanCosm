@@ -9,7 +9,8 @@ from .period_page import PeriodPage
 
 
 class LightCurvePage(QTabWidget):
-    """Light curves: period search, frequency analysis, variable star search and occultation timing as tabs."""
+    """Light curves: period search, frequency analysis, variable star search, occultation timing and the times of all
+    eclipses (OC-3) as tabs."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -26,3 +27,7 @@ class LightCurvePage(QTabWidget):
         self.addTab(self.varfind_page, self.tr("Variable star search"))
         self.occultation_tab = OccultationTab(self)
         self.addTab(self.occultation_tab, self.tr("Occultation"))
+        from .eclipse_times_tab import EclipseTimesTab
+
+        self.eclipse_times_tab = EclipseTimesTab(self.period_page, self)
+        self.addTab(self.eclipse_times_tab, self.tr("Eclipse times"))
