@@ -9,7 +9,8 @@ ECLIPSE_METHODS = ("kvw", "mikulasek", "polynomial", "gaussian", "lorentzian", "
 
 @step("photometry.compare_minimum_methods", inputs=("light_curve",), outputs=("comparison",))
 def compare_minimum_methods_step(inputs, params, ctx):
-    """The same minimum by each eclipse method: rows of time, error and difference from Kwee–van Woerden (s)."""
+    """The same minimum by each eclipse method: rows of time, error, difference from Kwee–van Woerden (s) and the
+    method's notes; a method that failed on the data gives a row with its message only."""
     from ..timeseries.minima import dips
     from ..timeseries.timing_methods import compare_methods
 
@@ -26,6 +27,10 @@ def compare_minimum_methods_step(inputs, params, ctx):
     res = c["results"]
     ref = res["kvw"].t_min if "kvw" in res else None
     rows = [{"method": m, "time": r.t_min, "error": r.error,
-             "diff_s": None if ref is None else (r.t_min - ref) * 86400.0} for m, r in res.items()]  # fmt: skip
+             "diff_s": None if ref is None else (r.t_min - ref) * 86400.0, "notes": list(r.notes)}
+            for m, r in res.items()]  # fmt: skip
+    rows += [{"method": m, "message": msg} for m, msg in c["failed"].items()]
     return {"comparison": {"rows": rows, "time_scale": lc.get("time_scale"), "spread": c["spread"],
-                           "disagree": c["disagree"], "asymmetric": c["asymmetric"]}}  # fmt: skip
+                           "disagree": c["disagree"], "asymmetric": c["asymmetric"],
+                           "bisector_slope": c["bisector_slope"],
+                           "bisector_slope_err": c["bisector_slope_err"]}}  # fmt: skip

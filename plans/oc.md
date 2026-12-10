@@ -167,8 +167,17 @@ to 60 %, 60 realisations, each suited method unbiased within 0.3 × its error an
 or a trapezoid, with a free baseline slope): KvW stays the default; the bisector's error is 4 × too large on a flat
 bottom; the bisector's tilt from a 2 % spot asymmetry (8 s at depth 0.3) is below its error at S/N 100 with 160
 points (10 s) — the acceptance's 2 % holds only for denser or better data (5 % at S/N 600 with 400 points is found).
-Left: Deeg's revised KvW error, the automatic window and the trend fitted with the model, the timing panel and its
-"Compare methods" table in the windows, the 500-realisation acceptance with the W UMa shape, the speed check.
+(2026-12-10) The "Compare methods" table in Photometry's Timing stage (`ui/photometry_minimum_methods.py`:
+`show_comparison` in a house `DataTable`: method, time (6 decimals), error in s and in d, difference from KvW, the
+method's notes; a method that fails on the data shows its translated message in its row (`compare_methods` keeps
+it in "failed"); the spread and the bisector tilt with its symmetric / asymmetric verdict under it; no row is chosen
+for the user: "Use this time" sends the picked row through `area_actions.time_minimum` where Time of minimum's
+result goes, O−C list included; the step `photometry.compare_minimum_methods` runs on the engine's worker);
+`tests/ui/test_photometry_minimum_methods.py` (`test_compare_methods_gives_a_row_per_method_within_errors`,
+`test_a_method_that_fails_shows_its_message_in_its_row`, `test_use_this_time_goes_where_time_of_minimum_goes`).
+Left: Deeg's revised KvW error, the automatic window and the trend fitted with the model, the table in the Light
+curves and O−C windows (they time minima only in batches by an ephemeris), the 500-realisation acceptance with the
+W UMa shape, the speed check.
 - **Ours now:** `minima.kwee_van_woerden` (with bootstrap error), `polynomial_minimum`, `trapezoid_fit` (with covariates), `each_minimum`.
 - **Read first:** Kwee & van Woerden 1956; Mikulášek et al. 2014 (KvW: to use or not to use); Deeg 2021; Mikulášek
   2015 §2–3 (the model functions and their use for timing); the AVE manual's description of its methods.

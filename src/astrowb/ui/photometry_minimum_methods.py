@@ -62,7 +62,8 @@ def minimum_params(page):
 
 
 def add_compare(page, layout):
-    """The Compare methods button beside Time of minimum, and its table (hidden until there is a result)."""
+    """The Compare methods button beside Time of minimum, its table (hidden until there is a result) and Use this
+    time, which sends the row the user picks where Time of minimum sends its result (OC-2)."""
     page.compare_button = QPushButton(translate("PhotometryMinimum", "Compare methods"), page)
     page.compare_button.setEnabled(False)
     page.compare_button.setToolTip(
@@ -72,48 +73,89 @@ def add_compare(page, layout):
         )
     )
     page.compare_button.clicked.connect(lambda: compare(page))
-    from .kit.table import TableView
+    from .kit.table_view import DataTable
 
-    page.compare_table = TableView(page)
+    page.compare_table = DataTable(page)
     page.compare_table.setMaximumHeight(200)
     page.compare_table.setMinimumWidth(0)
+    page.compare_table.setToolTip(
+        translate("PhotometryMinimum", "Pick a method's row, then Use this time; none is chosen for you")
+    )
     page.compare_table.hide()
+    page.compare_choice = None
+    page.compare_table.row_chosen.connect(lambda key: _choose(page, key))
+    page.use_compared = QPushButton(translate("PhotometryMinimum", "Use this time"), page)
+    page.use_compared.setToolTip(
+        translate(
+            "PhotometryMinimum",
+            "Take the time of the method picked in the table as the minimum, as Time of minimum would (O−C list "
+            "included)",
+        )
+    )
+    page.use_compared.clicked.connect(lambda: use_compared(page))
+    page.use_compared.hide()
     layout.addWidget(page.minimum_button)  # one above the other: side by side they do not fit the stage column
     layout.addWidget(page.compare_button)
     layout.addWidget(page.compare_table)
+    layout.addWidget(page.use_compared)
 
 
 def compare(page):
     page.minimum_requested.emit(page.light_curve, {"compare": True})
 
 
-def show_comparison(page, c):
-    from astropy.table import Table
+def _choose(page, key):
+    page.compare_choice = key if key and "time" in key else None  # a failed method's row has no time
+    page.use_compared.setEnabled(page.compare_choice is not None)
 
+
+def use_compared(page):
+    if page.compare_choice is not None:
+        page.minimum_requested.emit(page.light_curve, {"use": page.compare_choice})
+
+
+def _cells(r, names):
+    from .messages import translate as message
+
+    if "message" in r:  # the method failed on these data: its reason in its row
+        return [names[r["method"]], None, None, None, None, message(r["message"])]
+    diff = None if r["diff_s"] is None else f"{r['diff_s']:+.1f}"
+    notes = "; ".join(message(n) for n in r.get("notes", ()))
+    return [names[r["method"]], f"{r['time']:.6f}", f"{r['error'] * 86400:.1f}", f"{r['error']:.6f}", diff, notes]
+
+
+def show_comparison(page, c):
     names = method_names()
-    rows = c["rows"]
-    t = translate
-    page.compare_table.set_table(
-        Table(
-            [
-                [names[r["method"]] for r in rows],
-                [f"{r['time']:.6f}" for r in rows],
-                [f"{r['error'] * 86400:.1f}" for r in rows],
-                ["" if r["diff_s"] is None else f"{r['diff_s']:+.1f}" for r in rows],
-            ],
-            names=[
-                t("PhotometryMinimum", "Method"),
-                t("PhotometryMinimum", "Time of minimum"),
-                t("PhotometryMinimum", "Error (s)"),
-                t("PhotometryMinimum", "Difference from KvW (s)"),
-            ],
-        )
-    )
+    header = [
+        translate("PhotometryMinimum", "Method"),
+        translate("PhotometryMinimum", "Time of minimum"),
+        translate("PhotometryMinimum", "Error (s)"),
+        translate("PhotometryMinimum", "Error (d)"),
+        translate("PhotometryMinimum", "Difference from KvW (s)"),
+        translate("PhotometryMinimum", "Note"),
+    ]
+    keys = [None if "message" in r else r | {"time_scale": c["time_scale"]} for r in c["rows"]]
+    page.compare_table.set_data(header, [_cells(r, names) for r in c["rows"]], keys)
     page.compare_table.show()
+    page.use_compared.show()
+    _choose(page, None)
+    lines = [translate("PhotometryMinimum", "Spread of the methods: {s:.1f} s").format(s=c["spread"] * 86400)]
     if c["disagree"]:
-        page.result.setText(
+        lines.append(
             translate(
                 "PhotometryMinimum",
                 "The methods differ by more than 3σ: the eclipse is badly covered or none of the shapes suits it.",
             )
         )
+    if c.get("bisector_slope_err"):
+        verdict = (
+            translate("PhotometryMinimum", "asymmetric")
+            if c["asymmetric"]
+            else translate("PhotometryMinimum", "symmetric")
+        )
+        lines.append(
+            translate(
+                "PhotometryMinimum", "Bisector tilt from 20 % to 80 % of the depth: {s:+.1f} ± {e:.1f} s ({verdict})"
+            ).format(s=c["bisector_slope"] * 86400, e=c["bisector_slope_err"] * 86400, verdict=verdict)
+        )
+    page.result.setText("\n".join(lines))

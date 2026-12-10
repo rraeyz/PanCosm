@@ -69,7 +69,8 @@ parameters (default):
 ```text
 photometry.compare_minimum_methods  (Compare timing methods)
 
-The same minimum by each eclipse method: rows of time, error and difference from Kwee–van Woerden (s).
+The same minimum by each eclipse method: rows of time, error, difference from Kwee–van Woerden (s) and the
+method's notes; a method that failed on the data gives a row with its message only.
 
 inputs:      light_curve
 outputs:     comparison

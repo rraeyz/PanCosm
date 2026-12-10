@@ -11,4 +11,6 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "no column is the time of minimum"),
     QT_TRANSLATE_NOOP("Messages", "no line reads as the columns chosen"),
     QT_TRANSLATE_NOOP("Messages", "line {n}: '{line}' does not read as the columns chosen"),
+    # timeseries/timing_methods.time_minimum's note (OC-2, ui/photometry_minimum_methods)
+    QT_TRANSLATE_NOOP("Messages", "one branch only: the time is unreliable"),
 )

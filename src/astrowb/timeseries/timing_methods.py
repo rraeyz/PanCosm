@@ -268,20 +268,22 @@ def compare_methods(t, y, err=None, methods=METHODS, bootstrap=100):
     their times, "chi2r": their scatter about the error-weighted mean in units of their errors, "disagree": chi2r > 9
     (the methods differ by more than 3 σ: the eclipse is badly covered or none of the shapes suits it),
     "bisector_slope" and its error (`asymmetry`), "asymmetric": True when the slope is significant}. A method whose
-    shape does not suit the eclipse reports a large error and so weighs little."""
-    results = {}
+    shape does not suit the eclipse reports a large error and so weighs little. "failed": {method: its message}."""
+    results, failed = {}, {}
     for m in methods:
         try:
             results[m] = time_minimum(t, y, err, method=m, bootstrap=bootstrap)
-        except (ValueError, RuntimeError):
-            continue
+        except (ValueError, RuntimeError) as e:
+            failed[m] = str(e)
     times = np.array([r.t_min for r in results.values()])
     errors = np.array([r.error for r in results.values()])
     if len(times) < 3 or not np.all(errors > 0):
-        return {"results": results, "spread": float(np.std(times)) if len(times) else 0.0, "chi2r": 0.0,
-                "disagree": False, "bisector_slope": 0.0, "bisector_slope_err": 0.0, "asymmetric": False}  # fmt: skip
+        return {"results": results, "failed": failed, "spread": float(np.std(times)) if len(times) else 0.0,
+                "chi2r": 0.0, "disagree": False, "bisector_slope": 0.0, "bisector_slope_err": 0.0,
+                "asymmetric": False}  # fmt: skip
     mean = np.sum(times / errors**2) / np.sum(1 / errors**2)
     chi2r = float(np.sum(((times - mean) / errors) ** 2) / (len(times) - 1))
     tilt, tilt_err, asym = asymmetry(t, y, float(mean))
-    return {"results": results, "spread": float(np.std(times)), "chi2r": chi2r, "disagree": chi2r > 9,
-            "bisector_slope": tilt, "bisector_slope_err": tilt_err, "asymmetric": asym}  # fmt: skip
+    return {"results": results, "failed": failed, "spread": float(np.std(times)), "chi2r": chi2r,
+            "disagree": chi2r > 9, "bisector_slope": tilt, "bisector_slope_err": tilt_err,
+            "asymmetric": asym}  # fmt: skip

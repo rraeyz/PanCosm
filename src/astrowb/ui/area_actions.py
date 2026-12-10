@@ -147,10 +147,6 @@ class AreaActions:
                 on_done=lambda out: show_comparison(page, out["comparison"]),
                 on_fail=lambda msg: page.result.setText(translate(msg)), area="photometry",
             )  # fmt: skip
-        if "period" not in params and pp.best and pp.time and len(pp.time) == len(light_curve["time"]):
-            params = params | {"period": float(pp.best), "t0": float(pp._t0())}  # from the period search just made
-            page.period.setText(f"{params['period']:.8f}")
-            page.t0.setText(f"{params['t0']:.6f}")
 
         def done(out):
             m = out["minimum"]
@@ -166,6 +162,13 @@ class AreaActions:
             if params.get("t0") and not self.oc_page.t0.text():
                 self.oc_page.t0.setText(repr(params["t0"]))
                 self.oc_page.period.setText(repr(params["period"]))
+
+        if "use" in params:  # the row the user picked in the Compare methods table goes where one method's result goes
+            return done({"minimum": params["use"]})
+        if "period" not in params and pp.best and pp.time and len(pp.time) == len(light_curve["time"]):
+            params = params | {"period": float(pp.best), "t0": float(pp._t0())}  # from the period search just made
+            page.period.setText(f"{params['period']:.8f}")
+            page.t0.setText(f"{params['t0']:.6f}")
 
         return self.run_step(
             "timeseries.minimum", {"light_curve": light_curve}, params, on_done=done, area="photometry"
