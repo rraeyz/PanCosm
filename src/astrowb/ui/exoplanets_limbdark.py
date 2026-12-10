@@ -84,7 +84,7 @@ def show(page, answer):
         return
     page.u1.setValue(answer["u1"])
     page.u2.setValue(answer["u2"])
-    page.ld_values = answer["u1"], answer["u2"]
+    page.ld_values, page.ld_source = (answer["u1"], answer["u2"]), answer["source"]
     page.ld_prior.setEnabled(True)
     teff, logg, feh = answer["star"]
     feh_text = f"{feh:g}" if feh is not None else translate("ExoplanetsLimbDark", "0 (not in the set: solar)")
@@ -94,7 +94,8 @@ def show(page, answer):
 
 
 def chosen_priors(page):
-    """{"u1": [u1, w], "u2": [u2, w]} when the tick is on, else {}."""
+    """{"u1": [u1, w, source], "u2": [u2, w, source]} when the tick is on, else {}."""
     if page.ld_values is None or not page.ld_prior.isChecked():
         return {}
-    return {n: [u, ld.PRIOR_WIDTH] for n, u in zip(("u1", "u2"), page.ld_values, strict=True)}
+    source = f"limb-darkening table: {page.ld_source}"
+    return {n: [u, ld.PRIOR_WIDTH, source] for n, u in zip(("u1", "u2"), page.ld_values, strict=True)}

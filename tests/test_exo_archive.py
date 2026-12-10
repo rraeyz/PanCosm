@@ -81,7 +81,7 @@ def test_window_fills_starts_and_ticked_priors_name_their_source(qtbot):
     assert page.period.value() == pytest.approx(1.42) and page.a_rs.value() == pytest.approx(6.25)
     assert "Beta et al. 2017" in page.prior_boxes["a_rs"].toolTip() and page.prior_boxes["a_rs"].isChecked()
     assert not page.prior_boxes["tc"].isChecked() and not page.prior_boxes["b"].isEnabled()  # b has no error
-    assert ui.chosen_priors(page) == {"a_rs": [6.25, pytest.approx(0.1)]}
+    assert ui.chosen_priors(page) == {"a_rs": [6.25, pytest.approx(0.1), "archive: " + page.archive_sets[1]["ref"]]}
     page.set_choice.setCurrentIndex(0)
     assert page.expected_rho.value() == pytest.approx(2.6) and page.k.value() == pytest.approx(0.145)
     ui.show_sets(page, TargetError("the NASA Exoplanet Archive does not know 'x b'"))

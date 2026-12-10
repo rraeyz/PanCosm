@@ -3005,7 +3005,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/camera_dialog.py" line="61"/>
         <source>A folder of flats, or flat files separated by &apos;;&apos;: two flats at each exposure, from short to near saturation</source>
-        <translation>Düz alan klasörü ya da ';' ile ayrılmış düz alan dosyaları: her pozda iki düz alan, kısadan doygunluğa yakın düzeye</translation>
+        <translation>Düz alan klasörü ya da &apos;;&apos; ile ayrılmış düz alan dosyaları: her pozda iki düz alan, kısadan doygunluğa yakın düzeye</translation>
     </message>
     <message>
         <location filename="../../ui/camera_dialog.py" line="63"/>
@@ -3051,7 +3051,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/camera_dialog.py" line="116"/>
         <source>Within 1 % of a straight line up to {lim:.0f} ADU.</source>
-        <translation>{lim:.0f} ADU'ya kadar doğrudan %1 içinde.</translation>
+        <translation>{lim:.0f} ADU&apos;ya kadar doğrudan %1 içinde.</translation>
     </message>
     <message>
         <location filename="../../ui/camera_dialog.py" line="122"/>
@@ -11755,57 +11755,57 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>MoreCharts</name>
     <message>
-        <location filename="../../ui/plan_more.py" line="78"/>
+        <location filename="../../ui/plan_more.py" line="84"/>
         <source>More charts of the night</source>
         <translation>Gecenin diğer grafikleri</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="83"/>
+        <location filename="../../ui/plan_more.py" line="89"/>
         <source>Moon distance</source>
         <translation>Ay uzaklığı</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="96"/>
+        <location filename="../../ui/plan_more.py" line="102"/>
         <source>Hour</source>
         <translation>Saat</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="100"/>
+        <location filename="../../ui/plan_more.py" line="106"/>
         <source>Sky at an hour</source>
         <translation>Bir saatteki gökyüzü</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="102"/>
+        <location filename="../../ui/plan_more.py" line="108"/>
         <source>Through the year</source>
         <translation>Yıl boyunca</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="108"/>
+        <location filename="../../ui/plan_more.py" line="114"/>
         <source>Get the forecast</source>
         <translation>Hava tahminini al</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="109"/>
+        <location filename="../../ui/plan_more.py" line="115"/>
         <source>Cloud cover, humidity and wind for the site from Open-Meteo (needs the internet; kept for an hour)</source>
         <translation>Gözlemevi için Open-Meteo&apos;dan bulutluluk, nem ve rüzgâr (internet gerekir; bir saat saklanır)</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="118"/>
+        <location filename="../../ui/plan_more.py" line="124"/>
         <source>Weather</source>
         <translation>Hava</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="126"/>
+        <location filename="../../ui/plan_more.py" line="132"/>
         <source>Tables</source>
         <translation>Tablolar</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="150"/>
+        <location filename="../../ui/plan_more.py" line="156"/>
         <source>Asking Open-Meteo…</source>
         <translation>Open-Meteo&apos;ya soruluyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="180"/>
+        <location filename="../../ui/plan_more.py" line="186"/>
         <source>Forecast fetched {when} UTC. {source}</source>
         <translation>Tahmin {when} UTC&apos;de alındı. {source}</translation>
     </message>
@@ -24490,8 +24490,8 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="56"/>
-        <source>A centre and a width for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat</source>
-        <translation>tc, k, a_rs ya da b için bir merkez ve bir genişlik (örn. NASA Ötegezegen Arşivi&apos;nden); yok: düz</translation>
+        <source>A centre, a width and optionally the source for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat</source>
+        <translation>tc, k, a_rs ya da b için bir merkez, bir genişlik ve isteğe bağlı olarak kaynağı (örn. NASA Ötegezegen Arşivi'nden); yok: düz</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="102"/>

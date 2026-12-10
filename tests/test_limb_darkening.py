@@ -102,7 +102,10 @@ def test_the_window_fills_u1_u2_and_priors_from_the_star(qtbot, monkeypatch):
     assert "Claret 2017" in page.ld_note.text() and "solar" in page.ld_note.text()
     assert ui.chosen_priors(page) == {}
     page.ld_prior.setChecked(True)
-    assert page.fit_ld.isChecked() and ui.chosen_priors(page) == {"u1": [0.3075, 0.05], "u2": [0.2743, 0.05]}
+    assert page.fit_ld.isChecked() and ui.chosen_priors(page) == {
+        "u1": [0.3075, 0.05, "limb-darkening table: " + page.ld_source],
+        "u2": [0.2743, 0.05, "limb-darkening table: " + page.ld_source],
+    }
     page.archive_sets[0]["values"]["teff"] = (3000, 50)  # below the table
     ui.ask(page)
     qtbot.waitUntil(lambda: "no limb-darkening" in page.ld_note.text(), timeout=10000)

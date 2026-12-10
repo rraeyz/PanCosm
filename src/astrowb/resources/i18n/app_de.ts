@@ -11753,57 +11753,57 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>MoreCharts</name>
     <message>
-        <location filename="../../ui/plan_more.py" line="78"/>
+        <location filename="../../ui/plan_more.py" line="84"/>
         <source>More charts of the night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="83"/>
+        <location filename="../../ui/plan_more.py" line="89"/>
         <source>Moon distance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="96"/>
+        <location filename="../../ui/plan_more.py" line="102"/>
         <source>Hour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="100"/>
+        <location filename="../../ui/plan_more.py" line="106"/>
         <source>Sky at an hour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="102"/>
+        <location filename="../../ui/plan_more.py" line="108"/>
         <source>Through the year</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="108"/>
+        <location filename="../../ui/plan_more.py" line="114"/>
         <source>Get the forecast</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="109"/>
+        <location filename="../../ui/plan_more.py" line="115"/>
         <source>Cloud cover, humidity and wind for the site from Open-Meteo (needs the internet; kept for an hour)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="118"/>
+        <location filename="../../ui/plan_more.py" line="124"/>
         <source>Weather</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="126"/>
+        <location filename="../../ui/plan_more.py" line="132"/>
         <source>Tables</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="150"/>
+        <location filename="../../ui/plan_more.py" line="156"/>
         <source>Asking Open-Meteo…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plan_more.py" line="180"/>
+        <location filename="../../ui/plan_more.py" line="186"/>
         <source>Forecast fetched {when} UTC. {source}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24488,7 +24488,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="56"/>
-        <source>A centre and a width for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat</source>
+        <source>A centre, a width and optionally the source for tc, k, a_rs or b (e.g. from the NASA Exoplanet Archive); none: flat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

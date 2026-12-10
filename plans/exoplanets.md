@@ -465,8 +465,13 @@ even; a secondary and an ellipsoidal variation red. Left: the search front end, 
 ### EXO-12. Results for a paper  (P1)
 **partial** — done (2026-11-12): `exoplanets/report.py`: the parameter table grouped as EXOFAST lays it out, each
 row symbol / description / median^{+a}_{−b} with the smaller error's digits, in A&A and AASTeX LaTeX and in
-Markdown; the posterior file is core.inference.results' NPZ (reload tested in EXO-5). Left: the prior table, the
-figures, the methods text, the HAT-P-3 table, the ExoClock / AAVSO / TFOP files.
+Markdown; the posterior file is core.inference.results' NPZ (reload tested in EXO-5). Done (2026-12-10), the prior
+table: `exoplanets/prior_table.py` (`used`, `latex` A&A/AASTeX, `markdown`, `ecsv`): every parameter of the transit
+fit with the prior it used (uniform limits, Gaussian inside them, flat, fixed) and its source, recorded by
+`photometry.transitfit` as the fit's "priors" (the archive and limb-darkening priors carry their source from the
+window); labels from `report.SYMBOLS`; `tests/test_exo_prior_table.py`. Left: the ECSV parameter table, a save
+action for the tables in the Exoplanets window, the figures, the methods text, the HAT-P-3 table, the ExoClock /
+AAVSO / TFOP files.
 - **Build:** the parameter table in EXOFAST's familiar layout (stellar, planetary, wavelength, telescope and
   transit parameters; symbol, description with units, median and 68 % interval) as LaTeX (AASTeX and A&A), ECSV and
   Markdown, with the right number of digits; a prior table (what was assumed, with sources); figures through

@@ -127,9 +127,11 @@ def choose(page, i):
 
 
 def chosen_priors(page):
-    """{name: [centre, width]} of the ticked priors of the chosen set; {} before a set is chosen."""
+    """{name: [centre, width, source]} of the ticked priors of the chosen set (the source for EXO-12's prior table);
+    {} before a set is chosen."""
     i = page.set_choice.currentIndex()
     if not 0 <= i < len(page.archive_sets):
         return {}
     ticked = [n for n, box in page.prior_boxes.items() if box.isEnabled() and box.isChecked()]
-    return pa.priors(page.archive_sets[i], ticked, night(page))
+    s = page.archive_sets[i]
+    return {n: [*v, f"archive: {s['ref']}"] for n, v in pa.priors(s, ticked, night(page)).items()}

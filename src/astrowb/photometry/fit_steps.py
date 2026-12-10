@@ -53,8 +53,8 @@ def _series(lc, name):
           help=QT_TRANSLATE_NOOP("Steps", "Posterior errors after the fit (the chains stop earlier once converged); "
                                  "0: none")),
         P("priors", "object", None, advanced=True, label=QT_TRANSLATE_NOOP("Steps", "Gaussian priors"),
-          help=QT_TRANSLATE_NOOP("Steps", "A centre and a width for tc, k, a_rs or b (e.g. from the NASA "
-                                 "Exoplanet Archive); none: flat")),
+          help=QT_TRANSLATE_NOOP("Steps", "A centre, a width and optionally the source for tc, k, a_rs or b "
+                                 "(e.g. from the NASA Exoplanet Archive); none: flat")),
     ],
 )  # fmt: skip
 def transit_fit_step(inputs, params, ctx):

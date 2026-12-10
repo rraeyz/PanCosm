@@ -4,13 +4,25 @@ interval as ^{+a}_{−b} with the digits of the smaller error (core.inference.re
 
 from ..core.inference.results import rounded
 
+# name -> (symbol, description with units) of the transit fit's parameters (photometry.transitfit), for the tables
+SYMBOLS = {"period": ("$P$", "Period (days)"), "tc": ("$T_C$", "Mid-transit time (days)"),
+           "k": ("$R_P/R_*$", "Radius ratio"), "a_rs": ("$a/R_*$", "Semi-major axis in stellar radii"),
+           "b": ("$b$", "Impact parameter"), "u1": ("$u_1$", "Linear limb-darkening coefficient"),
+           "u2": ("$u_2$", "Quadratic limb-darkening coefficient"), "baseline": ("$F_0$", "Baseline flux"),
+           "occ": ("$\\delta_S$", "Eclipse depth (fraction of the star's light)")}  # fmt: skip
+
+
+def symbol(name):
+    """(symbol, description); a detrending series' name gives its coefficient."""
+    return SYMBOLS.get(name) or (f"$c_{{\\rm {name}}}$", f"Detrending coefficient on {name}")
+
 
 def _cell(median, minus, plus):
     v, lo, hi = rounded(median, minus, plus)
     return f"${v}^{{+{hi}}}_{{-{lo}}}$"
 
 
-def latex(rows, style="aa", caption="Median values and 68 % intervals", label="tab:planet"):
+def latex(rows, style="aa", caption="Median values and 68 \\% intervals", label="tab:planet"):
     """rows: [(group, symbol, description, (median, minus, plus))] in order; the groups become sub-headings."""
     if style not in ("aa", "aastex"):
         raise ValueError(f"unknown table style: {style}")

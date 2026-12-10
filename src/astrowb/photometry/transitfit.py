@@ -42,7 +42,8 @@ def fit(t, flux, err, period, start, free=("tc", "k", "a_rs", "b", "baseline"), 
     names = [n for n in NAMES if n in free]
     z = {k: (np.asarray(v, float) - np.mean(v)) / (np.std(v) or 1.0) for k, v in (detrend or {}).items()}
     z_names = list(z)
-    priors = {k: (c - t0 if k == "tc" else c, w) for k, (c, w) in (priors or {}).items()}  # tc absolute, as start
+    given = priors or {}  # {name: (centre, width) or (centre, width, source)}
+    priors = {k: (c - t0 if k == "tc" else c, w) for k, (c, w, *_) in given.items()}  # tc absolute, as start
     lo = {"tc": x.min() - 1, "k": 1e-3, "a_rs": 1.01, "b": 0.0, "u1": -1.0, "u2": -1.0, "baseline": -np.inf, "occ": 0.0}
     hi = {"tc": x.max() + 1, "k": 0.5, "a_rs": 200.0, "b": 1.5, "u1": 2.0, "u2": 2.0, "baseline": np.inf, "occ": 5.0}
 
@@ -90,9 +91,21 @@ def fit(t, flux, err, period, start, free=("tc", "k", "a_rs", "b", "baseline"), 
     if red_noise and out["beta"] > 1:  # correlated residuals: every point counts for less than its error says
         out["errors"] = {k2: float(v2 * out["beta"]) for k2, v2 in errs.items()}
         out["red_noise_scale"] = out["beta"]
+    out["priors"] = _priors_used(period, v, names + z_names, lo, hi, given, t0, eclipse)
     if mcmc_steps:
         out["mcmc"] = _posterior(resid, sol.x, cov, names + z_names, bounds, mcmc_steps, t0, ctx)
     return out
+
+
+def _priors_used(period, v, free, lo, hi, given, t0, eclipse):
+    """EXO-12's prior table rows (exoplanets.prior_table.used): tc's limits made absolute again; occ only when the
+    eclipse is fitted (the transit fit has no occultation)."""
+    from ..exoplanets.prior_table import used
+
+    fixed = {"period": period} | {n: v[n] for n in NAMES if n not in free and (eclipse or n != "occ")}
+    lo, hi = lo | {"tc": lo["tc"] + t0}, hi | {"tc": hi["tc"] + t0}
+    sources = {k: p[2] for k, p in given.items() if len(p) > 2}
+    return used(fixed, free, lo, hi, {k: p[:2] for k, p in given.items()}, sources)
 
 
 def _posterior(resid, x0, cov, names, bounds, steps, t0, ctx):
