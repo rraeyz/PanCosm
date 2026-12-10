@@ -6,7 +6,8 @@ frames still calibrates — with the reason and the age said.
     lib.add(path)                         copies the master in and indexes it from its header
     m = lib.best(kind, light_header, now) {"path", "age_days", "valid", "why"} or None
     lib.retire(path)                      kept on disk, no longer offered
-    cmp = compare(a, b)                   ratio statistics of two masters (and where a dust shadow moved)
+    lib.delete(path)                      the file and its index entry removed
+    cmp = compare(a, b)                   the ratio of two masters, its statistics (and where a dust shadow moved)
 
 Validity per kind (editable): bias 90 days, dark 90 days, flat 7 days — an older master is offered marked, never
 used silently.
@@ -84,6 +85,11 @@ class Library:
                 e["retired"] = True
         self._save()
 
+    def delete(self, path):
+        Path(path).unlink(missing_ok=True)
+        self.entries = [e for e in self.entries if e["path"] != str(path)]
+        self._save()
+
     def best(self, kind, light_header, now=None, temp_tol=2.0):
         """The fitting master of this kind for a light (same size, binning and read-out; a dark of the same
         exposure and temperature; a flat of the same filter), the newest first; None when none fits at all."""
@@ -120,8 +126,9 @@ class Library:
 
 
 def compare(a, b, min_depth=0.01):
-    """{"ratio_median", "ratio_rms", "moved_dust"}: two masters of the same kind divided; the dust shadows of each
-    (calibration/quality.dust) and those of one not at the other's places (a mote that moved)."""
+    """{"ratio", "ratio_mean", "ratio_median", "ratio_rms", "moved_dust"}: two masters of the same kind divided
+    (the ratio image and its statistics); the dust shadows of each (calibration/quality.dust) and those of one not at
+    the other's places (a mote that moved)."""
     from .quality import dust
 
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -131,5 +138,5 @@ def compare(a, b, min_depth=0.01):
     def unmatched(xs, ys):
         return [d for d in xs if all(np.hypot(d["x"] - e["x"], d["y"] - e["y"]) > 2 * max(d["radius"], 3) for e in ys)]
 
-    return {"ratio_median": float(np.nanmedian(r)), "ratio_rms": float(np.nanstd(r)),
-            "moved_dust": unmatched(da, db) + unmatched(db, da)}  # fmt: skip
+    return {"ratio": r, "ratio_mean": float(np.nanmean(r)), "ratio_median": float(np.nanmedian(r)),
+            "ratio_rms": float(np.nanstd(r)), "moved_dust": unmatched(da, db) + unmatched(db, da)}  # fmt: skip

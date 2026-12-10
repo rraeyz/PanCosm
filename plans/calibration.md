@@ -354,8 +354,14 @@ Files `calibration.library_folder` (default `masters` in the settings folder) an
 marked "from the library, 12 days old", outside it only listed in amber with what is done instead; the night's own
 masters always win; each library master read once; `add_masters`: the run's masters filed, not twice, "n masters added
 to the library"; `shown_plan` for the Calibrate page's notes and Plan tab); step param `library_folder`, output
-`library_used`. Tests (tests/test_calibration_library_use.py). Left: the Library dialog, QC values in the index (left
-out), a camera rotation (`ROTATANG`) ending a flat's validity.
+`library_used`. Tests (tests/test_calibration_library_use.py). Done (2026-12-10): the Library dialog — Calibration →
+Process → "Library of masters…" (`ui/library_dialog.py`, `LibraryDialog`): the masters in a house table (kind, filter,
+exposure, temperature, binning, read-out, date, age in days, valid by the library's own `valid` days, retired, file);
+"Compare two…" (two of the same kind and size, off the window's thread) shows the ratio image and its mean / median /
+std and the dust shadows that moved (`compare` now returns `ratio` and `ratio_mean`); "Retire"; "Delete…" after a
+question naming the files (`Library.delete`: the file and its index entry); a folder without a library shows an empty
+table and a note. Tests (tests/test_library_dialog.py). Left: QC values in the index (left out), a camera rotation
+(`ROTATANG`) ending a flat's validity.
 - **Reference:** MaxIm DL keeps calibration groups between sessions; N.I.N.A.'s flat and dark libraries; observatory
   pipelines select masters by date validity.
 - **Build:** `calibration/library.py`: a folder (Settings → Files) with masters filed by camera / binning / gain /
@@ -571,7 +577,14 @@ estimate shown before Run: `ui/calibrate_estimate.py` ("This run writes about N 
 Y GB", refreshed with frames, folder and colour split; `refused` stops the run with the disk message), with
 `output.count_files` / `free_bytes`. Tests: tests/test_atomic_write.py (interrupted write leaves nothing, a failed
 overwrite keeps the old file, bytes equal a plain write), tests/ui/test_calibration_estimate.py (line, refusal).
-Left: the naming pattern, compression and 16-bit choices, the IRAF keywords with checksums, resuming.
+Done (2026-12-10): the IRAF keywords: `calibration/iraf_keys.py` (`write` from `steps._record_masters`: CALSTAT
+'BDF' / 'BD' / … of what was applied, ZEROCOR / DARKCOR / FLATCOR = the master's file name with its BLAKE2
+`provenance.checksum` in the comment, a long name kept by its tail; LINCOR = the coefficients), TRIM (the kept
+section) in `masters._corrected_header`, CRCOR (pixels replaced) beside CRCLEAN; nothing for a skipped correction.
+`steps._save_master` records the master's provenance itself, so the step's later marking no longer rewrites it
+and the checksums stay true. OVERSCAN (level, section in its comment) and ILLUMCOR (`skyflat_step`) kept as they
+were; FRINGCOR waits for a fringe correction in the run. Tests: tests/test_calibration_iraf_keys.py.
+Left: the naming pattern, compression and 16-bit choices, resuming.
 - **Ours now:** `masters.save`, calibrated files written next to a chosen output folder as float32 FITS with HISTORY lines.
 - **Build:** output naming pattern (Settings → Files; default `<output>/<night>/<type>/<original name>_cal.fits`
   with tokens for object, filter, date, sequence number); data type choices: float32 (default), float32 RICE /

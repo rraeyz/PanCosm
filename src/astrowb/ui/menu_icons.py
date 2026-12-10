@@ -41,6 +41,7 @@ KINDS = {  # (the item's English text, its kind): the text is the test's check t
         ("Clear", "clear"),
         ("Measure the camera…", "camera_measure"),
         ("Edit the headers of many files…", "edit_headers"),
+        ("Library of masters…", "open"),
     ),
     "timeseries": (
         ("Remove outliers (σ)", "leave_out"),

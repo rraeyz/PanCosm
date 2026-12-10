@@ -10,7 +10,7 @@ from ..engine.steps import step
 from ..hdr import get
 from ..io import bayer
 from ..io.lzw import readable
-from . import extensions, library_use, lights_report, master_method, masters, planes_out, trails_run
+from . import extensions, iraf_keys, library_use, lights_report, master_method, masters, planes_out, trails_run
 from .frames import Frame, scan
 from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
 
@@ -201,10 +201,12 @@ def _order(plan, reps, kinds, temp_tol):
 
 
 def _record_masters(header, entry, built, flat_used, params):
-    """CALB / CALD / CALF keywords and the provenance record of one calibrated light (ARC-11)."""
+    """CALB / CALD / CALF keywords, CALSTAT and the IRAF ones (CAL-14) and the provenance record of one calibrated
+    light (ARC-11)."""
     used = {k: built[entry[k]][2] for k in ("bias", "dark", "flat") if entry[k] and (k != "flat" or flat_used)}
     for kind in ("bias", "dark", "flat"):
         header[f"CAL{kind[0].upper()}"] = (Path(used.get(kind, "none")).name, f"{kind} used for calibration")
+    iraf_keys.write(header, used, params.get("linearity") or ())
     provenance.to_fits(header, provenance.record("calibration.run", params, {"light": entry["light"], **used}))
 
 
@@ -367,6 +369,9 @@ def _save_master(out, kind, n, data, header, qc, paths, used, var=None):
     name = f"master_{kind}_{n:02d}.fits"
     qc[name] = _quality(kind, data, header, list(paths), *used)
     qc_header(header, qc[name])
+    # recorded now, so the step's own marking (engine.steps._mark_products) leaves the file as the lights' ZEROCOR /
+    # DARKCOR / FLATCOR checksums name it (CAL-14)
+    provenance.to_fits(header, provenance.record("calibration.run", used[2], {"frames": list(paths)}))
     return planes_out.save_master(out / "masters" / name, data, header, var)
 
 
@@ -432,6 +437,7 @@ def _remove_cosmic_rays(data, header, params, mask_out=None):
     if mask_out is not None:
         mask_out.append(mask)
     header["CRCLEAN"] = (int(mask.sum()), "pixels replaced by astroscrappy")
+    header["CRCOR"] = (int(mask.sum()), "cosmic-ray pixels replaced")  # the IRAF keyword (CAL-14)
     return np.where(np.isnan(data), np.nan, clean).astype(np.float32)
 
 

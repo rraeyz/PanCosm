@@ -247,6 +247,9 @@ def _corrected_header(header, layout):
     elif np.any(layout[2]):
         out["OVERSCAN"] = (float(np.mean(layout[2])), "mean ESO prescan / overscan level subtracted")
     r0, c0 = layout[0].start or 0, layout[1].start or 0
+    r1, c1 = layout[0].stop, layout[1].stop
+    if (r0, r1, c0, c1) != (0, header.get("NAXIS2", r1), 0, header.get("NAXIS1", c1)):  # IRAF's keyword (CAL-14)
+        out["TRIM"] = (f"[{c0 + 1}:{c1},{r0 + 1}:{r1}]", "trim section kept of the raw frame")
     if (r0 or c0) and "BAYERPAT" in out:  # the colour pattern now starts at the first kept pixel
         out["XBAYROFF"] = (int(get(out, "XBAYROFF", default=0)) + c0) % 2
         out["YBAYROFF"] = (int(get(out, "YBAYROFF", default=0)) + r0) % 2

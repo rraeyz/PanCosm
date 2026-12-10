@@ -33,32 +33,25 @@ def _mirror(widget, parent=None, short=None):
     return act
 
 
-def _camera_action(main, win):
-    """Masters → Measure the camera… (CAL-9): gain and read noise from two flats and two biases."""
-    act = QAction(QCoreApplication.translate("MainWindow", "Measure the camera…"), win)
+def _dialogs(main, win):
+    """Process → Measure the camera… (CAL-9), Edit the headers of many files… (CAL-23), Library of masters… (CAL-7)."""
+    from importlib import import_module
 
-    def show():
-        from .camera_dialog import CameraDialog
+    def action(text, module, name):
+        act = QAction(text, win)
 
-        win.camera_dialog = CameraDialog(main.settings, win)
-        win.camera_dialog.show()
+        def show():
+            win.process_dialog = getattr(import_module(f".{module}", __package__), name)(main.settings, win)
+            win.process_dialog.show()  # kept on the window: a dialog without a reference is collected
 
-    act.triggered.connect(show)
-    return act
+        act.triggered.connect(show)
+        return act
 
-
-def _headers_action(main, win):
-    """Process → Edit the headers of many files… (CAL-23)."""
-    act = QAction(QCoreApplication.translate("MainWindow", "Edit the headers of many files…"), win)
-
-    def show():
-        from .headers_dialog import HeadersDialog
-
-        win.headers_dialog = HeadersDialog(main.settings, win)
-        win.headers_dialog.show()
-
-    act.triggered.connect(show)
-    return act
+    return [action(QCoreApplication.translate("MainWindow", "Measure the camera…"), "camera_dialog", "CameraDialog"),
+            action(QCoreApplication.translate("MainWindow", "Edit the headers of many files…"), "headers_dialog",
+                   "HeadersDialog"),
+            action(QCoreApplication.translate("MainWindow", "Library of masters…"), "library_dialog",
+                   "LibraryDialog")]  # fmt: skip
 
 
 def calibrate(main, page, win):
@@ -115,7 +108,7 @@ def calibrate(main, page, win):
             ),
             (
                 QCoreApplication.translate("MainWindow", "&Process"),
-                [run, None, stack, _mirror(page.drizzle), None, _camera_action(main, win), _headers_action(main, win)],
+                [run, None, stack, _mirror(page.drizzle), None, *_dialogs(main, win)],
             ),
             (QCoreApplication.translate("MainWindow", "Se&nd"), [send]),
         ],
