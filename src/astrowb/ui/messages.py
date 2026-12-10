@@ -118,6 +118,8 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "the mask is {a} × {b} px, the frames {c} × {d}"),
     QT_TRANSLATE_NOOP("Messages", "give a folder for the copies, or allow writing into the files themselves"),
     QT_TRANSLATE_NOOP("Messages", "the flats are no brighter than the biases: the gain cannot be measured"),
+    QT_TRANSLATE_NOOP("Messages", "a photon-transfer curve needs at least 3 pairs of flats, got {n}"),
+    QT_TRANSLATE_NOOP("Messages", "{n} flats at {t} s: the series needs two flats at each exposure"),
     QT_TRANSLATE_NOOP("Messages", "the file needs columns for the name, the right ascension and the declination"),
     QT_TRANSLATE_NOOP("Messages", "the forecast service sent no hours"),
     QT_TRANSLATE_NOOP("Messages", "the target cannot be kept inside the frame with these margins"),

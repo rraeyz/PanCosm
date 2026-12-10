@@ -398,8 +398,13 @@ well where the variance turns over; `linearity`: the correction in masters.linea
 `shutter_offset`). Tests (tests/test_detector.py): a synthetic camera — gain 1.8 and read noise 6.5 within 3 %,
 full well within 6 %, the 2 % non-linearity at 50 000 ADU corrected within 0.3 %, the shutter's 12 ms within 2 ms.
 Calibration → Process → "Measure the camera…" (two flats, two biases → gain and read noise → "Save to the camera
-profile"; test). Left: the photon-transfer and linearity plots in that tool, dark current against
-temperature, the shutter map, amplifiers, the real flat series.
+profile"; test). Done (2026-12-10), the photon-transfer and linearity plots in that tool: an optional "Flat
+series…" (a folder or files, two flats at each EXPTIME, with the two biases) → `ui/camera_series.py`
+(`pairs_by_exposure`, `measure_series`: `photon_transfer` then `linearity` on its means, one pair in memory at a
+time; `ptc_figure`: variance against mean log–log, the line of slope 1 / gain, the full-well point;
+`linearity_figure`: the deviation in percent against exposure, the ±1 % band, the 1 % limit) as two house plots;
+`photon_transfer` asks for 3 pairs at least, and a saturated pair's variance is 0, not NaN (tests/
+test_camera_series.py). Left: dark current against temperature, the shutter map, amplifiers, the real flat series.
 - **Reference:** IRAF `findgain` (Janesick's two-flats-two-biases method: `g = [(F̄1 + F̄2) − (B̄1 + B̄2)] /
   [σ²(F1 − F2) − σ²(B1 − B2)]`, `RN = g σ(B1 − B2) / √2`); the photon-transfer curve (variance against mean over a
   series of flat pairs; Janesick 2007); linearity from an exposure series with a monitor of lamp stability;

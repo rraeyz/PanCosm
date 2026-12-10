@@ -28,7 +28,7 @@ def _clipped_var(x):
     x = np.asarray(x, float).ravel()
     med = np.median(x)
     s = 1.4826 * np.median(np.abs(x - med))
-    keep = np.abs(x - med) < 5 * s  # a cosmic ray or a hot pixel does not count
+    keep = np.abs(x - med) <= 5 * s  # a cosmic ray or a hot pixel does not count; a saturated pair: 0, not NaN
     return float(np.var(x[keep], ddof=1))
 
 
@@ -56,8 +56,9 @@ def gain_read_noise(flat1, flat2, bias1, bias2, box=100):
 
 
 def photon_transfer(pairs, bias1, bias2, region=None):
-    """pairs: [(flat_a, flat_b)] at increasing levels. {"mean", "variance" (ADU, per pair), "gain" (from the straight
-    part, e⁻/ADU), "full_well" (ADU, where the variance turns over, or None)}."""
+    """pairs: (flat_a, flat_b) at increasing levels, any iterable (a generator keeps one pair in memory).
+    {"mean", "variance" (ADU, per pair), "gain" (from the straight part, e⁻/ADU), "full_well" (ADU, where the
+    variance turns over, or None)}."""
     b1, b2 = (np.asarray(a, float) for a in (bias1, bias2))
     sl = region or (slice(None), slice(None))
     bias_var = _clipped_var(b1[sl] - b2[sl]) / 2
@@ -67,6 +68,8 @@ def photon_transfer(pairs, bias1, bias2, region=None):
         a, b = np.asarray(a, float)[sl], np.asarray(b, float)[sl]
         means.append((a.mean() + b.mean()) / 2 - level)
         variances.append(_clipped_var(a - b) / 2 - bias_var)
+    if len(means) < 3:  # the straight part is fitted on at least three pairs
+        raise AppError("a photon-transfer curve needs at least 3 pairs of flats, got {n}", n=len(means))
     means, variances = np.array(means), np.array(variances)
     peak = int(np.argmax(variances))
     full = float(means[peak]) if peak < len(means) - 1 else None  # still rising at the last pair: not reached
