@@ -606,6 +606,12 @@ suggestion column (after PER-10), the GPU batch and its timing.
 
 (agents add findings here with a proposed priority; the architect moves them into steps)
 
+- (P1, 2026-12-10) `compute/bls.gpu_bls_power` on the macOS CI runner's Metal GPU once gave the half period
+  (0.1282 d for 0.2563 d) in `tests/test_period.py::test_bls_keeps_the_users_shortest_period`; the same commit
+  passed there in another run, and the CPU and llvmpipe give the right period with twice the power at P as at P/2.
+  Not reproduced here (no Metal device). To check: the scratch block per trial against n_bins + 1 for the shortest
+  periods (a thread writing past its block would race with its neighbour), and the float32 phases near p_min.
+
 ## Done
 
 (history before 2026-11-09: `docs/history/HANDOFF-2026-11.md`)
