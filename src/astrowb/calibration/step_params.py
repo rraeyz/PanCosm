@@ -234,6 +234,15 @@ describe(
         advanced=True,
     ),
     P(
+        "resume",
+        "bool",
+        False,
+        label=QT_TRANSLATE_NOOP("Steps", "Resume"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "Frames already written by an earlier run with the same inputs and settings are kept"
+        ),
+    ),
+    P(
         "linearity",
         "table",
         (),

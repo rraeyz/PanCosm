@@ -20,6 +20,7 @@ from . import (
     masters,
     naming,
     planes_out,
+    resume,
     trails_run,
 )
 from .frames import Frame, scan
@@ -131,6 +132,7 @@ def _unused_groups(plan, reps, temp_tol):
     outputs=(
         "masters",
         "calibrated",
+        "kept",
         "missing",
         "failed_masters",
         "arcs",
@@ -162,10 +164,12 @@ def _unused_groups(plan, reps, temp_tol):
     library_folder="",
     name_pattern="{name}",
     data_type="float32",
+    resume=False,
 )
 def run_step(inputs, params, ctx):
     """Build every master the plan needs, then calibrate every light. Missing corrections are skipped and listed.
-    linearity: coefficients c0, c1, c2... of the camera's linearity correction (masters.linearity), or empty."""
+    linearity: coefficients c0, c1, c2... of the camera's linearity correction (masters.linearity), or empty.
+    resume: lights (and masters) already written with this run's provenance hash are kept, not written again."""
     from .output import check_space, estimate
 
     need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True),
@@ -225,7 +229,9 @@ def _record_masters(header, entry, built, flat_used, params):
     for kind in ("bias", "dark", "flat"):
         header[f"CAL{kind[0].upper()}"] = (Path(used.get(kind, "none")).name, f"{kind} used for calibration")
     iraf_keys.write(header, used, params.get("linearity") or ())
-    provenance.to_fits(header, provenance.record("calibration.run", params, {"light": entry["light"], **used}))
+    provenance.to_fits(
+        header, provenance.record("calibration.run", resume.hashed(params), {"light": entry["light"], **used})
+    )
 
 
 def _master(kind, paths, bias, dark, params, var):
@@ -248,12 +254,9 @@ def _run(inputs, params, ctx):
     reps = {group_key(f): f for f in frames if f.kind in kinds.values()}  # one representative frame per group
 
     def best(kind, rep):  # the already built master of `kind` that matches frame `rep`, by the plan's rules
-        cands = [reps[k] for k in built if k[0] == kind]
-        m = best_bias(rep, cands) if kind == "bias" else best_dark(rep, cands, temp_tol, lambda _: has_bias())
+        cands, has_bias = [reps[k] for k in built if k[0] == kind], any(k[0] == "bias" for k in built)
+        m = best_bias(rep, cands) if kind == "bias" else best_dark(rep, cands, temp_tol, lambda _: has_bias)
         return built[group_key(m)] if m else (None, None, None)
-
-    def has_bias():
-        return any(k[0] == "bias" for k in built)
 
     temp_tol = params["temp_tol"]
     unused, order = _order(plan, reps, kinds, temp_tol)
@@ -282,12 +285,11 @@ def _run(inputs, params, ctx):
         variances[key] = var
 
     built |= from_library
-    calibrated, arcs, defect_maps, dark_scales, found_trails, seen, taken = [], [], {}, [], [], {}, set()
+    calibrated, arcs, kept, defect_maps, dark_scales, found_trails, seen, taken = [], [], [], {}, [], [], {}, set()
     lamps = {f.path for f in frames if f.kind == "arc"}  # calibrated, but kept out of the stacks and photometry
-    lights = plan.lights
-    for n, entry in enumerate(lights):
+    for n, entry in enumerate(plan.lights):
         ctx.check()
-        ctx.progress(0.5 + 0.5 * n / max(1, len(lights)), "calibrating")
+        ctx.progress(0.5 + 0.5 * n / max(1, len(plan.lights)), "calibrating")
         light, header = _read_light(entry["light"], seen)
         if light is None:  # unreadable: left out and said so (CAL-6), the night goes on
             continue
@@ -297,6 +299,12 @@ def _run(inputs, params, ctx):
         # spectra: an echelle / long-slit flat is not a sensitivity map (its gaps between orders are near zero);
         # it is built as a master and used by the spectroscopy page for tracing and the blaze instead
         f = built[entry["flat"]][0] if entry["flat"] and params["divide_flat"] else None
+        pattern = bayer.pattern_of(header) if params["split_colour"] else None
+        stem = naming.path(out, params.get("name_pattern"), header, entry["light"], n + 1, taken)
+        if done := resume.kept(stem, pattern, entry, built, f is not None, params):  # CAL-14: written before
+            kept += done
+            (arcs if entry["light"] in lamps else calibrated).extend(done)
+            continue
         exptime = get(header, "EXPTIME", "EXPOSURE", default=0.0)
         k, defects = 1.0, None
         if params["optimize_dark"] and d is not None:
@@ -306,10 +314,8 @@ def _run(inputs, params, ctx):
             dark_scales.append(float(k))
         if params["fix_defects"] and (d is not None or f is not None):
             defects = _defects(entry, b, d, dh, f, defect_maps, out, header, params.get("defect_repair", "neighbours"))
-        pattern = bayer.pattern_of(header) if params["split_colour"] else None
         data = _repair(masters.calibrate(light, exptime, b, d, dh, f, dark_factor=k), defects, pattern, params)
         _record_masters(header, entry, built, f is not None, params)
-        stem = naming.path(out, params.get("name_pattern"), header, entry["light"], n + 1, taken)
         # a colour mosaic: each colour its own half-size image (cosmic rays are found per colour, after the split)
         channels, cosmic = bayer.split(data, pattern).items() if pattern else [("", data)], []
         for colour, plane in channels:
@@ -324,12 +330,12 @@ def _run(inputs, params, ctx):
                                     cosmic[-1] if cosmic else None, band)  # fmt: skip
             (arcs if entry["light"] in lamps else calibrated).append(saved)
         lights_report.add(seen, entry["light"], light, data, defects, cosmic)
-    written = [v[2] for v in built.values()] + [str(v[1]) for v in defect_maps.values()]
     return {
         "unused_groups": _unused_list(plan, unused),
-        "masters": written,
+        "masters": [v[2] for v in built.values()] + [str(v[1]) for v in defect_maps.values()],
         "library_used": [[Path(k[2]).name, k[0]] for k in sorted(from_library)],
         "calibrated": calibrated,
+        "kept": kept,  # CAL-14: resumed, already written (also in calibrated / arcs)
         "missing": plan.missing,
         "failed_masters": failed,
         "master_methods": methods,
@@ -399,7 +405,10 @@ def _save_master(out, kind, n, data, header, qc, paths, used, var=None):
     qc_header(header, qc[name])
     # recorded now, so the step's own marking (engine.steps._mark_products) leaves the file as the lights' ZEROCOR /
     # DARKCOR / FLATCOR checksums name it (CAL-14)
-    provenance.to_fits(header, provenance.record("calibration.run", used[2], {"frames": list(paths)}))
+    rec = provenance.record("calibration.run", resume.hashed(used[2]), {"frames": list(paths)})
+    provenance.to_fits(header, rec)
+    if used[2].get("resume") and resume.same(out / "masters" / name, provenance.digest(rec)):
+        return str(out / "masters" / name)  # kept: the lights' hashes name its checksum (CAL-14)
     return planes_out.save_master(out / "masters" / name, data, header, var)
 
 

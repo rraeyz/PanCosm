@@ -30,7 +30,7 @@ from . import automatic
 from .calibrate_cosmics import cosmic_params
 from .calibrate_defects import add_defect_options, defect_params
 from .calibrate_edits import add_frame_edits, grey, used, with_kinds
-from .calibrate_estimate import add_estimate_label, refused
+from .calibrate_estimate import add_estimate_label, add_resume, kept_line, refused
 from .calibrate_estimate import refresh as refresh_estimate
 from .calibrate_folders import add_folder_checks
 from .calibrate_follow import add_follow_button
@@ -258,9 +258,8 @@ class CalibratePage(Undoable, QWidget):
         add_follow_button(self, lay)  # CAL-22
         lay.addLayout(row)
         lay.addWidget(self.cosmic_box)  # the check box, preset, limits and preview (CAL-12)
-        lay.addWidget(
-            self.find_trails
-        )  # their own line: beside the button it kept the column wider than a small window
+        # their own line: beside the button it kept the column wider than a small window
+        lay.addWidget(self.find_trails)
         self.linearity = QLineEdit(self)
         self.linearity.setPlaceholderText(self.tr("linearity correction c0 c1 c2 … (empty: none)"))
         self.linearity.setToolTip(
@@ -272,6 +271,7 @@ class CalibratePage(Undoable, QWidget):
         self.more_options = Collapsible(self.tr("More calibration options"), self)
         for w in (self.optimize_dark, self.defect_box, self.split_colour, self.spectra, self.linearity):
             self.more_options.body.addWidget(w)
+        add_resume(self)  # CAL-14
         lay.addWidget(self.more_options)
         add_estimate_label(self, lay)  # CAL-14
         self.result = QLabel(self)
@@ -624,6 +624,7 @@ class CalibratePage(Undoable, QWidget):
         params |= {"optimize_dark": self.optimize_dark.isChecked()} | defect_params(self)
         params["divide_flat"] = not self.spectra.isChecked()
         params["split_colour"] = self.split_colour.isChecked()
+        params["resume"] = self.resume.isChecked()  # CAL-14
         params |= self._camera_params()
         params["use"] = self.master_choices  # the masters chosen by hand, over the program's matches
         try:
@@ -669,6 +670,8 @@ class CalibratePage(Undoable, QWidget):
                     n=len(unused), file=unused[0]["file"]
                 )
             )
+        if line := kept_line(out):
+            self.result.setText(self.result.text() + " " + line)
         if line := library_line(self, out):
             self.result.setText(self.result.text() + " " + line)
         failed = out.get("failed_masters") or []

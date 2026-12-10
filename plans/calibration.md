@@ -571,7 +571,7 @@ saved in their files, overscan errors, the check tool. Photometry uses VAR and D
 - **Files:** `core/planes.py`, `calibration/masters.py`, `stacking.py`, `io/fits.py`, tests.
 
 ### CAL-14. What is written, where, and how much disk it needs  (P1)
-**partial** — done (2026-11-14): `calibration/output.py` (`estimate`: the bytes a run writes — lights as float32,
+**done** — done (2026-11-14): `calibration/output.py` (`estimate`: the bytes a run writes — lights as float32,
 split colours, one master per group, FITS headers and blocks; `check_space`: refuses with both numbers when the disk
 cannot hold it with 10 % spare); `calibration.run` checks before writing anything and returns its estimate. Tests
 (tests/test_calibration_output.py): the estimate equals the written size within 10 % (exactly on the test night),
@@ -605,7 +605,16 @@ BSCALE / BZERO spanning the finite range on -32767…32767, NaN → BLANK -32768
 files and multi-extension merges (`extensions.write_back`) stay float32; `output.estimate` counts 2 bytes a pixel
 for 16-bit, the float32 size for RICE ("at most" in the estimate line). The readers (`masters.load`,
 `io.fits.read_image`, the stack's and photometry's) already take the first image HDU: none changed. Tests:
-tests/test_calibration_data_type.py. Left: resuming.
+tests/test_calibration_data_type.py. Done (2026-12-10): resuming: `calibration/resume.py` (`kept`: before a light
+is calibrated, its files under the name pattern — colour suffixes included — are kept when each is a whole FITS file,
+no `.part` beside it, whose PROCHASH equals the hash this run would write, the masters' checksums and the parameters
+included; `same`, `hashed`: "resume" left out of the recorded parameters), step parameter `resume` of
+`calibration.run` (default off), output `kept` (also listed in `calibrated` / `arcs`); `steps._save_master` keeps a
+master file whose PROCHASH equals the new record's (the master is still combined in memory; rewriting it would change
+its checksum and so every light's hash); Calibrate page "Resume" check box in the run options and "N frames already
+done, kept." in the result note (`calibrate_estimate.add_resume`, `kept_line`). Tests:
+tests/test_calibration_resume.py (two deleted lights rewritten, the others kept and identical, masters kept; the flat
+off keeps nothing; a cut file and a file with a `.part` beside it written again).
 - **Ours now:** `masters.save`, calibrated files written next to a chosen output folder as float32 FITS with HISTORY lines.
 - **Build:** output naming pattern (Settings → Files; default `<output>/<night>/<type>/<original name>_cal.fits`
   with tokens for object, filter, date, sequence number); data type choices: float32 (default), float32 RICE /

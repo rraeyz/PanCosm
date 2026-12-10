@@ -1,7 +1,7 @@
 """Calibrate stage: what the run writes and the free space, shown before Run (CAL-14)."""
 
 from PySide6.QtCore import QCoreApplication
-from PySide6.QtWidgets import QLabel
+from PySide6.QtWidgets import QCheckBox, QLabel
 
 from ..calibration.output import check_space, count_files, estimate, free_bytes
 from .calibrate_edits import used
@@ -57,3 +57,24 @@ def refused(page):
         page.result.setText(message(e))
         return True
     return False
+
+
+def add_resume(page):
+    """page.resume in the run options: an interrupted run goes on, the frames it wrote are kept (CAL-14)."""
+    page.resume = QCheckBox(
+        translate("CalibrateEstimate", "Resume: keep the frames an earlier run already wrote"), page
+    )
+    page.resume.setToolTip(
+        translate(
+            "CalibrateEstimate",
+            "A calibrated file in the output folder made from the same frames, masters and settings is kept; "
+            "the others are written",
+        )
+    )
+    page.more_options.body.addWidget(page.resume)
+
+
+def kept_line(out):
+    """The result line's note of the frames a resumed run kept, or ""."""
+    n = len(out.get("kept") or [])
+    return translate("CalibrateEstimate", "{n} frames already done, kept.").format(n=n) if n else ""
