@@ -3,7 +3,9 @@ model (third body or apsidal motion): Flat (the default), Uniform between two li
 units shown. The choices go to oc_models.fit_ltte / fit_apsidal as `priors`."""
 
 from PySide6.QtCore import QCoreApplication, Qt
-from PySide6.QtWidgets import QComboBox, QTableWidget, QTableWidgetItem
+from PySide6.QtWidgets import QAbstractItemView, QComboBox, QTableWidgetItem
+
+from .kit.table_view import DataTable
 
 translate = QCoreApplication.translate
 KINDS = ("flat", "uniform", "gaussian")
@@ -28,7 +30,12 @@ PARAMS = {
 
 
 def add_priors(page, lay):
-    table = page.priors_table = QTableWidget(0, 4, page)
+    house = DataTable(page)  # the house table (copy / export menu); editable, unsorted, no filter for 5 rows
+    house.filter.hide()
+    table = page.priors_table = house.table
+    table.setColumnCount(4)
+    table.setSortingEnabled(False)
+    table.setEditTriggers(QAbstractItemView.DoubleClicked | QAbstractItemView.EditKeyPressed)
     table.setObjectName("priors_table")
     table.setHorizontalHeaderLabels(
         [
@@ -40,8 +47,8 @@ def add_priors(page, lay):
     )
     table.setToolTip(translate("OcPriors", "Priors of the MCMC per parameter, in the units shown; Flat: none"))
     table.verticalHeader().hide()
-    table.setMaximumHeight(200)
-    lay.addWidget(table)
+    house.setMaximumHeight(200)
+    lay.addWidget(house)
 
     def fill():
         model = page_model(page)

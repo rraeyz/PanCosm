@@ -3996,37 +3996,37 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>EmptyAction</name>
     <message>
-        <location filename="../../ui/empty_actions.py" line="75"/>
+        <location filename="../../ui/empty_actions.py" line="80"/>
         <source>No frames yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="76"/>
+        <location filename="../../ui/empty_actions.py" line="81"/>
         <source>Open the night&apos;s frames…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="95"/>
+        <location filename="../../ui/empty_actions.py" line="105"/>
         <source>Open a light curve…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="97"/>
+        <location filename="../../ui/empty_actions.py" line="107"/>
         <source>Plan the night</source>
         <translation type="unfinished">Planificar la noche</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="101"/>
+        <location filename="../../ui/empty_actions.py" line="111"/>
         <source>Choose images…</source>
         <translation type="unfinished">Elegir imágenes…</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="102"/>
+        <location filename="../../ui/empty_actions.py" line="112"/>
         <source>Measure light curve</source>
         <translation type="unfinished">Medir curva de luz</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="106"/>
+        <location filename="../../ui/empty_actions.py" line="116"/>
         <source>Open the times of minimum…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4192,9 +4192,24 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>EmptyState</name>
     <message>
-        <location filename="../../ui/empty_actions.py" line="27"/>
+        <location filename="../../ui/empty_actions.py" line="13"/>
+        <source>Writes a small practice set into a folder you choose and opens it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="26"/>
+        <source>Does what fills this view: {action}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="31"/>
         <location filename="../../ui/kit/empty.py" line="34"/>
         <source>Try with practice data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="84"/>
+        <source>Choose the folder that holds the night&apos;s frames</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14330,42 +14345,42 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>OcPriors</name>
     <message>
-        <location filename="../../ui/oc_priors.py" line="35"/>
+        <location filename="../../ui/oc_priors.py" line="42"/>
         <source>Parameter</source>
         <translation type="unfinished">Parámetro</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="36"/>
+        <location filename="../../ui/oc_priors.py" line="43"/>
         <source>Prior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="37"/>
+        <location filename="../../ui/oc_priors.py" line="44"/>
         <source>Lower / mean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="38"/>
+        <location filename="../../ui/oc_priors.py" line="45"/>
         <source>Upper / σ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="41"/>
+        <location filename="../../ui/oc_priors.py" line="48"/>
         <source>Priors of the MCMC per parameter, in the units shown; Flat: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Flat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Uniform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Gaussian</source>
         <translation type="unfinished">Gaussiana</translation>
     </message>

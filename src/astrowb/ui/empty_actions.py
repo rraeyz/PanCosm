@@ -4,12 +4,13 @@ stage's main button or File → Open… does — and "Try with practice data" wh
 
 from contextlib import suppress
 
-from PySide6.QtCore import QCoreApplication, Qt
+from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, Qt
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QVBoxLayout, QWidget
 
 from .action_follow import follow_enabled
 
 translate = QCoreApplication.translate
+PRACTICE_TIP = QT_TRANSLATE_NOOP("EmptyState", "Writes a small practice set into a folder you choose and opens it here")
 
 
 def buttons(parent, primary, sample=None):
@@ -21,12 +22,16 @@ def buttons(parent, primary, sample=None):
     row.primary = QPushButton(name, row)
     row.primary.setObjectName("empty_primary")
     row.primary.setProperty("primary", True)  # the theme's primary style
+    row.primary.setToolTip(
+        translate("EmptyState", "Does what fills this view: {action}").format(action=name.rstrip("…"))
+    )
     row.primary.clicked.connect(lambda: slot())
     lay.addWidget(row.primary)
     if sample is not None:
         practice = QPushButton(translate("EmptyState", "Try with practice data"), row)
         practice.setObjectName("empty_practice")
         practice.setFlat(True)
+        practice.setToolTip(translate("EmptyState", PRACTICE_TIP))
         practice.clicked.connect(lambda: sample())
         lay.addWidget(practice)
     row.adjustSize()
@@ -75,8 +80,13 @@ def _frames(main, page, win):
     empty = EmptyState("open", translate("EmptyAction", "No frames yet"), empty_text("frames"),
                        (translate("EmptyAction", "Open the night's frames…"), win.open_dialog),
                        sample=_practice(main, "night"), parent=table.viewport())  # fmt: skip
-    for button, name in zip(empty.buttons, ("empty_primary", "empty_practice"), strict=True):
+    tips = (
+        translate("EmptyState", "Choose the folder that holds the night's frames"),
+        translate("EmptyState", PRACTICE_TIP),
+    )
+    for button, name, tip in zip(empty.buttons, ("empty_primary", "empty_practice"), tips, strict=True):
         button.setObjectName(name)
+        button.setToolTip(tip)
     QVBoxLayout(table.viewport()).addWidget(empty)
 
     def follow(*_):

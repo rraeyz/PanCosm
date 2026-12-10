@@ -3996,37 +3996,37 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>EmptyAction</name>
     <message>
-        <location filename="../../ui/empty_actions.py" line="75"/>
+        <location filename="../../ui/empty_actions.py" line="80"/>
         <source>No frames yet</source>
         <translation>Henüz kare yok</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="76"/>
+        <location filename="../../ui/empty_actions.py" line="81"/>
         <source>Open the night&apos;s frames…</source>
         <translation>Gecenin karelerini aç…</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="95"/>
+        <location filename="../../ui/empty_actions.py" line="105"/>
         <source>Open a light curve…</source>
         <translation>Bir ışık eğrisi aç…</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="97"/>
+        <location filename="../../ui/empty_actions.py" line="107"/>
         <source>Plan the night</source>
         <translation>Geceyi planla</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="101"/>
+        <location filename="../../ui/empty_actions.py" line="111"/>
         <source>Choose images…</source>
         <translation>Görüntüleri seç…</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="102"/>
+        <location filename="../../ui/empty_actions.py" line="112"/>
         <source>Measure light curve</source>
         <translation>Işık eğrisini ölç</translation>
     </message>
     <message>
-        <location filename="../../ui/empty_actions.py" line="106"/>
+        <location filename="../../ui/empty_actions.py" line="116"/>
         <source>Open the times of minimum…</source>
         <translation>Minimum zamanlarını aç…</translation>
     </message>
@@ -4192,10 +4192,25 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>EmptyState</name>
     <message>
-        <location filename="../../ui/empty_actions.py" line="27"/>
+        <location filename="../../ui/empty_actions.py" line="13"/>
+        <source>Writes a small practice set into a folder you choose and opens it here</source>
+        <translation>Seçtiğiniz bir klasöre küçük bir alıştırma seti yazar ve burada açar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="26"/>
+        <source>Does what fills this view: {action}</source>
+        <translation>Bu görünümü dolduran eylem: {action}</translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="31"/>
         <location filename="../../ui/kit/empty.py" line="34"/>
         <source>Try with practice data</source>
         <translation>Alıştırma verisiyle dene</translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_actions.py" line="84"/>
+        <source>Choose the folder that holds the night&apos;s frames</source>
+        <translation>Gecenin karelerini tutan klasörü seçin</translation>
     </message>
 </context>
 <context>
@@ -10794,7 +10809,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/oc_messages.py" line="13"/>
         <source>line {n}: &apos;{line}&apos; does not read as the columns chosen</source>
-        <translation>satır {n}: '{line}' seçilen sütunlarla okunamıyor</translation>
+        <translation>satır {n}: &apos;{line}&apos; seçilen sütunlarla okunamıyor</translation>
     </message>
     <message>
         <location filename="../../ui/calibration_messages.py" line="7"/>
@@ -14332,42 +14347,42 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OcPriors</name>
     <message>
-        <location filename="../../ui/oc_priors.py" line="35"/>
+        <location filename="../../ui/oc_priors.py" line="42"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="36"/>
+        <location filename="../../ui/oc_priors.py" line="43"/>
         <source>Prior</source>
         <translation>Önsel</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="37"/>
+        <location filename="../../ui/oc_priors.py" line="44"/>
         <source>Lower / mean</source>
         <translation>Alt / ortalama</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="38"/>
+        <location filename="../../ui/oc_priors.py" line="45"/>
         <source>Upper / σ</source>
         <translation>Üst / σ</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="41"/>
+        <location filename="../../ui/oc_priors.py" line="48"/>
         <source>Priors of the MCMC per parameter, in the units shown; Flat: none</source>
         <translation>Parametre başına MCMC önselleri, gösterilen birimlerde; Düz: önsel yok</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Flat</source>
         <translation>Düz</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Uniform</source>
         <translation>Düzgün</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_priors.py" line="56"/>
+        <location filename="../../ui/oc_priors.py" line="63"/>
         <source>Gaussian</source>
         <translation>Gauss</translation>
     </message>
