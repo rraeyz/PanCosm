@@ -2,9 +2,13 @@
 airmass computed for every frame, previewed, written into copies — into the files themselves only after a question
 that names how many."""
 
+import threading
+
 from astropy.table import Table
+from PySide6.QtCore import QObject, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
+    QComboBox,
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
@@ -17,6 +21,10 @@ from PySide6.QtWidgets import (
 
 from .kit.dialogs import Dialog
 from .kit.table import TableView
+
+
+class _Relay(QObject):
+    done = Signal(object)
 
 
 class HeadersDialog(Dialog):
@@ -35,7 +43,13 @@ class HeadersDialog(Dialog):
         self.object.setPlaceholderText(self.tr("empty: left as it is"))
         self.ra.setPlaceholderText(self.tr("e.g. 13:38:48.1 or 204.70"))
         self.dec.setPlaceholderText(self.tr("e.g. -02:01:49 or -2.03"))
-        form.addRow(self.tr("Object (OBJECT)"), self.object)
+        resolve = QPushButton(self.tr("Resolve"), self)
+        resolve.setToolTip(self.tr("Look the name up in SIMBAD and fill in the position"))
+        resolve.clicked.connect(lambda: self.resolve())
+        name_row = QHBoxLayout()
+        name_row.addWidget(self.object, 1)
+        name_row.addWidget(resolve)
+        form.addRow(self.tr("Object (OBJECT)"), name_row)
         form.addRow(self.tr("Right ascension"), self.ra)
         form.addRow(self.tr("Declination"), self.dec)
         self.clock = QDoubleSpinBox(self)
@@ -45,6 +59,7 @@ class HeadersDialog(Dialog):
         self.clock.setToolTip(self.tr("The camera clock's error, added to every time (e.g. −3600 for a clock left an "
                                       "hour ahead)"))  # fmt: skip
         form.addRow(self.tr("Clock correction"), self.clock)
+        self._time_stamp_rows(form)
         self.computed = {}
         boxes = QHBoxLayout()
         for key in ("DATE-AVG", "JD_UTC", "HJD_UTC", "BJD_TDB", "AIRMASS"):
@@ -68,6 +83,53 @@ class HeadersDialog(Dialog):
         for w in (self.preview_button, self.table, self.copies_button, self.inplace_button, self.note):
             self.body.addWidget(w)
 
+    def _time_stamp_rows(self, form):
+        self.stamp = QComboBox(self)
+        for text, value in ((self.tr("start"), "start"), (self.tr("middle"), "middle"), (self.tr("end"), "end")):
+            self.stamp.addItem(text, value)
+        self.stamp.setToolTip(self.tr("What the camera software's DATE-OBS marks; the mid-exposure time follows"))
+        form.addRow(self.tr("DATE-OBS marks the exposure's"), self.stamp)
+        self.fix_date_obs = QCheckBox(self.tr("Correct DATE-OBS to the exposure's start"), self)
+        self.fix_date_obs.setToolTip(self.tr("The old value is kept in a HISTORY line"))
+        form.addRow("", self.fix_date_obs)
+
+    def resolve(self):
+        """The typed name's position from SIMBAD (or the targets cache), looked up off the window's thread."""
+        from ..settings import config_dir
+
+        name, cache = self.object.text().strip(), config_dir() / "targets.json"
+        if not name:
+            self.note.setText(self.tr("Type the object's name first."))
+            return
+        self.note.setText(self.tr("Asking SIMBAD…"))
+        self.relay = _Relay(self)
+        self.relay.done.connect(self.show_position)
+        relay = self.relay
+
+        def work():
+            from ..planning.targets import Resolver
+
+            try:
+                answer = Resolver(cache).resolve(name)
+            except Exception as e:  # noqa: BLE001 - unknown name, the network: said in the window
+                answer = e
+            try:
+                relay.done.emit(answer)
+            except RuntimeError:  # the window was closed meanwhile
+                pass
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def show_position(self, answer):
+        from .messages import translate
+
+        if isinstance(answer, Exception):
+            self.note.setText(translate(answer))
+            return
+        self.ra.setText(f"{answer.ra:.6f}")
+        self.dec.setText(f"{answer.dec:.6f}")
+        self.note.setText(self.tr("Position from {source}.").format(source=answer.source))
+
     def choose(self, paths=None):
         if paths is None:
             paths = QFileDialog.getOpenFileNames(self, self.tr("Choose the files"), "", "FITS (*.fits *.fit *.fts)")[0]
@@ -78,7 +140,8 @@ class HeadersDialog(Dialog):
         from ..planning.target_lists import _angle
 
         rules = {"computed": [k for k, b in self.computed.items() if b.isChecked()],
-                 "clock_offset_s": self.clock.value(), "set": {}}  # fmt: skip
+                 "clock_offset_s": self.clock.value(), "set": {}, "time_stamp": self.stamp.currentData(),
+                 "correct_date_obs": self.fix_date_obs.isChecked()}  # fmt: skip
         if self.object.text().strip():
             rules["set"]["OBJECT"] = self.object.text().strip()
         ra, dec = self.ra.text().strip(), self.dec.text().strip()

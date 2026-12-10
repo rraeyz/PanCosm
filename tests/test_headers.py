@@ -81,3 +81,69 @@ def test_the_choose_button_does_not_pass_its_checked_flag_as_paths(qapp, monkeyp
     d = HeadersDialog()
     next(b for b in d.findChildren(type(d.copies_button)) if b.text().startswith("Choose")).click()
     assert d.paths == []
+
+
+@pytest.mark.parametrize("stamp, shift", [("end", -30.0), ("middle", -15.0)])
+def test_the_time_stamp_shifts_the_mid_time_by_the_right_amount(tmp_path, stamp, shift):
+    h = fits.getheader(night(tmp_path, 1)[0])
+    rules = {"target": TARGET, "site": SITE, "computed": ["DATE-AVG", "BJD_TDB"]}
+    start, other = headers.new_values(h, rules), headers.new_values(h, rules | {"time_stamp": stamp})
+    # the barycentric correction itself drifts by up to ~1e-4 s per second: a few ms over 30 s
+    assert (other["BJD_TDB"] - start["BJD_TDB"]) * 86400 == pytest.approx(shift, abs=5e-3)
+    assert other["DATE-AVG"] == {"end": "2026-05-14T19:59:45.000", "middle": "2026-05-14T20:00:00.000"}[stamp]
+    assert "DATE-OBS" not in other  # not rewritten unless asked
+
+
+def test_correcting_date_obs_writes_the_start_and_a_history_line(tmp_path):
+    paths = night(tmp_path, 1)
+    rules = {"time_stamp": "end", "correct_date_obs": True}
+    assert headers.new_values(fits.getheader(paths[0]), {"correct_date_obs": True}) == {}  # "start": nothing to fix
+    h = fits.getheader(headers.apply(paths, rules, tmp_path / "fixed")[0])
+    assert h["DATE-OBS"] == "2026-05-14T19:59:30.000"
+    assert any("DATE-OBS was 2026-05-14T20:00:00 (the exposure's end)" in str(c) for c in h["HISTORY"])
+
+
+def _wait(qapp, d, before):
+    import time
+
+    for _ in range(200):
+        qapp.processEvents()
+        if d.note.text() != before:
+            return
+        time.sleep(0.01)
+
+
+def test_the_resolve_button_fills_the_position_and_says_failures(qapp, monkeypatch):
+    from astropy.table import Table
+
+    from astrowb.services import simbad
+    from astrowb.ui.headers_dialog import HeadersDialog
+
+    monkeypatch.setattr(simbad, "object_table", lambda name: Table({"ra": [204.70], "dec": [-2.03]}))
+    d = HeadersDialog()
+    d.object.setText("NY Vir")
+    d.resolve()
+    _wait(qapp, d, d.note.text())
+    assert float(d.ra.text()) == pytest.approx(204.70) and float(d.dec.text()) == pytest.approx(-2.03)
+    assert "SIMBAD" in d.note.text()
+
+    def offline(name):
+        raise ConnectionError("no network")
+
+    monkeypatch.setattr(simbad, "object_table", offline)
+    d.object.setText("V0 Nowhere")
+    d.resolve()
+    _wait(qapp, d, d.note.text())
+    assert "cannot reach SIMBAD" in d.note.text()
+
+
+def test_a_corrected_date_obs_is_not_shifted_a_second_time():
+    from astropy.io import fits
+
+    from astrowb.calibration.headers import new_values
+
+    h = fits.Header({"DATE-OBS": "2026-03-01T22:00:00", "EXPTIME": 60.0})
+    rules = {"time_stamp": "end", "correct_date_obs": True}
+    first = new_values(h, rules)
+    h["DATE-OBS"], h["HISTORY"] = first["DATE-OBS"], first["HISTORY"]
+    assert "DATE-OBS" not in new_values(h, rules)

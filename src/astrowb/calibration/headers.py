@@ -6,7 +6,9 @@ time, the site and the target — after a preview, into copies unless asked othe
              "target": {"name": "NY Vir", "ra": 204.70, "dec": -2.03},        # degrees
              "site": {"lat": 36.82, "lon": 30.34, "height": 2500},          # when the header has none
              "computed": ["DATE-AVG", "JD_UTC", "HJD_UTC", "BJD_TDB", "AIRMASS", "ALT", "AZ"],
-             "clock_offset_s": 0.0}                                         # the camera's clock error, added
+             "clock_offset_s": 0.0,                                         # the camera's clock error, added
+             "time_stamp": "start",           # what DATE-OBS marks: the exposure's "start", "middle" or "end"
+             "correct_date_obs": False}       # True: DATE-OBS rewritten to the start (old value in HISTORY)
     rows = preview(paths, rules)            [{"file", "key", "old", "new"}]
     written = apply(paths, rules, out_dir)  copies in out_dir; in place only with in_place=True
 """
@@ -45,6 +47,21 @@ def _site(rules, header):
     return timing.location(header)
 
 
+def _start_fix(header, stamp):
+    """DATE-OBS moved to the exposure's start when it marked the middle or the end; the old value in HISTORY.
+    Written in the header's own time system (TIMESYS); the clock correction is not applied here."""
+    from astropy.time import TimeDelta
+
+    from .. import timing
+
+    exptime = timing.get(header, "EXPTIME", "EXPOSURE", "EXP_TIME", "ITIME", default=0.0)
+    start = timing.start_time(header) - TimeDelta({"middle": exptime / 2, "end": exptime}[stamp], format="sec")
+    scale, add = timing._scale(header)
+    old = header.get("DATE-OBS")
+    return {"DATE-OBS": getattr(start - TimeDelta(add, format="sec"), scale).isot,
+            "HISTORY": f"DATE-OBS was {old} (the exposure's {stamp})"}  # fmt: skip
+
+
 def new_values(header, rules):
     """{key: value or None (delete)} that the rules give for this header; computed keywords need the time and, for
     HJD / BJD / AIRMASS / ALT / AZ, the target and the site (left out when unknown)."""
@@ -59,10 +76,16 @@ def new_values(header, rules):
             out[new], out[old] = header[old], None
     for key in rules.get("delete") or ():
         out[key] = None
+    stamp = rules.get("time_stamp") or "start"
+    if any(str(h).startswith("DATE-OBS was ") for h in header.get("HISTORY", [])):
+        stamp = "start"  # already moved to the start by an earlier run: a second run must not shift it again
+    ref = {"start": "auto", "middle": "mid", "end": "end"}[stamp]
+    if rules.get("correct_date_obs") and stamp != "start":
+        out |= _start_fix(header, stamp)
     wanted = [k for k in rules.get("computed") or () if k in COMPUTED]
     if not wanted:
         return out
-    mid = timing.mid_time(header) + float(rules.get("clock_offset_s", 0.0)) * u.s
+    mid = timing.mid_time(header, ref) + float(rules.get("clock_offset_s", 0.0)) * u.s
     out["DATE-AVG"] = mid.utc.isot if "DATE-AVG" in wanted else out.get("DATE-AVG")
     if "JD_UTC" in wanted:
         out["JD_UTC"] = round(float(mid.utc.jd), 9)
@@ -91,7 +114,7 @@ def preview(paths, rules):
     for p in paths:
         h = fits.getheader(p)
         for key, value in new_values(h, rules).items():
-            old = h.get(key)
+            old = None if key == "HISTORY" else h.get(key)
             if value is None and key not in h:
                 continue
             if value is not None and old == value:

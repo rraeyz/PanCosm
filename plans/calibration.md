@@ -732,7 +732,13 @@ target and the site; copies by default, HISTORY noted) and Calibration → Proce
 files…" (object, position, clock, the keywords to compute, a preview table, copies or — after a question naming
 the count — the files themselves). Tests (tests/test_headers.py): 48 frames with the wrong OBJECT get the right
 one and BJD_TDB within 1 ms of `timing`, the originals untouched; rename, delete, the clock, the guard, the dialog.
-Left: resolving a name, the time-convention fixes (start / end), plate-solving many files, the project step, undo.
+Done (2026-12-10): resolving a name (the dialog's "Resolve": `HeadersDialog.resolve` through `planning.targets.Resolver`
+off the window's thread, the position and its source in the note, a failure said there) and the time convention
+(`new_values` rules `time_stamp` "start" / "middle" / "end" read through `timing.mid_time`'s ref; `correct_date_obs`
+rewrites DATE-OBS to the start in the header's TIMESYS, the old value in HISTORY — `_start_fix`). Tests
+(tests/test_headers.py: test_the_time_stamp_shifts_the_mid_time_by_the_right_amount,
+test_correcting_date_obs_writes_the_start_and_a_history_line, test_the_resolve_button_fills_the_position_and_says_failures).
+Left: UTC-offset fixes, plate-solving many files, the project step, undo.
 - **Ours now:** header editing of one file in the Images window (`io/fits.save_as` with set / delete cards); nothing for many files.
 - **Reference:** IRAF `ccdhedit`, `hedit`, `asthedit`, `setairmass`, `setjd`; AstroImageJ DP "FITS header updates"
   (target coordinates, observatory, airmass, JD, HJD, BJD written to the header); MaxIm DL batch header edit.
