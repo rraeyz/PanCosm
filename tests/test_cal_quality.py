@@ -124,3 +124,78 @@ def test_a_glowing_dark_scaled_to_other_exposures_is_said(tmp_path, qapp):
     assert out["scaled_glow"] and out["scaled_glow"][0]["light_exptimes"] == [60.0]
     lines = CalibratePage()._glow_lines(out["scaled_glow"])
     assert "amplifier glow" in lines[0] and "300 s to 60 s" in lines[0]
+
+
+def _write(path, data, **header):
+    from astropy.io import fits
+
+    fits.PrimaryHDU(np.asarray(data, np.float32), fits.Header(header)).writeto(path)
+    return str(path)
+
+
+def test_the_residual_test_flags_the_one_flat_with_a_gradient(tmp_path):
+    """CAL-6 item 2: one of five flats tilted by ±1 % edge to edge (RMS 0.58 %); the others are clean."""
+    from astrowb.calibration import masters
+
+    rng = np.random.default_rng(10)
+    yy, xx = np.indices((200, 240))
+    shape = 30000 * (1 - 0.1 * (np.hypot(xx - 120, yy - 100) / 160) ** 2)  # vignetting, the same in every flat
+    tilt = 1 + 0.01 * (xx / 239 * 2 - 1)
+    paths = [_write(tmp_path / f"f{i}.fits", shape * (tilt if i == 2 else 1) + rng.normal(0, 60, xx.shape),
+                    IMAGETYP="FLAT", EXPTIME=1.0) for i in range(5)]  # fmt: skip
+    make = lambda p: masters.master_flat(p)  # noqa: E731
+    bad = quality.leave_one_out("flat", paths, make, index=2)["residual_flat"]
+    good = quality.leave_one_out("flat", paths, make, index=0)["residual_flat"]
+    assert bad == pytest.approx(0.01 / np.sqrt(3), rel=0.1) and bad > 0.003 and good < 0.003
+    r = quality.report("flat", make(paths)[0], residual_flat=bad)
+    assert not r["residual_flat"]["ok"]
+    assert quality.report("flat", make(paths)[0], residual_flat=good)["residual_flat"]["ok"]
+
+
+def test_the_residual_test_counts_hot_pixels_of_one_dark_only(tmp_path):
+    from astrowb.calibration import masters
+
+    rng = np.random.default_rng(11)
+    common = rng.choice(200 * 240, 100, replace=False)  # hot in every dark: the master removes them
+    extra = rng.choice(np.setdiff1d(np.arange(200 * 240), common), 50, replace=False)
+    paths = []
+    for i in range(5):
+        dark = 310 + rng.normal(0, 3, (200, 240))
+        dark.ravel()[common] += 1000
+        if i == 0:
+            dark.ravel()[extra] += rng.uniform(200, 2000, 50)
+        paths.append(_write(tmp_path / f"d{i}.fits", dark, IMAGETYP="DARK", EXPTIME=300.0))
+    make = lambda p: masters.master_dark(p)  # noqa: E731
+    assert quality.leave_one_out("dark", paths, make)["residual_hot"] == pytest.approx(50, rel=0.1)
+    assert quality.leave_one_out("dark", paths, make, index=1)["residual_hot"] < 5
+
+
+def test_the_masters_carry_their_quality_as_qc_keywords(tmp_path):
+    from astropy.io import fits
+
+    from astrowb.engine.steps import execute
+
+    rng = np.random.default_rng(12)
+    for i in range(4):
+        _write(tmp_path / f"b{i}.fits", 300 + rng.normal(0, 3, (120, 160)), IMAGETYP="BIAS")
+        _write(tmp_path / f"d{i}.fits", 320 + rng.normal(0, 3, (120, 160)), IMAGETYP="DARK", EXPTIME=60.0)
+        _write(tmp_path / f"f{i}.fits", 30300 + rng.normal(0, 60, (120, 160)), IMAGETYP="FLAT", EXPTIME=1.0)
+    _write(tmp_path / "l.fits", 800 + rng.normal(0, 10, (120, 160)), IMAGETYP="LIGHT", EXPTIME=60.0)
+
+    class Ctx:
+        def progress(self, *a):
+            pass
+
+        def check(self):
+            pass
+
+    scan = execute("calibration.scan", {"folder": str(tmp_path)}, {}, Ctx())
+    out = execute("calibration.run", {"frames": scan["frames"], "output_dir": str(tmp_path / "cal")}, {}, Ctx())
+    kinds = set()
+    for name, checks in out["quality"].items():
+        header = fits.getheader(tmp_path / "cal" / "masters" / name)
+        for key, c in checks.items():
+            assert header[quality.QC_KEYS[key][0]] == pytest.approx(c["value"])
+        kinds |= {k for k in ("residual_flat", "residual_hot") if k in checks}
+    assert kinds == {"residual_flat", "residual_hot"}
+    assert all(v["ok"] for c in out["quality"].values() for k, v in c.items() if k.startswith("residual"))

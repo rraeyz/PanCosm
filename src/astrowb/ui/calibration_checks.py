@@ -309,6 +309,8 @@ def refresh_review(page, out):
         "hot_pixels": translate("CalibrationWindow", "hot pixels"),
         "flat_levels": translate("CalibrationWindow", "input flat level (share of full well)"),
         "dust": translate("CalibrationWindow", "dust shadow depth"),
+        "residual_flat": translate("CalibrationWindow", "one input flat against the others (large-scale RMS)"),
+        "residual_hot": translate("CalibrationWindow", "hot pixels in one dark only"),
     }
     rows, bad = [], []
     for master, checks in (out.get("quality") or {}).items():

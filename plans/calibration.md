@@ -301,9 +301,16 @@ excess over σ/√N, `banding`, `hot_pixels`, `dark_current`, `flat_levels`, `du
 flat in 1.6 s), `flat_noise`, `report` per kind with ok / amber); `calibration.run` returns each master's report
 ("quality"), and the Calibration window lists every amber check in its problems box. Tests
 (tests/test_cal_quality.py): banding 2 ADU, 500 hot pixels, 0.1 e⁻/s, a flat at 95 % of full well and a 3 % mote
-each reported within 10–15 %; a clean bias all green; a run on frames with a 6 % mote says so. Left: items 2–5 (the
-residual tests, the library comparison, the lights' before / after, the report tab with pictures and PDF, QC
-header keywords), the input flats' levels in the run, the real LCO masters.
+each reported within 10–15 %; a clean bias all green; a run on frames with a 6 % mote says so. Done (2026-12-10),
+item 2 and item 5's `QC*` keywords: `quality.leave_one_out` (the first input calibrated by `masters.calibrate` with
+the master the run's own `_master` makes from the others; flats and darks of ≥ 3 frames, in `steps._quality`),
+`quality.large_scale_rms` (RMS of the normalised residual's medians in blocks of 1/32 of the shorter side, ≥ 8 px;
+amber ≥ 0.3 %), the dark's residual counted with `hot_pixels`' 10 σ; `quality.qc_header` writes every value as a
+`QC*` keyword (QCLEVEL, QCNOISE, QCBAND, QCGLOW, QCHOT, QCDARK, QCFLATLV, QCDUST, QCRESFLT, QCRESHOT) in
+`steps._save_master`. Tests (tests/test_cal_quality.py): a ±1 % tilted flat 0.58 % and amber, clean flats green;
+50 hot pixels of one dark counted within 10 %; a run's masters carry the QC keywords of their report. Left: items
+3–5 (the library comparison, the lights' before / after, the report tab with pictures and PDF), the input flats'
+levels in the run, the real LCO masters.
 - **Ours now:** the Problems list after a run (groups that failed, missing frames); no statistics of the masters.
 - **Why:** no reference program tells the user whether the calibration is good. A bad flat ruins a night silently.
 - **Reference:** LCO BANZAI and ESO pipeline QC parameters (bias level and noise, structure, flat levels, number

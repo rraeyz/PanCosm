@@ -574,7 +574,9 @@ class CalibratePage(Undoable, QWidget):
                  "banding": self.tr("row or column banding ({v:.2f} ADU)"),
                  "hot_pixels": self.tr("{v:.0f} hot pixels"),
                  "flat_levels": self.tr("an input flat at {v:.0%} of full well (20–80 % advised)"),
-                 "dust": self.tr("a dust shadow {v:.1%} deep")}  # fmt: skip
+                 "dust": self.tr("a dust shadow {v:.1%} deep"),
+                 "residual_flat": self.tr("an input flat differs from the others by {v:.2%} on large scales"),
+                 "residual_hot": self.tr("{v:.0f} hot pixels in one dark and not in the others")}  # fmt: skip
         lines = []
         for master, checks in qc.items():
             bad = [names[k].format(v=c["value"]) for k, c in checks.items() if not c["ok"] and k in names]

@@ -243,7 +243,7 @@ def _run(inputs, params, ctx):
         if var is not None:
             var = var.astype("float32").astype("float64")  # as a master file keeps it: a live run reads the same
         keep = var if params.get("write_planes", True) else None
-        built[key] = (data, h, _save_master(out, kinds[key], n, data, h, qc, paths, bias, keep))
+        built[key] = (data, h, _save_master(out, kinds[key], n, data, h, qc, paths, (bias, dark[:2], params), keep))
         methods[Path(built[key][2]).name] = h["COMBINE"]
         variances[key] = var
 
@@ -327,19 +327,29 @@ def _defects(entry, b, d, dh, f, defect_maps, out, header):
     return bad
 
 
-def _save_master(out, kind, n, data, header, qc, paths, bias, var=None):
+def _save_master(out, kind, n, data, header, qc, paths, used, var=None):
     """The master written next to the frames (with its variance as a VAR extension when given), and its quality
-    report kept under its name."""
+    report kept under its name and in its header (QC* keywords). used: (bias, (dark, its header), run params)."""
+    from .quality import qc_header
+
     name = f"master_{kind}_{n:02d}.fits"
-    qc[name] = _quality(kind, data, header, len(paths), bias)
+    qc[name] = _quality(kind, data, header, list(paths), *used)
+    qc_header(header, qc[name])
     return planes_out.save_master(out / "masters" / name, data, header, var)
 
 
-def _quality(kind, data, header, n_inputs, bias):
-    """The master's checks (calibration/quality.py, CAL-6) as plain values: {check: {value, ok, note}}."""
-    from .quality import report
+def _quality(kind, data, header, paths, bias, dark, params):
+    """The master's checks (calibration/quality.py, CAL-6) as plain values: {check: {value, ok, note}}. Flats and
+    darks of ≥ 3 frames also get the residual test, one more combine of their inputs (with 2, the "others" are one
+    frame: no master to test against)."""
+    from .quality import leave_one_out, report
 
-    known = {"n_inputs": n_inputs}
+    known = {"n_inputs": len(paths)}
+    if kind in ("flat", "dark") and len(paths) >= 3:
+        try:
+            known |= leave_one_out(kind, paths, lambda p: _master(kind, p, bias, dark, params, None), bias, dark)
+        except (ValueError, ZeroDivisionError):  # the residual test is a check: it never stops the master
+            pass
     if kind == "dark" and bias is not None:
         known |= {"bias": bias, "exptime": get(header, "EXPTIME", "EXPOSURE", default=0.0) or None,
                   "gain": get(header, "EGAIN", "GAIN", default=1.0) or 1.0}  # fmt: skip

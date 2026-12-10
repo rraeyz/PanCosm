@@ -2340,19 +2340,19 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="462"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="463"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="464"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
@@ -2447,47 +2447,57 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="582"/>
+        <location filename="../../ui/calibrate_page.py" line="578"/>
+        <source>an input flat differs from the others by {v:.2%} on large scales</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="579"/>
+        <source>{v:.0f} hot pixels in one dark and not in the others</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="584"/>
         <source>{master}: {what}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="589"/>
+        <location filename="../../ui/calibrate_page.py" line="591"/>
         <source>{dark} has amplifier glow: scaling it from {t:g} s to {others} s leaves the glow wrong; take darks of the lights&apos; exposure or accept the residual.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="610"/>
+        <location filename="../../ui/calibrate_page.py" line="612"/>
         <source>Calibrating…</source>
         <translation>Calibrando…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="624"/>
+        <location filename="../../ui/calibrate_page.py" line="626"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Corrección de linealidad: escriba números c0 c1 c2 …, p. ej. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="636"/>
+        <location filename="../../ui/calibrate_page.py" line="638"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Hecho: {n} imágenes calibradas, {m} maestras escritas en {folder}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="640"/>
+        <location filename="../../ui/calibrate_page.py" line="642"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} tomas de lámpara de arco calibradas (solo bias y dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="646"/>
+        <location filename="../../ui/calibrate_page.py" line="648"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark escalado por {lo:.3f}–{hi:.3f} (DARKSCAL en la cabecera de cada archivo).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="660"/>
+        <location filename="../../ui/calibrate_page.py" line="662"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} grupos de tomas de calibración no corresponden a ninguna imagen y no se combinaron (p. ej. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="672"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>No se pudo crear el máster {kind} con {n} tomas (p. ej. {file}); se calibró sin él: {why}</translation>
     </message>
@@ -2531,20 +2541,20 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="89"/>
-        <location filename="../../ui/calibration_checks.py" line="321"/>
+        <location filename="../../ui/calibration_checks.py" line="323"/>
         <source>Master</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
-        <location filename="../../ui/calibration_checks.py" line="322"/>
+        <location filename="../../ui/calibration_checks.py" line="324"/>
         <location filename="../../ui/stage_boxes.py" line="190"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="91"/>
-        <location filename="../../ui/calibration_checks.py" line="323"/>
+        <location filename="../../ui/calibration_checks.py" line="325"/>
         <source>Value</source>
         <translation type="unfinished">Valor</translation>
     </message>
@@ -2655,17 +2665,27 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="330"/>
+        <location filename="../../ui/calibration_checks.py" line="312"/>
+        <source>one input flat against the others (large-scale RMS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_checks.py" line="313"/>
+        <source>hot pixels in one dark only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_checks.py" line="332"/>
         <source>not as good as it should be</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="336"/>
+        <location filename="../../ui/calibration_checks.py" line="338"/>
         <source>{n} checks, {m} in amber.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="337"/>
+        <location filename="../../ui/calibration_checks.py" line="339"/>
         <source>No quality checks were made.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7995,7 +8015,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Abra dos o más imágenes para apilarlas.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_actions.py" line="218"/>
+        <location filename="../../ui/area_actions.py" line="221"/>
         <source>the Photometry window</source>
         <translation>la ventana Fotometría</translation>
     </message>
@@ -10810,6 +10830,11 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/oc_messages.py" line="15"/>
+        <source>one branch only: the time is unreliable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/calibration_messages.py" line="7"/>
         <source>{name}: no image in extension {index}: give calibration frames with the same extensions as the lights</source>
         <translation type="unfinished"></translation>
@@ -12402,13 +12427,13 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/oc_page.py" line="527"/>
-        <location filename="../../ui/oc_symbols.py" line="25"/>
+        <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>primary</source>
         <translation>primario</translation>
     </message>
     <message>
         <location filename="../../ui/oc_page.py" line="527"/>
-        <location filename="../../ui/oc_symbols.py" line="26"/>
+        <location filename="../../ui/oc_symbols.py" line="27"/>
         <source>secondary</source>
         <translation>secundario</translation>
     </message>
@@ -16150,18 +16175,83 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="66"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="67"/>
         <source>Compare methods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="69"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="70"/>
         <source>The same minimum timed by every eclipse method, with the difference from Kwee–van Woerden</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="115"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="82"/>
+        <source>Pick a method&apos;s row, then Use this time; none is chosen for you</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="87"/>
+        <source>Use this time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="89"/>
+        <source>Take the time of the method picked in the table as the minimum, as Time of minimum would (O−C list included)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="130"/>
+        <source>Method</source>
+        <translation type="unfinished">Método</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="131"/>
+        <source>Time of minimum</source>
+        <translation type="unfinished">Instante del mínimo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="132"/>
+        <source>Error (s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="133"/>
+        <source>Error (d)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="134"/>
+        <source>Difference from KvW (s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="135"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
+        <source>Spread of the methods: {s:.1f} s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="145"/>
         <source>The methods differ by more than 3σ: the eclipse is badly covered or none of the shapes suits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="152"/>
+        <source>asymmetric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
+        <source>symmetric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="157"/>
+        <source>Bisector tilt from 20 % to 80 % of the depth: {s:+.1f} ± {e:.1f} s ({verdict})</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20219,7 +20309,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/plot/view.py" line="665"/>
+        <location filename="../../ui/plot/view.py" line="666"/>
         <source>Δx = {dx:.6g}   Δy = {dy:.6g}</source>
         <translation type="unfinished"></translation>
     </message>

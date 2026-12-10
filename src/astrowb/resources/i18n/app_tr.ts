@@ -2340,19 +2340,19 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="462"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="463"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="464"/>
-        <location filename="../../ui/calibrate_page.py" line="668"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
@@ -2447,47 +2447,57 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>{v:.1%} derinliğinde bir toz gölgesi</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="582"/>
+        <location filename="../../ui/calibrate_page.py" line="578"/>
+        <source>an input flat differs from the others by {v:.2%} on large scales</source>
+        <translation>bir giriş düz alanı geniş ölçekte diğerlerinden {v:.2%} farklı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="579"/>
+        <source>{v:.0f} hot pixels in one dark and not in the others</source>
+        <translation>{v:.0f} sıcak piksel yalnızca bir karanlık karede var, diğerlerinde yok</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="584"/>
         <source>{master}: {what}.</source>
         <translation>{master}: {what}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="589"/>
+        <location filename="../../ui/calibrate_page.py" line="591"/>
         <source>{dark} has amplifier glow: scaling it from {t:g} s to {others} s leaves the glow wrong; take darks of the lights&apos; exposure or accept the residual.</source>
         <translation>{dark} karesinde yükselteç parlaması var: onu {t:g} s&apos;den {others} s&apos;ye ölçeklemek parlamayı yanlış bırakır; ışık karelerinin pozunda dark çekin ya da kalıntıyı kabul edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="610"/>
+        <location filename="../../ui/calibrate_page.py" line="612"/>
         <source>Calibrating…</source>
         <translation>Kalibre ediliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="624"/>
+        <location filename="../../ui/calibrate_page.py" line="626"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Doğrusallık düzeltmesi: c0 c1 c2 … sayılarını yazın, ör. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="636"/>
+        <location filename="../../ui/calibrate_page.py" line="638"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Bitti: {n} görüntü kalibre edildi, {m} master kare {folder} klasörüne yazıldı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="640"/>
+        <location filename="../../ui/calibrate_page.py" line="642"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} ark lambası karesi kalibre edildi (yalnızca bias ve dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="646"/>
+        <location filename="../../ui/calibrate_page.py" line="648"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark {lo:.3f}–{hi:.3f} ile ölçeklendi (her dosyanın başlığında DARKSCAL).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="660"/>
+        <location filename="../../ui/calibrate_page.py" line="662"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} kalibrasyon karesi grubu hiçbir bilim karesine uymadığı için birleştirilmedi (örn. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="670"/>
+        <location filename="../../ui/calibrate_page.py" line="672"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>{n} kareden (örn. {file}) master {kind} yapılamadı, onsuz kalibre edildi: {why}</translation>
     </message>
@@ -2531,20 +2541,20 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="89"/>
-        <location filename="../../ui/calibration_checks.py" line="321"/>
+        <location filename="../../ui/calibration_checks.py" line="323"/>
         <source>Master</source>
         <translation>Ana kare</translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
-        <location filename="../../ui/calibration_checks.py" line="322"/>
+        <location filename="../../ui/calibration_checks.py" line="324"/>
         <location filename="../../ui/stage_boxes.py" line="190"/>
         <source>Check</source>
         <translation>Denetim</translation>
     </message>
     <message>
         <location filename="../../ui/calibration_checks.py" line="91"/>
-        <location filename="../../ui/calibration_checks.py" line="323"/>
+        <location filename="../../ui/calibration_checks.py" line="325"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
@@ -2655,17 +2665,27 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>toz gölgesi derinliği</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="330"/>
+        <location filename="../../ui/calibration_checks.py" line="312"/>
+        <source>one input flat against the others (large-scale RMS)</source>
+        <translation>bir giriş düz alanı diğerlerine karşı (geniş ölçekli RMS)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_checks.py" line="313"/>
+        <source>hot pixels in one dark only</source>
+        <translation>yalnızca bir karanlık karedeki sıcak pikseller</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_checks.py" line="332"/>
         <source>not as good as it should be</source>
         <translation>olması gerektiği kadar iyi değil</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="336"/>
+        <location filename="../../ui/calibration_checks.py" line="338"/>
         <source>{n} checks, {m} in amber.</source>
         <translation>{n} denetim, {m} tanesi sarı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibration_checks.py" line="337"/>
+        <location filename="../../ui/calibration_checks.py" line="339"/>
         <source>No quality checks were made.</source>
         <translation>Kalite denetimi yapılmadı.</translation>
     </message>
@@ -7995,7 +8015,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Üst üste eklemek için iki ya da daha çok görüntü açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_actions.py" line="218"/>
+        <location filename="../../ui/area_actions.py" line="221"/>
         <source>the Photometry window</source>
         <translation>Fotometri penceresi</translation>
     </message>
@@ -10812,6 +10832,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>satır {n}: &apos;{line}&apos; seçilen sütunlarla okunamıyor</translation>
     </message>
     <message>
+        <location filename="../../ui/oc_messages.py" line="15"/>
+        <source>one branch only: the time is unreliable</source>
+        <translation>yalnızca bir kol var: zaman güvenilir değil</translation>
+    </message>
+    <message>
         <location filename="../../ui/calibration_messages.py" line="7"/>
         <source>{name}: no image in extension {index}: give calibration frames with the same extensions as the lights</source>
         <translation>{name}: {index}. uzantıda görüntü yok: light&apos;larla aynı uzantılara sahip kalibrasyon kareleri verin</translation>
@@ -12404,13 +12429,13 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/oc_page.py" line="527"/>
-        <location filename="../../ui/oc_symbols.py" line="25"/>
+        <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>primary</source>
         <translation>birincil</translation>
     </message>
     <message>
         <location filename="../../ui/oc_page.py" line="527"/>
-        <location filename="../../ui/oc_symbols.py" line="26"/>
+        <location filename="../../ui/oc_symbols.py" line="27"/>
         <source>secondary</source>
         <translation>ikincil</translation>
     </message>
@@ -16152,19 +16177,84 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Tutulma zamanının nasıl bulunacağı; Kwee–van Woerden standart yöntemdir</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="66"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="67"/>
         <source>Compare methods</source>
         <translation>Yöntemleri karşılaştır</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="69"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="70"/>
         <source>The same minimum timed by every eclipse method, with the difference from Kwee–van Woerden</source>
         <translation>Aynı minimumun her tutulma yöntemiyle zamanı, Kwee–van Woerden&apos;den farkıyla birlikte</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="115"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="82"/>
+        <source>Pick a method&apos;s row, then Use this time; none is chosen for you</source>
+        <translation>Bir yöntemin satırını seçin, sonra Bu zamanı kullan; sizin yerinize hiçbiri seçilmez</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="87"/>
+        <source>Use this time</source>
+        <translation>Bu zamanı kullan</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="89"/>
+        <source>Take the time of the method picked in the table as the minimum, as Time of minimum would (O−C list included)</source>
+        <translation>Tabloda seçilen yöntemin zamanını minimum olarak alır, Minimum zamanı nasıl yapıyorsa öyle (O−C listesi dahil)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="130"/>
+        <source>Method</source>
+        <translation>Yöntem</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="131"/>
+        <source>Time of minimum</source>
+        <translation>Minimum zamanı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="132"/>
+        <source>Error (s)</source>
+        <translation>Hata (s)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="133"/>
+        <source>Error (d)</source>
+        <translation>Hata (g)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="134"/>
+        <source>Difference from KvW (s)</source>
+        <translation>KvW'den fark (s)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="135"/>
+        <source>Note</source>
+        <translation>Not</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
+        <source>Spread of the methods: {s:.1f} s</source>
+        <translation>Yöntemlerin yayılımı: {s:.1f} s</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="145"/>
         <source>The methods differ by more than 3σ: the eclipse is badly covered or none of the shapes suits it.</source>
-        <translation>Yöntemler 3σ&apos;dan fazla ayrışıyor: tutulma kötü örtülmüş ya da şekillerin hiçbiri uymuyor.</translation>
+        <translation>Yöntemler 3σ'dan fazla ayrışıyor: tutulma kötü örneklenmiş ya da şekillerin hiçbiri ona uymuyor.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="152"/>
+        <source>asymmetric</source>
+        <translation>asimetrik</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
+        <source>symmetric</source>
+        <translation>simetrik</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="157"/>
+        <source>Bisector tilt from 20 % to 80 % of the depth: {s:+.1f} ± {e:.1f} s ({verdict})</source>
+        <translation>Derinliğin %20'sinden %80'ine açıortay eğimi: {s:+.1f} ± {e:.1f} s ({verdict})</translation>
     </message>
 </context>
 <context>
@@ -20221,7 +20311,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Dışarıda bırakılan noktaları göster</translation>
     </message>
     <message>
-        <location filename="../../ui/plot/view.py" line="665"/>
+        <location filename="../../ui/plot/view.py" line="666"/>
         <source>Δx = {dx:.6g}   Δy = {dy:.6g}</source>
         <translation>Δx = {dx:.6g}   Δy = {dy:.6g}</translation>
     </message>

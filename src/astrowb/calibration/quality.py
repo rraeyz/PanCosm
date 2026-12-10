@@ -8,7 +8,10 @@ and ESO's pipelines keep, in an observer's words):
     flat_levels(flat_medians, full_well)          each input flat's level as a share of full well; 20–80 % advised
     dust(flat)                                    dark rings and spots: their places and depths (share of the level)
     flat_noise(flat, n_inputs, level, gain)       the noise the master flat adds per pixel, and over an aperture
+    large_scale_rms(residual)                     RMS of a residual's block medians (its large-scale structure)
+    leave_one_out(kind, paths, make, …)           one input calibrated with the master of the others (item 2)
     report(kind, master, …)                       all that applies to that kind, with green / amber marks
+    qc_header(header, checks)                     the report's values as QC* keywords of the master (item 5)
 """
 
 import numpy as np
@@ -126,9 +129,38 @@ def flat_noise(flat, n_inputs, level_adu, gain=1.0, aperture_px=80):
     return {"per_pixel": float(per_pixel), "aperture": float(per_pixel / np.sqrt(aperture_px))}
 
 
+def large_scale_rms(residual, block=None):
+    """The RMS (a share) of a residual's large-scale structure: the residual over its median, its median in square
+    blocks of `block` pixels (default 1/32 of the shorter side, at least 8: a grid of ~32 blocks across follows a
+    gradient or vignetting, and a block's ≥ 64 pixels average the pixel noise away), the RMS of those block medians
+    about their own median."""
+    r = np.asarray(residual)
+    k = block or max(8, min(r.shape) // 32)
+    ny, nx = r.shape[0] // k * k, r.shape[1] // k * k
+    b = np.nanmedian(r[:ny, :nx].reshape(ny // k, k, nx // k, k), axis=(1, 3))
+    b = b / np.nanmedian(b) - 1.0
+    return float(np.sqrt(np.nanmean(b**2)))
+
+
+def leave_one_out(kind, paths, make, bias=None, dark=(None, None), index=0):
+    """The residual test (CAL-6 item 2): input `index` calibrated (masters.calibrate) with the master make(others)
+    builds from the other inputs, the run's own combine. A flat -> {"residual_flat": large_scale_rms of the result};
+    a dark -> {"residual_hot": hot_pixels' count in the result}: hot pixels in this frame and not in the others."""
+    from ..hdr import get
+    from . import masters
+
+    master, header = make(paths[:index] + paths[index + 1 :])
+    frame, h = masters.load(paths[index])
+    exptime = get(h, "EXPTIME", "EXPOSURE", default=0.0)
+    if kind == "flat":
+        return {"residual_flat": large_scale_rms(masters.calibrate(frame, exptime, bias, *dark, flat=master))}
+    return {"residual_hot": hot_pixels(masters.calibrate(frame, exptime, bias, master, header))["count"]}
+
+
 def report(kind, master, **known):
     """The checks that apply to a master of this kind ("bias", "dark", "flat"): {check: {"value", "ok", "note"}}.
-    known: n_inputs, single_noise, bias (a master), exptime, gain, input_medians, full_well."""
+    known: n_inputs, single_noise, bias (a master), exptime, gain, input_medians, full_well, and leave_one_out's
+    residual_flat / residual_hot."""
     out = {}
     ln = level_noise(master, known.get("n_inputs"), known.get("single_noise"))
     out["level"] = {"value": ln["level"], "ok": True, "note": "median"}
@@ -158,4 +190,33 @@ def report(kind, master, **known):
         motes = dust(master / np.nanmedian(master))
         out["dust"] = {"value": motes[0]["depth"] if motes else 0.0, "ok": not motes or motes[0]["depth"] < 0.05,
                        "note": f"{len(motes)} shadows; the deepest's depth"}  # fmt: skip
+    residuals = (
+        ("residual_flat", 0.003, "large-scale RMS of an input flat over the others' master (< 0.3 %)"),
+        ("residual_hot", 1e-3 * np.size(master), "hot pixels of an input dark not in the others' master"),
+    )
+    for key, limit, note in residuals:
+        if known.get(key) is not None:
+            out[key] = {"value": known[key], "ok": known[key] < limit, "note": note}
     return out
+
+
+QC_KEYS = {  # report's check -> (FITS keyword, comment); the comments in ASCII, as FITS wants
+    "level": ("QCLEVEL", "QC median level (ADU)"),
+    "excess_noise": ("QCNOISE", "QC noise beyond sigma/sqrt(N) (ADU)"),
+    "banding": ("QCBAND", "QC RMS of row / column medians (ADU)"),
+    "amp_glow": ("QCGLOW", "QC brightest corner above centre (ADU)"),
+    "hot_pixels": ("QCHOT", "QC hot pixels (>= 10 sigma)"),
+    "dark_current": ("QCDARK", "QC dark current (e-/px/s)"),
+    "flat_levels": ("QCFLATLV", "QC highest input flat / full well"),
+    "dust": ("QCDUST", "QC deepest dust shadow (share of level)"),
+    "residual_flat": ("QCRESFLT", "QC leave-one-out flat large-scale RMS"),
+    "residual_hot": ("QCRESHOT", "QC leave-one-out dark hot-pixel residual"),
+}
+
+
+def qc_header(header, checks):
+    """The values of report's checks written into a master's header as QC* keywords (CAL-6 item 5)."""
+    for key, c in checks.items():
+        if key in QC_KEYS:
+            header[QC_KEYS[key][0]] = (float(c["value"]), QC_KEYS[key][1])
+    return header
