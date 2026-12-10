@@ -4,6 +4,8 @@ their σ from the fit's covariance and whether each is observable (timeseries/mi
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QLabel, QPushButton
 
+from .kit.table_view import DataTable
+
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("OcMinimaAhead", "…") calls
 
 NIGHTS = 30
@@ -25,6 +27,20 @@ def lines(rows, site_name, nights):
     if len(seen) > SHOWN:
         out.append(translate("OcMinimaAhead", "… and {n} more").format(n=len(seen) - SHOWN))
     return "\n".join(out)
+
+
+def table_rows(rows, standard):
+    """(header, cells) of the observable minima for the house table (its menu copies and exports CSV / LaTeX)."""
+    from astropy.time import Time
+
+    header = [translate("OcMinimaAhead", "Kind"), translate("OcMinimaAhead", "Epoch"),
+              translate("OcMinimaAhead", "Time ({standard})").format(standard=standard),
+              translate("OcMinimaAhead", "UTC"), translate("OcMinimaAhead", "Altitude (°)"),
+              translate("OcMinimaAhead", "σ (min)")]  # fmt: skip
+    cells = [[r["kind"], r["epoch"], round(r["time"], 5),
+              Time(r["mid"], format="jd", scale="utc").strftime("%Y-%m-%d %H:%M"), round(r["alt"], 1),
+              round(r["sigma_min"], 1)] for r in rows if r["observable"]]  # fmt: skip
+    return header, cells
 
 
 def _inputs(page):
@@ -55,6 +71,7 @@ def forecast(page, date=None):
     from ..planning.visibility import Site
     from ..timeseries.minima_ahead import at_site
     from .kit.handoff import to_main
+    from .oc_databases import table_standard
 
     try:
         coef, cov, coord, site = _inputs(page)
@@ -63,11 +80,18 @@ def forecast(page, date=None):
         return None
     page.minima_ahead_line.setText(translate("OcMinimaAhead", "Predicting the next minima…"))
     date = date or Time.now().strftime("%Y-%m-%d")
+    standard = table_standard(page.text.toPlainText()) or "not stated"
+    min_alt = site.get("horizon") or 20.0  # Planning's own altitude limit (plan_page.min_alt)
     deliver = to_main(page, page.minima_ahead_line.setText)
+    fill = to_main(
+        page, lambda h, c: (page.minima_ahead_table.set_data(h, c), page.minima_ahead_table.setVisible(bool(c)))
+    )
 
     def work():
         try:
-            rows = at_site(coef, cov, coord, Site(site["name"], site["lat"], site["lon"], site["height"]), date, NIGHTS)
+            where = Site(site["name"], site["lat"], site["lon"], site["height"])
+            rows = at_site(coef, cov, coord, where, date, NIGHTS, min_alt)
+            fill(*table_rows(rows, standard))
             deliver(lines(rows, site["name"], NIGHTS))
         except Exception as e:  # noqa: BLE001 — a failed prediction is said on the line, never stops the program
             deliver(str(e))
@@ -91,6 +115,10 @@ def add_minima_ahead(page):
     lay = page.stage_boxes["report"].layout()
     lay.insertWidget(lay.indexOf(page.to_planning) + 1, button)
     lay.insertWidget(lay.indexOf(button) + 1, line)
+    table = page.minima_ahead_table = DataTable(page)
+    table.setToolTip(translate("OcMinimaAhead", "Right-click to copy or export the predictions as CSV or LaTeX"))
+    table.setVisible(False)
+    lay.insertWidget(lay.indexOf(line) + 1, table)
     button.clicked.connect(lambda: forecast(page))
     show = page.show_fit
 

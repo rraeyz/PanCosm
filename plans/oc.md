@@ -541,8 +541,15 @@ written by the plot toolbar's "Publication figure…" through `ui/plot/publish`;
 (`ui/oc_symbols.py` `point_series`: primary filled, secondary open via the new `SeriesSpec.hollow`, one palette colour
 per method, one legend entry per (kind, method)); no figure before a fit; `tests/ui/test_oc_figure.py`
 (`test_the_publication_figure_has_two_panels_years_on_top_and_a_legend_per_kind_and_method`,
-`test_the_window_writes_the_figure_after_a_fit`). Left: compiling the tables in both classes on CI, the observers'
-submission layouts, sending predictions to Planning, the interface.
+`test_the_window_writes_the_figure_after_a_fit`). (2026-12-10) Predictions to Planning: "Send the ephemeris to
+Planning" (OC-5, `ui/oc_to_planning`) adds the star as a Planning target with the fitted ephemeris, whose minima
+Planning's own eclipse events show; "Next minima at my site" (OC-14, `ui/oc_minima_ahead`) now keeps the minima above
+Planning's own altitude limit (the site profile's horizon, else 20°) in the astronomical night and lists them in a
+house table (`table_rows`: kind, epoch, time in the minima's standard, UTC, altitude, σ from the fit's covariance;
+its menu copies and exports CSV / LaTeX); `tests/ui/test_oc_minima_ahead.py`
+(`test_the_table_keeps_the_observable_minima_above_planning_s_limit`,
+`test_send_adds_the_star_to_planning_with_the_fitted_ephemeris`). Left: compiling the tables in both classes on CI,
+the observers' submission layouts, the interface.
 - **Ours now:** `ui/oc_page.py` → Export results (CSV / LaTeX through `ui/export.save_results`), the O−C plot's publication figure.
 - **Build:** the minima table (OC-1.6 writers); the parameters table with errors in the journal style (value(err)
   and ± forms), for every fitted model side by side; the O−C figure through `ui/plot/publish` (two-panel: O−C with
