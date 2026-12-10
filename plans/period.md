@@ -164,8 +164,15 @@ scale fixed while the location iterates, sliding median, Savitzky–Golay, polyn
 with a knot spacing), `nightly_means`, `outliers` (both / up / down). Tests: the biweight equals wotan 2.1's on a
 stored curve within 2e-9 (tests/validation/data/wotan_biweight.txt with its manifest and script; wotan run in its
 own environment); with the events masked a 1 % transit keeps its depth within 3 % under biweight, median and spline
-detrending and the trend's residual stays below the white noise. Left: the high-pass for pulsators, mission quality
-flags, the history list with its switches (the interface).
+detrending and the trend's residual stays below the white noise. Done (2026-12-10): `clean.high_pass` (per segment,
+the spline trend with a knot every 1 / cut-off days, at the curve's level); `archive.read_mission_lc` / `join` keep the
+points' QUALITY bits (`quality`, `quality_flags`), `archive.flagged` (default / hard / any flag); the Clean stage's
+High-pass (d⁻¹) and Remove flagged (mission quality) rows (`ui/period_clean.py`: `add_rows`, `set_quality`; undoable
+edits, the filter off with a tooltip for non-mission curves). Tests:
+`test_high_pass_keeps_a_pulsation_and_removes_a_slow_drift_per_segment`,
+`test_quality_bits_stay_with_the_points_and_the_filter_removes_the_flagged`,
+`test_clean_stage_high_pass_and_mission_quality_filter_are_undoable`. Left: the history list with its switches (the
+interface).
 - **Reference:** lightkurve `remove_outliers`, `flatten` (Savitzky–Golay with a break tolerance and a mask),
   `remove_nans`; Wōtan (Hippke et al. 2019, AJ 158, 143: comparison of detrending filters for transit searches —
   the biweight with a window of 3 × the transit duration is the best general choice); Period04 "subtract zero points
@@ -465,8 +472,13 @@ export, the light-time check, the asteroid set, the panel.
 **partial** — done (2026-11-12): `timeseries/injection.py`: `recovery` (signals injected over a period × amplitude
 grid into given data, any search, recovered within half the frequency resolution — a relative period tolerance
 missed long periods — aliases optional for eclipses; threads), `gls_half_amplitude` (the analytic 50 % level).
-Tests: the measured 50 % amplitudes of two periods within 20 % of the analytic one. Left: transit and eclipse
-signal shapes, the contour plot, the GPU batch and its 2-minute target.
+Tests: the measured 50 % amplitudes of two periods within 20 % of the analytic one. Done (2026-12-10): shapes
+`transit` (a box, minima.py's trapezoid with no ingress, duration 0.05 of the period by default) and `eclipse` (the
+secondary half as deep at phase 0.5; P/2 and 2P count), `recovery(shape=…)`; `detection_map` (the JSON grid, searched
+with the period window's Lomb–Scargle or BLS) and `limit_curve` (the 50 / 90 % contour per period); step
+`timeseries.detection_limits`; Light curves → Search → Detection limits… (`ui/detection_limits.py`). Tests:
+`test_deep_dips_are_found_and_shallow_ones_are_not`, `test_the_map_grows_with_the_amplitude_and_its_contour_is_ordered`,
+`tests/test_detection_limits.py`. Left: the GPU batch and its 2-minute target (BLS takes ~0.8 s per injection).
 - **Build:** "What could I have detected?": inject sinusoids / transits / eclipses of given shape over a grid of
   periods and amplitudes into the residuals (or the cleaned data), run the chosen search, and map the recovery
   fraction; a contour plot of 50 % and 90 % detection; batch on the GPU.

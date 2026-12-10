@@ -115,3 +115,32 @@ def test_left_out_points_stay_as_hollow_markers_and_come_back(qtbot):
     page.undo_stack.undo()
     assert len(page.time) == 40 and not page.left_out
     assert not any(e["spec"].left_out for e in page.plot.items)
+
+
+def test_clean_stage_high_pass_and_mission_quality_filter_are_undoable(qtbot):
+    from astrowb.ui.period_page import PeriodPage
+
+    page = PeriodPage()
+    qtbot.addWidget(page)
+    t = np.arange(0, 10, 0.01)
+    flux = 1 + 0.1 * t / 10 + 0.01 * np.sin(2 * np.pi * 10 * t)
+    page.set_light_curve(t, flux, "a CSV file")
+    assert not page.quality_button.isEnabled() and "quality flags" in page.quality_button.toolTip()
+    quality = np.zeros(len(t), int)
+    quality[::7] = 32  # reaction-wheel desaturation: in TESS's default mask
+    quality[3::50] |= 1024  # only in the hard mask
+    page.set_survey_curve({"time": t.tolist(), "rel_flux": flux.tolist(), "quality": quality.tolist(),
+                           "quality_flags": "TESS"}, "TESS 14")  # fmt: skip
+    assert page.quality_button.isEnabled()
+    page.quality_button.click()
+    assert np.array_equal(page.time, t[quality & 32 == 0])
+    page.undo_stack.undo()
+    assert np.array_equal(page.time, t)
+    page.highpass_button.click()
+    assert np.ptp(page.flux) < 0.025  # the 0.1 ramp is gone, the ±0.01 pulsation stays
+    page.quality_preset.setCurrentIndex(2)  # any flag set: binned or high-passed, the times still carry their bits
+    page.quality_button.click()
+    assert np.array_equal(page.time, t[quality == 0])
+    page.undo_stack.undo()
+    page.undo_stack.undo()
+    assert np.allclose(page.flux, flux)

@@ -273,6 +273,61 @@ def oc_fit_step(inputs, params, ctx):
 
 
 @step(
+    "timeseries.detection_limits",
+    inputs=("time", "flux"),
+    outputs=("limits",),
+    params=(
+        P(
+            "shape",
+            "choice",
+            "sinusoid",
+            choices=("sinusoid", "transit", "eclipse"),
+            label=QT_TRANSLATE_NOOP("Steps", "Signal shape"),
+            help=QT_TRANSLATE_NOOP(
+                "Steps", "Sinusoids are searched with Lomb–Scargle, transits and eclipses with box least squares"
+            ),
+        ),
+        P(
+            "size",
+            "int",
+            10,
+            min=2,
+            max=50,
+            label=QT_TRANSLATE_NOOP("Steps", "Grid size"),
+            help=QT_TRANSLATE_NOOP("Steps", "Periods and amplitudes tried, each"),
+        ),
+        P(
+            "injections",
+            "int",
+            10,
+            min=1,
+            max=200,
+            label=QT_TRANSLATE_NOOP("Steps", "Injections per cell"),
+            help=QT_TRANSLATE_NOOP("Steps", "Signals injected at each period and amplitude, at random phases"),
+        ),
+        P(
+            "duration",
+            "float",
+            0.05,
+            min=0.001,
+            max=0.4,
+            label=QT_TRANSLATE_NOOP("Steps", "Dip duration"),
+            help=QT_TRANSLATE_NOOP("Steps", "Transit or eclipse duration as a fraction of the period"),
+            advanced=True,
+        ),
+    ),
+)
+def detection_limits_step(inputs, params, ctx):
+    """What could have been detected (PER-12): the recovered fraction of injected signals over periods × amplitudes."""
+    from .injection import detection_map
+
+    ctx.progress(0.05, params["shape"])
+    out = detection_map(inputs["time"], inputs["flux"], params["shape"], params["size"], params["injections"],
+                        params["duration"])  # fmt: skip
+    return {"limits": out}
+
+
+@step(
     "timeseries.occultation",
     inputs=("time", "flux"),
     outputs=("occultation",),

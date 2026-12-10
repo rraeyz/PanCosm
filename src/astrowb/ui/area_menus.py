@@ -4,7 +4,7 @@ main_window.py (plans/architecture.md ARC-4.4). Texts keep the main window's tra
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QAction, QUndoGroup
 
-from . import empty_actions
+from . import detection_limits, empty_actions
 from .action_follow import follow_enabled as _follow_enabled
 from .image_stages import image  # noqa: F401  (the Images window builder, UI-16.10)
 
@@ -154,6 +154,7 @@ def timeseries(main, page, win):
     search = tab(pp.search_button, pp, QCoreApplication.translate("MainWindow", "Period search"))
     freq = tab(fp.button, fp)
     var = tab(vf.button, vf)
+    limits = detection_limits.action(main, page, win)  # PER-12
     win.add_menus(
         [
             (
@@ -167,7 +168,10 @@ def timeseries(main, page, win):
                     tab(pp.undo_button, pp),
                 ],
             ),
-            (QCoreApplication.translate("MainWindow", "Se&arch"), [search, freq, None, tab(vf.choose_button, vf), var]),
+            (
+                QCoreApplication.translate("MainWindow", "Se&arch"),
+                [search, freq, None, tab(vf.choose_button, vf), var, limits],
+            ),
             (QCoreApplication.translate("MainWindow", "Se&nd"), [tab(fp.to_oc, fp), tab(vf.send, vf)]),
         ],
         toolbar=[load, fetch, save, None, search, freq, var],

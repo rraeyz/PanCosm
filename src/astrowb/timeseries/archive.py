@@ -66,6 +66,8 @@ def read_mission_lc(path, flux="PDCSAP", quality="default"):
         "source": source,
         "crowding": [crowding],
         "warnings": low_fraction_warnings(crowding),
+        "quality": q[ok].tolist(),  # the kept points' QUALITY bits, for the Clean stage's filter
+        "quality_flags": "TESS" if tess else "Kepler",
     }
 
 
@@ -96,7 +98,24 @@ def join(curves):
         "source": ", ".join(c["source"] for c in curves),
         "crowding": [x for c in curves for x in c.get("crowding", [])],
         "warnings": [w for c in curves for w in c.get("warnings", [])],
-    }
+    } | _joined_quality(curves, order)
+
+
+def _joined_quality(curves, order):
+    """The points' QUALITY bits in the joined order, when every curve has them."""
+    if not all("quality" in c for c in curves):
+        return {}
+    q = np.concatenate([np.asarray(c["quality"], int) for c in curves])[order]
+    return {"quality": q.tolist(), "quality_flags": curves[0]["quality_flags"]}
+
+
+def flagged(quality, flags, preset):
+    """True for the points whose QUALITY bits are in the preset: QUALITY_BITMASKS[flags]' "default" / "hard", or
+    "any" (any bit set)."""
+    q = np.asarray(quality, int)
+    if preset == "any":
+        return q != 0
+    return (q & QUALITY_BITMASKS[flags][preset]) != 0
 
 
 def _lookup(target, mission, observations):

@@ -105,6 +105,20 @@ def _one_segment(t, y, keep, method, window, options):
     raise ValueError(f"unknown detrending method: {method}")
 
 
+def high_pass(t, y, cutoff, mask=None, gap_factor=5.0, gap=None):
+    """y with the variations slower than about cutoff (d⁻¹ > 0, t in days) removed, per segment, at the curve's level:
+    y − trend + the trend's median. The trend is the least-squares cubic spline with a knot every 1 / cutoff days
+    rather than a sliding median or biweight: a sliding window becomes one-sided at a segment's ends and lags a slow
+    drift by a quarter window × its slope there, while the spline follows the drift to the ends. Its response falls
+    gradually across the cut-off: keep the pulsations several times above it. Points of segments too short for a
+    spline keep their values."""
+    if not cutoff > 0:
+        raise ValueError(f"the cut-off frequency must be above 0, not {cutoff}")
+    y = np.asarray(y, float)
+    tr = trend(t, y, "spline", 1.0 / cutoff, mask, gap_factor, gap)
+    return np.where(np.isfinite(tr), y - tr + np.nanmedian(tr), y)
+
+
 def nightly_means(t, y, mask=None, gap_factor=5.0):
     """Each segment's (night's) mean of the points outside mask, at every point: subtract it to tie nights."""
     t, y = np.asarray(t, float), np.asarray(y, float)

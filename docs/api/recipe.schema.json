@@ -2965,6 +2965,61 @@
       "if": {
        "properties": {
         "step": {
+         "const": "timeseries.detection_limits"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "shape": {
+           "description": "Signal shape: Sinusoids are searched with Lomb–Scargle, transits and eclipses with box least squares",
+           "enum": [
+            "sinusoid",
+            "transit",
+            "eclipse",
+            null
+           ]
+          },
+          "size": {
+           "description": "Grid size: Periods and amplitudes tried, each",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 2,
+           "maximum": 50
+          },
+          "injections": {
+           "description": "Injections per cell: Signals injected at each period and amplitude, at random phases",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 1,
+           "maximum": 200
+          },
+          "duration": {
+           "description": "Dip duration: Transit or eclipse duration as a fraction of the period",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.001,
+           "maximum": 0.4
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "timeseries.eclipse_times"
         }
        }
@@ -3489,6 +3544,7 @@
        "stacking.drizzle",
        "stacking.stack",
        "timeseries.bav_minima",
+       "timeseries.detection_limits",
        "timeseries.eclipse_times",
        "timeseries.frequencies",
        "timeseries.minimum",

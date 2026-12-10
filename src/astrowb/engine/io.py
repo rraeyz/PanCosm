@@ -129,6 +129,7 @@ OUTPUTS = {
     "isophotes": IO("object", QT_TRANSLATE_NOOP("Steps", "Isophote profile")),
     "labelled": IO("object", QT_TRANSLATE_NOOP("Steps", "Labelled objects")),
     "masters": IO("files", QT_TRANSLATE_NOOP("Steps", "Master frames")),
+    "limits": IO("object", QT_TRANSLATE_NOOP("Steps", "Recovered fraction over periods and amplitudes")),
     "maxima": IO("object", QT_TRANSLATE_NOOP("Steps", "Times of maximum")),
     "minimum": IO("object", QT_TRANSLATE_NOOP("Steps", "Time of minimum")),
     "missing": IO("object", QT_TRANSLATE_NOOP("Steps", "Missing calibration frames")),

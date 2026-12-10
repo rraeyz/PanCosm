@@ -16,6 +16,25 @@ outputs:     minima
   minima  (object)  Times of minimum
 ```
 
+## timeseries.detection_limits
+
+```text
+timeseries.detection_limits  (Detection limits)
+
+What could have been detected (PER-12): the recovered fraction of injected signals over periods × amplitudes.
+
+inputs:      time, flux
+outputs:     limits
+  time  (object)  Times
+  flux  (object)  Flux
+  limits  (object)  Recovered fraction over periods and amplitudes
+parameters (default):
+  shape = "sinusoid"  (choice, one of sinusoid, transit, eclipse)  Signal shape: Sinusoids are searched with Lomb–Scargle, transits and eclipses with box least squares
+  size = 10  (int, >= 2, <= 50)  Grid size: Periods and amplitudes tried, each
+  injections = 10  (int, >= 1, <= 200)  Injections per cell: Signals injected at each period and amplitude, at random phases
+  duration = 0.05  (float, >= 0.001, <= 0.4)  Dip duration: Transit or eclipse duration as a fraction of the period
+```
+
 ## timeseries.eclipse_times
 
 ```text

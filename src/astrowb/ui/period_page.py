@@ -22,6 +22,7 @@ from .fold_controls import colourbar_label, fold_key, folded_series
 from .kit import tokens
 from .kit.widgets import StepGuide
 from .messages import save_failed, translate
+from .period_clean import add_rows, set_quality
 from .period_window import window_checkbox, window_series
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 from .undo import Undoable
@@ -217,7 +218,7 @@ class PeriodPage(Undoable, QWidget):
         edit.addWidget(self.delete_mode, 2, 0)
         edit.addWidget(units, 2, 1)
         edit.addWidget(undo, 3, 0)
-        lay.addLayout(edit)
+        lay.addLayout(add_rows(self, edit))
         self.search_button = QPushButton(self.tr("Search"), self)
         self.search_button.setEnabled(False)
         self.search_button.clicked.connect(self._search)
@@ -287,6 +288,7 @@ class PeriodPage(Undoable, QWidget):
         if not keep_original:
             self.undo_stack.clear()  # another star: the edits of the last one do not apply
             self.left_out, self.upper = [], ([], [])
+            set_quality(self, {})
             self.original, self.magnitudes, self.label = (self.time, self.flux, self.err), False, label
             self.best = None  # a new star: the old period does not apply
             self.guide.reset()
@@ -300,6 +302,7 @@ class PeriodPage(Undoable, QWidget):
     def set_survey_curve(self, lc, label, notes=()):
         """A survey light curve (surveys.to_light_curve); its upper limits are drawn beside the points, not searched."""
         self.set_light_curve(lc["time"], lc["rel_flux"], label, err=lc.get("rel_flux_err"))
+        set_quality(self, lc)
         limits = lc.get("upper_limits")
         self.upper = (list(limits["time"]), list(limits["rel_flux"])) if limits else ([], [])
         self._plot_light_curve()

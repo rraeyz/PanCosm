@@ -207,3 +207,15 @@ def test_products_dialog_ticks_one_per_sector(qtbot):
     assert d.params() == {"flux": "PDCSAP", "quality": "hard", "products": ["c", "d"]}
     assert "TESS 14 0.62 / 0.91" in crowding_text([{"source": "TESS 14", "crowdsap": 0.62, "flfrcsap": 0.91}])
     assert crowding_text([{"source": "Kepler 3", "crowdsap": None, "flfrcsap": None}]) == ""
+
+
+def test_quality_bits_stay_with_the_points_and_the_filter_removes_the_flagged(tmp_path):
+    paths = [
+        lc_file(tmp_path / f"s{s}.fits", sector=s, t0=t0, flags=[(20, 64)]) for s, t0 in ((15, 1710.0), (14, 1683.0))
+    ]
+    out = archive.join([archive.read_mission_lc(p, quality="none") for p in paths])
+    q = np.asarray(out["quality"])
+    assert out["quality_flags"] == "TESS" and len(q) == len(out["time"]) == 2 * 499
+    assert np.array_equal(archive.flagged(q, "TESS", "default"), (q & 512) != 0)  # 64 is not in the default mask
+    assert np.array_equal(archive.flagged(q, "TESS", "hard"), q != 0)
+    assert archive.flagged(q, "TESS", "any").sum() == 2 * (10 + len(range(3, 500, 20)))

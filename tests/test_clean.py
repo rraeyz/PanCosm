@@ -54,3 +54,23 @@ def test_polynomial_savgol_segments_nights_and_directions():
     assert list(np.flatnonzero(clean.outliers(flare, direction="down"))) == [51]
     with pytest.raises(ValueError):
         clean.trend(t, y, "fourier")
+
+
+def test_high_pass_keeps_a_pulsation_and_removes_a_slow_drift_per_segment():
+    t = np.concatenate([np.arange(0, 10, 0.01), np.arange(15, 25, 0.01)])  # two segments across a 5-day gap
+    drift = 0.1 * np.sin(2 * np.pi * 0.05 * t + 0.3)
+    out = clean.high_pass(t, 1 + drift + 0.01 * np.sin(2 * np.pi * 10 * t), 1.0)
+    a = np.column_stack([np.sin(2 * np.pi * 10 * t), np.cos(2 * np.pi * 10 * t), np.ones_like(t)])
+    c = np.linalg.lstsq(a, out, rcond=None)[0]
+    assert np.hypot(c[0], c[1]) == pytest.approx(0.01, rel=0.01)
+    assert np.max(np.abs(out - a @ c)) < 0.05 * 0.1
+
+
+def test_high_pass_refuses_a_cut_off_of_zero():
+    import numpy as np
+    import pytest
+
+    from astrowb.timeseries.clean import high_pass
+
+    with pytest.raises(ValueError, match="above 0"):
+        high_pass(np.arange(10.0), np.ones(10), 0.0)
