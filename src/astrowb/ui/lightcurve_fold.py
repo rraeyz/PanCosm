@@ -147,6 +147,9 @@ def fold_stage(page):
     from .fold_controls import add_fold_controls  # PER-5: slider, keys, colour by cycle, T0, "P or 2P?"
 
     add_fold_controls(page, lay, box)
+    from .fold_send import add_send_button
+
+    add_send_button(page, lay, box)
     lay.addStretch(1)
     return box
 

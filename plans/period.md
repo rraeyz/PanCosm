@@ -322,7 +322,12 @@ neighbouring peak (was ← →), `2` / `H` / `3` × 2, ÷ 2, × 3 ("thirds" read
 found at P/3) (`fold_key`); colour by set / band or cycle number (`folded_series`, the plot's `values` with a colour
 bar); T0 choices (`t0_choice`): faintest point, the primary minimum (`fold.eclipses`), the binned maximum, typed;
 "P or 2P?" (`p_or_2p_text`: the odd / even depth difference and its σ) and "Use 2P". Test:
-`tests/test_fold_controls.py`. Left: "Send to …", the 10⁶-point speed check.
+`tests/test_fold_controls.py`. Done (2026-12-10): "Send to" on the Fold stage (`ui/fold_send.py`: `add_send_button`,
+`send`, `connect`), enabled while there is a fold: O−C gets the period and T0 (and the star's name when the curve is a
+download of the name typed); Models and Exoplanets get the light curve as the page holds it (a CSV by `save_csv` in
+`sent/` beside the settings) with the period and T0 in their own fields (Exoplanets keeps 7 / 6 decimals; it refuses
+magnitudes). The period's error is not sent: no target has a field for it. Test: `tests/ui/test_fold_send.py`.
+Left: the 10⁶-point speed check.
 - **Ours now:** `timeseries/period.fold`, the folded plot of the Period search tab (`ui/period_page.py`, `ui/workspaces.fold_phase`).
 - **Build:** the folded plot: phase −0.25 … 1.25 (or 0 … 2), points coloured by set / band / time (cycle number as
   a colour scale to see period error as a drift), binned median with error bars, optional harmonic model; a period

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication
 
-from . import eclipse_times_tab, mission_products, period_compare
+from . import eclipse_times_tab, fold_send, mission_products, period_compare
 from .image_page import ImagePage
 from .lightcurve_page import LightCurvePage
 from .messages import translate
@@ -378,6 +378,7 @@ def make_lightcurve_page(main):
     )
     pp = page.period_page
     pp.compare_button.clicked.connect(lambda: period_compare.compare(main, pp))
+    fold_send.connect(main, pp)  # PER-5: "Send to" on the Fold stage
 
     def fetch(target, mission):
         from ..settings import config_dir
