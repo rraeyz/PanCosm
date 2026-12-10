@@ -96,3 +96,14 @@ def test_the_guides_case_the_practice_minima_peak_near_2900_days(qtbot, tmp_path
     assert page.peak_period == pytest.approx(2900, rel=0.05)
     page.peak_button.click()
     assert page.fit_result.p3 == pytest.approx(2900, rel=0.05)
+
+
+def test_the_residual_periodogram_finds_an_8_year_wave_in_years_with_a_small_fap(qtbot, tmp_path):
+    rng = np.random.default_rng(8)
+    e = np.sort(rng.choice(np.arange(0, 60000), 80, replace=False)).astype(float)  # about 82 yr of minima
+    t = T0 + P * e
+    win, page = _window(qtbot, tmp_path, t + 0.004 * np.sin(2 * np.pi * t / (8 * 365.25)) + rng.normal(0, 3e-4, e.size))
+    assert page.run_fit() is not None  # linear
+    assert page.peak_period / 365.25 == pytest.approx(8, rel=0.05) and page.peak_fap < 1e-3
+    text = page.periodogram_label.text()
+    assert f"{page.peak_period / 365.25:.2f} yr" in text and f"{page.peak_period / P:.0f} cycles" in text

@@ -9,6 +9,7 @@ from .kit import tokens
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("OcPeriodogram", "…") calls
+YEAR = 365.25  # d; the axis is in years, as P3 in the results
 SEED = 1.25  # the third-body search spans peak / SEED … peak × SEED
 
 
@@ -21,7 +22,7 @@ def errors(minima):
 def refresh(page, f, minima):
     from ..timeseries.ltte import residual_periodogram
 
-    page.peak_period = None
+    page.peak_period = page.peak_fap = None
     page.peak_button.setEnabled(False)
     try:
         periods, power, best, fap = residual_periodogram([m.time for m in minima], f.residuals, errors(minima))
@@ -29,16 +30,17 @@ def refresh(page, f, minima):
         page.periodogram_plot.set_figure(FigureSpec([]))
         page.periodogram_label.setText(translate("OcPeriodogram", "Too few minima for a periodogram."))
         return
-    page.peak_period = float(best)
+    page.peak_period, page.peak_fap = float(best), float(fap)
+    years = np.asarray(periods) / YEAR
     page.peak_button.setEnabled(True)
-    series = [SeriesSpec(translate("OcPeriodogram", "power"), periods, power, kind="line"),
-              SeriesSpec(translate("OcPeriodogram", "highest peak"), [best], kind="vline",
+    series = [SeriesSpec(translate("OcPeriodogram", "power"), years, power, kind="line"),
+              SeriesSpec(translate("OcPeriodogram", "highest peak"), [best / YEAR], kind="vline",
                          colour=tokens.role("saturated"))]  # fmt: skip
     page.periodogram_plot.set_figure(
         FigureSpec(
             [
                 PanelSpec(
-                    AxisSpec(translate("OcPeriodogram", "Period"), "d", scale="log"),
+                    AxisSpec(translate("OcPeriodogram", "Period"), "yr", scale="log"),
                     AxisSpec(translate("OcPeriodogram", "Power")),
                     series,
                 )
@@ -47,8 +49,9 @@ def refresh(page, f, minima):
     )
     page.periodogram_label.setText(
         translate(
-            "OcPeriodogram", "Highest peak of the residuals: {p:.1f} d ({y:.2f} yr), false-alarm probability {fap:.2g}"
-        ).format(p=best, y=best / 365.25, fap=fap)  # fmt: skip
+            "OcPeriodogram",
+            "Highest peak of the residuals: {y:.2f} yr ({p:.1f} d, {c:.0f} cycles), false-alarm probability {fap:.2g}",
+        ).format(y=best / YEAR, p=best, c=best / f.period, fap=fap)  # fmt: skip
     )
 
 

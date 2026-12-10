@@ -365,7 +365,12 @@ one searched again with the later held — a joint 8-parameter search fell into 
 amplitude, cycles covered with a warning below 1.5); `stable` (Mardling & Aarseth 2001). Tests: e₃ = 0.4 over 2.3
 cycles found in 30 of 30 realisations, each parameter within 1.5σ in ≥ 22 of 30; with a parabola; two orbits
 (800 d and 3000 d); 300 minima searched in 1.6 s; `residual_periodogram` (GLS of the residuals after the
-polynomial with Baluev's false-alarm probability). Left: the periodogram tab, the Gaia parallax
+polynomial with Baluev's false-alarm probability). **done** (2026-12-10): the periodogram tab (built under OC-11,
+`ui/oc_periodogram.py`) in years on a log axis, the highest peak in years, days and cycles with its false-alarm
+probability (`refresh`, `page.peak_fap`); test `tests/ui/test_oc_models_tabs.py`:
+`test_the_residual_periodogram_finds_an_8_year_wave_in_years_with_a_small_fap`. No 1 % / 0.1 % levels drawn (the
+engine has no level-to-power conversion); no separate "Use as P3 start" (the page has no P3 start field: "Fit the
+highest peak as LTTE" seeds the P3 search). Left: the Gaia parallax
 and magnitude checks, the diagram's parts and prediction band (item 5), the published system's check, replacing
 oc_models.fit_ltte in the O−C page.
 - **Read first:** Irwin 1952 and 1959; Mayer 1990 (BAICz 41, 231: practical formulas, mass function); OCFit's model
