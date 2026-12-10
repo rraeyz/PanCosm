@@ -207,7 +207,9 @@ def test_calibrate_page_scan_and_run(window, qtbot, tmp_path):
     page.photometry_button.click()
     assert window.current_workspace() == "photometry" and len(window.photometry_page.images) == 3
     # a frame's type can be changed on the page: a light taken for a bias is not calibrated as a light
-    page._edit_kind(3, 1)
+    from astrowb.ui.calibrate_edits import edit_kind
+
+    edit_kind(page, 3, 1)
     box = page.table.cellWidget(3, 1)
     box.activated.emit(box.findData("unknown"))
     assert page.frames[3]["kind"] == "unknown" and "unknown" in page.table.item(3, 1).text()

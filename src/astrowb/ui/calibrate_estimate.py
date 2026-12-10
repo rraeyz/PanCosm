@@ -4,6 +4,7 @@ from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QLabel
 
 from ..calibration.output import check_space, count_files, estimate, free_bytes
+from .calibrate_edits import used
 from .messages import translate as message
 
 translate = QCoreApplication.translate
@@ -19,13 +20,13 @@ def add_estimate_label(page, layout):
 
 def _need(page):
     split = page.split_colour.isChecked()
-    return estimate(page.frames, split, page._camera_params()["write_planes"]), split
+    return estimate(used(page), split, page._camera_params()["write_planes"]), split
 
 
 def refresh(page):
     """The line under the output folder; empty until there are lights and a folder."""
     folder = page.output.text().strip()
-    if not folder or not any(f["kind"] in ("light", "arc") for f in page.frames):
+    if not folder or not any(f["kind"] in ("light", "arc") for f in used(page)):
         page.estimate.setText("")
         return
     need, split = _need(page)
@@ -33,7 +34,7 @@ def refresh(page):
         translate(
             "CalibrateEstimate", "This run writes about {n} files, {size} GB, to {folder}; free space {free} GB"
         ).format(
-            n=count_files(page.frames, split),
+            n=count_files(used(page), split),
             size=f"{need / 1e9:.1f}",
             folder=folder,
             free=f"{free_bytes(folder) / 1e9:.1f}",

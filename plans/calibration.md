@@ -126,7 +126,12 @@ exposure, binning, read-out, temperature within the tolerance and night; `stats`
 noise, extremes and saturated share, cached by path and time; `outliers`: level or noise off the group, a flat
 outside 20–80 % of saturation, each with its reason). Tests (tests/test_frame_groups.py): a flat folder and typed
 sub-folders give the same groups; a 95 % flat and an odd bias are marked; two nights give two nights of groups.
-Left: the groups tree with previews and histograms, "Leave out" / "Change type" as session edits, the threaded
+Done (2026-12-10), "Leave out" / "Change type" as session edits: the frame table's right-click menu (Leave out, Use
+again, Change type ▸ light / bias / dark / flat / arc lamp; the double-click on a type goes the same way) keeps the
+edits on the page by path (`ui/calibrate_edits.py`: `leave_out`, `change_kind`, `with_kinds`, `used`, `grey`),
+undoable, kept by a rescan, never written to the files; a left-out row stays, greyed, with "(left out)"; the run,
+the plan's warnings and the size estimate get `used`
+(`tests/ui/test_calibration_frame_edits.py`). Left: the groups tree with previews and histograms, the threaded
 statistics after the headers, the speed target.
 - **Reference:** MaxIm DL's calibration groups (type, filter, exposure, binning, temperature, count, auto-generated);
   ccdproc `ImageFileCollection.summary`; IRAF `ccdlist`, `ccdgroups`.

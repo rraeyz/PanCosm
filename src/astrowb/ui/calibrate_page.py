@@ -27,6 +27,7 @@ from ..calibration.frames import Frame
 from ..calibration.library_use import shown_plan
 from ..photometry.multifilter import by_filter  # noqa: F401  (imported from here by other pages)
 from . import automatic
+from .calibrate_edits import add_frame_edits, grey, used, with_kinds
 from .calibrate_estimate import add_estimate_label, refused
 from .calibrate_estimate import refresh as refresh_estimate
 from .calibrate_folders import add_folder_checks
@@ -182,7 +183,7 @@ class CalibratePage(Undoable, QWidget):
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.table.cellDoubleClicked.connect(self._edit_kind)
+        add_frame_edits(self, frame)  # Leave out / Change type (right-click, double-click on a type)
         self.table.setToolTip(self.tr("Double-click a frame's type to change it"))
         lay.addWidget(frame, 1)
         self.warnings = QPlainTextEdit(self)
@@ -456,26 +457,6 @@ class CalibratePage(Undoable, QWidget):
             if automatic.on("calibration.scan_on_folder"):
                 self.scan_button.click()
 
-    def _edit_kind(self, row, col):
-        """Double-click on a type: a list of the types; the choice is used for the calibration (the files are not
-        changed)."""
-        if col != 1 or row >= len(self.frames):
-            return
-        names = self._kind_names()
-        box = QComboBox(self.table)
-        for key, text in names.items():
-            box.addItem(text, key)
-        box.setCurrentIndex(max(0, box.findData(self.frames[row]["kind"])))
-
-        def chosen(i):
-            frames = list(self.frames)
-            frames[row] = dict(frames[row]) | {"kind": box.itemData(i)}
-            self.edit(self.tr("change a frame's type"), self.show_frames, frames, self._problems, self._raw_converted)
-
-        box.activated.connect(chosen)
-        self.table.setCellWidget(row, 1, box)
-        box.showPopup()
-
     def _kind_names(self):
         return {
             "bias": self.tr("bias"),
@@ -487,10 +468,12 @@ class CalibratePage(Undoable, QWidget):
         }
 
     def undo_state(self):
-        return ([dict(f) for f in self.frames], list(self._problems), self.lights.text(), self.folder.text())
+        edits = (sorted(self.left_out), dict(self.kinds))
+        return ([dict(f) for f in self.frames], list(self._problems), self.lights.text(), self.folder.text(), edits)
 
     def set_undo_state(self, state):
-        frames, problems, lights, folder = state
+        frames, problems, lights, folder, (left_out, kinds) = state
+        self.left_out, self.kinds = set(left_out), dict(kinds)
         self.lights.setText(lights)
         self.folder.setText(folder)
         self.show_frames([dict(f) for f in frames], list(problems), self._raw_converted)
@@ -513,6 +496,7 @@ class CalibratePage(Undoable, QWidget):
         def clear():
             self.lights.clear()
             self.folder.clear()
+            self.left_out, self.kinds = set(), {}
             self.show_frames([], [], 0)
 
         self.edit(self.tr("clear the frame list"), clear)
@@ -520,7 +504,8 @@ class CalibratePage(Undoable, QWidget):
     def show_frames(self, frames: list[dict], problems: list, raw_converted: int = 0):
         if not (self._editing or self._restoring):  # a new scan: the edits of the old list are not undone into it
             self.undo_stack.clear()
-        self.frames, self._problems, self._raw_converted = frames, problems, raw_converted
+        self.frames, self._problems, self._raw_converted = with_kinds(self, frames), problems, raw_converted
+        frames = self.frames
         self.guide.set_state(0, "done" if frames else None)
         self.table.clearContents()
         base = self.lights.text().strip() or self._first(self.folder.text())
@@ -539,6 +524,8 @@ class CalibratePage(Undoable, QWidget):
             )
             for c, v in enumerate(values):
                 self.table.setItem(r, c, QTableWidgetItem("" if v is None else str(v)))
+        grey(self)
+        frames = used(self)  # the counts, the plan and the run leave out the left-out frames
         counts = {k: sum(f["kind"] == k for f in frames) for k in kinds}
         text = "  ".join(f"{kinds[k]}: {n}" for k, n in counts.items() if n)
         if raw_converted:
@@ -637,7 +624,7 @@ class CalibratePage(Undoable, QWidget):
             self.result.setText(self.tr("Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6"))
             return
         if not refused(self):  # CAL-14: the disk is too small
-            self.run_requested.emit(self.frames, self.output.text(), params)
+            self.run_requested.emit(used(self), self.output.text(), params)
 
     def show_result(self, out: dict):
         self.calibrated, self.masters = out["calibrated"], out["masters"]  # the masters Follow a folder uses
