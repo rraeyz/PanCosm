@@ -46,6 +46,8 @@ def test_owner_night_in_seven_clicks(walk, tmp_path, lights):
     assert obj["name"] == "NSVS07826147" and not obj.get("in_field")  # the files name another star: said in the stage
     assert phot.target is None
     names = [v["name"] for v in phot.field["variables"]]
+    if not names:  # VSX (VizieR) gives an empty list, not an error, when it does not answer (seen on CI)
+        pytest.skip("the variable-star catalogue did not answer")
     assert names[0] == "NY Vir" and phot.variables.currentIndex() == 0, names  # the brightest, already chosen
     h.click("make_target")  # 2: the comparison stars and the radii follow
     h.wait(lambda: bool(phot.comps) and phot._radii_set)
