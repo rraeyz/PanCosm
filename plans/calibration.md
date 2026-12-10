@@ -308,9 +308,15 @@ the master the run's own `_master` makes from the others; flats and darks of ≥
 amber ≥ 0.3 %), the dark's residual counted with `hot_pixels`' 10 σ; `quality.qc_header` writes every value as a
 `QC*` keyword (QCLEVEL, QCNOISE, QCBAND, QCGLOW, QCHOT, QCDARK, QCFLATLV, QCDUST, QCRESFLT, QCRESHOT) in
 `steps._save_master`. Tests (tests/test_cal_quality.py): a ±1 % tilted flat 0.58 % and amber, clean flats green;
-50 hot pixels of one dark counted within 10 %; a run's masters carry the QC keywords of their report. Left: items
-3–5 (the library comparison, the lights' before / after, the report tab with pictures and PDF), the input flats'
-levels in the run, the real LCO masters.
+50 hot pixels of one dark counted within 10 %; a run's masters carry the QC keywords of their report. Done
+(2026-12-10), item 4: `calibration/lights_report.py` (`add`, `left_out`, `summary`): per group of lights (filter,
+exposure, binning) the median sky and robust σ of the raw and calibrated frames (every 4th pixel), the pixels the
+defect repair changed, the cosmic rays (connected groups of the cosmic-ray mask), the lights the run could not read
+(`steps._read_light`: left out with the reason instead of stopping the night); `calibration.run` returns it as
+`lights_report`, the review tab says one line per group (`calibration_checks.lights_lines`). Tests
+(tests/test_cal_lights_report.py): sky before / after within 1 % through bias + dark + a vignetted flat and the
+noise lower; 35 cosmic rays counted within 10 %; an unreadable light listed as left out. Left: items 3 and 5 (the
+library comparison, the report tab with pictures and PDF), the input flats' levels in the run, the real LCO masters.
 - **Ours now:** the Problems list after a run (groups that failed, missing frames); no statistics of the masters.
 - **Why:** no reference program tells the user whether the calibration is good. A bad flat ruins a night silently.
 - **Reference:** LCO BANZAI and ESO pipeline QC parameters (bias level and noise, structure, flat levels, number

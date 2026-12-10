@@ -10,7 +10,7 @@ from ..engine.steps import step
 from ..hdr import get
 from ..io import bayer
 from ..io.lzw import readable
-from . import extensions, library_use, master_method, masters, planes_out, trails_run
+from . import extensions, library_use, lights_report, master_method, masters, planes_out, trails_run
 from .frames import Frame, scan
 from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
 
@@ -117,7 +117,17 @@ def _unused_groups(plan, reps, temp_tol):
 @step(
     "calibration.run",
     inputs=("frames", "output_dir"),
-    outputs=("masters", "calibrated", "missing", "failed_masters", "arcs", "dark_scales", "trails", "master_methods"),
+    outputs=(
+        "masters",
+        "calibrated",
+        "missing",
+        "failed_masters",
+        "arcs",
+        "dark_scales",
+        "trails",
+        "master_methods",
+        "lights_report",
+    ),
     sigma=3.0,
     master_combine=master_method.DEFAULT,
     camera_read_noise=0.0,
@@ -248,13 +258,15 @@ def _run(inputs, params, ctx):
         variances[key] = var
 
     built |= from_library
-    calibrated, arcs, defect_maps, dark_scales, found_trails = [], [], {}, [], []
+    calibrated, arcs, defect_maps, dark_scales, found_trails, seen = [], [], {}, [], [], {}
     lamps = {f.path for f in frames if f.kind == "arc"}  # calibrated, but kept out of the stacks and photometry
     lights = plan.lights
     for n, entry in enumerate(lights):
         ctx.check()
         ctx.progress(0.5 + 0.5 * n / max(1, len(lights)), "calibrating")
-        light, header = masters.load(entry["light"])
+        light, header = _read_light(entry["light"], seen)
+        if light is None:  # unreadable: left out and said so (CAL-6), the night goes on
+            continue
         entry = {k: (v if k == "light" or v in built else None) for k, v in entry.items()}  # failed masters
         b = built[entry["bias"]][0] if entry["bias"] else None
         d, dh = (built[entry["dark"]][0], built[entry["dark"]][1]) if entry["dark"] else (None, None)
@@ -275,14 +287,11 @@ def _run(inputs, params, ctx):
         if pattern and defects is not None:  # fill from pixels of the same colour only
             data = bayer.repair_cfa(data, defects, masters.repair)
         _record_masters(header, entry, built, f is not None, params)
-        # shortcut: lights with the same file name in different sub-folders overwrite each other; add the
-        # sub-folder to the name if users keep such layouts
-        stem = re.sub(r"\.(fits?|fts)(\.gz|\.fz)?$", "", Path(entry["light"]).name, flags=re.I)
+        stem = _stem(entry["light"])
         # a colour mosaic: each colour its own half-size image (cosmic rays are found per colour, after the split)
-        channels = bayer.split(data, pattern).items() if pattern else [("", data)]
+        channels, cosmic = bayer.split(data, pattern).items() if pattern else [("", data)], []
         for colour, plane in channels:
             h = bayer.channel_header(header, pattern, colour) if pattern else header
-            cosmic = []
             if params["cosmic_rays"]:
                 plane = _remove_cosmic_rays(plane, h, params["read_noise"], cosmic)
             trail, band = trails_run.search(plane, params, Path(entry["light"]).name)
@@ -290,13 +299,12 @@ def _run(inputs, params, ctx):
             used = planes_out.used_masters(entry, built, variances, f is not None)
             path = out / f"{stem}{'_' + colour if colour else ''}.fits"
             saved = planes_out.save(path, plane, h, params, None if pattern else light, exptime, used, k, defects,
-                                    cosmic[0] if cosmic else None, band)  # fmt: skip
+                                    cosmic[-1] if cosmic else None, band)  # fmt: skip
             (arcs if entry["light"] in lamps else calibrated).append(saved)
+        lights_report.add(seen, entry["light"], light, data, defects, cosmic)
     written = [v[2] for v in built.values()] + [str(v[1]) for v in defect_maps.values()]
     return {
-        "unused_groups": [
-            {"kind": k[0], "frames": len(plan.groups[k]), "file": Path(plan.groups[k][0]).name} for k in unused
-        ],
+        "unused_groups": _unused_list(plan, unused),
         "masters": written,
         "library_used": [[Path(k[2]).name, k[0]] for k in sorted(from_library)],
         "calibrated": calibrated,
@@ -307,7 +315,27 @@ def _run(inputs, params, ctx):
         "arcs": arcs,
         "trails": found_trails,
         "dark_scales": dark_scales,  # shown to the user: a scale far from 1 points to a wrong dark
+        "lights_report": lights_report.summary(seen, frames),
     }
+
+
+def _unused_list(plan, unused):
+    return [{"kind": k[0], "frames": len(plan.groups[k]), "file": Path(plan.groups[k][0]).name} for k in unused]
+
+
+def _read_light(path, seen):
+    """(data, header) of a light, or (None, None) when it cannot be read: then it is listed as left out."""
+    try:
+        return masters.load(path)
+    except (OSError, ValueError) as e:
+        lights_report.left_out(seen, path, e)
+        return None, None
+
+
+def _stem(path):
+    # shortcut: lights with the same file name in different sub-folders overwrite each other; add the
+    # sub-folder to the name if users keep such layouts
+    return re.sub(r"\.(fits?|fts)(\.gz|\.fz)?$", "", Path(path).name, flags=re.I)
 
 
 def _defects(entry, b, d, dh, f, defect_maps, out, header):

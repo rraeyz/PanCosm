@@ -11,7 +11,7 @@ Build every master the plan needs, then calibrate every light. Missing correctio
 linearity: coefficients c0, c1, c2... of the camera's linearity correction (masters.linearity), or empty.
 
 inputs:      frames, output_dir
-outputs:     masters, calibrated, missing, failed_masters, arcs, dark_scales, trails, master_methods
+outputs:     masters, calibrated, missing, failed_masters, arcs, dark_scales, trails, master_methods, lights_report
   frames  (object)  Frames
   output_dir  (new_folder)  Folder for masters and calibrated frames
   masters  (files)  Master frames
@@ -22,6 +22,7 @@ outputs:     masters, calibrated, missing, failed_masters, arcs, dark_scales, tr
   dark_scales  (object)  Dark scale factors
   trails  (object)  Satellite trails found in the lights
   master_methods  (object)  How each master was combined
+  lights_report  (object)  The lights before and after calibration
 parameters (default):
   sigma = 3.0  (float, >= 0.0)  Sigma: Rejection limit of the masters in standard deviations
   master_combine = "auto"  (choice, one of auto, as before, sigclip, avsigclip, ccdclip, crreject, minmax, pclip, linear_fit, gesd, none)  Combine the masters by: auto: the rejection each kind needs (bias avsigclip or sigclip, dark high-side sigclip or ccdclip, flat minmax or sigclip); as before: clipped mean about the median; or one rejection for all

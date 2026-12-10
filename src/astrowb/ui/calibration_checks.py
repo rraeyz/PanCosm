@@ -334,6 +334,30 @@ def refresh_review(page, out):
     from .calibration_preview import pair_of
 
     page.before_after.set_pair(pair_of(page.frames, out.get("calibrated") or []))
-    page.review_status.setText(
-        translate("CalibrationWindow", "{n} checks, {m} in amber.").format(n=len(rows), m=sum(bad)) if rows else
-        translate("CalibrationWindow", "No quality checks were made."))  # fmt: skip
+    status = (translate("CalibrationWindow", "{n} checks, {m} in amber.").format(n=len(rows), m=sum(bad)) if rows else
+              translate("CalibrationWindow", "No quality checks were made."))  # fmt: skip
+    page.review_status.setText("\n".join([status, *lights_lines(out.get("lights_report") or [])]))
+
+
+def lights_lines(groups):
+    """CAL-6 item 4: one line per group of lights, its sky and noise before and after the calibration."""
+    lines = []
+    for g in groups:
+        name = translate("CalibrationWindow", "{filter} {t:g} s ({n} frames)").format(
+            filter=g["filter"] or "—", t=g["exptime"], n=g["frames"]
+        )
+        if g["binning"] != [1, 1]:
+            name += f" {g['binning'][0]}×{g['binning'][1]}"
+        parts = []
+        if g["sky_before"] is not None:
+            parts.append(
+                translate("CalibrationWindow", "sky {a:.0f} → {b:.0f} ADU, noise {c:.1f} → {d:.1f}").format(
+                    a=g["sky_before"], b=g["sky_after"], c=g["noise_before"], d=g["noise_after"]
+                )
+            )
+        parts.append(translate("CalibrationWindow", "{n} pixels repaired").format(n=g["repaired"]))
+        parts.append(translate("CalibrationWindow", "{n} cosmic rays").format(n=g["cosmic_rays"]))
+        if g["left_out"]:
+            parts.append(translate("CalibrationWindow", "{n} left out (unreadable)").format(n=len(g["left_out"])))
+        lines.append(name + ": " + ", ".join(parts))
+    return lines

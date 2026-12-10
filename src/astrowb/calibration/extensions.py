@@ -51,7 +51,7 @@ def _merged(parts, exts, out):
     res = dict(parts[0][1])
     for key in ("calibrated", "arcs"):
         res[key] = [write_back([p[1][key][j] for p in parts], exts, out) for j in range(len(res[key]))]
-    for key in ("masters", "failed_masters", "trails", "dark_scales"):
+    for key in ("masters", "failed_masters", "trails", "dark_scales", "lights_report"):
         res[key] = [x for _, p in parts for x in p[key]]
     for key in ("quality", "master_methods"):
         res[key] = {f"{sub}/{k}": v for sub, p in parts for k, v in p[key].items()}

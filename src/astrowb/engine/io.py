@@ -117,6 +117,7 @@ OUTPUTS = {
     "trails": IO("object", QT_TRANSLATE_NOOP("Steps", "Satellite trails found in the lights")),
     "echelle": IO("new_file", QT_TRANSLATE_NOOP("Steps", "Merged échelle spectrum")),
     "failed_masters": IO("object", QT_TRANSLATE_NOOP("Steps", "Masters that could not be made")),
+    "lights_report": IO("object", QT_TRANSLATE_NOOP("Steps", "The lights before and after calibration")),
     "fit": IO("object", QT_TRANSLATE_NOOP("Steps", "O−C fit")),
     "frequencies": IO("object", QT_TRANSLATE_NOOP("Steps", "Frequencies")),
     "good": IO("files", QT_TRANSLATE_NOOP("Steps", "Good frames")),
