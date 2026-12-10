@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from ..brand import BRAND
 from .kit.icons import icon as area_icon
+from .kit.icons import themed
 from .kit.widgets import _title
 
 AREAS = [  # (key, symbol, name, what it does), in the order of the work through a night
@@ -160,12 +161,16 @@ class StartPage(QWidget):
         block.setToolTip(what)
         block.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         block.setToolButtonStyle(Qt.ToolButtonIconOnly)
-        block.setIcon(area_icon(f"area_{key}", self, 48))
         block.setIconSize(QSize(0, 0))  # the icon is drawn by the label beside the name
         inner = QHBoxLayout(block)
         inner.setContentsMargins(8, 2, 8, 2)
         icon = QLabel(block)
-        icon.setPixmap(area_icon(f"area_{key}", self, 28).pixmap(28, 28))
+
+        def paint(k=f"area_{key}"):  # again in the new theme's colours (UI-1)
+            block.setIcon(area_icon(k, block, 48))
+            icon.setPixmap(area_icon(k, icon, 28).pixmap(28, 28))
+
+        themed(icon, paint)
         # the description smaller and muted: ten blocks fit a laptop window at 125 % on Windows too
         text = QLabel(f"<b>{name}</b><br><span style='color:gray; font-size:small'>{what}</span>", block)
         text.setTextFormat(Qt.RichText)
@@ -212,6 +217,7 @@ class StartPage(QWidget):
         self.continue_list.setIconSize(QSize(28, 28))
         self.continue_list.setGridSize(QSize(260, 52))
         self.continue_list.itemClicked.connect(lambda item: self.resume.emit(*item.data(Qt.UserRole)))
+        themed(self.continue_list, self._paint_cards)
         self.continue_list.itemActivated.connect(lambda item: self.resume.emit(*item.data(Qt.UserRole)))
         self.all_sessions = QPushButton(self.tr("All sessions…"), self)  # the cards hold the latest six
         self.all_sessions.setFlat(True)
@@ -302,6 +308,15 @@ class StartPage(QWidget):
             moon=round(100 * night["moon"]),
         )
 
+    def _paint_cards(self):
+        """Each card's area icon, in the theme now applied."""
+        from .kit.icons import ICONS
+
+        for i in range(self.continue_list.count()):
+            kind = self.continue_list.item(i).data(Qt.UserRole)[0]
+            icon = area_icon(f"area_{kind}" if f"area_{kind}" in ICONS else "open_folder", self.continue_list, 28)
+            self.continue_list.item(i).setIcon(icon)
+
     def set_recent(self, recent):
         """recent: [(kind, path)] — "project" or an area key — newest first; missing files are left out."""
         self.continue_list.clear()
@@ -310,17 +325,15 @@ class StartPage(QWidget):
         self._all = [(k, p) for k, p in recent if Path(p).exists()]
         from PySide6.QtCore import QDateTime, QLocale
 
-        from .kit.icons import ICONS
-
         for kind, path in [(k, p) for k, p in recent if Path(p).exists()][: self.CARDS]:
             when = QLocale().toString(
                 QDateTime.fromSecsSinceEpoch(int(Path(path).stat().st_mtime)), QLocale.ShortFormat
             )
             # a card: the area's icon, the file, the area and when it was last saved
             item = QListWidgetItem(f"{Path(path).name}\n{names.get(kind, kind)} · {when}", self.continue_list)
-            item.setIcon(area_icon(f"area_{kind}" if f"area_{kind}" in ICONS else "open_folder", self, 28))
             item.setData(Qt.UserRole, (kind, str(path)))
             item.setToolTip(str(path))
+        self._paint_cards()
         n = self.continue_list.count()
         self.continue_list.setFixedHeight(52 * (1 if n <= 3 else 2) + 8)  # one row of cards, two from four on
         empty = n == 0

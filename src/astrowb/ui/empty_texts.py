@@ -53,6 +53,8 @@ def empty_text(key):
                          "imaging (crowded field)… in the Measure stage"),
         "levels": translate("EmptyPlot", "The histogram of the image with its black and white levels appears here: "
                             "open an image"),
+        "frames": translate("EmptyPlot", "The night's frames are listed here with their type, exposure and filter: "
+                            "open the frames, or choose their folders in Frames and press Scan"),
         "coefficients": translate("EmptyPlot", "The extinction or transformation fit appears here: press one of the "
                                   "buttons above"),
     }[key]  # fmt: skip

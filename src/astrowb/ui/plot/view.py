@@ -176,7 +176,7 @@ class PlotView(QWidget):
         self.graphics.scene().sigMouseMoved.connect(self._mouse_moved)
         # said over the empty plot (UI-6: no blank rectangle without words), as PlotCanvas does
         self._empty_text = translate("PlotCanvas", "Nothing to show yet: the plot appears here once there are results")
-        self.failed = None
+        self.failed, self.empty_actions = None, None
         self.hint = QLabel(self._empty_text, self.graphics.viewport())
         self.hint.setWordWrap(True)
         self.hint.setAlignment(Qt.AlignCenter)
@@ -206,6 +206,8 @@ class PlotView(QWidget):
             self.hint.setGeometry(self.graphics.viewport().rect().adjusted(24, 24, -24, -24))
             self.hint.show()
             self.hint.raise_()
+            if self.empty_actions is not None:  # the buttons belong to the plot's own words
+                self.empty_actions.hide()
             return
         if self.failed:
             self.failed = None
@@ -220,6 +222,14 @@ class PlotView(QWidget):
     def set_busy(self, text):
         """UI-6's loading state: while the window's task runs, an empty plot says so (None: back to its hint)."""
         self.hint.setText(text or self._empty_text)
+        self._update_hint()
+
+    def set_empty_actions(self, primary, sample=None):
+        """UI-6: the action that fills the plot (name, slot) and its practice set (slot) as buttons under its words."""
+        from ..empty_actions import buttons
+
+        self.empty_actions = buttons(self.graphics.viewport(), primary, sample)
+        self._update_hint()
 
     def is_empty(self):
         return not any(len(s.x) for p in (self.figure.panels if self.figure else []) for s in p.series)
@@ -229,6 +239,12 @@ class PlotView(QWidget):
         self.hint.setVisible(empty)
         if empty:
             self.hint.setGeometry(self.graphics.viewport().rect().adjusted(24, 24, -24, -24))
+        row = self.empty_actions
+        if row is not None:  # under the plot's own words only: not while busy or after a failed drawing
+            row.setVisible(empty and self.hint.text() == self._empty_text)
+            rect, size = self.hint.geometry(), row.sizeHint()
+            top = rect.center().y() + self.hint.heightForWidth(rect.width()) // 2 + 8
+            row.setGeometry(rect.center().x() - size.width() // 2, top, size.width(), size.height())
 
     def resizeEvent(self, event):
         super().resizeEvent(event)

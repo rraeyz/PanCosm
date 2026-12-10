@@ -86,6 +86,9 @@ def photometry_window(main, page):
     main._frames[page] = win.docks["stages"].widget()  # Basic / Expert folds the sections inside the stages
     win.setWindowIcon(main.windowIcon())
     win.help_requested.connect(main._help_for)
+    from . import empty_actions
+
+    empty_actions.wire(main, "photometry", page, win)  # UI-6: the action inside the empty views
     main.area_windows["photometry"] = win
     main._complete_menus(win)
 

@@ -108,3 +108,63 @@ def test_levels_and_photometry_checks_say_their_own_words(qtbot):
     assert levels.plot.hint.text() == empty_text("levels")
     for key in ("checks", "rms", "dia"):
         assert empty_text(key) and "Nothing to show yet" not in empty_text(key)
+
+
+def test_a_plot_with_an_empty_action_shows_its_buttons_only_under_its_words(qtbot):
+    """UI-6: the action that fills a plot sits under its words; busy words or data hide it."""
+    from astrowb.ui.plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
+    from astrowb.ui.plot.toolbar import plot_box
+
+    box, plot = plot_box(None, "oc")
+    qtbot.addWidget(box)
+    box.resize(500, 300)
+    box.show()
+    qtbot.wait(20)  # the toolbar's tab order is set once shown (kit/focus)
+    pressed = []
+    plot.set_empty_actions(("Open…", lambda: pressed.append("open")), lambda: pressed.append("practice"))
+    row = plot.empty_actions
+    assert row.isVisible() and row.geometry().top() > plot.hint.geometry().center().y()
+    row.primary.click()
+    row.findChild(type(row.primary), "empty_practice").click()
+    assert pressed == ["open", "practice"]
+    plot.set_busy("Working: O−C — 40 %")
+    assert not row.isVisible()
+    plot.set_busy(None)
+    assert row.isVisible()
+    series = SeriesSpec("minima", np.array([1.0, 2.0]), np.array([0.1, 0.2]))
+    plot.set_figure(FigureSpec([PanelSpec(AxisSpec("E"), AxisSpec("O−C"), [series])]))
+    assert not row.isVisible()
+
+
+def test_each_core_areas_empty_view_offers_the_action_that_fills_it(main, qtbot, monkeypatch):
+    """UI-6: Calibration, Light curves, O−C, Models, Photometry: the empty view's button opens what File → Open… or
+    the stage's main button opens; the practice data's button asks for the practice folder."""
+    from PySide6.QtWidgets import QApplication, QFileDialog, QPushButton
+
+    asked = []
+    monkeypatch.setattr(QFileDialog, "getOpenFileNames", lambda *a, **k: (asked.append("open"), ([], ""))[1])
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (asked.append("open"), ("", ""))[1])
+    monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: (asked.append("folder"), "")[1])
+    for key, practice in (("calibrate", True), ("timeseries", True), ("oc", True), ("orbits", False),
+                          ("photometry", False)):  # fmt: skip
+        win = main.open_area(key)
+        win.show()
+        QApplication.processEvents()
+        shown = [b for b in win.findChildren(QPushButton, "empty_primary") if b.isVisible()]
+        assert shown, key
+        asked.clear()
+        shown[0].click()
+        assert asked == ["open"], key
+        samples = [b for b in win.findChildren(QPushButton, "empty_practice") if b.isVisible()]
+        assert bool(samples) == practice, key
+        if samples:
+            asked.clear()
+            samples[0].click()
+            assert asked == ["folder"], key
+    page = main.photometry_page
+    measure = page.plot.empty_actions.primary
+    assert measure.isEnabled() == page.measure_button.isEnabled()
+    page.measure_button.setEnabled(not measure.isEnabled())
+    assert measure.isEnabled() == page.measure_button.isEnabled()
+    plan = main.open_area("plan")
+    assert plan.findChild(QPushButton, "empty_primary").text() == main.plan_page.plan_button.text()

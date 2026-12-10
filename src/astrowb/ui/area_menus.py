@@ -4,6 +4,7 @@ main_window.py (plans/architecture.md ARC-4.4). Texts keep the main window's tra
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QAction, QUndoGroup
 
+from . import empty_actions
 from .action_follow import follow_enabled as _follow_enabled
 from .image_stages import image  # noqa: F401  (the Images window builder, UI-16.10)
 
@@ -124,6 +125,7 @@ def calibrate(main, page, win):
     from .stage_boxes import calibration_stages
 
     calibration_stages(win, page)  # UI-16.2: the columns as stages beside the list of frames
+    empty_actions.wire(main, "calibrate", page, win)  # UI-6: the action inside the empty views
 
 
 def timeseries(main, page, win):
@@ -186,6 +188,7 @@ def timeseries(main, page, win):
     from .lightcurve_stages import light_curve_stages
 
     light_curve_stages(win, page)  # UI-16.4: the Period search tab's column as stages, the other tabs' one each
+    empty_actions.wire(main, "timeseries", page, win)  # UI-6: the action inside the empty views
 
 
 def oc(main, page, win):
@@ -236,6 +239,7 @@ def oc(main, page, win):
     from .oc_stages import oc_stages
 
     oc_stages(win, page)  # UI-16.5: the left column as stages
+    empty_actions.wire(main, "oc", page, win)  # UI-6: the action inside the empty views
 
 
 def exoplanets(main, page, win):
@@ -309,6 +313,7 @@ def plan(main, page, win):
     from .stage_boxes import plan_stages
 
     plan_stages(win, page)  # UI-16.8: the left column as stages
+    empty_actions.wire(main, "plan", page, win)  # UI-6: the action inside the empty views
 
 
 def observe(main, page, win):
@@ -512,6 +517,7 @@ def orbits(main, page, win):
     from .models_stages import models_stages
 
     models_stages(win, page)  # UI-16.6: the column of the eclipsing-binary tab as stages
+    empty_actions.wire(main, "orbits", page, win)  # UI-6: the action inside the empty views
 
 
 def spectroscopy(main, page, win):

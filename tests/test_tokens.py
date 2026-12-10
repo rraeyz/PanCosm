@@ -119,3 +119,33 @@ def test_kit_icons_are_painted_again_when_the_theme_changes(qtbot):
         assert banner.styleSheet() != dark_sheet and theme.colors("light")["error"] in banner.styleSheet()
     finally:
         theme.apply(app, "dark")
+
+
+def test_the_start_windows_area_icons_follow_the_theme(qtbot, tmp_path):
+    """UI-1 item 5: the start window's area blocks and Continue cards are painted again on a theme change."""
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    from astrowb.ui import theme
+    from astrowb.ui.start_page import StartPage
+
+    app = QApplication.instance()
+    page = StartPage()
+    qtbot.addWidget(page)
+    path = tmp_path / "night.csv"
+    path.write_text("t,m\n")
+    page.set_recent([("oc", str(path))])
+    icons = [w for w in page.findChildren(QLabel) if w.parent().objectName().startswith("start_") and w.pixmap()]
+    icons = [w for w in icons if not w.pixmap().isNull()]
+    assert icons
+
+    def ink():
+        return [w.pixmap().toImage() for w in icons], page.continue_list.item(0).icon().pixmap(28, 28).toImage()
+
+    try:
+        theme.apply(app, "dark")
+        dark_blocks, dark_card = ink()
+        theme.apply(app, "light")
+        light_blocks, light_card = ink()
+        assert all(d != light for d, light in zip(dark_blocks, light_blocks, strict=True)) and dark_card != light_card
+    finally:
+        theme.apply(app, "dark")

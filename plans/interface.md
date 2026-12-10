@@ -289,7 +289,7 @@ stage S4. UI steps depend on ARC-4.7 (kit location); UI-16.x depend on ARC-5, AR
 for the window concerned.
 
 ### UI-1. Tokens and theme  (P1)
-**partial** — items 1, 2 (partly), 6 and the grep test done by agent3 (2026-11-11); mono font and ratchet lowered (2026-11-27); item 2 and item 5 for the kit (2026-12-09); left: the start window's area icons on a theme change, the dark / light gallery look of the Accept
+**partial** — items 1, 2 (partly), 6 and the grep test done by agent3 (2026-11-11); mono font and ratchet lowered (2026-11-27); item 2 and item 5 for the kit (2026-12-09); the start window's area icons on a theme change (2026-12-09); left: the dark / light gallery look of the Accept (the owner's review)
 - **Progress (agent3):** `ui/kit/tokens.py`: DARK, LIGHT (the table above), NIGHT prepared (red on black, not
   offered), data ROLES, the SERIES palette, FILTERS with `filter_colour()` (Rc → R, SG → g′, CV → clear …),
   `contrast()`; `ui/theme.py` builds its palette, style sheet (hover, focus ring, primary hover, disabled faint,
@@ -314,6 +314,9 @@ for the window concerned.
   `_paint_glyphs`). Tests `test_the_style_sheet_covers_every_kit_control_with_its_own_marks`,
   `test_kit_icons_are_painted_again_when_the_theme_changes`. Left: the start window's area blocks (`start_page`)
   keep the icons they were made with until reopened; the gallery screenshots of the Accept are to be looked at.
+  (2026-12-09) The start window's area blocks and Continue cards are painted again on a theme change
+  (`start_page._area_block` through `themed`, `StartPage._paint_cards`); test
+  `test_the_start_windows_area_icons_follow_the_theme`. Left: the dark / light gallery review (owner).
 - **Ours now:** `ui/theme.py`: eight colours per theme in a tuple, one style sheet, Matplotlib rcParams.
 - **Build:**
   1. `ui/kit/tokens.py`: the tables above as data (`DARK`, `LIGHT`), with `role()` and `filter_colour()` helpers; a
@@ -470,9 +473,15 @@ plot of the window with a thin progress line along its top (`busy_line`, hidden 
 `kit/view_states.failed` / `error_banner` lays an error `InfoBanner` (the error's line, `messages.task_error`) over the
 top of the window's main view, "Try again" presses the stage's main button that started the work (beside the error
 box, which stays); tests `test_loading_line_and_error_banner_with_try_again`,
-`test_levels_and_photometry_checks_say_their_own_words`. Left: Astrometry's light curve words (deferred); the primary
-action as a button inside each empty view and the practice set per view (each area's page wires its own action);
-screenshots in four languages.
+`test_levels_and_photometry_checks_say_their_own_words`. (2026-12-09) The primary action inside each core area's empty
+view (`ui/empty_actions.wire`, called by the area builders): Planning's chart → Plan the night, Photometry's image →
+Choose images… and its light curve → Measure light curve (each enabled as its stage button is), Light curves, O−C and
+Models → File → Open…, Calibration's frame table an `EmptyState` (`empty_text("frames")`, Open the night's frames…);
+"Try with practice data" where a practice set opens in the area (Calibration: night, Light curves: pulsator, O−C:
+minima); Images and Exoplanets already had theirs; `PlotView.set_empty_actions` (shown only under the plot's own
+words); tests `test_a_plot_with_an_empty_action_shows_its_buttons_only_under_its_words`,
+`test_each_core_areas_empty_view_offers_the_action_that_fills_it`. Left: Astrometry's light curve words and the
+deferred areas' actions; screenshots in four languages (owner).
 - **Build:** a table in this step (filled by the agent) of every main view and result tab of every window with its
   `EmptyState` text, primary action and practice set; loading states (skeleton: the view's frame with a thin
   progress line and the task's phase text); error states (the `InfoBanner` with the error's what / do and "Try
