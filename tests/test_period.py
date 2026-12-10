@@ -73,3 +73,14 @@ def test_bls_keeps_the_users_shortest_period():
     y = 1 - 0.01 * (np.abs(ph * 0.2563) < 0.012) + rng.normal(0, 0.001, len(t))
     _, _, best = bls(t, y, p_min=0.05, p_max=13.5)
     assert best == pytest.approx(0.2563, rel=1e-3)
+
+
+def test_points_without_errors_are_searched_unweighted_not_dropped(sampling):
+    from astrowb import api
+
+    t, rng = sampling
+    y = 0.05 * np.sin(2 * np.pi * t / 0.3141) + rng.normal(0, 0.01, t.size)
+    err = np.full(t.size, np.nan)
+    err[:5] = 0.01  # an AAVSO visual light curve: a few points with an uncertainty, most without
+    out = api.run("timeseries.period", time=t.tolist(), flux=y.tolist(), err=err.tolist(), p_min=0.1, p_max=2)
+    assert abs(out["best"] - 0.3141) / 0.3141 < 0.002

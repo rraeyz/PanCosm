@@ -322,7 +322,9 @@ def period_step(inputs, params, ctx):
     t, y = np.asarray(inputs["time"], float), np.asarray(inputs["flux"], float)
     err = inputs.get("err")
     e = np.asarray(err, float) if err is not None and len(err) == len(t) else None
-    ok = np.isfinite(t) & np.isfinite(y) & (np.isfinite(e) & (e > 0) if e is not None else True)
+    ok = np.isfinite(t) & np.isfinite(y)
+    if e is not None and not np.all(np.isfinite(e[ok]) & (e[ok] > 0)):
+        e = None  # some points have no error (AAVSO visual estimates): all points, unweighted, not only those
     t, y = t[ok], y[ok]
     e = e[ok] if e is not None else None
     p_max = params["p_max"] or np.ptp(t) / 2
