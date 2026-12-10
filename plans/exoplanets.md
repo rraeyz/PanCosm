@@ -312,7 +312,8 @@ with `ui/velocity_table.read` → the new step `exoplanets.global_fit` (`exoplan
 window's terms; `global_fit.fit` now also gives first-order errors) → the values table with errors; "Radial
 velocities…" in Data and "Global fit" in Fit); the walk `tests/ui/walks/test_walk_exoplanets.py` on synthetic
 nights (one transit named, archive answered in the test, fitted: three clicks; the ephemeris of two nights; the
-global fit's K), `tests/test_exo_global.py::test_the_step_gives_the_window_its_terms`. Left: the seven-click accept
+global fit's K), `tests/test_exo_global.py::test_the_step_gives_the_window_its_terms`. One transit with archive and
+table priors to the paper tables (2026-12-10): `tests/test_exo_one_transit.py`. Left: the seven-click accept
 with MCMC on the Qatar-1 night; several planets and velocity instruments in the window; the guide chapter is
 `14-exoplanets.md`, not 09b.
 - `plans/interface.md` UI-16.7: stages Data, Star, Planets, Model, Fit, Uncertainty, Results. Three ways in,
@@ -417,7 +418,13 @@ with a free mid-time per night; started at several impact parameters (the b–a/
 relative to the first mid-time (absolute JDs made the finite-difference steps 0.04 d and the fit stopped anywhere).
 Tests: three nights with different trends give T0 and P within 3σ and a sharper k than a night alone (not √3
 exactly: alone, nights slide to b = 0 at the edge of the b–a/R★ valley, where k's formal error is small).
-Left: the depth against wavelength, the practice nights through the interface, the One-transit way in.
+Done (2026-12-10): the One-transit way in, checked end to end: the empty state's "One transit" opens a night
+(`ExoplanetsPage.add_files`, `read_light_curve`), `photometry.transit_fit` (PHO-26's model and table) is fitted off
+the UI thread with the archive stage's (`ui/exoplanets_archive.chosen_priors`) and the Star stage's
+(`ui/exoplanets_limbdark.chosen_priors`) Gaussian priors, the Results stage shows it and "Tables for a paper…"
+writes both tables; all of it was already wired (EXO-W, EXO-10, EXO-3, EXO-12), only the test was missing:
+`tests/test_exo_one_transit.py::test_one_transit_with_archive_and_table_priors`. Left: the depth against
+wavelength, the practice nights through the interface.
 - **Build:** the "One transit" way in: the same model and table as PHO-26 with the star and archive stages of this
   window; "Many transits": a list of nights (our own light-curve files, PHO-48) fitted together with a shared
   planet and per-night baselines / detrending, free mid-times on request → the O−C diagram (OC-13) with the
@@ -436,8 +443,8 @@ night, σ² = σ_Tc² + n² σ_P²; Tc prior off, a/R★ — the star's density 
 (planet name → "Fill from the archive" → set chooser, default set first after the composite; starts, expected ρ★,
 a prior tick per tc, k, a/R★, b with its value and source; Teff, log g, [Fe/H] shown). Tests
 `tests/test_exo_archive.py` (recorded rows: every set with its reference, starts and priors at the night, offline
-from the cache, the window's fill). Left: `photometry.transit_fit` has no `priors` parameter yet and its tc prior
-needs the t0 shift (the page already sends `priors`); Teff / log g / [Fe/H] priors wait for EXO-6's star in the
+from the cache, the window's fill). Left (the transit fit takes `priors` and shifts the tc prior since 2026-12-09; the One-transit test 2026-12-10
+uses them): Teff / log g / [Fe/H] priors wait for EXO-6's star in the
 fit; ExoFOP (TOI / TIC) and ExoClock services; previous mid-times from the literature; ten recorded planets.
 - **Ours now:** `planning/ephemerides.exoplanet` (period and epoch from the Exoplanet Archive composite table).
 - **Read first:** the NASA Exoplanet Archive TAP documentation (tables `ps`, `pscomppars`: default-parameter-set
