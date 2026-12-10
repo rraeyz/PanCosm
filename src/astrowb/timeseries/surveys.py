@@ -29,7 +29,9 @@ def _get_text(url, params, timeout=60):
     from ..services.cache import cached
 
     def now():
-        return http.get(url, params, timeout, agent="Mozilla/5.0").decode("utf-8", errors="replace")
+        # the program's own name: a browser User-Agent is never sent to AAVSO (project rule)
+        body = http.get(url, params, timeout, agent="astronomy-workbench (light curves)")
+        return body.decode("utf-8", errors="replace")
 
     return cached("lightcurves", (url, params), now)
 

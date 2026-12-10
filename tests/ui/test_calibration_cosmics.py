@@ -111,3 +111,15 @@ def test_an_automation_gives_the_run_the_profiles_gain_and_read_noise():
     auto = {"name": "t", "steps": [{"step": "calibration.run", "params": {"cosmic_rays": True, "gain": 2.0}}]}
     AreaActions.run_automation(win, auto, {"frames": [], "output_dir": "/y"})
     assert sent == [("calibration.run", {"gain": 2.0, "read_noise": 7.2, "cosmic_rays": True})]  # its own gain kept
+
+
+def test_missing_gain_is_refused_before_any_master_is_written(tmp_path):
+    from astrowb.calibration.steps import run_step
+
+    light = tmp_path / "l.fits"
+    fits.writeto(light, np.zeros((8, 8), np.float32))
+    frame = {"path": str(light), "kind": "light"}
+    out = tmp_path / "out"
+    with pytest.raises(ValueError, match="turn cosmic-ray cleaning off"):
+        run_step({"frames": [frame], "output_dir": str(out)}, {"cosmic_rays": True, "linearity": []}, None)
+    assert not (out / "masters").exists()

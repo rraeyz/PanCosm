@@ -6960,32 +6960,32 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>LightCurvePage</name>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="25"/>
+        <location filename="../../ui/lightcurve_page.py" line="26"/>
         <source>Period search</source>
         <translation>Periyot arama</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="26"/>
+        <location filename="../../ui/lightcurve_page.py" line="27"/>
         <source>Frequency analysis</source>
         <translation>Frekans analizi</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="27"/>
+        <location filename="../../ui/lightcurve_page.py" line="28"/>
         <source>Variable star search</source>
         <translation>Değişen yıldız arama</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="31"/>
+        <location filename="../../ui/lightcurve_page.py" line="32"/>
         <source>Many stars</source>
         <translation>Çok yıldız</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="33"/>
+        <location filename="../../ui/lightcurve_page.py" line="34"/>
         <source>Occultation</source>
         <translation>Örtülme</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="37"/>
+        <location filename="../../ui/lightcurve_page.py" line="38"/>
         <source>Eclipse times</source>
         <translation>Tutulma zamanları</translation>
     </message>
@@ -9807,8 +9807,8 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/calibration_messages.py" line="20"/>
-        <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile</source>
-        <translation>kozmik ışın temizliği için kameranın kazanç ve okuma gürültüsü değerleri gerekir: karenin başlığında (EGAIN, RDNOISE) da kamera profilinde de yok</translation>
+        <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them from biases and flats) or turn cosmic-ray cleaning off</source>
+        <translation>kozmik ışın temizliği için kameranın kazanç ve okuma gürültüsü değerleri gerekir: karenin başlığında (EGAIN, RDNOISE) da kamera profilinde de yok. Bunları kamera profiline girin (Kamerayı ölç… onları bias ve flat karelerinden bulur) ya da kozmik ışın temizliğini kapatın</translation>
     </message>
     <message>
         <location filename="../../ui/messages.py" line="115"/>
@@ -11503,7 +11503,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/period_messages.py" line="16"/>
         <source>the cut-off frequency must be above 0, not {cutoff}</source>
-        <translation>kesim frekansı 0'dan büyük olmalı, {cutoff} değil</translation>
+        <translation>kesim frekansı 0&apos;dan büyük olmalı, {cutoff} değil</translation>
     </message>
     <message>
         <location filename="../../ui/oc_messages.py" line="7"/>

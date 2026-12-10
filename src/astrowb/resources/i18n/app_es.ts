@@ -6960,32 +6960,32 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>LightCurvePage</name>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="25"/>
+        <location filename="../../ui/lightcurve_page.py" line="26"/>
         <source>Period search</source>
         <translation>Búsqueda de períodos</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="26"/>
+        <location filename="../../ui/lightcurve_page.py" line="27"/>
         <source>Frequency analysis</source>
         <translation>Análisis de frecuencias</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="27"/>
+        <location filename="../../ui/lightcurve_page.py" line="28"/>
         <source>Variable star search</source>
         <translation>Búsqueda de variables</translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="31"/>
+        <location filename="../../ui/lightcurve_page.py" line="32"/>
         <source>Many stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="33"/>
+        <location filename="../../ui/lightcurve_page.py" line="34"/>
         <source>Occultation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/lightcurve_page.py" line="37"/>
+        <location filename="../../ui/lightcurve_page.py" line="38"/>
         <source>Eclipse times</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9805,7 +9805,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/calibration_messages.py" line="20"/>
-        <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile</source>
+        <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them from biases and flats) or turn cosmic-ray cleaning off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -20,6 +20,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP(
         "Messages",
         "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "
-        "(EGAIN, RDNOISE) or the camera profile",
+        "(EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them "
+        "from biases and flats) or turn cosmic-ray cleaning off",
     ),
 )

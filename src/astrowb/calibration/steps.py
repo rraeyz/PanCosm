@@ -156,6 +156,7 @@ def run_step(inputs, params, ctx):
 
     need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True))
     check_space(inputs["output_dir"], need)  # CAL-14: refused before anything is written, with the numbers
+    _cosmic_noise_known(inputs["frames"], params)
     with masters.linearity(params["linearity"]):
         out = extensions.run(inputs, params, ctx, _run)  # CAL-4: a multi-extension night extension by extension
     out["estimated_bytes"] = need
@@ -400,9 +401,25 @@ def cosmic_noise(header, params):
     if gain <= 0 or rn <= 0:
         raise AppError(
             "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "
-            "(EGAIN, RDNOISE) or the camera profile"
+            "(EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them "
+            "from biases and flats) or turn cosmic-ray cleaning off"
         )
     return float(gain), float(rn)
+
+
+def _cosmic_noise_known(frames, params):
+    """The gain / read-noise refusal before any master is built, not after: the first light's header is enough."""
+    from astropy.io import fits
+
+    lights = [f["path"] for f in frames if f.get("kind") == "light"]
+    if not params.get("cosmic_rays") or not lights:
+        return
+    try:
+        header = fits.getheader(lights[0])
+    except (OSError, ValueError):  # an unreadable light is left out later, with its reason
+        return
+    if header.get("NAXIS", 0) >= 2:  # a multi-extension file keeps its gain per extension: checked there
+        cosmic_noise(header, params)
 
 
 def _remove_cosmic_rays(data, header, params, mask_out=None):
