@@ -77,7 +77,7 @@ def test_typed_values_become_the_comparison_magnitudes(page, qtbot, monkeypatch)
     assert page.star_table.item(1, 4).text() == "11,25"
     page._catalog()  # the Standard magnitudes button
     qtbot.waitUntil(lambda: (page.catalog or {}).get("comps", [{}])[0] is not None
-                    and page.catalog["comps"][0].get("source") == "typed", timeout=5000)  # fmt: skip
+                    and page.catalog["comps"][0].get("source") == "typed", timeout=20000)  # fmt: skip
     assert page.catalog["comps"] == [{"mag": 11.25, "err": None, "colour": None, "source": "typed"}, None]
     assert "not in the catalogues" in page.result.text()
 

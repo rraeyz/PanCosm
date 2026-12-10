@@ -815,6 +815,14 @@ describe(
             "magnitudes in typed (one per comparison star, empty for none), no look-up",
         ),
     ),
+    P(
+        "typed",
+        "table",
+        None,
+        label=QT_TRANSLATE_NOOP("Steps", "Typed magnitudes"),
+        help=QT_TRANSLATE_NOOP("Steps", "One standard magnitude per comparison star, empty for none (source typed)"),
+        advanced=True,
+    ),
 )
 describe(
     "timeseries.mission_lc",

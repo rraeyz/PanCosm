@@ -129,6 +129,10 @@ class HeldButton(QObject):
         return False
 
     def show(self, task):
+        from shiboken6 import isValid
+
+        if not isValid(self.button):  # the window that held the button closed while its task ran
+            return
         if task.finished:
             self.button.removeEventFilter(self)
             self.button.setText(self.text)

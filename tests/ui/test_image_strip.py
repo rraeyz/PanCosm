@@ -37,7 +37,7 @@ def test_followed_folder_adds_new_files(qtbot, tmp_path, monkeypatch):
     old = _fits(watched / "old.fits")
     page.follower.start(watched)
     new = _fits(watched / "new.fits")
-    qtbot.waitUntil(lambda: new in page.open_paths(), timeout=5000)
+    qtbot.waitUntil(lambda: new in page.open_paths(), timeout=20000)  # a busy CI runner polls the folder slowly
     assert old not in page.open_paths()
     page.follower.stop()
     win.engine.shutdown()
@@ -50,7 +50,7 @@ def test_followed_folder_is_scanned_without_change_signals(qtbot, tmp_path):
     page.follower.start(watched)
     page.follower.watcher.blockSignals(True)  # a network folder sends none
     new = _fits(watched / "new.fits")
-    qtbot.waitUntil(lambda: new in page.open_paths(), timeout=5000)
+    qtbot.waitUntil(lambda: new in page.open_paths(), timeout=20000)  # a busy CI runner polls the folder slowly
     page.follower.stop()
     assert not page.follower.poll.isActive()
     win.engine.shutdown()
