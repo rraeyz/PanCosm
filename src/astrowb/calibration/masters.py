@@ -129,6 +129,32 @@ def linearity(coefficients):
         _LINEARITY.reset(token)
 
 
+_EXTENSION = contextvars.ContextVar("extension", default=None)
+
+
+@contextlib.contextmanager
+def extension(index):
+    """Read HDU `index` of every frame inside this block (a multi-extension file, one extension at a time)."""
+    token = _EXTENSION.set(index)
+    try:
+        yield
+    finally:
+        _EXTENSION.reset(token)
+
+
+def image_hdu(hdul):
+    """The HDU the calibration reads: the extension set by `extension`, else the first image."""
+    i = _EXTENSION.get()
+    if i is None:
+        return find_image_hdu(hdul)
+    if i >= len(hdul) or hdul[i].header.get("NAXIS", 0) < 2:
+        raise CalibrationError(
+            f"{Path(hdul.filename() or '').name}: no image in extension {i}: give calibration frames with the "
+            "same extensions as the lights"
+        )
+    return i
+
+
 def _subtract(data, level, raw):
     """data - level without a second full-size copy (a 4k x 4k frame: 64 MB less at the peak, plans/photometry.md
     item 9b); a copy all the same when data is still the file's own array (float32 files), never changed in place."""
@@ -167,6 +193,9 @@ def _without_overscan(trim, over):
 def _layout(hdu):
     """(rows, columns, overscan level) of a frame from BIASSEC and TRIMSEC / DATASEC in its header; the level is
     0 or an array that broadcasts over the trimmed frame (see overscan_level)."""
+    joined = _joined(hdu)
+    if joined is not None:  # several amplifiers (CAL-4): each its own overscan and gain, placed by DETSEC
+        return slice(0, joined.ny), slice(0, joined.nx), joined
     h = hdu.header
     ny, nx = hdu.shape[-2:]
 
@@ -185,6 +214,14 @@ def _layout(hdu):
     return trim[0], trim[1], level
 
 
+def _joined(hdu):
+    """amplifiers.Joined of a frame whose header names several amplifiers, else None."""
+    from .amplifiers import Joined, layout
+
+    amps = layout(hdu.header)
+    return Joined(lambda s: _linear(np.asarray(hdu.section[s], np.float32)), amps) if amps else None
+
+
 def _eso_sections(h, ny, nx):
     """(overscan, data) sections of a single-output ESO detector from its prescan / overscan sizes (HARPS, FEROS,
     UVES and EFOSC2 write no BIASSEC; a raw HARPS chip carries 245 ADU of bias), or None when they do not add up
@@ -200,6 +237,10 @@ def _eso_sections(h, ny, nx):
 
 
 def _corrected_header(header, layout):
+    if hasattr(layout[2], "rows"):  # amplifiers joined
+        from .amplifiers import joined_header
+
+        return joined_header(header, layout[2])
     out = header.copy()
     if "BIASSEC" in header:
         out["OVERSCAN"] = (float(np.mean(layout[2])), f"mean overscan level subtracted ({header['BIASSEC']})")
@@ -221,7 +262,12 @@ def _corrected_header(header, layout):
 
 def _open(paths):
     hduls = [fits.open(readable(p)) for p in paths]  # lazy; memmap=True would refuse BZERO-scaled data
-    hdus = [h[find_image_hdu(h)] for h in hduls]
+    try:
+        hdus = [h[image_hdu(h)] for h in hduls]
+    except CalibrationError:
+        for h in hduls:
+            h.close()
+        raise
     for h in hdus:
         h.layout = _layout(h)
     shapes = {(h.layout[0].stop - h.layout[0].start, h.layout[1].stop - h.layout[1].start) for h in hdus}
@@ -234,6 +280,8 @@ def _open(paths):
 
 def _rows(hdu, r0, r1):
     rows, cols, level = hdu.layout
+    if hasattr(level, "rows"):  # amplifiers joined
+        return level.rows(r0, r1)
     if np.ndim(level) and level.shape[0] > 1:  # one level per row: the block's rows
         level = level[r0:r1]
     return _linear(np.asarray(hdu.section[rows.start + r0 : rows.start + r1, cols], dtype=np.float32)) - level
@@ -295,7 +343,7 @@ def _mean_variance(stack, mean, cnt, sigma):
 
 def _header(paths, kind, extra, how=None):
     with fits.open(readable(paths[0])) as hdul:
-        src = inherited(hdul, find_image_hdu(hdul))
+        src = inherited(hdul, image_hdu(hdul))
     h = fits.Header()
     for k in _COPY_KEYS:
         if k in src:
@@ -312,7 +360,7 @@ def _header(paths, kind, extra, how=None):
 
 def _exptime(path):
     with fits.open(readable(path)) as hdul:
-        h = inherited(hdul, find_image_hdu(hdul))
+        h = inherited(hdul, image_hdu(hdul))
         t = get(h, "EXPTIME", "EXPOSURE")
     if t is None:
         raise CalibrationError(f"{Path(path).name}: no EXPTIME")
@@ -326,10 +374,13 @@ def load(path, crop=None):
     from ..io.lzw import readable
 
     with fits.open(readable(path)) as hdul:
-        i = find_image_hdu(hdul)
+        i = image_hdu(hdul)
         hdu = hdul[i]
         rows, cols, level = lay = _layout(hdu)
-        if crop is None:
+        if hasattr(level, "rows"):  # amplifiers joined: only the rows of the crop read
+            y0, y1, x0, x1 = (int(v) for v in crop or (0, level.ny, 0, level.nx))
+            data = level.rows(y0, min(y1, level.ny))[:, x0:x1]
+        elif crop is None:
             from ..io.fits import data_of
 
             raw = data_of(hdu, path)

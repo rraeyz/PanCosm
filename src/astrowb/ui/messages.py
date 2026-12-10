@@ -11,7 +11,7 @@ from functools import cache
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
-from . import exoplanet_messages, image_messages, oc_messages, period_messages
+from . import calibration_messages, exoplanet_messages, image_messages, oc_messages, period_messages
 
 TEMPLATES = (
     # devices/safety.py
@@ -630,7 +630,7 @@ TEMPLATES = (
 ) + image_messages.TEMPLATES
 TEMPLATES += period_messages.TEMPLATES
 TEMPLATES += exoplanet_messages.TEMPLATES
-TEMPLATES += oc_messages.TEMPLATES
+TEMPLATES += oc_messages.TEMPLATES + calibration_messages.TEMPLATES
 
 
 @cache

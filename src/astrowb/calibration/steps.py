@@ -10,7 +10,7 @@ from ..engine.steps import step
 from ..hdr import get
 from ..io import bayer
 from ..io.lzw import readable
-from . import library_use, master_method, masters, planes_out, trails_run
+from . import extensions, library_use, master_method, masters, planes_out, trails_run
 from .frames import Frame, scan
 from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
 
@@ -144,7 +144,7 @@ def run_step(inputs, params, ctx):
     need = estimate(inputs["frames"], params.get("split_colour", False), params.get("write_planes", True))
     check_space(inputs["output_dir"], need)  # CAL-14: refused before anything is written, with the numbers
     with masters.linearity(params["linearity"]):
-        out = _run(inputs, params, ctx)
+        out = extensions.run(inputs, params, ctx, _run)  # CAL-4: a multi-extension night extension by extension
     out["estimated_bytes"] = need
     out["scaled_glow"] = _scaled_glow(out, inputs["frames"])
     return out

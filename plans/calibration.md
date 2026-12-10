@@ -212,8 +212,17 @@ and 4 (sensor kind and its defaults, flat-darks, the matching score shown, a nig
 **partial** — done (2026-11-14), the amplifiers: `calibration/amplifiers.py` (`layout` from DATASECn / BIASSECn /
 DETSECn / GAINn; `join`: each amplifier's own overscan fit removed, scaled to the first's gain, placed by DETSEC).
 Test (tests/test_amplifiers.py): two amplifiers with different bias levels and gains join with a step below 0.1σ.
-Left: reading the frames through it in the run, multi-extension files processed per extension and written back,
-the Palomar LFC reference, crosstalk.
+Done (2026-12-10), the run: a frame whose header names several amplifiers is read
+through `amplifiers.Joined` (row blocks, each amplifier's overscan fitted once) by `masters._layout` / `_rows` /
+`load`, for lights and masters alike, its header from `amplifiers.joined_header` (DATASECn / BIASSECn removed, GAIN of
+amplifier 1); a night whose lights hold several image extensions runs once per extension (`masters.extension`,
+`masters.image_hdu`; `calibration/extensions.py` `run`, masters per extension in `<EXTNAME>/masters`) and every light
+is written back with the same extensions and names (`extensions.write_back`, one extension at a time). Tests
+(tests/test_calibration_extensions.py): a two-amplifier night equals each amplifier calibrated by hand with a step
+below 0.1σ; a two-extension night equals each chip calibrated as a single-image night, the output keeping CCD1 /
+CCD2. Left: joining a mosaic's extensions by DETSEC on request; VAR / DQ planes, the masters library and colour
+splitting on a multi-extension night; the Palomar LFC reference (needs stored data); crosstalk (no coefficients in
+the repo); Photometry / Images opening a chosen extension.
 - **Reference:** IRAF `mscred` (`ccdproc` per extension, `AMPSEC`, `DETSEC`, `CCDSEC`, crosstalk), ccdproc examples
   for multi-amp frames, ESO and LCO multi-amp headers, Palomar LFC (six chips).
 - **Ours now:** one BIASSEC / TRIMSEC per frame; the first image HDU is used.
