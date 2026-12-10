@@ -1111,32 +1111,32 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>AstrometryWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="301"/>
+        <location filename="../../ui/stage_boxes.py" line="304"/>
         <source>Images</source>
         <translation>Imágenes</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="301"/>
+        <location filename="../../ui/stage_boxes.py" line="304"/>
         <source>Solve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="302"/>
+        <location filename="../../ui/stage_boxes.py" line="305"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="302"/>
+        <location filename="../../ui/stage_boxes.py" line="305"/>
         <source>Measure</source>
         <translation>Medir</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="303"/>
+        <location filename="../../ui/stage_boxes.py" line="306"/>
         <source>Light curve</source>
         <translation type="unfinished">Curva de luz</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="304"/>
+        <location filename="../../ui/stage_boxes.py" line="307"/>
         <source>Report</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2663,7 +2663,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>CalibrationWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="193"/>
+        <location filename="../../ui/stage_boxes.py" line="196"/>
         <source>Frames</source>
         <translation>Cuadros</translation>
     </message>
@@ -2706,7 +2706,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <message>
         <location filename="../../ui/calibration_checks.py" line="90"/>
         <location filename="../../ui/calibration_checks.py" line="324"/>
-        <location filename="../../ui/stage_boxes.py" line="193"/>
+        <location filename="../../ui/stage_boxes.py" line="196"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2873,42 +2873,42 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="194"/>
+        <location filename="../../ui/stage_boxes.py" line="197"/>
         <source>Masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="195"/>
+        <location filename="../../ui/stage_boxes.py" line="198"/>
         <source>Calibrate</source>
         <translation>Calibrar</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="196"/>
+        <location filename="../../ui/stage_boxes.py" line="199"/>
         <source>Review</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="197"/>
+        <location filename="../../ui/stage_boxes.py" line="200"/>
         <source>Continue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="204"/>
+        <location filename="../../ui/stage_boxes.py" line="207"/>
         <source>Plan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="205"/>
+        <location filename="../../ui/stage_boxes.py" line="208"/>
         <source>Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="206"/>
+        <location filename="../../ui/stage_boxes.py" line="209"/>
         <source>Log</source>
         <translation type="unfinished">Registro</translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="203"/>
+        <location filename="../../ui/stage_boxes.py" line="206"/>
         <source>Problems</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4636,111 +4636,121 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="29"/>
-        <source>The O−C of the mid-transit times appears here once the files are fitted</source>
+        <source>The residuals against phase and their autocorrelation appear here after a fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/empty_texts.py" line="30"/>
-        <source>The altitude chart of the night appears here: add targets, then press Plan the night</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/empty_texts.py" line="32"/>
-        <source>Cloud cover, humidity and wind appear here: press Get the forecast</source>
+        <location filename="../../ui/empty_texts.py" line="31"/>
+        <source>The transit depth in each band appears here after a global fit of nights in two filters or more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="33"/>
-        <source>The band values of a pixel appear here: open an image and click a pixel</source>
+        <source>The O−C of the mid-transit times appears here once the files are fitted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="34"/>
-        <source>The histogram of the shown band appears here once an image is open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../ui/empty_texts.py" line="35"/>
-        <source>The histogram of the clicked frame appears here</source>
+        <source>The altitude chart of the night appears here: add targets, then press Plan the night</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="36"/>
-        <source>The extracted spectrum and its arc lines appear here: choose the frames, then press 3. Extract</source>
+        <source>Cloud cover, humidity and wind appear here: press Get the forecast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="37"/>
+        <source>The band values of a pixel appear here: open an image and click a pixel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="38"/>
-        <source>The orders and their arc lines appear here: press 4. Extract the orders</source>
+        <source>The histogram of the shown band appears here once an image is open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="39"/>
-        <source>The telluric correction appears here: press Correct and save</source>
+        <source>The histogram of the clicked frame appears here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="40"/>
-        <source>Line profiles, radial velocities and the orbit appear here: add spectra (Add…), then press Measure radial velocities</source>
+        <source>The extracted spectrum and its arc lines appear here: choose the frames, then press 3. Extract</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="42"/>
-        <source>The spectrum of a spaxel appears here: press Load cube, then click a spaxel</source>
+        <source>The orders and their arc lines appear here: press 4. Extract the orders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="43"/>
-        <source>The spectrum appears here: press Open spectrum…</source>
+        <source>The telluric correction appears here: press Correct and save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="44"/>
-        <source>The light curve and the fitted model appear here: choose the light curve, then press Fit</source>
+        <source>Line profiles, radial velocities and the orbit appear here: add spectra (Add…), then press Measure radial velocities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="46"/>
-        <source>The orbit appears here: press Load measures…, then Fit the orbit</source>
+        <source>The spectrum of a spaxel appears here: press Load cube, then click a spaxel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="47"/>
-        <source>The light curve appears here: press Measure light curve</source>
+        <source>The spectrum appears here: press Open spectrum…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="48"/>
-        <source>The camera temperature and the focuser position are drawn here while the observatory runs</source>
+        <source>The light curve and the fitted model appear here: choose the light curve, then press Fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="50"/>
-        <source>The night at a glance appears here: comparison counts, sky, FWHM, the field&apos;s x and y and airmass per frame, flagged frames marked; press Measure light curve</source>
+        <source>The orbit appears here: press Load measures…, then Fit the orbit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="51"/>
+        <source>The light curve appears here: press Measure light curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="52"/>
-        <source>The RMS against bin size of a constant star appears here after Measure light curve (a check star gives the fairest one)</source>
+        <source>The camera temperature and the focuser position are drawn here while the observatory runs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="54"/>
-        <source>The flux change of the target against time appears here: press Difference imaging (crowded field)… in the Measure stage</source>
+        <source>The night at a glance appears here: comparison counts, sky, FWHM, the field&apos;s x and y and airmass per frame, flagged frames marked; press Measure light curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="56"/>
-        <source>The histogram of the image with its black and white levels appears here: open an image</source>
+        <source>The RMS against bin size of a constant star appears here after Measure light curve (a check star gives the fairest one)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="58"/>
-        <source>The night&apos;s frames are listed here with their type, exposure and filter: open the frames, or choose their folders in Frames and press Scan</source>
+        <source>The flux change of the target against time appears here: press Difference imaging (crowded field)… in the Measure stage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/empty_texts.py" line="60"/>
+        <source>The histogram of the image with its black and white levels appears here: open an image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="62"/>
+        <source>The night&apos;s frames are listed here with their type, exposure and filter: open the frames, or choose their folders in Frames and press Scan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/empty_texts.py" line="64"/>
         <source>The extinction or transformation fit appears here: press one of the buttons above</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4843,6 +4853,60 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <message>
         <location filename="../../ui/exoplanets_archive.py" line="123"/>
         <source>Starts filled from {ref}. Star: {star}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ExoplanetsBands</name>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="24"/>
+        <source>(no filter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="32"/>
+        <source>depth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="34"/>
+        <source>constant depth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="36"/>
+        <location filename="../../ui/exoplanets_bands.py" line="64"/>
+        <source>Band</source>
+        <translation type="unfinished">Banda</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="37"/>
+        <source>Depth</source>
+        <translation type="unfinished">Profundidad</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="61"/>
+        <source>Depth by band</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="64"/>
+        <source>Nights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="65"/>
+        <source>Rp/R★</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="65"/>
+        <source>Depth (ppt)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_bands.py" line="74"/>
+        <source>Constant depth {depth:.3f} ± {err:.3f} ppt: χ²/dof = {chi2:.2f}/{dof}, p = {p:.2g}</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5280,6 +5344,11 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <message>
         <location filename="../../ui/exoplanets_ways.py" line="127"/>
         <source>Global fit: {n} transit nights, {m} radial velocities.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_ways.py" line="137"/>
+        <source>All nights are in one band: no depth by band.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7018,6 +7087,144 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     </message>
 </context>
 <context>
+    <name>LibraryDialog</name>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="22"/>
+        <source>Library of masters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="30"/>
+        <source>Kind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="30"/>
+        <source>Filter</source>
+        <translation type="unfinished">Filtro</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="30"/>
+        <source>Exposure (s)</source>
+        <translation type="unfinished">Exposición (s)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="30"/>
+        <source>Temperature (°C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="31"/>
+        <source>Binning</source>
+        <translation type="unfinished">Agrupamiento</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="31"/>
+        <source>Read-out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="31"/>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="31"/>
+        <source>Age (days)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="32"/>
+        <source>Valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="32"/>
+        <source>Retired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="32"/>
+        <source>File</source>
+        <translation type="unfinished">Archivo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="35"/>
+        <source>Compare two…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="36"/>
+        <source>The ratio of two masters of the same kind and size, and the dust shadows that moved between them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="39"/>
+        <source>Retire</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="40"/>
+        <source>Kept on disk, no longer offered for a night without its own masters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="42"/>
+        <source>Delete…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="43"/>
+        <source>Removes the file and its entry in the library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="69"/>
+        <source>yes</source>
+        <translation type="unfinished">sí</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="69"/>
+        <source>no</source>
+        <translation type="unfinished">no</translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="82"/>
+        <source>No library of masters at {folder} yet: the masters of a calibration run are added to it (Settings → Files).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="105"/>
+        <source>Comparing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="135"/>
+        <source>Ratio: mean {mean:.4f}, median {median:.4f}, std {std:.4f}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="140"/>
+        <source>{n} dust shadows moved: {where}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="141"/>
+        <source>No dust shadow moved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="153"/>
+        <source>Delete masters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/library_dialog.py" line="154"/>
+        <source>Delete {names} from the library and from the disk?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LightCurvePage</name>
     <message>
         <location filename="../../ui/lightcurve_page.py" line="26"/>
@@ -7068,12 +7275,12 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="79"/>
+        <location filename="../../ui/area_menus.py" line="72"/>
         <source>Calibrate</source>
         <translation>Calibrar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="88"/>
+        <location filename="../../ui/area_menus.py" line="81"/>
         <source>Photometry</source>
         <translation>Fotometría</translation>
     </message>
@@ -7334,7 +7541,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="468"/>
+        <location filename="../../ui/area_menus.py" line="461"/>
         <location filename="../../ui/area_windows.py" line="299"/>
         <source>Report</source>
         <translation type="unfinished"></translation>
@@ -7618,7 +7825,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Radios</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="467"/>
+        <location filename="../../ui/area_menus.py" line="460"/>
         <location filename="../../ui/area_windows.py" line="45"/>
         <location filename="../../ui/area_windows.py" line="269"/>
         <source>Measure</source>
@@ -7630,11 +7837,11 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Mínimo</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="225"/>
-        <location filename="../../ui/area_menus.py" line="256"/>
-        <location filename="../../ui/area_menus.py" line="497"/>
+        <location filename="../../ui/area_menus.py" line="218"/>
+        <location filename="../../ui/area_menus.py" line="249"/>
+        <location filename="../../ui/area_menus.py" line="490"/>
         <location filename="../../ui/area_windows.py" line="48"/>
-        <location filename="../../ui/stage_boxes.py" line="257"/>
+        <location filename="../../ui/stage_boxes.py" line="260"/>
         <source>Export</source>
         <translation>Exportar</translation>
     </message>
@@ -7659,7 +7866,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Los próximos clics en la imagen marcan estrellas de control (K1, K2…)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="93"/>
+        <location filename="../../ui/area_menus.py" line="86"/>
         <location filename="../../ui/area_windows.py" line="607"/>
         <source>F&amp;rames</source>
         <translation>T&amp;omas</translation>
@@ -7670,7 +7877,7 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>E&amp;strellas</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="454"/>
+        <location filename="../../ui/area_menus.py" line="447"/>
         <location filename="../../ui/area_windows.py" line="515"/>
         <location filename="../../ui/area_windows.py" line="648"/>
         <source>&amp;Analyse</source>
@@ -7727,433 +7934,438 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Copiar la cabecera</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="237"/>
-        <location filename="../../ui/area_menus.py" line="261"/>
-        <location filename="../../ui/area_menus.py" line="509"/>
-        <location filename="../../ui/area_menus.py" line="567"/>
+        <location filename="../../ui/area_menus.py" line="230"/>
+        <location filename="../../ui/area_menus.py" line="254"/>
+        <location filename="../../ui/area_menus.py" line="502"/>
+        <location filename="../../ui/area_menus.py" line="560"/>
         <location filename="../../ui/area_windows.py" line="100"/>
         <source>&amp;Export</source>
         <translation>E&amp;xportar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="74"/>
+        <location filename="../../ui/area_menus.py" line="67"/>
         <source>Lights folder…</source>
         <translation>Carpeta de lights…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="38"/>
+        <location filename="../../ui/area_menus.py" line="50"/>
         <location filename="../../ui/kit/tools_menu.py" line="55"/>
         <source>Measure the camera…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="52"/>
+        <location filename="../../ui/area_menus.py" line="51"/>
         <location filename="../../ui/kit/tools_menu.py" line="57"/>
         <source>Edit the headers of many files…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="75"/>
+        <location filename="../../ui/area_menus.py" line="53"/>
+        <source>Library of masters…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/area_menus.py" line="68"/>
         <source>Lights</source>
         <translation>Lights</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="77"/>
+        <location filename="../../ui/area_menus.py" line="70"/>
         <source>Calibration frames folder…</source>
         <translation>Carpeta de tomas de calibración…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="82"/>
+        <location filename="../../ui/area_menus.py" line="75"/>
         <source>Stack into one deep picture</source>
         <translation>Apilar en una imagen profunda</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="83"/>
+        <location filename="../../ui/area_menus.py" line="76"/>
         <source>Stack</source>
         <translation>Apilar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="87"/>
+        <location filename="../../ui/area_menus.py" line="80"/>
         <source>Send to Photometry →</source>
         <translation>Enviar a Fotometría →</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="106"/>
+        <location filename="../../ui/area_menus.py" line="99"/>
         <source>&amp;Masters</source>
         <translation>&amp;Másteres</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="117"/>
+        <location filename="../../ui/area_menus.py" line="110"/>
         <source>&amp;Process</source>
         <translation>&amp;Procesar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="120"/>
-        <location filename="../../ui/area_menus.py" line="175"/>
+        <location filename="../../ui/area_menus.py" line="113"/>
+        <location filename="../../ui/area_menus.py" line="168"/>
         <source>Se&amp;nd</source>
         <translation>E&amp;nviar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="146"/>
-        <location filename="../../ui/area_menus.py" line="217"/>
+        <location filename="../../ui/area_menus.py" line="139"/>
+        <location filename="../../ui/area_menus.py" line="210"/>
         <source>Load</source>
         <translation>Cargar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="150"/>
+        <location filename="../../ui/area_menus.py" line="143"/>
         <source>Download a light curve (TESS, Kepler, ZTF, AAVSO)</source>
         <translation>Descargar una curva de luz (TESS, Kepler, ZTF, AAVSO)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="151"/>
+        <location filename="../../ui/area_menus.py" line="144"/>
         <source>Download</source>
         <translation>Descargar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="153"/>
+        <location filename="../../ui/area_menus.py" line="146"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="154"/>
+        <location filename="../../ui/area_menus.py" line="147"/>
         <source>Period search</source>
         <translation>Búsqueda de períodos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="161"/>
+        <location filename="../../ui/area_menus.py" line="154"/>
         <source>&amp;Data</source>
         <translation>&amp;Datos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="172"/>
+        <location filename="../../ui/area_menus.py" line="165"/>
         <source>Se&amp;arch</source>
         <translation>&amp;Buscar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="180"/>
+        <location filename="../../ui/area_menus.py" line="173"/>
         <source>&amp;Light curve</source>
         <translation>C&amp;urva de luz</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="216"/>
+        <location filename="../../ui/area_menus.py" line="209"/>
         <source>Load minimum times…</source>
         <translation>Cargar tiempos de mínimo…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="221"/>
+        <location filename="../../ui/area_menus.py" line="214"/>
         <source>Look up the ephemeris (VSX)</source>
         <translation>Buscar las efemérides (VSX)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="222"/>
+        <location filename="../../ui/area_menus.py" line="215"/>
         <source>Look up</source>
         <translation>Buscar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="224"/>
-        <location filename="../../ui/area_menus.py" line="255"/>
-        <location filename="../../ui/area_menus.py" line="493"/>
+        <location filename="../../ui/area_menus.py" line="217"/>
+        <location filename="../../ui/area_menus.py" line="248"/>
+        <location filename="../../ui/area_menus.py" line="486"/>
         <source>Fit</source>
         <translation>Ajustar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="233"/>
+        <location filename="../../ui/area_menus.py" line="226"/>
         <source>&amp;Models</source>
         <translation>&amp;Modelos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="279"/>
+        <location filename="../../ui/area_menus.py" line="272"/>
         <source>Add target</source>
         <translation>Añadir objeto</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="282"/>
+        <location filename="../../ui/area_menus.py" line="275"/>
         <source>Add target with ephemeris</source>
         <translation>Añadir objeto con efemérides</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="283"/>
+        <location filename="../../ui/area_menus.py" line="276"/>
         <source>With ephemeris</source>
         <translation>Con efemérides</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="287"/>
+        <location filename="../../ui/area_menus.py" line="280"/>
         <source>Send</source>
         <translation>Enviar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="291"/>
+        <location filename="../../ui/area_menus.py" line="284"/>
         <source>Import targets from CSV…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="292"/>
+        <location filename="../../ui/area_menus.py" line="285"/>
         <source>Save the list…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="293"/>
+        <location filename="../../ui/area_menus.py" line="286"/>
         <source>Open a saved list…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="294"/>
+        <location filename="../../ui/area_menus.py" line="287"/>
         <source>What can I observe tonight?…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="295"/>
+        <location filename="../../ui/area_menus.py" line="288"/>
         <source>Gaia alerts tonight…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="302"/>
+        <location filename="../../ui/area_menus.py" line="295"/>
         <source>&amp;Targets</source>
         <translation>&amp;Objetos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="305"/>
+        <location filename="../../ui/area_menus.py" line="298"/>
         <source>&amp;Night</source>
         <translation>&amp;Noche</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="338"/>
+        <location filename="../../ui/area_menus.py" line="331"/>
         <source>Cooler off</source>
         <translation>Apagar la refrigeración</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="339"/>
+        <location filename="../../ui/area_menus.py" line="332"/>
         <source>Move the focuser</source>
         <translation>Mover el enfocador</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="340"/>
+        <location filename="../../ui/area_menus.py" line="333"/>
         <source>Change the filter</source>
         <translation>Cambiar el filtro</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="341"/>
+        <location filename="../../ui/area_menus.py" line="334"/>
         <source>Cool the camera</source>
         <translation>Enfriar la cámara</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="347"/>
+        <location filename="../../ui/area_menus.py" line="340"/>
         <source>&amp;Devices</source>
         <translation>&amp;Dispositivos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="349"/>
+        <location filename="../../ui/area_menus.py" line="342"/>
         <source>&amp;Telescope</source>
         <translation>Telesc&amp;opio</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="353"/>
+        <location filename="../../ui/area_menus.py" line="346"/>
         <source>&amp;Camera</source>
         <translation>&amp;Cámara</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="356"/>
+        <location filename="../../ui/area_menus.py" line="349"/>
         <source>F&amp;ocus</source>
         <translation>E&amp;nfoque</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="357"/>
+        <location filename="../../ui/area_menus.py" line="350"/>
         <source>F&amp;lats</source>
         <translation>F&amp;lats</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="359"/>
+        <location filename="../../ui/area_menus.py" line="352"/>
         <source>&amp;Sequence</source>
         <translation>&amp;Secuencia</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="405"/>
+        <location filename="../../ui/area_menus.py" line="398"/>
         <source>New automation</source>
         <translation>Nueva automatización</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="406"/>
+        <location filename="../../ui/area_menus.py" line="399"/>
         <source>New</source>
         <translation>Nuevo</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="410"/>
+        <location filename="../../ui/area_menus.py" line="403"/>
         <source>Save the automation as…</source>
         <translation>Guardar la automatización como…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="411"/>
+        <location filename="../../ui/area_menus.py" line="404"/>
         <source>Save as</source>
         <translation>Guardar como</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="419"/>
+        <location filename="../../ui/area_menus.py" line="412"/>
         <source>Remove the step</source>
         <translation>Quitar el paso</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="420"/>
+        <location filename="../../ui/area_menus.py" line="413"/>
         <source>Move the step up</source>
         <translation>Subir el paso</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="421"/>
+        <location filename="../../ui/area_menus.py" line="414"/>
         <source>Move the step down</source>
         <translation>Bajar el paso</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="428"/>
+        <location filename="../../ui/area_menus.py" line="421"/>
         <source>Run the automation</source>
         <translation>Ejecutar la automatización</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="429"/>
+        <location filename="../../ui/area_menus.py" line="422"/>
         <source>Run</source>
         <translation>Ejecutar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="432"/>
+        <location filename="../../ui/area_menus.py" line="425"/>
         <source>To Observing</source>
         <translation>A Observación</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="436"/>
+        <location filename="../../ui/area_menus.py" line="429"/>
         <source>&amp;Steps</source>
         <translation>&amp;Pasos</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="437"/>
+        <location filename="../../ui/area_menus.py" line="430"/>
         <source>&amp;Run</source>
         <translation>E&amp;jecutar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="449"/>
+        <location filename="../../ui/area_menus.py" line="442"/>
         <source>Compute</source>
         <translation>Calcular</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="450"/>
+        <location filename="../../ui/area_menus.py" line="443"/>
         <source>Compute the band formula</source>
         <translation>Calcular la fórmula de bandas</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="451"/>
+        <location filename="../../ui/area_menus.py" line="444"/>
         <source>Classify</source>
         <translation>Clasificar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="452"/>
+        <location filename="../../ui/area_menus.py" line="445"/>
         <source>Components</source>
         <translation>Componentes</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="466"/>
+        <location filename="../../ui/area_menus.py" line="459"/>
         <source>Solve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="469"/>
+        <location filename="../../ui/area_menus.py" line="462"/>
         <source>&amp;Astrometry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="492"/>
+        <location filename="../../ui/area_menus.py" line="485"/>
         <source>Fit the eclipse or transit model</source>
         <translation>Ajustar el modelo de eclipse o tránsito</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="495"/>
+        <location filename="../../ui/area_menus.py" line="488"/>
         <source>Posterior</source>
         <translation>Posterior</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="496"/>
+        <location filename="../../ui/area_menus.py" line="489"/>
         <source>Visual orbit</source>
         <translation>Órbita visual</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="259"/>
-        <location filename="../../ui/area_menus.py" line="501"/>
+        <location filename="../../ui/area_menus.py" line="252"/>
+        <location filename="../../ui/area_menus.py" line="494"/>
         <source>F&amp;it</source>
         <translation>A&amp;justar</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="584"/>
+        <location filename="../../ui/area_menus.py" line="577"/>
         <source>&amp;Reduce</source>
         <translation>&amp;Reducir</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="587"/>
+        <location filename="../../ui/area_menus.py" line="580"/>
         <source>Extract the long-slit spectrum</source>
         <translation>Extraer el espectro de rendija larga</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="593"/>
+        <location filename="../../ui/area_menus.py" line="586"/>
         <source>Find the échelle orders on the flat</source>
         <translation>Encontrar los órdenes echelle en el flat</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="595"/>
+        <location filename="../../ui/area_menus.py" line="588"/>
         <source>Extract the échelle orders</source>
         <translation>Extraer los órdenes echelle</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="600"/>
+        <location filename="../../ui/area_menus.py" line="593"/>
         <source>Save the cube region&apos;s spectrum…</source>
         <translation>Guardar el espectro de la región del cubo…</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="605"/>
+        <location filename="../../ui/area_menus.py" line="598"/>
         <source>&amp;Lines</source>
         <translation>&amp;Líneas</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="610"/>
+        <location filename="../../ui/area_menus.py" line="603"/>
         <source>Fit the wavelengths (long slit)</source>
         <translation>Ajustar las longitudes de onda (rendija larga)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="614"/>
+        <location filename="../../ui/area_menus.py" line="607"/>
         <source>Fit the wavelengths, merge the orders (échelle)</source>
         <translation>Ajustar las longitudes de onda, unir los órdenes (echelle)</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="628"/>
+        <location filename="../../ui/area_menus.py" line="621"/>
         <source>S&amp;pectrum</source>
         <translation>Es&amp;pectro</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="642"/>
+        <location filename="../../ui/area_menus.py" line="635"/>
         <source>Telluric correction</source>
         <translation>Corrección telúrica</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="644"/>
+        <location filename="../../ui/area_menus.py" line="637"/>
         <source>Arithmetic with spectrum B</source>
         <translation>Aritmética con el espectro B</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="648"/>
+        <location filename="../../ui/area_menus.py" line="641"/>
         <source>Mea&amp;sure</source>
         <translation>&amp;Medir</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="650"/>
+        <location filename="../../ui/area_menus.py" line="643"/>
         <source>Measure a line</source>
         <translation>Medir una línea</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="674"/>
+        <location filename="../../ui/area_menus.py" line="667"/>
         <source>Open a velocity table…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="675"/>
+        <location filename="../../ui/area_menus.py" line="668"/>
         <source>Times and velocities (CSV or text) for an orbit fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="571"/>
+        <location filename="../../ui/area_menus.py" line="564"/>
         <source>Save the spectrum as…</source>
         <translation>Guardar el espectro como…</translation>
     </message>
@@ -8848,17 +9060,17 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Guardar FITS como</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="232"/>
+        <location filename="../../ui/area_menus.py" line="225"/>
         <source>E&amp;phemeris</source>
         <translation>E&amp;femérides</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="504"/>
+        <location filename="../../ui/area_menus.py" line="497"/>
         <source>Visual &amp;orbit</source>
         <translation>Ó&amp;rbita visual</translation>
     </message>
     <message>
-        <location filename="../../ui/area_menus.py" line="659"/>
+        <location filename="../../ui/area_menus.py" line="652"/>
         <source>Velo&amp;city</source>
         <translation>Velocida&amp;d</translation>
     </message>
@@ -12348,7 +12560,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/models_history.py" line="60"/>
-        <location filename="../../ui/models_residuals.py" line="74"/>
+        <location filename="../../ui/models_residuals.py" line="75"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12453,22 +12665,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="68"/>
+        <location filename="../../ui/models_residuals.py" line="69"/>
         <source>Data set {n}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="74"/>
+        <location filename="../../ui/models_residuals.py" line="75"/>
         <source>Data set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="75"/>
+        <location filename="../../ui/models_residuals.py" line="76"/>
         <source>Normality test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="76"/>
+        <location filename="../../ui/models_residuals.py" line="77"/>
         <source>Flagged ranges</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13778,7 +13990,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="125"/>
-        <location filename="../../ui/stage_boxes.py" line="284"/>
+        <location filename="../../ui/stage_boxes.py" line="287"/>
         <source>Connect</source>
         <translation>Conectar</translation>
     </message>
@@ -13899,7 +14111,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="198"/>
-        <location filename="../../ui/stage_boxes.py" line="285"/>
+        <location filename="../../ui/stage_boxes.py" line="288"/>
         <source>Sequence</source>
         <translation>Secuencia</translation>
     </message>
@@ -14421,17 +14633,17 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="284"/>
+        <location filename="../../ui/stage_boxes.py" line="287"/>
         <source>Point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="285"/>
+        <location filename="../../ui/stage_boxes.py" line="288"/>
         <source>Focus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="286"/>
+        <location filename="../../ui/stage_boxes.py" line="289"/>
         <source>Night</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16536,17 +16748,17 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>PeriodWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="231"/>
+        <location filename="../../ui/stage_boxes.py" line="234"/>
         <source>Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="231"/>
+        <location filename="../../ui/stage_boxes.py" line="234"/>
         <source>Clean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="232"/>
+        <location filename="../../ui/stage_boxes.py" line="235"/>
         <source>Search</source>
         <translation>Buscar</translation>
     </message>
@@ -22617,22 +22829,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
 <context>
     <name>RemoteSensingWindow</name>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="253"/>
+        <location filename="../../ui/stage_boxes.py" line="256"/>
         <source>Scene</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="254"/>
+        <location filename="../../ui/stage_boxes.py" line="257"/>
         <source>Display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="255"/>
+        <location filename="../../ui/stage_boxes.py" line="258"/>
         <source>Indices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/stage_boxes.py" line="256"/>
+        <location filename="../../ui/stage_boxes.py" line="259"/>
         <source>Classes</source>
         <translation type="unfinished"></translation>
     </message>

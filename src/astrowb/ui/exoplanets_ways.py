@@ -130,5 +130,11 @@ def show_global(page, out):
     )
     if hasattr(page, "show_rv_periodogram"):  # the window's tab (ui/exoplanets_rv); a bare page has none
         page.show_rv_periodogram(g)
+    if g.get("depth_by_band") and hasattr(page, "show_depth_by_band"):  # ui/exoplanets_bands
+        page.show_depth_by_band(g["depth_by_band"])
+    elif "depth_by_band" in g and g["nights"] > 1:  # an older run has no key
+        page.result.setText(
+            page.result.text() + "\n" + translate("ExoplanetsWays", "All nights are in one band: no depth by band.")
+        )
     for key in ("fit", "results"):
         page.stage_done.emit(key)

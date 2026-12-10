@@ -76,7 +76,18 @@ def global_fit_step(inputs, params, ctx):
     out = table(got) | {"nights": len(nights), "velocities": len(rv_sets[0][0]) if rv else 0}
     if rv and len(rv_sets[0][0]) > 5:  # fewer: more parameters than points, a periodogram of nothing (NaN FAP)
         out["rv_periodogram"] = rv_periodogram(got, *rv_sets[0])
+    out["depth_by_band"] = by_band(lcs, out["values"], (params["u1"], params["u2"]))
     return {"global_fit": out}
+
+
+def by_band(lcs, v, coeffs):
+    """EXO-9: the depth in each band (the light-curve file's filter; "" when it names none), started at the global
+    fit's planet; None when all nights are in one band."""
+    from .multi_night import depth_by_band
+
+    nights = [(lc["time"], lc["rel_flux"], lc["rel_flux_err"]) for lc in lcs]
+    start = {"t0": v["tc_1"], "k": v["k_1"], "a_rs": v["a_rs_1"], "b": v["b_1"]}
+    return depth_by_band(nights, [lc.get("filter") or "" for lc in lcs], v["period_1"], start, coeffs=coeffs)
 
 
 def rv_periodogram(got, t, v, err):

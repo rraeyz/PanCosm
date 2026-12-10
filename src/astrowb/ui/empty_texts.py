@@ -26,6 +26,10 @@ def empty_text(key):
         "oc_periodogram": translate("EmptyPlot", "The periodogram of the O−C residuals appears here after a fit"),
         "rv_periodogram": translate("EmptyPlot", "The periodogram of the radial-velocity residuals appears here "
                                     "after a global fit with radial velocities"),
+        "residual_checks": translate("EmptyPlot", "The residuals against phase and their autocorrelation appear "
+                                     "here after a fit"),
+        "depth_by_band": translate("EmptyPlot", "The transit depth in each band appears here after a global fit of "
+                                   "nights in two filters or more"),
         "midtimes": translate("EmptyPlot", "The O−C of the mid-transit times appears here once the files are fitted"),
         "plan": translate("EmptyPlot", "The altitude chart of the night appears here: add targets, then press Plan "
                           "the night"),

@@ -423,8 +423,15 @@ Done (2026-12-10): the One-transit way in, checked end to end: the empty state's
 the UI thread with the archive stage's (`ui/exoplanets_archive.chosen_priors`) and the Star stage's
 (`ui/exoplanets_limbdark.chosen_priors`) Gaussian priors, the Results stage shows it and "Tables for a paper…"
 writes both tables; all of it was already wired (EXO-W, EXO-10, EXO-3, EXO-12), only the test was missing:
-`tests/test_exo_one_transit.py::test_one_transit_with_archive_and_table_priors`. Left: the depth against
-wavelength, the practice nights through the interface.
+`tests/test_exo_one_transit.py::test_one_transit_with_archive_and_table_priors`.
+Done (2026-12-10): the depth against band: `multi_night.fit(bands=…)` frees k per band (a/R★, b, the ephemeris
+shared) and `multi_night.depth_by_band` gives per band k, k², their errors and the nights, and the constant-depth
+line (weighted mean, χ², dof, `chi2.sf` p; the depths' errors taken as independent); the Global fit step adds it
+(`exoplanets/steps.by_band`, the band being the light-curve file's `filter`; None in one band) and the window's
+"Depth by band" tab (`ui/exoplanets_bands.py`: table, depth against band with the constant line, χ²/dof and p) shows
+it, or the Results say "all nights are in one band". No filter effective-wavelength table is in the repository, so
+the bands sit on a categorical axis (blue to red by `photometry.multifilter.ORDER`) and the table has no wavelength
+column. Tests: `tests/test_exo_bands.py`. Left: the practice nights through the interface.
 - **Build:** the "One transit" way in: the same model and table as PHO-26 with the star and archive stages of this
   window; "Many transits": a list of nights (our own light-curve files, PHO-48) fitted together with a shared
   planet and per-night baselines / detrending, free mid-times on request → the O−C diagram (OC-13) with the

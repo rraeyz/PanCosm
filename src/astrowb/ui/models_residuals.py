@@ -49,7 +49,7 @@ def _panels(r, c, name):
 def add_residual_tab(win, page):
     """Add the tab and wrap page.show_fit so each fit's checks are drawn."""
     split = QSplitter(Qt.Horizontal)
-    box, view = plot_box(split)
+    box, view = plot_box(split, "residual_checks")
     table = DataTable()
     table.table.setObjectName("residual_checks_table")
     split.addWidget(box)

@@ -100,6 +100,9 @@ def exoplanets_stages(win, page):
     from .exoplanets_rv import rv_dock
 
     rv_dock(win, page)
+    from .exoplanets_bands import bands_dock
+
+    bands_dock(win, page)
 
 
 def _index(layout, widget):
