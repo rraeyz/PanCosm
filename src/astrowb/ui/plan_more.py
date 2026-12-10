@@ -23,6 +23,12 @@ def draw_sky(fig, n, hours, k):
     ax.set_rlim(90, 0)  # the centre is the zenith
     ax.set_rgrids([0, 30, 60], labels=["", "60°", "30°"], fontsize=7)
     ax.set_thetagrids(range(0, 360, 45), ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], fontsize=8)
+    horizon = (n.get("site") or {}).get("horizon")
+    if horizon:  # the site's trees and roofs (PLN-1), filled from the edge up to the profile
+        from ..planning.night import limit
+
+        a = np.arange(0.0, 361.0)
+        ax.fill_between(np.radians(a), 0, limit(horizon, a), color=role("rejected"), alpha=0.35, lw=0, label="Horizon")
     for i, t in enumerate(n["targets"]):
         az, alt = np.radians(t["az"][k]), t["alt"][k]
         colour = SERIES[i % len(SERIES)]

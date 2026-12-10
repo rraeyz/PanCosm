@@ -104,8 +104,13 @@ carries its horizon (`Site.horizon`); `planning.night` gives each target its per
 a curve thick only above it and the legend / tables' rise and set use it; the Plan page's "Horizon profile…" loads
 a file and keeps it. Tests (tests/test_night.py): equinox day at the equator 12 h 7 min, TUG's order of twilights,
 68° N midnight Sun and polar night, a target above 20° behind an eastern wall not observable, the page's file kept
-and sent. Left: the horizon drawn in the charts and an editor, the mount's meridian limits, the month strip in the
-window, the four-site comparison with JPL Horizons.
+and sent. 2026-12-10: the horizon drawn in the charts: the night chart draws each target's horizon (its `limit`
+along the night) as a dashed line in the target's colour under the target's legend entry
+(`plan_figures._target_series`), the sky chart fills the profile from the edge (`plan_more.draw_sky`, "Horizon");
+no profile, no new artists (tests/test_horizon_charts.py: a 30° wall from azimuth 90 to 180, a target in the east
+not observable behind it and observable past it). Left: an editor (the profile is a file; no table on the site
+page to extend), the mount's meridian limits, the month strip in the window, the four-site comparison with JPL
+Horizons.
 - **Ours now:** `planning/visibility.night` (twilights, interpolated crossings), `moon`, `Site`; `devices/safety.Rules.horizon` (a horizon profile exists for safety only).
 - **Read first:** Meeus, *Astronomical Algorithms* (twilight, rising and setting with refraction); the USNO
   definitions of twilights; Astropy's `AltAz` refraction parameters; JSkyCalc's almanac output (what observers

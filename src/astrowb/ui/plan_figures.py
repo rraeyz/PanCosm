@@ -80,6 +80,8 @@ def _target_series(n, hours, sun, min_alt):
             SeriesSpec(name, hours, np.where(alt >= floor, alt, np.nan), kind="line", colour=colour, width=2.2, z=4)
         )
         out.append(SeriesSpec(name, hours, alt, kind="line", colour=colour, alpha=0.55, z=3))  # thin below the limit
+        if t.get("limit"):  # the horizon towards the target through the night (PLN-1); its name: one legend entry
+            out.append(SeriesSpec(name, hours, floor, kind="line", colour=colour, alpha=0.45, dash="dash", z=2))
         sep = t.get("moon_sep")
         if sep is not None:  # the Moon's distance from the target, along its curve every hour
             xs, ys, txt = [], [], []
