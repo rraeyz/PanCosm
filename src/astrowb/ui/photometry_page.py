@@ -1799,8 +1799,9 @@ class PhotometryPage(Undoable, QWidget):
                     "the fainter ones are in the list)."
                 ).format(n=len(variables))
             )
-        else:
+        elif not field.get("notes"):
             lines.append(self.tr("No known variable star (AAVSO VSX) in the field."))
+        lines += ["⚠ " + translate(n) for n in field.get("notes", ())]
         self.field_label.setText("\n".join(lines))
         self.field_label.show()
         for w in (self.variables, self.make_target):

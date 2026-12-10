@@ -212,3 +212,30 @@ def test_the_suggest_step_with_rules_gives_a_reason_for_every_star(tmp_path):
     assert all(r["verdict"] in (*REASONS, "chosen", "not_needed") for r in table)
     with pytest.raises(ValueError, match="no comparison star passed"):
         execute("photometry.suggest_comparisons", inputs, {"rules": {"min_snr": 1e9}}, _Ctx())
+
+
+@pytest.mark.parametrize("answer", ["fails", "empty"])
+def test_a_silent_variable_star_catalogue_is_said_and_an_empty_one_is_not(qtbot, tmp_path, monkeypatch, answer):
+    from astrowb.services import vizier
+    from astrowb.ui.photometry_page import PhotometryPage
+
+    def region(*args, **kwargs):
+        if answer == "fails":
+            raise ConnectionError("no route to host")
+        return []  # the catalogue answered: no variable star in the cone
+
+    monkeypatch.setattr(vizier, "region", region)
+    cat = _sky()
+    img, _, _, _ = _frame(cat)
+    fits.PrimaryHDU(img.astype(np.float32), _header()).writeto(tmp_path / "f.fits")
+    out = field.identify(tmp_path / "f.fits", catalogue=cat, resolve=lambda name: (233.456, 37.991))
+    assert out["variables"] == [] and out["gcvs"] == []
+    page = PhotometryPage()
+    qtbot.addWidget(page)
+    page.show_field(out)
+    text = page.field_label.text()
+    if answer == "fails":
+        assert out["notes"] == [f"the variable-star catalogue {c} did not answer" for c in ("VSX", "GCVS")]
+        assert "VSX did not answer" in text and "GCVS did not answer" in text and "No known variable" not in text
+    else:
+        assert out["notes"] == [] and "did not answer" not in text and "No known variable star" in text

@@ -196,10 +196,11 @@ def identify(path, ctx=None, catalogue=None, variables=None, resolve=None, gcvs=
     cat = _at_epoch(catalogue, header)
     gx, gy = wcs.world_to_pixel(SkyCoord(cat["ra"], cat["dec"], unit="deg"))
     on = (gx >= 0) & (gx <= nx - 1) & (gy >= 0) & (gy <= ny - 1)
+    notes = []
     if variables is None:
-        variables = _vsx(centre.ra.deg, centre.dec.deg, radius)
+        variables = _vsx(centre.ra.deg, centre.dec.deg, radius, "vsx", notes)
     if gcvs is None:
-        gcvs = _vsx(centre.ra.deg, centre.dec.deg, radius, "gcvs")
+        gcvs = _vsx(centre.ra.deg, centre.dec.deg, radius, "gcvs", notes)
     found, found_gcvs = (_in_frame(wcs, v, nx, ny) for v in (variables, gcvs))
     obj = _object(header, wcs, (nx, ny), resolve)
     return {
@@ -213,6 +214,7 @@ def identify(path, ctx=None, catalogue=None, variables=None, resolve=None, gcvs=
         "variables": found,
         "gcvs": found_gcvs,
         "object": obj,
+        "notes": notes,
         "stars": {
             "x": gx[on].tolist(),
             "y": gy[on].tolist(),
@@ -237,13 +239,18 @@ def _in_frame(wcs, stars, nx, ny):
     return sorted(found, key=lambda v: (v.get("mag") is None, v.get("mag") or 0))
 
 
-def _vsx(ra, dec, radius, catalogue="vsx"):
-    """AAVSO VSX (or GCVS) variable stars in the cone: [{name, ra, dec, mag}] (none when VizieR does not answer)."""
+def _vsx(ra, dec, radius, catalogue="vsx", notes=None):
+    """AAVSO VSX (or GCVS) variable stars in the cone: [{name, ra, dec, mag}]; none when VizieR does not answer, and
+    then a note in notes, so that a silent catalogue is not read as a field without variables."""
     from ..overlays import query_catalogue
 
     try:
         return query_catalogue(ra, dec, radius, catalogue=catalogue)
+    except LookupError:  # the service answered: nothing there
+        return []
     except Exception:  # noqa: BLE001 - the catalogue is a help: a solution without it is still a solution
+        if notes is not None:
+            notes.append(f"the variable-star catalogue {catalogue.upper()} did not answer")
         return []
 
 

@@ -12,6 +12,7 @@ from functools import cache
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
 from . import calibration_messages, exoplanet_messages, image_messages, oc_messages, period_messages
+from .photometry_messages import TEMPLATES as PHOTOMETRY
 
 TEMPLATES = (
     # devices/safety.py
@@ -630,9 +631,8 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "first estimate"),
     QT_TRANSLATE_NOOP("Messages", "unknown view: {view}"),  # models/roche_render.py
 ) + image_messages.TEMPLATES
-TEMPLATES += period_messages.TEMPLATES
-TEMPLATES += exoplanet_messages.TEMPLATES
-TEMPLATES += oc_messages.TEMPLATES + calibration_messages.TEMPLATES
+TEMPLATES += period_messages.TEMPLATES + exoplanet_messages.TEMPLATES
+TEMPLATES += oc_messages.TEMPLATES + calibration_messages.TEMPLATES + PHOTOMETRY
 
 
 @cache
