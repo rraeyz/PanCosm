@@ -50,13 +50,13 @@ def cds(service, query, patience=15.0):
         try:
             out = _within(query, server, None if server == servers[-1] else patience)
         except TimeoutError as e:  # up but slow: the next server
-            error = e
+            error = error or e
             continue
         except LookupError:  # the service answered: the name or region is not there
             _remember(service, server)
             raise
         except Exception as e:  # noqa: BLE001 - network, TLS, HTTP 5xx, a TAP service that stopped: next server
-            error = e
+            error = error or e  # the main server's reason is said (a mirror's client may refuse an old host name)
             continue
         if service == "vizier" and _empty(out):  # Harvard's VizieR has no rows for Gaia and APASS: the next server
             empty = out

@@ -62,3 +62,20 @@ def test_vizier_region_first_table_or_empty(monkeypatch):
     assert len(vizier.region(None, None, "full", ["*"], 5)) == 2
     assert len(vizier.region(None, None, "full", ["*"], 5, first=True)) == 1
     assert vizier.region(None, None, "none", ["*"], 5, first=True) == []
+
+
+def test_when_every_server_fails_the_first_servers_reason_is_raised(monkeypatch):
+    import pytest
+
+    from astrowb.services import mirrors
+
+    monkeypatch.setattr(mirrors, "_working", {"simbad": "simbad.cds.unistra.fr"})
+    monkeypatch.setattr(mirrors, "_remember", lambda *a: None)
+
+    def query(server):
+        if server == "simbad.cds.unistra.fr":
+            raise ConnectionError("CDS is down")
+        raise ValueError(f"{server} does not correspond to a SIMBAD server")
+
+    with pytest.raises(ConnectionError, match="CDS is down"):
+        mirrors.cds("simbad", query, patience=None)
