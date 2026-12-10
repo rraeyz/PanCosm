@@ -5952,132 +5952,192 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>HeadersDialog</name>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="24"/>
+        <location filename="../../ui/headers_dialog.py" line="32"/>
         <source>Edit the headers of many files</source>
         <translation>Çok dosyanın başlığını düzenle</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="26"/>
+        <location filename="../../ui/headers_dialog.py" line="34"/>
         <source>Choose the files…</source>
         <translation>Dosyaları seç…</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="28"/>
+        <location filename="../../ui/headers_dialog.py" line="36"/>
         <source>No file chosen</source>
         <translation>Dosya seçilmedi</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="35"/>
+        <location filename="../../ui/headers_dialog.py" line="43"/>
         <source>empty: left as it is</source>
         <translation>boş: olduğu gibi kalır</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="36"/>
+        <location filename="../../ui/headers_dialog.py" line="44"/>
         <source>e.g. 13:38:48.1 or 204.70</source>
         <translation>ör. 13:38:48.1 ya da 204.70</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="37"/>
+        <location filename="../../ui/headers_dialog.py" line="45"/>
         <source>e.g. -02:01:49 or -2.03</source>
         <translation>ör. -02:01:49 ya da -2.03</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="38"/>
+        <location filename="../../ui/headers_dialog.py" line="46"/>
+        <source>Resolve</source>
+        <translation>Çözümle</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="47"/>
+        <source>Look the name up in SIMBAD and fill in the position</source>
+        <translation>Adı SIMBAD&apos;da ara ve konumu doldur</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="52"/>
         <source>Object (OBJECT)</source>
         <translation>Cisim (OBJECT)</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="39"/>
+        <location filename="../../ui/headers_dialog.py" line="53"/>
         <source>Right ascension</source>
         <translation>Sağ açıklık</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="40"/>
+        <location filename="../../ui/headers_dialog.py" line="54"/>
         <source>Declination</source>
         <translation>Dik açıklık</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="45"/>
+        <location filename="../../ui/headers_dialog.py" line="59"/>
         <source>The camera clock&apos;s error, added to every time (e.g. −3600 for a clock left an hour ahead)</source>
         <translation>Kamera saatinin hatası, her zamana eklenir (ör. bir saat ileride kalmış saat için −3600)</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="47"/>
+        <location filename="../../ui/headers_dialog.py" line="61"/>
         <source>Clock correction</source>
         <translation>Saat düzeltmesi</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="55"/>
+        <location filename="../../ui/headers_dialog.py" line="70"/>
         <source>Write</source>
         <translation>Yaz</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="57"/>
+        <location filename="../../ui/headers_dialog.py" line="72"/>
         <source>Preview</source>
         <translation>Önizle</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="60"/>
+        <location filename="../../ui/headers_dialog.py" line="75"/>
         <source>File</source>
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="60"/>
+        <location filename="../../ui/headers_dialog.py" line="75"/>
         <source>Keyword</source>
         <translation>Anahtar sözcük</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="60"/>
+        <location filename="../../ui/headers_dialog.py" line="75"/>
         <source>Now</source>
         <translation>Şimdi</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="60"/>
+        <location filename="../../ui/headers_dialog.py" line="75"/>
         <source>New</source>
         <translation>Yeni</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="62"/>
+        <location filename="../../ui/headers_dialog.py" line="77"/>
         <source>Write copies…</source>
         <translation>Kopyalarını yaz…</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="64"/>
+        <location filename="../../ui/headers_dialog.py" line="79"/>
         <source>Write into the files…</source>
         <translation>Dosyaların kendisine yaz…</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="73"/>
+        <location filename="../../ui/headers_dialog.py" line="88"/>
+        <source>start</source>
+        <translation>başlangıcı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="88"/>
+        <source>middle</source>
+        <translation>ortası</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="88"/>
+        <source>end</source>
+        <translation>sonu</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="90"/>
+        <source>What the camera software&apos;s DATE-OBS marks; the mid-exposure time follows</source>
+        <translation>Kamera yazılımının DATE-OBS değerinin gösterdiği an; poz süresinin ortası buna göre hesaplanır</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="91"/>
+        <source>DATE-OBS marks the exposure&apos;s</source>
+        <translation>DATE-OBS&apos;un gösterdiği: pozun</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="92"/>
+        <source>Correct DATE-OBS to the exposure&apos;s start</source>
+        <translation>DATE-OBS&apos;u pozun başlangıcına düzelt</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="93"/>
+        <source>The old value is kept in a HISTORY line</source>
+        <translation>Eski değer bir HISTORY satırında saklanır</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="102"/>
+        <source>Type the object&apos;s name first.</source>
+        <translation>Önce cismin adını yazın.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="104"/>
+        <source>Asking SIMBAD…</source>
+        <translation>SIMBAD&apos;a soruluyor…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="131"/>
+        <source>Position from {source}.</source>
+        <translation>Konum kaynağı: {source}.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/headers_dialog.py" line="135"/>
         <source>Choose the files</source>
         <translation>Dosyaları seç</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="75"/>
+        <location filename="../../ui/headers_dialog.py" line="137"/>
         <source>{n} files</source>
         <translation>{n} dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="104"/>
+        <location filename="../../ui/headers_dialog.py" line="167"/>
         <source>{n} changes in {m} files.</source>
         <translation>{m} dosyada {n} değişiklik.</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="114"/>
+        <location filename="../../ui/headers_dialog.py" line="177"/>
         <source>Write into the files</source>
         <translation>Dosyaların kendisine yaz</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="115"/>
+        <location filename="../../ui/headers_dialog.py" line="178"/>
         <source>Change the headers of {n} files themselves? The old values are not kept.</source>
         <translation>{n} dosyanın başlığı kendisinde değiştirilsin mi? Eski değerler saklanmaz.</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="120"/>
+        <location filename="../../ui/headers_dialog.py" line="183"/>
         <source>Folder for the copies</source>
         <translation>Kopyalar için klasör</translation>
     </message>
     <message>
-        <location filename="../../ui/headers_dialog.py" line="128"/>
+        <location filename="../../ui/headers_dialog.py" line="191"/>
         <source>{n} files written.</source>
         <translation>{n} dosya yazıldı.</translation>
     </message>
@@ -12852,365 +12912,365 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>OCPage</name>
     <message>
-        <location filename="../../ui/oc_page.py" line="57"/>
+        <location filename="../../ui/oc_page.py" line="60"/>
         <source>O−C diagram</source>
         <translation>O−C diyagramı</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="61"/>
+        <location filename="../../ui/oc_page.py" line="64"/>
         <source>Times of minimum: measured (Minimum tab) and from the literature</source>
         <translation>Minimum zamanları: ölçülen (Minimum sekmesi) ve literatürden</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="63"/>
+        <location filename="../../ui/oc_page.py" line="66"/>
         <source>Put the times of minimum below, one per line: your own from the Minimum tab (Light curves or Photometry window) and the published ones (Load file…; e.g. from the O−C gateway or the papers), all in the same time scale (BJD_TDB preferably).</source>
         <translation>Minimum zamanlarını aşağıya, her satıra bir tane yazın: kendi ölçtükleriniz (Minimum sekmesi, Işık eğrileri ya da Fotometri penceresi) ve yayımlanmış olanlar (Dosya yükle…; ör. O−C gateway&apos;den ya da makalelerden), hepsi aynı zaman ölçeğinde (tercihen BJD_TDB).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="69"/>
+        <location filename="../../ui/oc_page.py" line="72"/>
         <source>The ephemeris: reference T0 and period (VSX, GCVS or a paper)</source>
         <translation>Efemeris: referans T0 ve periyot (VSX, GCVS ya da bir makale)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="71"/>
+        <location filename="../../ui/oc_page.py" line="74"/>
         <source>Type the star&apos;s name and press Look up (VSX), or type the period (and T0) of a published ephemeris; it counts the cycles.</source>
         <translation>Yıldızın adını yazıp Bul&apos;a basın (VSX) ya da yayımlanmış bir efemerisin periyodunu (ve T0&apos;ını) yazın; çevrimleri o sayar.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="76"/>
+        <location filename="../../ui/oc_page.py" line="79"/>
         <source>Linear ephemeris first: look at the O−C diagram</source>
         <translation>Önce doğrusal efemeris: O−C diyagramına bakın</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="78"/>
+        <location filename="../../ui/oc_page.py" line="81"/>
         <source>Keep Linear ephemeris and press Fit and draw O-C. Look at the diagram: a straight scatter means a constant period; a parabola, a wave or diverging I and II minima tell you the next model.</source>
         <translation>Doğrusal efemeris seçili kalsın ve Fit et ve O-C çiz&apos;e basın. Diyagrama bakın: düz bir saçılma sabit periyot demektir; parabol, dalga ya da birbirinden ayrılan I ve II minimumları sıradaki modeli söyler.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="84"/>
+        <location filename="../../ui/oc_page.py" line="87"/>
         <source>The model the O−C shape asks for</source>
         <translation>O−C&apos;nin biçiminin istediği model</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="86"/>
+        <location filename="../../ui/oc_page.py" line="89"/>
         <source>Parabola: Quadratic (period change). Wave: Third body (light-travel time). Primary and secondary minima drifting apart: Apsidal motion. Fit again.</source>
         <translation>Parabol: İkinci derece (periyot değişimi). Dalga: Üçüncü cisim (ışık-zaman etkisi). Birbirinden ayrılan birincil ve ikincil minimumlar: Apsidal hareket. Yeniden fit edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="91"/>
+        <location filename="../../ui/oc_page.py" line="94"/>
         <source>Errors and the table for the paper</source>
         <translation>Hatalar ve makale için tablo</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="93"/>
+        <location filename="../../ui/oc_page.py" line="96"/>
         <source>For a third body or apsidal motion tick MCMC uncertainties and fit again; then Export results (CSV / LaTeX).</source>
         <translation>Üçüncü cisim ya da apsidal hareket için MCMC belirsizliklerini işaretleyip yeniden fit edin; sonra Sonuçları dışa aktar (CSV / LaTeX).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="103"/>
+        <location filename="../../ui/oc_page.py" line="106"/>
         <source>Minimum times, one per line: time [error] [I/II] [source]</source>
         <translation>Minimum zamanları, her satıra bir tane: zaman [hata] [I/II] [kaynak]</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="112"/>
+        <location filename="../../ui/oc_page.py" line="115"/>
         <source>Load file…</source>
         <translation>Dosya yükle…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="116"/>
+        <location filename="../../ui/oc_page.py" line="119"/>
         <source>A text file of times of minimum or maximum: time, error, type (I / II), source; one per line</source>
         <translation>Minimum ya da maksimum zamanlarının metin dosyası: zaman, hata, tür (I / II), kaynak; her satıra bir tane</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="124"/>
+        <location filename="../../ui/oc_page.py" line="127"/>
         <source>The star&apos;s name: Look up fills T0 and the period from AAVSO VSX</source>
         <translation>Yıldızın adı: Bul, T0&apos;ı ve periyodu AAVSO VSX&apos;ten doldurur</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="125"/>
+        <location filename="../../ui/oc_page.py" line="128"/>
         <source>Look up</source>
         <translation>Bul</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="126"/>
+        <location filename="../../ui/oc_page.py" line="129"/>
         <source>T0 and the period of the star from AAVSO VSX (needs the internet)</source>
         <translation>Yıldızın T0&apos;ı ve periyodu AAVSO VSX&apos;ten (internet gerekir)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="129"/>
+        <location filename="../../ui/oc_page.py" line="132"/>
         <source>Star</source>
         <translation>Yıldız</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="137"/>
+        <location filename="../../ui/oc_page.py" line="140"/>
         <source>Reference T0</source>
         <translation>Referans T0</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="138"/>
+        <location filename="../../ui/oc_page.py" line="141"/>
         <source>Period of the ephemeris used to count the cycles; the fit improves it</source>
         <translation>Çevrimleri saymak için kullanılan efemerik periyodu; fit onu iyileştirir</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="139"/>
+        <location filename="../../ui/oc_page.py" line="142"/>
         <source>Epoch zero of the ephemeris (BJD or HJD, as the times); empty: the first minimum</source>
         <translation>Efemeriğin sıfır anı (zamanlarla aynı biçimde BJD ya da HJD); boşsa ilk minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="141"/>
+        <location filename="../../ui/oc_page.py" line="144"/>
         <source>Period (d)</source>
         <translation>Periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="145"/>
+        <location filename="../../ui/oc_page.py" line="148"/>
         <source>Linear ephemeris</source>
         <translation>Doğrusal efemeris</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="146"/>
+        <location filename="../../ui/oc_page.py" line="149"/>
         <source>A constant period: O−C on a straight line (corrects T0 and the period)</source>
         <translation>Sabit periyot: O−C bir doğru üzerinde (T0 ve periyodu düzeltir)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="147"/>
+        <location filename="../../ui/oc_page.py" line="150"/>
         <source>Quadratic (period change)</source>
         <translation>İkinci derece (periyot değişimi)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="149"/>
+        <location filename="../../ui/oc_page.py" line="152"/>
         <source>A steadily changing period (mass transfer, mass loss): O−C on a parabola; gives dP/dt</source>
         <translation>Düzenli değişen periyot (kütle aktarımı, kütle kaybı): O−C bir parabol üzerinde; dP/dt verir</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="151"/>
+        <location filename="../../ui/oc_page.py" line="154"/>
         <source>Third body (light-travel time)</source>
         <translation>Üçüncü cisim (ışık-zaman etkisi)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="154"/>
+        <location filename="../../ui/oc_page.py" line="157"/>
         <source>A third star moves the pair around: O−C waves with the third body&apos;s orbit (Irwin 1952); needs minima over more than one cycle of the wave</source>
         <translation>Üçüncü bir yıldız çifti dolandırır: O−C üçüncü cismin yörüngesiyle dalgalanır (Irwin 1952); dalganın birden fazla çevrimini kapsayan minimumlar gerekir</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="158"/>
+        <location filename="../../ui/oc_page.py" line="161"/>
         <source>Apsidal motion (eccentric orbit, primary and secondary)</source>
         <translation>Apsidal hareket (dış merkezli yörünge, birincil ve ikincil)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="161"/>
+        <location filename="../../ui/oc_page.py" line="164"/>
         <source>An eccentric orbit turns: primary and secondary minima drift in opposite directions; needs both kinds of minimum (type I and II)</source>
         <translation>Basık bir yörünge döner: birincil ve ikincil minimumlar zıt yönlerde kayar; iki tür minimum da gerekir (tür I ve II)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="204"/>
+        <location filename="../../ui/oc_page.py" line="206"/>
         <source>Text (*.txt *.csv *.dat);;Light-curve file (*.lc.ecsv *.ecsv);;All (*)</source>
         <translation>Metin (*.txt *.csv *.dat);;Işık eğrisi dosyası (*.lc.ecsv *.ecsv);;Hepsi (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="216"/>
+        <location filename="../../ui/oc_page.py" line="218"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="273"/>
+        <location filename="../../ui/oc_page.py" line="275"/>
         <source>MCMC uncertainties (slower, for correlated parameters)</source>
         <translation>MCMC belirsizlikleri (daha yavaş, ilişkili parametreler için)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="276"/>
+        <location filename="../../ui/oc_page.py" line="278"/>
         <source>After the fit, Markov chains explore the third-body or apsidal parameters: 68 % intervals of every parameter, e and ω included, when they depend on each other. A linear or quadratic ephemeris is a linear problem: its least-squares errors are already exact.</source>
         <translation>Fitten sonra Markov zincirleri üçüncü cisim ya da apsidal parametreleri tarar: parametreler birbirine bağlı olduğunda e ve ω dahil her parametrenin %68 aralıkları. Doğrusal ya da ikinci dereceden bir efemeris doğrusal bir problemdir: en küçük kareler hataları zaten kesindir.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="286"/>
+        <location filename="../../ui/oc_page.py" line="288"/>
         <source>The most steps of the Markov chains; they stop earlier once converged</source>
         <translation>Markov zincirlerinin en fazla adım sayısı; yakınsayınca daha erken dururlar</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="237"/>
+        <location filename="../../ui/oc_page.py" line="239"/>
         <source>The times are HJD without a time scale: taken as UTC. If they are TT, every O−C here is {s:.0f} s too late; write UTC or TT in the file when you know it.</source>
         <translation>Zamanlar zaman ölçeği belirtilmemiş HJD: UTC kabul edildi. TT iseler buradaki her O−C {s:.0f} s fazla geç; biliyorsanız dosyaya UTC ya da TT yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="354"/>
+        <location filename="../../ui/oc_page.py" line="356"/>
         <source>Errors: the larger side of the MCMC 68 % intervals (at most {s} steps).</source>
         <translation>Hatalar: MCMC %68 aralıklarının büyük yanı (en fazla {s} adım).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="285"/>
+        <location filename="../../ui/oc_page.py" line="287"/>
         <source> steps</source>
         <translation> adım</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="170"/>
+        <location filename="../../ui/oc_page.py" line="173"/>
         <source>Fit and draw O-C</source>
         <translation>Fit et ve O-C çiz</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="173"/>
+        <location filename="../../ui/oc_page.py" line="176"/>
         <source>Fits the chosen model to the times and draws O−C (observed minus calculated) against cycle number</source>
         <translation>Seçilen modeli zamanlara fit eder ve O−C&apos;yi (gözlenen eksi hesaplanan) çevrim numarasına karşı çizer</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="202"/>
+        <location filename="../../ui/oc_page.py" line="204"/>
         <source>Load minimum times</source>
         <translation>Minimum zamanlarını yükle</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="244"/>
+        <location filename="../../ui/oc_page.py" line="246"/>
         <source>Asking VSX…</source>
         <translation>VSX&apos;e soruluyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="250"/>
+        <location filename="../../ui/oc_page.py" line="252"/>
         <source>{name}: no period in VSX; type it.</source>
         <translation>{name}: VSX&apos;te periyot yok; elle yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="256"/>
+        <location filename="../../ui/oc_page.py" line="258"/>
         <source>{name}: T0 and period from {source}. Press Fit and draw O-C.</source>
         <translation>{name}: T0 ve periyot {source} kaynağından. Fit et ve O-C çiz&apos;e basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="318"/>
+        <location filename="../../ui/oc_page.py" line="320"/>
         <source>Fit the O−C diagram first.</source>
         <translation>Önce O−C diyagramını uydurun.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="333"/>
+        <location filename="../../ui/oc_page.py" line="335"/>
         <source>light-travel time in a third-body orbit (Irwin 1952)</source>
         <translation>üçüncü cisim yörüngesinde ışık-zaman etkisi (Irwin 1952)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="343"/>
+        <location filename="../../ui/oc_page.py" line="345"/>
         <source>apsidal motion of an eccentric orbit</source>
         <translation>dış merkezli yörüngenin apsidal hareketi</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="348"/>
+        <location filename="../../ui/oc_page.py" line="350"/>
         <source>quadratic ephemeris</source>
         <translation>kuadratik ışık öğeleri</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="348"/>
+        <location filename="../../ui/oc_page.py" line="350"/>
         <source>linear ephemeris</source>
         <translation>doğrusal ışık öğeleri</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="351"/>
+        <location filename="../../ui/oc_page.py" line="353"/>
         <source>O−C fit to {n} times of minimum: {model}; weighted least squares, 1σ errors (scaled by √χ²ᵣ when χ²ᵣ &gt; 1).</source>
         <translation>{n} minimum zamanına O−C uydurması: {model}; ağırlıklı en küçük kareler, 1σ hatalar (χ²ᵣ &gt; 1 ise √χ²ᵣ ile ölçeklenmiş).</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="358"/>
+        <location filename="../../ui/oc_page.py" line="360"/>
         <source>The MCMC did not converge: the errors are provisional.</source>
         <translation>MCMC yakınsamadı: hatalar geçicidir.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="382"/>
+        <location filename="../../ui/oc_page.py" line="384"/>
         <source>Give the period in days, or the star&apos;s name and Look up.</source>
         <translation>Periyodu gün olarak yazın ya da yıldızın adını yazıp Bul&apos;a basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="391"/>
+        <location filename="../../ui/oc_page.py" line="393"/>
         <source>Fitting, then the MCMC ({s} steps) runs as a task…</source>
         <translation>Uydurma yapılıyor, ardından MCMC ({s} adım) arka planda görev olarak çalışıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="401"/>
+        <location filename="../../ui/oc_page.py" line="403"/>
         <source>Cannot fit: {error}</source>
         <translation>Fit yapılamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="416"/>
+        <location filename="../../ui/oc_page.py" line="419"/>
         <source>T0 = {t0:.6f} ± {e:.6f}</source>
         <translation>T0 = {t0:.6f} ± {e:.6f}</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="417"/>
+        <location filename="../../ui/oc_page.py" line="420"/>
         <source>P = {p:.8f} ± {e:.8f} d</source>
         <translation>P = {p:.8f} ± {e:.8f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="421"/>
+        <location filename="../../ui/oc_page.py" line="424"/>
         <source>Q = {q:.3e} ± {e:.1e} d, dP/dt = {dp:.3g} ± {dpe:.2g} s/yr</source>
         <translation>Q = {q:.3e} ± {e:.1e} gün, dP/dt = {dp:.3g} ± {dpe:.2g} sn/yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="425"/>
+        <location filename="../../ui/oc_page.py" line="428"/>
         <source>χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="434"/>
+        <location filename="../../ui/oc_page.py" line="437"/>
         <source>model</source>
         <translation>model</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="517"/>
+        <location filename="../../ui/oc_page.py" line="520"/>
         <source>⚠ The MCMC did not converge (R̂ {r:.3f}, ESS {n:.0f}; needs R̂ &lt; 1.01 and ESS &gt; 1000): these intervals are provisional, not final. Run more steps.</source>
         <translation>⚠ MCMC yakınsamadı (R̂ {r:.3f}, ESS {n:.0f}; R̂ &lt; 1.01 ve ESS &gt; 1000 gerekir): bu aralıklar geçicidir, kesin değil. Daha çok adımla çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="527"/>
+        <location filename="../../ui/oc_page.py" line="533"/>
         <location filename="../../ui/oc_symbols.py" line="26"/>
         <source>primary</source>
         <translation>birincil</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="527"/>
+        <location filename="../../ui/oc_page.py" line="533"/>
         <location filename="../../ui/oc_symbols.py" line="27"/>
         <source>secondary</source>
         <translation>ikincil</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="450"/>
+        <location filename="../../ui/oc_page.py" line="453"/>
         <source>O−C (min)</source>
         <translation>O−C (dk)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="451"/>
+        <location filename="../../ui/oc_page.py" line="454"/>
         <source>Year</source>
         <translation>Yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="453"/>
+        <location filename="../../ui/oc_page.py" line="456"/>
         <source>Epoch</source>
         <translation>Çevrim (E)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="447"/>
-        <location filename="../../ui/oc_page.py" line="453"/>
+        <location filename="../../ui/oc_page.py" line="450"/>
+        <location filename="../../ui/oc_page.py" line="456"/>
         <source>Residual (min)</source>
         <translation>Artık (dk)</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="460"/>
+        <location filename="../../ui/oc_page.py" line="463"/>
         <source>Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°</source>
         <translation>Üçüncü cisim: P3 = {p:.2f} ± {pe:.2f} yıl, A = {a:.2f} ± {ae:.2f} dk, e = {e:.2f}, ω = {w:.0f}°</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="469"/>
+        <location filename="../../ui/oc_page.py" line="472"/>
         <source>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} gün, χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="484"/>
+        <location filename="../../ui/oc_page.py" line="487"/>
         <source>⚠ The third star is close: its dynamical delay ({dyn:.1f} min) is {r:.0%} of the light-time one ({lt:.1f} min, for M1 + M2 = 2 M☉): a light-time fit alone does not describe it</source>
         <translation>⚠ Üçüncü yıldız yakın: dinamik gecikmesi ({dyn:.1f} dk), ışık-zamanı etkisinin ({lt:.1f} dk, M1 + M2 = 2 M☉ için) {r:.0%} kadarı: yalnız ışık-zamanı modeli onu açıklamaz</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="492"/>
+        <location filename="../../ui/oc_page.py" line="495"/>
         <source>Apsidal motion: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/cycle, U = {u:.1f} yr</source>
         <translation>Apsidal hareket: e = {e:.4f}, ω0 = {w:.1f}°, dω/dE = {dw:.5f} ± {dwe:.5f} °/çevrim, U = {u:.1f} yıl</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="494"/>
+        <location filename="../../ui/oc_page.py" line="497"/>
         <source>T0 = {t0:.6f}, Ps = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima</source>
         <translation>T0 = {t0:.6f}, Ps = {p:.8f} gün, χ²ᵣ = {c:.2f}, {n} minimum</translation>
     </message>
     <message>
-        <location filename="../../ui/oc_page.py" line="507"/>
+        <location filename="../../ui/oc_page.py" line="510"/>
         <source>MCMC (acceptance {a:.2f}): </source>
         <translation>MCMC (kabul {a:.2f}): </translation>
     </message>
@@ -14882,6 +14942,74 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
 </context>
 <context>
+    <name>OcLtteView</name>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="22"/>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="22"/>
+        <source>Model, polynomial and LTTE parts</source>
+        <translation>Model, polinom ve ışık-zaman parçaları</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="25"/>
+        <source>The third-body model alone, or with its parts: the polynomial ephemeris and the light-time term (they sum to the model)</source>
+        <translation>Üçüncü cisim modeli tek başına ya da parçalarıyla: polinom efemer ve ışık-zaman terimi (toplamları modeli verir)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="34"/>
+        <source> yr</source>
+        <translation> yıl</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="36"/>
+        <source>Draws the model past the last minimum by this many years (dashed: a prediction)</source>
+        <translation>Modeli son minimumdan bu kadar yıl ileriye çizer (kesikli: öngörü)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="42"/>
+        <source>Show</source>
+        <translation>Göster</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="44"/>
+        <source>Extend by</source>
+        <translation>Uzat</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="79"/>
+        <source>model</source>
+        <translation>model</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="81"/>
+        <source>polynomial ephemeris</source>
+        <translation>polinom efemer</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="82"/>
+        <source>LTTE</source>
+        <translation>ışık-zaman etkisi</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="87"/>
+        <source>{name} (prediction)</source>
+        <translation>{name} (öngörü)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="91"/>
+        <source>No posterior yet: run the posterior (MCMC) for the 1σ band.</source>
+        <translation>Henüz sonsal yok: 1σ bandı için sonsalı (MCMC) çalıştırın.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/oc_ltte_view.py" line="96"/>
+        <source>1σ band (posterior)</source>
+        <translation>1σ bandı (sonsal)</translation>
+    </message>
+</context>
+<context>
     <name>OcMinima</name>
     <message>
         <location filename="../../ui/oc_minima.py" line="29"/>
@@ -16021,84 +16149,84 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{n} nokta, kaynak: {source}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="301"/>
+        <location filename="../../ui/period_page.py" line="300"/>
         <source>upper limits</source>
         <translation>üst sınırlar</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="329"/>
+        <location filename="../../ui/period_page.py" line="328"/>
         <source>outliers removed</source>
         <translation>aykırılar atıldı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="335"/>
+        <location filename="../../ui/period_page.py" line="334"/>
         <source>binned</source>
         <translation>gruplandı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="344"/>
+        <location filename="../../ui/period_page.py" line="343"/>
         <source>Fluxes must be positive to convert to magnitudes.</source>
         <translation>Kadire çevirmek için akılar pozitif olmalı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="353"/>
+        <location filename="../../ui/period_page.py" line="352"/>
         <source>magnitudes</source>
         <translation>kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="353"/>
+        <location filename="../../ui/period_page.py" line="352"/>
         <source>flux</source>
         <translation>akı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="404"/>
+        <location filename="../../ui/period_page.py" line="403"/>
         <source>Left out</source>
         <translation>Dışarıda bırakılan</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="414"/>
+        <location filename="../../ui/period_page.py" line="413"/>
         <source>points deleted</source>
         <translation>noktalar silindi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="415"/>
+        <location filename="../../ui/period_page.py" line="414"/>
         <source>delete a point</source>
         <translation>nokta silme</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="431"/>
+        <location filename="../../ui/period_page.py" line="430"/>
         <source>bring back points</source>
         <translation>noktaları geri getir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="431"/>
+        <location filename="../../ui/period_page.py" line="430"/>
         <source>points brought back</source>
         <translation>noktalar geri getirildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="448"/>
-        <location filename="../../ui/period_page.py" line="477"/>
+        <location filename="../../ui/period_page.py" line="447"/>
+        <location filename="../../ui/period_page.py" line="476"/>
         <source>Folded at {p:.6f} d (clicked peak).</source>
         <translation>{p:.6f} günde katlandı (tıklanan tepe).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="461"/>
+        <location filename="../../ui/period_page.py" line="460"/>
         <source>Folded at {p:.6f} d.</source>
         <translation>{p:.6f} günde katlandı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="513"/>
+        <location filename="../../ui/period_page.py" line="512"/>
         <source>Time − {t:.0f} (d)</source>
         <translation>Zaman − {t:.0f} (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="513"/>
+        <location filename="../../ui/period_page.py" line="512"/>
         <source>Time (d)</source>
         <translation>Zaman (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="391"/>
-        <location filename="../../ui/period_page.py" line="502"/>
+        <location filename="../../ui/period_page.py" line="390"/>
+        <location filename="../../ui/period_page.py" line="501"/>
         <source>Magnitude</source>
         <translation>Kadir</translation>
     </message>
@@ -16108,85 +16236,85 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Işık eğrisi grafiğinde bir noktaya tıklayarak onu dışarıda bırakın; içi boş bir noktaya tıklayarak geri getirin</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="522"/>
+        <location filename="../../ui/period_page.py" line="521"/>
         <source>Load light curve</source>
         <translation>Işık eğrisi yükle</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="534"/>
-        <location filename="../../ui/period_page.py" line="562"/>
+        <location filename="../../ui/period_page.py" line="533"/>
+        <location filename="../../ui/period_page.py" line="561"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="576"/>
+        <location filename="../../ui/period_page.py" line="575"/>
         <source>No light curve to save yet.</source>
         <translation>Henüz kaydedilecek ışık eğrisi yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="579"/>
+        <location filename="../../ui/period_page.py" line="578"/>
         <source>Save light curve</source>
         <translation>Işık eğrisini kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="585"/>
+        <location filename="../../ui/period_page.py" line="584"/>
         <source>Saved {n} points to {file}</source>
         <translation>{n} nokta {file} dosyasına kaydedildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="588"/>
+        <location filename="../../ui/period_page.py" line="587"/>
         <source>Searching…</source>
         <translation>Aranıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="603"/>
+        <location filename="../../ui/period_page.py" line="602"/>
         <source>Best period: {p:.6f} d</source>
         <translation>En iyi periyot: {p:.6f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="616"/>
+        <location filename="../../ui/period_page.py" line="615"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Veri birbirinden {g:.0f} gün uzak parçalardan oluşuyor: boşluk boyunca bir döngü fazla ya da eksik sayan periyotlar ({p1:.6f} ya da {p2:.6f} gün) neredeyse aynı iyilikte uyar. Minimum zamanlarıyla (O−C) kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="629"/>
+        <location filename="../../ui/period_page.py" line="628"/>
         <source>(out of date: points were left out)</source>
         <translation>(güncel değil: bazı noktalar çıkarıldı)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="642"/>
+        <location filename="../../ui/period_page.py" line="641"/>
         <source>best period</source>
         <translation>en iyi periyot</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="644"/>
+        <location filename="../../ui/period_page.py" line="643"/>
         <source>aliases</source>
         <translation>takma ad periyotları</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="655"/>
+        <location filename="../../ui/period_page.py" line="654"/>
         <source>binned mean</source>
         <translation>bin ortalaması</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="627"/>
+        <location filename="../../ui/period_page.py" line="626"/>
         <source>Period (d)</source>
         <translation>Periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="375"/>
-        <location filename="../../ui/period_page.py" line="637"/>
+        <location filename="../../ui/period_page.py" line="374"/>
+        <location filename="../../ui/period_page.py" line="636"/>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="660"/>
+        <location filename="../../ui/period_page.py" line="659"/>
         <source>Phase</source>
         <translation>Evre</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="391"/>
-        <location filename="../../ui/period_page.py" line="502"/>
+        <location filename="../../ui/period_page.py" line="390"/>
+        <location filename="../../ui/period_page.py" line="501"/>
         <source>Relative flux</source>
         <translation>Göreli akı</translation>
     </message>

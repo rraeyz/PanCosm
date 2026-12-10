@@ -374,9 +374,14 @@ polynomial with Baluev's false-alarm probability). **done** (2026-12-10): the pe
 probability (`refresh`, `page.peak_fap`); test `tests/ui/test_oc_models_tabs.py`:
 `test_the_residual_periodogram_finds_an_8_year_wave_in_years_with_a_small_fap`. No 1 % / 0.1 % levels drawn (the
 engine has no level-to-power conversion); no separate "Use as P3 start" (the page has no P3 start field: "Fit the
-highest peak as LTTE" seeds the P3 search). Left: the Gaia parallax
-and magnitude checks, the diagram's parts and prediction band (item 5), the published system's check, replacing
-oc_models.fit_ltte in the O−C page.
+highest peak as LTTE" seeds the P3 search). **done** (2026-12-10), item 5 without Planning: `ltte.parts` (model,
+polynomial and light-time O−C of a parameter row; they sum to the model), `ltte.band` (16th–84th percentiles over at
+most 300 posterior rows), `ltte.posterior` returns its rows as "samples"; under the O−C plot (`ui/oc_ltte_view.py`)
+"Show" (Model / Model, polynomial and LTTE parts), "Extend by" 0–50 yr (the future part dashed, the band continued)
+and the 1σ band from the fit's MCMC chain, or the note "No posterior yet" without one. Tests: `tests/test_ltte_band.py`
+(the band is the 16th–84th percentile of the posterior's models, wider beyond the data; its coverage of the truth is not asserted from one realisation),
+`tests/ui/test_oc_ltte_view.py`. Left: the Gaia parallax and magnitude checks, the published system's check,
+replacing oc_models.fit_ltte in the O−C page.
 - **Read first:** Irwin 1952 and 1959; Mayer 1990 (BAICz 41, 231: practical formulas, mass function); OCFit's model
   list (which combinations exist); Zasche & Wolf 2007 (combination with astrometry).
 - **Ours now:** `oc_models.fit_ltte` (one body + linear ephemeris; P₃ grid; eccentric starts; emcee).

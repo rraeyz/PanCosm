@@ -26,8 +26,11 @@ from .kit.widgets import StepGuide, _title
 from .oc_lcfile import load_lcfile
 from .oc_leave_out import connect as leave_out
 from .oc_leave_out import left_out_series, restore, use_state
+from .oc_ltte_view import add_controls as ltte_controls
+from .oc_ltte_view import series as ltte_series
 from .oc_minima import add_result_buttons
 from .oc_minima_table import add_minima_table, as_text, minima_for_fit
+from .oc_point_select import connect as point_select
 from .oc_symbols import point_series
 from .oc_years import year_axis
 from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
@@ -187,9 +190,8 @@ class OCPage(Undoable, QWidget):
         right, self.plot = plot_box(self, "oc")
         self.plot.set_figure(FigureSpec([]))  # an empty figure: the toolbar's pop-out needs one
         split.addWidget(right)
-        from .oc_point_select import connect
-
-        connect(self)
+        point_select(self)
+        ltte_controls(self)  # under the plot: the third-body model's parts, band and prediction (OC-6.5)
         leave_out(self)
         split.setSizes([380, 800])
         QVBoxLayout(self).addWidget(split)
@@ -405,6 +407,7 @@ class OCPage(Undoable, QWidget):
     def show_fit(self, f, minima):
         """Draw a fit (also the result of the background task) and write its numbers."""
         self.fit_result, self.fit_minima = f, minima
+        self.ltte_note.clear()  # the band's note belongs to a third-body fit (oc_ltte_view sets it again)
         self.guide.set_state(2, "done")
         if getattr(f, "order", 2) != 1:  # a model beyond the straight line
             self.guide.set_state(3, "done")
@@ -436,13 +439,13 @@ class OCPage(Undoable, QWidget):
         )
         return f
 
-    def _draw_oc(self, f, errs, prim, lines, methods=None):
+    def _draw_oc(self, f, errs, prim, lines, methods=None, extra=()):
         """O-C (min) of the primary and secondary minima with the model curves `lines` [(name, epochs, O-C days,
-        colour)], residuals below."""
+        colour)] and the SeriesSpecs `extra`, residuals below."""
         errs = np.nan_to_num(errs * 1440)  # a minimum without an error: no bar
         series = point_series(f, errs, prim, methods, [m.time for m in self.fit_minima])
         series += left_out_series(self, f)
-        series += [SeriesSpec(n, e, y * 1440, kind="line", colour=c) for n, e, y, c in lines]
+        series += [SeriesSpec(n, e, y * 1440, kind="line", colour=c) for n, e, y, c in lines] + list(extra)
         res = [
             SeriesSpec(self.tr("Residual (min)"), f.epochs, f.residuals * 1440, yerr=errs, size=3),
             SeriesSpec("0", [0.0], kind="hline", colour=tokens.role("saturated")),
@@ -521,6 +524,9 @@ class OCPage(Undoable, QWidget):
         self.result.setText("\n".join(lines))
         errs = np.array([m.error or np.nan for m in minima])
         prim = np.array([m.kind == "I" for m in minima])
+        if hasattr(f, "p3"):  # third body: one curve for both kinds, its parts, band and prediction (oc_ltte_view)
+            self._draw_oc(f, errs, prim, [], [m.method for m in minima], ltte_series(self, f))
+            return f
         e_line = np.linspace(f.epochs.min(), f.epochs.max(), 600)
         lines = [
             (f"{self.tr('model')} {label}", e_line, f.model_o_minus_c(e_line, kind), None)

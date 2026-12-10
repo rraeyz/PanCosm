@@ -208,7 +208,32 @@ def posterior(times, epochs, errors, result, steps=5000, seed=1, ctx=None):
             v = v[0] + (v - v[0] + 180) % 360 - 180
         q = np.percentile(v, [16, 50, 84])
         out[key] = (float(q[1]), float(q[1] - q[0]), float(q[2] - q[1]))
-    return {"params": out, "converged": post.converged, "acceptance": post.acceptance}
+    # "samples": the draws as rows of plain floats (for band); omega in each row unwrapped is what tau needs
+    return {"params": out, "converged": post.converged, "acceptance": post.acceptance, "samples": rows}
+
+
+def parts(p, epochs, ref_t0, ref_period):
+    """(model, polynomial, light-time) O−C in days against T = ref_t0 + ref_period E at `epochs`, of one parameter
+    row named as posterior's {T0, P, [Q], P3_j, T3_j, e_j, omega_j, A_j}; model = polynomial + light-time. The
+    light time is evaluated at the reference ephemeris' times (A ≪ the span: the shift does not matter)."""
+    e = np.asarray(epochs, float)
+    t = ref_t0 + ref_period * e
+    poly = p["T0"] - ref_t0 + (p["P"] - ref_period) * e + p.get("Q", 0.0) * e**2
+    light = np.zeros_like(e)
+    j = 1
+    while f"A_{j}" in p:
+        light = light + p[f"A_{j}"] * tau(t, p[f"P3_{j}"], p[f"T3_{j}"], p[f"e_{j}"], p[f"omega_{j}"])
+        j += 1
+    return poly + light, poly, light
+
+
+def band(samples, epochs, ref_t0, ref_period, most=300):
+    """(low, high): the 16th and 84th percentiles of the model's O−C (days) at `epochs` over at most `most` of the
+    posterior's rows (evenly thinned)."""
+    rows = samples[:: -(-len(samples) // most)]
+    models = np.array([parts(r, epochs, ref_t0, ref_period)[0] for r in rows])
+    low, high = np.percentile(models, [16, 84], axis=0)
+    return low, high
 
 
 def derived(orbit, m12=None, span=None):
