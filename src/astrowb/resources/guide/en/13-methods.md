@@ -161,3 +161,20 @@ S interpolated in the PHOENIX grid (Husser et al. 2013), Pₖ a low polynomial p
 **Extinction**: mᵢⱼ = cⱼ + k Xᵢ (one constant per comparison star, one k), the Bouguer line.
 
 **Transformation** (the AAVSO convention for two filters A, B): (A − B) = T_ab (a − b) + Z_ab, (B − b) = T_b (A − B) + Z_b, with a, b instrumental magnitudes; fitted by least squares on a standard field.
+
+## How results are checked {#methods-how-results-checked}
+A number the program reports is trusted when it agrees with an independent source on real data. Each such comparison is a validation test (`tests/validation` in the source code); a release is published only after these tests have passed on the release's own code. A test that needs data the build machine does not have (your own nights, the whole Qatar-1 night) is skipped there and run where the data is.
+
+Each test writes one row per quantity: what was measured, what it is compared with, the tolerance, the measured difference, pass or fail, the data set, the test and the program version. `tools/validation_report.py` gathers the rows into a report with one table per area, beside the list of comparisons planned for that area; a planned comparison that no test makes yet is listed as *not yet tested*.
+
+Where to read the numbers:
+- every release on the download page carries `validation-<version>.json`, all rows of that release's run;
+- the release notes have a section *Science changes*: the numbers that moved by more than a third of their tolerance since the previous stored run, so a change in a result never arrives unannounced;
+- the runs of past releases are kept in `docs/validation/history/` of the source code.
+
+The comparisons made now (their tolerances; the measured values are in the files above):
+- **Aperture photometry** against IRAF `phot` on the HAT-P-32 sample night (EXOTIC sample data, 142 frames, the same centres, radii and sky method): centres within 0.05 px, fluxes within 0.1 %, flux errors within 10 %.
+- **Transit time**: the HAT-P-32 b mid-time of that night against the published ephemeris, within 3σ and 15 min.
+- **Comparison-star magnitudes**: the Gaia DR3 GSPC V magnitudes against Landolt's standards in Selected Area 98, mean difference within 0.02 mag and scatter within 0.03 mag (the GSPC paper's own figures).
+- **Planning almanac** against JPL Horizons at four sites over one day: the Sun's and the Moon's altitude within 0.005°, the Moon's azimuth within 0.02°, its illuminated fraction within 0.05 %, the times the Sun crosses 0°, −6°, −12° and −18° within 5 s.
+- **A real night** (NY Vir, TÜBİTAK T100): every frame becomes a point of the light curve and the primary eclipse shows with its depth.

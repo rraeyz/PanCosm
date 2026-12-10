@@ -31,3 +31,30 @@ def test_the_check_finds_a_drifted_term_and_leaves_code_and_other_words(tmp_path
 def test_turkish_buttons_are_imperatives():
     """UI-18: a button says "Ölç", never "Ölçmek"."""
     assert translation_review.infinitives("tr") == []
+
+
+def test_the_guides_glossary_uses_the_glossarys_terms():
+    """UI-7 item 4: the guide's glossary chapter defines only terms of glossary.toml, and the Turkish chapter gives
+    each with its fixed Turkish word ("**turkish** (english) — ...")."""
+    import re
+    import tomllib
+
+    guide = Path(__file__).parents[1] / "src" / "astrowb" / "resources" / "guide"
+    terms = tomllib.loads((translation_review.I18N / "glossary.toml").read_text(encoding="utf-8"))["tr"]
+
+    def key(english):
+        word = english.casefold()
+        return next(
+            (k for k in terms if k.casefold() == word or k.endswith("*") and word.startswith(k[:-1].casefold())), None
+        )
+
+    english = re.findall(r"^- \*\*(.+?)\*\* — ", (guide / "en" / "15-glossary.md").read_text("utf-8"), re.M)
+    assert len(english) > 100 and all(key(e) for e in english), [e for e in english if not key(e)]
+    turkish = re.findall(r"^- \*\*(.+?)\*\* \((.+?)\) — ", (guide / "tr" / "15-glossary.md").read_text("utf-8"), re.M)
+    assert sorted(e for _t, e in turkish) == sorted(english)  # the same terms, entry by entry
+    wrong = []
+    for tr, en in turkish:
+        word = tr.replace("I", "ı").replace("İ", "i").lower()  # Turkish lower case, as the .ts check does
+        if not any(stem in word for stem in terms[key(en)]):
+            wrong.append((en, tr))
+    assert not wrong, wrong

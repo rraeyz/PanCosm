@@ -757,6 +757,40 @@ def test_help_panel_searches_the_guide_and_lists_related_topics(qtbot):
     assert panel.anchor == panel.links.item(0).data(256)
 
 
+def test_help_panel_shows_the_topics_picture_fitted_to_its_width(qtbot):
+    """UI-7 item 2: a topic's picture (a window screenshot, 1000 px wide) is shown in the panel at the panel's width."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QTextDocument
+
+    from astrowb.ui.kit.help import HelpPanel
+
+    panel = HelpPanel("en")
+    qtbot.addWidget(panel)
+    panel.resize(360, 600)
+    panel.show()
+    assert panel.show_anchor("getting-started-your-first-night-practice")
+    doc = panel.text.document()
+    frags = [it.fragment() for b in _blocks(doc) for it in _fragments(b)]
+    images = [f.charFormat().toImageFormat() for f in frags if f.charFormat().isImageFormat()]
+    assert images and all(0 < i.width() < 400 for i in images)
+    picture = doc.resource(QTextDocument.ImageResource, QUrl(images[0].name()))
+    assert picture is not None and not picture.isNull()  # found through the guide folder
+
+
+def _blocks(doc):
+    block = doc.begin()
+    while block.isValid():
+        yield block
+        block = block.next()
+
+
+def _fragments(block):
+    it = block.begin()
+    while not it.atEnd():
+        yield it
+        it += 1
+
+
 def test_handoff_runs_the_slot_in_the_window_thread_only_while_its_widget_lives(qtbot):
     import threading
 

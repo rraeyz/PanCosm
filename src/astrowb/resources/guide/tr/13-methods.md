@@ -161,3 +161,20 @@ S, PHOENIX ızgarasında aradeğerlenir (Husser ve ark. 2013); Pₖ her dalga bo
 **Sönümleme**: mᵢⱼ = cⱼ + k Xᵢ (her karşılaştırma yıldızı için bir sabit, tek k), Bouguer doğrusu.
 
 **Dönüşüm** (iki filtre A, B için AAVSO kuralı): (A − B) = T_ab (a − b) + Z_ab, (B − b) = T_b (A − B) + Z_b; a, b aletsel kadirler; standart bir alanda en küçük karelerle uydurulur.
+
+## Sonuçlar nasıl denetlenir {#methods-how-results-checked}
+Programın verdiği bir sayı, gerçek veride bağımsız bir kaynakla uyuştuğunda güvenilir olur. Her karşılaştırma bir doğrulama testidir (kaynak kodda `tests/validation`); bir sürüm ancak bu testler o sürümün kendi kodunda geçtikten sonra yayımlanır. Derleme makinesinde bulunmayan veriyi isteyen bir test (sizin gecelerinizi, Qatar-1 gecesinin tamamını) orada atlanır ve verinin bulunduğu yerde çalıştırılır.
+
+Her test her nicelik için bir satır yazar: ne ölçüldü, neyle karşılaştırıldı, tolerans, ölçülen fark, geçti ya da kaldı, veri kümesi, test ve programın sürümü. `tools/validation_report.py` satırları alan başına bir tabloyla bir rapora toplar ve yanına o alan için planlanan karşılaştırmaları koyar; henüz hiçbir testin yapmadığı planlı bir karşılaştırma *henüz test edilmedi* diye listelenir.
+
+Sayıları nerede okursunuz:
+- indirme sayfasındaki her sürümün yanında `validation-<version>.json` vardır: o sürümün çalışmasının bütün satırları;
+- sürüm notlarında *Science changes* bölümü vardır: saklanan bir önceki çalışmadan bu yana toleransının üçte birinden fazla kayan sayılar; böylece bir sonucun değişmesi hiçbir zaman habersiz gelmez;
+- geçmiş sürümlerin çalışmaları kaynak koddaki `docs/validation/history/` klasöründe saklanır.
+
+Şu an yapılan karşılaştırmalar (toleranslarıyla; ölçülen değerler yukarıdaki dosyalardadır):
+- **Açıklık fotometrisi**, HAT-P-32 örnek gecesinde (EXOTIC örnek verisi, 142 kare, aynı merkezler, yarıçaplar ve gök yöntemi) IRAF `phot` ile: merkezler 0,05 piksel, akılar %0,1, akı hataları %10 içinde.
+- **Geçiş zamanı**: o gecenin HAT-P-32 b geçiş ortası, yayımlanmış efemerle 3σ ve 15 dakika içinde.
+- **Karşılaştırma yıldızlarının kadirleri**: Gaia DR3 GSPC V kadirleri Landolt'un Selected Area 98 standart yıldızlarıyla; ortalama fark 0,02 kadir, saçılma 0,03 kadir içinde (GSPC makalesinin kendi değerleri).
+- **Planlama almanağı**, dört yerde bir gün boyunca JPL Horizons ile: Güneş'in ve Ay'ın yüksekliği 0,005°, Ay'ın azimutu 0,02°, aydınlanan kesri %0,05, Güneş'in 0°, −6°, −12° ve −18°'yi geçtiği zamanlar 5 saniye içinde.
+- **Gerçek bir gece** (NY Vir, TÜBİTAK T100): her kare ışık eğrisinin bir noktası olur ve birincil minimum derinliğiyle görünür.

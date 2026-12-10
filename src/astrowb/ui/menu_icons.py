@@ -51,7 +51,7 @@ KINDS = {  # (the item's English text, its kind): the text is the test's check t
         ("Send maxima to the O-C diagram", "send"),
         ("Send this star to Period search", "send"),
     ),
-    "oc": (("From databases…", "download"),),
+    "oc": (("From databases…", "download"), ("Open a saved fit…", "posterior")),
     "exoplanets": (
         ("ExoClock file…", "export"),
         ("ETD file…", "export"),

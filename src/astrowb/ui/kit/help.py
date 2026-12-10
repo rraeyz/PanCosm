@@ -100,8 +100,33 @@ class HelpPanel(QWidget):
         category, name, md = found
         self.title.setText(f"<b>{name}</b><br><span style='color:gray'>{category}</span>")
         self.text.setMarkdown(md.split("\n", 1)[1] if md.startswith("## ") else md)
+        fit_pictures(self.text)
         self.find(self.search.text())  # the related topics, or still the search's hits
         return True
+
+
+def fit_pictures(browser):
+    """The topic's pictures (window screenshots, 1000 px) scaled to the panel's width, the height following.
+    shortcut: fitted when the topic is shown, not again when the panel is resized."""
+    from PySide6.QtGui import QTextCursor
+
+    doc, width = browser.document(), max(200, browser.viewport().width() - 24)
+    found, block = [], doc.begin()
+    while block.isValid():  # collected first: changing a format while walking the fragments splits them
+        it = block.begin()
+        while not it.atEnd():
+            frag = it.fragment()
+            if frag.charFormat().isImageFormat():
+                found.append((frag.position(), frag.length(), frag.charFormat().toImageFormat()))
+            it += 1
+        block = block.next()
+    for position, length, image in found:
+        image.setWidth(width)
+        cursor = QTextCursor(doc)
+        cursor.setPosition(position)
+        cursor.setPosition(position + length, QTextCursor.KeepAnchor)
+        cursor.setCharFormat(image)
+    return len(found)
 
 
 def coach_mark(window, stage):

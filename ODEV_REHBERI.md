@@ -80,11 +80,13 @@ import glob
 import numpy as np
 from astropy.io import fits
 
+
 def oku(desen):
     dosyalar = sorted(glob.glob(desen))
     veri = [fits.getdata(f).astype(np.float64) for f in dosyalar]
     basliklar = [fits.getheader(f, 1 if f.endswith(".fz") else 0) for f in dosyalar]  # .fz: başlık 1. uzantıda
     return dosyalar, np.array(veri), basliklar
+
 
 _, bias, _ = oku("raw/bias/*.fit*")
 _, dark, dark_h = oku("raw/dark/*.fit*")
@@ -104,7 +106,7 @@ master_bias = np.median(bias, axis=0)
 
 ```python
 t_dark = dark_h[0]["EXPTIME"]
-master_dark = np.median(dark - master_bias, axis=0) / t_dark   # ADU / s
+master_dark = np.median(dark - master_bias, axis=0) / t_dark  # ADU / s
 ```
 
 ### A.4 Master flat (normalize)
@@ -122,6 +124,7 @@ master_flat = np.median(flat_temiz, axis=0)
 
 ```python
 import os
+
 os.makedirs("cal", exist_ok=True)
 kalibre = []
 for f, veri, h in zip(light_dosya, light, light_h):
@@ -143,15 +146,19 @@ Kontrol: bir kalibre kareyi aç (DS9 ya da matplotlib). Gökyüzü düz, toz hal
 from photutils.centroids import centroid_com, centroid_sources
 
 # (x, y) piksel; ilk satır hedef, gerisi karşılaştırma yıldızları
-yildizlar = np.array([[512.3, 498.7],    # hedef
-                      [601.0, 455.2],    # K1
-                      [430.8, 560.1]])   # K2
+yildizlar = np.array(
+    [
+        [512.3, 498.7],  # hedef
+        [601.0, 455.2],  # K1
+        [430.8, 560.1],
+    ]
+)  # K2
 
 konumlar = []
 onceki = yildizlar.copy()
 for k in kalibre:
     x, y = centroid_sources(k, onceki[:, 0], onceki[:, 1], box_size=15, centroid_func=centroid_com)
-    onceki = np.column_stack([x, y])        # teleskop kaydıysa bir sonraki kare buradan başlar
+    onceki = np.column_stack([x, y])  # teleskop kaydıysa bir sonraki kare buradan başlar
     konumlar.append(onceki.copy())
 ```
 
@@ -163,17 +170,17 @@ Açıklık yarıçapı yaklaşık 1.5–2 × FWHM olsun. Gök halkası yıldızd
 from astropy.stats import SigmaClip
 from photutils.aperture import ApertureStats, CircularAnnulus, CircularAperture, aperture_photometry
 
-r, r_ic, r_dis = 6.0, 12.0, 18.0           # piksel; kendi FWHM'ine göre seç
-gain = light_h[0].get("GAIN", 1.0)        # e-/ADU (başlıkta yoksa kameranın belgesinden)
-rdn = light_h[0].get("RDNOISE", 10.0)     # e- (başlıkta yoksa kameranın belgesinden)
+r, r_ic, r_dis = 6.0, 12.0, 18.0  # piksel; kendi FWHM'ine göre seç
+gain = light_h[0].get("GAIN", 1.0)  # e-/ADU (başlıkta yoksa kameranın belgesinden)
+rdn = light_h[0].get("RDNOISE", 10.0)  # e- (başlıkta yoksa kameranın belgesinden)
 
 aki, hata = [], []
 for k, xy in zip(kalibre, konumlar):
     ap = CircularAperture(xy, r=r)
     an = CircularAnnulus(xy, r_in=r_ic, r_out=r_dis)
-    gok = ApertureStats(k, an, sigma_clip=SigmaClip(sigma=3.0)).median    # piksel başına gök
+    gok = ApertureStats(k, an, sigma_clip=SigmaClip(sigma=3.0)).median  # piksel başına gök
     toplam = aperture_photometry(k, ap)["aperture_sum"].value
-    net = toplam - gok * ap.area                                            # ADU
+    net = toplam - gok * ap.area  # ADU
     # CCD denklemi (Howell): sinyal, gök ve okuma gürültüsü, elektron cinsinden
     sigma_e = np.sqrt(net * gain + ap.area * (gok * gain + rdn**2))
     aki.append(net)
@@ -188,7 +195,7 @@ hedef = aki[:, 0]
 karsi = aki[:, 1:].sum(axis=1)
 oran = hedef / karsi
 oran_hata = oran * np.sqrt((hata[:, 0] / hedef) ** 2 + (np.sqrt((hata[:, 1:] ** 2).sum(axis=1)) / karsi) ** 2)
-dm = -2.5 * np.log10(oran / np.median(oran))           # göreli kadir
+dm = -2.5 * np.log10(oran / np.median(oran))  # göreli kadir
 dm_hata = 1.0857 * oran_hata / oran
 ```
 
@@ -203,8 +210,8 @@ import astropy.units as u
 from astropy.coordinates import EarthLocation, SkyCoord
 from astropy.time import Time
 
-yer = EarthLocation(lat=39.8 * u.deg, lon=32.8 * u.deg, height=1000 * u.m)   # gözlem yerin
-hedef_koord = SkyCoord("13h38m48.1s -02d01m49.2s")                          # hedefin koordinatları
+yer = EarthLocation(lat=39.8 * u.deg, lon=32.8 * u.deg, height=1000 * u.m)  # gözlem yerin
+hedef_koord = SkyCoord("13h38m48.1s -02d01m49.2s")  # hedefin koordinatları
 t = Time([h["DATE-OBS"] for h in light_h], format="isot", scale="utc", location=yer)
 t = t + np.array([h["EXPTIME"] for h in light_h]) / 2 * u.s
 bjd = (t.tdb + t.light_travel_time(hedef_koord, "barycentric")).jd
@@ -214,9 +221,11 @@ bjd = (t.tdb + t.light_travel_time(hedef_koord, "barycentric")).jd
 
 ```python
 import matplotlib.pyplot as plt
+
 plt.errorbar(bjd - 2460000, dm, dm_hata, fmt=".", ms=3)
-plt.gca().invert_yaxis()                     # kadirde parlak yukarıda
-plt.xlabel("BJD_TDB − 2460000"); plt.ylabel("Δm (kadir)")
+plt.gca().invert_yaxis()  # kadirde parlak yukarıda
+plt.xlabel("BJD_TDB − 2460000")
+plt.ylabel("Δm (kadir)")
 plt.savefig("isik_egrisi.png", dpi=200)
 np.savetxt("isik_egrisi.txt", np.column_stack([bjd, dm, dm_hata]), header="BJD_TDB dmag err")
 ```
@@ -230,8 +239,10 @@ np.savetxt("isik_egrisi.txt", np.column_stack([bjd, dm, dm_hata]), header="BJD_T
 ```python
 from scipy.optimize import curve_fit
 
+
 def gauss(t, t0, derinlik, genislik, taban):
     return taban + derinlik * np.exp(-0.5 * ((t - t0) / genislik) ** 2)
+
 
 T_REF = np.floor(bjd.min())
 x = bjd - T_REF
@@ -250,18 +261,20 @@ import batman
 aki_norm = oran / np.median(oran)
 aki_hata = oran_hata / np.median(oran)
 
+
 def gecis(t, t0, rp, a, inc, taban):
     p = batman.TransitParams()
     p.t0, p.per, p.rp, p.a, p.inc = t0, PERIYOT, rp, a, inc
     p.ecc, p.w, p.u, p.limb_dark = 0.0, 90.0, [0.4, 0.25], "quadratic"
     return taban * batman.TransitModel(p, t).light_curve(p)
 
-PERIYOT = 1.42                      # gün, literatürden (NASA Exoplanet Archive)
+
+PERIYOT = 1.42  # gün, literatürden (NASA Exoplanet Archive)
 T_REF = np.floor(bjd.min())
 x = bjd - T_REF
 p0 = [x[np.argmin(aki_norm)], 0.12, 7.0, 87.0, 1.0]
 p, kov = curve_fit(gecis, x, aki_norm, p0=p0, sigma=aki_hata, absolute_sigma=True)
-p[0] += T_REF                       # Tc yeniden BJD_TDB
+p[0] += T_REF  # Tc yeniden BJD_TDB
 for ad, d, s in zip(["Tc", "Rp/R*", "a/R*", "i", "taban"], p, np.sqrt(np.diag(kov))):
     print(f"{ad} = {d:.6f} ± {s:.6f}")
 ```

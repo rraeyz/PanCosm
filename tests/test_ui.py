@@ -1986,6 +1986,40 @@ def test_help_button_opens_the_guide_topic(window, qtbot):
     assert window.guide_page.search.text()
 
 
+def test_f1_on_every_control_of_every_window_opens_a_paragraph(window, qtbot):
+    """UI-7 accept (the F1 walk): in every area window, F1 on any control opens a guide paragraph: the Help panel's
+    topic for a control inside a section or stage with help, else the window's part of the guide."""
+    from PySide6.QtWidgets import QAbstractButton, QAbstractSpinBox, QComboBox, QLineEdit, QWidget
+
+    from astrowb.ui import guide_page
+    from astrowb.ui.kit.help import anchor_for
+
+    known = guide_page.anchors("en")
+    kinds = (QAbstractButton, QAbstractSpinBox, QComboBox, QLineEdit)
+    for key in window.WINDOWED:
+        win = window.open_area(key)
+        controls = [w for w in win.findChildren(QWidget) if isinstance(w, kinds) and w.focusPolicy() != Qt.NoFocus]
+        by_anchor = {}
+        for control in controls:
+            by_anchor.setdefault(anchor_for(control), control)
+        assert controls and set(by_anchor) - {None} <= set(known), (key, set(by_anchor) - set(known))
+        for anchor, control in by_anchor.items():  # what F1 does with the control in focus
+            win.help_for_widget(control)
+            if anchor is None:  # no section or stage around it: the guide, at the window's topics
+                assert window.current_workspace() == "guide" and window.guide_page.tree.currentItem().parent(), key
+            else:
+                assert win.docks["help"].isVisible() and win.help_panel.anchor == anchor, (key, anchor)
+        shown = next((c for c in controls if c.isVisible() and c.isEnabled() and anchor_for(c)), None)
+        if shown is not None:  # and once with the real key's action on a focused control
+            win.activateWindow()
+            shown.setFocus()
+            qtbot.waitUntil(shown.hasFocus, timeout=2000)
+            win.docks["help"].hide()
+            win.help_action.trigger()
+            assert win.docks["help"].isVisible() and win.help_panel.anchor == anchor_for(shown), key
+        win.close()
+
+
 def test_settings_in_one_window(window, qtbot):
     """UI-13: Settings → All settings… shows every setting by category; search finds one by any word; a change
     applies at once and the menus agree."""
