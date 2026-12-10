@@ -482,10 +482,16 @@ def quality_step(inputs, params, ctx):
     return {"quality": rows, "good": [r["file"] for r in rows if r["good"]]}
 
 
-@step("photometry.catalog", inputs=("image", "comps_xy", "target_xy"), outputs=("catalog",), filter="V", source="auto")
+@step("photometry.catalog", inputs=("image", "comps_xy", "target_xy"), outputs=("catalog",), filter="V", source="auto",
+      typed=None)  # fmt: skip
 def catalog_step(inputs, params, ctx):
     """Catalogue magnitudes of the comparison stars and the target, found by the image's WCS: source "auto" (Gaia
-    GSPC, APASS, the Gaia polynomials; catalog.star_magnitude) or "aavso" (the field's AAVSO sequence and chart)."""
+    GSPC, APASS, the Gaia polynomials; catalog.star_magnitude) or "aavso" (the field's AAVSO sequence and chart);
+    source "typed": the comparison magnitudes the user typed (params typed, None for an empty cell), no look-up."""
+    if params["source"] == "typed":
+        comps = [None if m is None else {"mag": float(m), "err": None, "colour": None, "source": "typed"}
+                 for m in params["typed"] or ()]  # fmt: skip
+        return {"catalog": {"target": None, "comps": comps, "filter": params["filter"]}}
     from astropy.wcs import WCS
 
     from ..calibration.masters import load
@@ -801,10 +807,12 @@ describe(
         "source",
         "choice",
         "auto",
-        choices=("auto", "apass", "aavso"),
+        choices=("auto", "apass", "aavso", "typed"),
         label=QT_TRANSLATE_NOOP("Steps", "Magnitudes from"),
         help=QT_TRANSLATE_NOOP(
-            "Steps", "auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence"
+            "Steps",
+            "auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence; typed: the "
+            "magnitudes in typed (one per comparison star, empty for none), no look-up",
         ),
     ),
 )

@@ -1,7 +1,8 @@
 """Which catalogue the comparison magnitudes come from, in the Photometry window's Stars stage (plans/photometry.md
 PHO-25 item 3): the choice is remembered, steers the page's magnitude source, and "Show catalogue stars" draws that
 catalogue's stars on the first frame (one cone on the ESA Gaia archive's copies, looked up off the window's thread;
-the AAVSO sequence uses its own look-up). Every failure is said in the stage, none raises."""
+the AAVSO sequence uses its own look-up; "Typed by me" looks nothing up: the magnitudes typed in the star table).
+Every failure is said in the stage, none raises."""
 
 import threading
 
@@ -19,6 +20,7 @@ SOURCES = {
     "ps1": (None, "gaiadr2.panstarrs1_original_valid", "ra", "dec", "r_mean_psf_mag", "r"),
     "skymapper": (None, "external.skymapperdr2_master", "raj2000", "dej2000", "r_psf", "r"),
     "aavso": ("aavso", None, None, None, None, None),
+    "typed": ("typed", None, None, None, None, None),
 }  # fmt: skip
 
 
@@ -29,6 +31,7 @@ def names():
         "ps1": translate("PhotometryCatalogue", "Pan-STARRS1 DR1"),
         "skymapper": translate("PhotometryCatalogue", "SkyMapper DR2 (south)"),
         "aavso": translate("PhotometryCatalogue", "AAVSO sequence"),
+        "typed": translate("PhotometryCatalogue", "Typed by me"),
     }
 
 
@@ -54,7 +57,8 @@ def attach(win, main, page):
     for key, name in names().items():
         combo.addItem(name, key)
     combo.setToolTip(translate("PhotometryCatalogue", "The catalogue the comparison magnitudes are taken from and "
-                               "drawn from; Pan-STARRS1 and SkyMapper are only drawn"))  # fmt: skip
+                               "drawn from; Pan-STARRS1 and SkyMapper are only drawn. Typed by me: no look-up, the "
+                               "magnitudes typed in the star table's Known magnitude column, per filter"))  # fmt: skip
     saved = combo.findData(main.settings.get(KEY))
     combo.setCurrentIndex(max(saved, 0))
     page.catalogue_button = button = QPushButton(translate("PhotometryCatalogue", "Show catalogue stars"), box)
@@ -70,12 +74,16 @@ def attach(win, main, page):
     panel.add(note)
     combo.currentIndexChanged.connect(lambda _i: choose(main.settings, page))
     button.clicked.connect(lambda: show(page))
+    choose(None, page)  # the remembered choice steers the page from the start
 
 
 def choose(settings, page):
-    """Remember the choice; the page's magnitude source follows where the catalogue is one of its own."""
+    """Remember the choice (settings None: only apply it); the page's magnitude source follows where the catalogue is
+    one of its own."""
     key = page.catalogue_choice.currentData()
-    settings.set(KEY, key)
+    if settings is not None:
+        settings.set(KEY, key)
+    page.catalogue_button.setEnabled(key != "typed")  # nothing to draw
     source = SOURCES[key][0]
     if source is not None:
         page.mag_source.setCurrentIndex(page.mag_source.findData(source))

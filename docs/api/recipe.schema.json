@@ -1023,11 +1023,12 @@
            ]
           },
           "source": {
-           "description": "Magnitudes from: auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence",
+           "description": "Magnitudes from: auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence; typed: the magnitudes in typed (one per comparison star, empty for none), no look-up",
            "enum": [
             "auto",
             "apass",
             "aavso",
+            "typed",
             null
            ]
           }

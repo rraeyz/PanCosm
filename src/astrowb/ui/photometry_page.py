@@ -1231,19 +1231,22 @@ class PhotometryPage(Undoable, QWidget):
             "field": self.field_cfg,
             "comp_off": sorted(self.comp_off),
             "aperture": getattr(self, "_aperture_i", None),
+            "typed": {band: dict(v) for band, v in self.typed_mags.items()},  # PHO-25: kept with the marks
         }
 
     def set_undo_state(self, st):
         self.target, self.comps, self.extras = st["target"], list(st["comps"]), list(st["extras"])
         self.ref = st.get("ref")
+        typed, self.typed_mags = self.typed_mags, {band: dict(v) for band, v in st.get("typed", {}).items()}
         self._draw_markers()
         off = set(st.get("comp_off", ()))
         field = st.get("field")
-        if (set(st["excluded"]), st["detrend"], off, field) != (
+        if (set(st["excluded"]), st["detrend"], off, field, self.typed_mags) != (
             self.excluded,
             self.detrend_cfg,
             self.comp_off,
             self.field_cfg,
+            typed,
         ):
             self.excluded, self.detrend_cfg, self.comp_off = set(st["excluded"]), st["detrend"], off
             self.field_cfg = field
@@ -1323,7 +1326,7 @@ class PhotometryPage(Undoable, QWidget):
             return None
         wcs = self._field_wcs() if self.ref in (None, 0) else None  # the solution belongs to the first frame
         radii = (self.r_ap.value(), self.r_in.value(), self.r_out.value())
-        args = (path, self.target, self.comps, self.extras, radii, wcs, self.coord.text().strip())
+        args = (path, self.target, self.comps, self.extras, radii, wcs, self.coord.text().strip(), self.typed_mags)
         if guarded(self, save_star_list, *args) is None:
             return None
         if wcs is not None:
@@ -1368,6 +1371,7 @@ class PhotometryPage(Undoable, QWidget):
     def _apply_star_list(self, got):
         self.ref, self.target = 0, got["target"]
         self.comps, self.extras = list(got["comps"]), list(got["extras"])
+        self.typed_mags = got.get("typed", {})
         if got.get("radii"):
             for w, v in zip((self.r_ap, self.r_in, self.r_out), got["radii"], strict=False):
                 w.setValue(v)
@@ -1517,7 +1521,7 @@ class PhotometryPage(Undoable, QWidget):
         return out
 
     def _fill_star_table(self):
-        known = self._known_mags_by_name()
+        known = photometry_standard.known_by_name(self)
         roles = {"target": self.tr("target"), "comparison": self.tr("comparison"), "check": self.tr("check")}
         stars = self._star_names()
         worst = max(self._comp_scatter, key=self._comp_scatter.get) if len(self._comp_scatter) > 1 else None
@@ -1560,6 +1564,7 @@ class PhotometryPage(Undoable, QWidget):
                 return
             self.edit(self.tr("use or leave out a comparison star"), self._set_comp_off, off)
         else:
+            photometry_standard.keep_typed(self, item)
             self._recompute()
 
     def find_best_comparison_set(self):
@@ -1609,27 +1614,8 @@ class PhotometryPage(Undoable, QWidget):
         if self.lc_raw is not None:
             self._recompute()
 
-    def _known_mags_by_name(self):
-        out = {}
-        for i in range(self.star_table.rowCount()):
-            name, mag = self.star_table.item(i, 0), self.star_table.item(i, 4)
-            if name and mag and mag.text().strip():
-                out[name.text()] = mag.text().strip()
-        return out
-
     def known_comp_mags(self):
-        """Magnitudes of the comparison stars in their order: typed in the star table, else from the catalogue
-        look-up (None where neither has one)."""
-        known = self._known_mags_by_name()
-        cat = (self.catalog or {}).get("comps") or []
-        n = len(self.lc_raw["comp_flux"][0]) if self.lc_raw else len(self.comps)
-        out = []
-        for i in range(n):
-            try:
-                out.append(float(known[f"C{i + 1}"].replace(",", ".")))
-            except (KeyError, ValueError):
-                out.append(cat[i]["mag"] if i < len(cat) and cat[i] else None)
-        return out
+        return photometry_standard.comp_mags(self)
 
     def window_parts(self):
         """The image, the steps and the results (light curve, stars, minimum, export) as separate widgets for the
@@ -2019,6 +2005,8 @@ class PhotometryPage(Undoable, QWidget):
             self.tr("Comparison {i}: {m:.3f} ± {e:.3f} ({src})").format(
                 i=i + 1, m=c["mag"], e=c["err"], src=c["source"]
             )
+            if c and c["err"] is not None
+            else self.tr("Comparison {i}: {m:.3f} ({src})").format(i=i + 1, m=c["mag"], src=c["source"])
             if c
             else self.tr("Comparison {i}: not in the catalogues").format(i=i + 1)
             for i, c in enumerate(cat["comps"])

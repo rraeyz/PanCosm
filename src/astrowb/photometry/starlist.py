@@ -12,9 +12,10 @@ import numpy as np
 VERSION = 1
 
 
-def save_star_list(path, target, comps, extras=(), radii=None, wcs=None, name=""):
+def save_star_list(path, target, comps, extras=(), radii=None, wcs=None, name="", typed=None):
     """target, comps: 0-based (x, y) on the frame the WCS belongs to; extras: [((x, y), role)] with role "check" or
-    "target". Without a WCS only the pixels are written. Returns the path."""
+    "target"; typed: the comparison magnitudes the user typed, {filter: {"C1": text}}, kept with each star as
+    "mags". Without a WCS only the pixels are written. Returns the path."""
 
     def star(xy, role):
         out = {"role": role, "x": float(xy[0]), "y": float(xy[1])}
@@ -24,6 +25,9 @@ def save_star_list(path, target, comps, extras=(), radii=None, wcs=None, name=""
         return out
 
     stars = [star(target, "target")] + [star(c, "comparison") for c in comps]
+    for k, s in enumerate(stars[1 : 1 + len(comps)], 1):
+        if mags := {band: v[f"C{k}"] for band, v in (typed or {}).items() if f"C{k}" in v}:
+            s["mags"] = mags
     stars += [star(xy, "check" if role == "check" else "extra target") for xy, role in extras]
     doc = {
         "version": VERSION,
@@ -38,9 +42,9 @@ def save_star_list(path, target, comps, extras=(), radii=None, wcs=None, name=""
 
 def load_star_list(path, wcs=None, shape=None):
     """{"target": (x, y), "comps": [...], "extras": [((x, y), role)], "radii": [...] or None, "by": "sky" | "pixels",
-    "outside": [names of stars off the frame]}: through the WCS when the file and the frame both have one, else the
-    saved pixels. shape (ny, nx): stars off the frame are named in "outside" and left out. Raises ValueError for a file
-    that is not a star list."""
+    "outside": [names of stars off the frame], "typed": {filter: {"C1": text}} of the comparison stars kept}: through
+    the WCS when the file and the frame both have one, else the saved pixels. shape (ny, nx): stars off the frame are
+    named in "outside" and left out. Raises ValueError for a file that is not a star list."""
     with open(path, encoding="utf-8") as f:
         try:
             doc = json.load(f)
@@ -51,7 +55,7 @@ def load_star_list(path, wcs=None, shape=None):
         raise ValueError("not a star list (.stars.json)")
     by_sky = wcs is not None and all("ra" in s for s in stars)
     out = {"target": None, "comps": [], "extras": [], "radii": doc.get("radii"), "by": "sky" if by_sky else "pixels",
-           "outside": []}  # fmt: skip
+           "outside": [], "typed": {}}  # fmt: skip
     counts = {}
     for s in stars:
         if by_sky:
@@ -69,6 +73,8 @@ def load_star_list(path, wcs=None, shape=None):
             out["target"] = (x, y)
         elif role == "comparison":
             out["comps"].append((x, y))
+            for band, mag in s.get("mags", {}).items():  # renumbered: a star off the frame is left out
+                out["typed"].setdefault(band, {})[f"C{len(out['comps'])}"] = mag
         else:
             out["extras"].append(((x, y), "check" if role == "check" else "target"))
     if out["target"] is None:
