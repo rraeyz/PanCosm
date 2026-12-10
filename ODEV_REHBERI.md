@@ -24,6 +24,30 @@ Bir gecenin ham verisi dört türden oluşur:
 
 Kendi gözlemin yoksa herkese açık arşivlerden bir gecenin **ham** (raw) verisini indirebilirsin. Hocanın verdiği bir veri seti de olabilir. Hedefin bilinen bir değişen yıldız (örneğin bir örten çift) ya da bilinen bir ötegezegen geçişi olsun: sonucu literatürle karşılaştırabilirsin.
 
+### 0.1a Ham veriyi nereden ve nasıl indiririm
+
+**1) LCO Bilim Arşivi (önerilen, ücretsiz, hesap gerekmez):** <https://archive.lco.global>
+
+Las Cumbres Observatory'nin dünyaya dağılmış teleskoplarının verisi, gizlilik süresi (genellikle 12 ay) dolunca herkese açılır. Ham karelerle birlikte o gecenin bias, dark ve flat kareleri de vardır.
+
+1. Sitede **Target** kutusuna hedefini yaz (ör. `WASP-12`, `HAT-P-32`, bir örten çift adı) ya da RA/Dec ver.
+2. **Reduction level** olarak **Raw** seç. (Hazır kalibre kareler "Reduced/BANZAI" olur; ödevde kalibrasyonu kendin yapacağın için **Raw** al.)
+3. **Observation type / Configuration type** olarak **EXPOSE** seç (bilim kareleri). Aynı gece, aynı teleskop (Site/Telescope/Instrument sütunları aynı) olan bir dizi seç.
+4. Aynı **gece, teleskop ve kamera** için **BIAS**, **DARK** ve **SKYFLAT** karelerini ara. Flat'ler light'larla **aynı filtrede** olmalı.
+5. Seçtiklerini işaretleyip **Download** (zip) ile indir ve 0.2'deki klasörlere ayır.
+
+LCO dosyaları `.fits.fz` biçimindedir (sıkıştırılmış). Astropy bunları doğrudan okur. Veri 1. uzantıdadır; başlık için `fits.getheader(f, 1)` kullan. `fits.getdata(f)` veriyi kendisi bulur. Bizim program da `.fz` dosyalarını doğrudan açar.
+
+**2) Hedef ve gece seçmek için:**
+
+- Ötegezegen geçişi: **NASA Exoplanet Archive** (<https://exoplanetarchive.ipac.caltech.edu>), periyot ve geçiş zamanı. **Exoplanet Transit Database** (<http://var2.astro.cz/ETD>), geçmiş gözlemler ve geçiş tahminleri.
+- Örten çift: **AAVSO VSX** (<https://www.aavso.org/vsx>), tür, periyot ve efemer.
+- Arşivde hedefini bulunca, gözlem tarihi (DATE-OBS) bir geçişe ya da minimuma denk gelen geceyi seç. Bunu efemerden hesaplayabilir ya da bizim programın Planlama penceresinde görebilirsin.
+
+**3) Başka açık arşivler:** ESO Science Archive (<https://archive.eso.org>, "raw" kareler ve kalibrasyonları; büyük teleskop verisi, işlemesi daha zor). Hocanın ya da gözlemevinin (ör. kendi teleskobunuz) verisi varsa en kolayı odur.
+
+**Dikkat:** Arşivin "kalibre edilmiş" (reduced) ürünlerini alırsan kalibrasyon adımını göstermiş olmazsın. Ödev ham veriden başlamayı istiyor; **Raw** seç.
+
 ### 0.2 Klasör düzeni
 
 ```
@@ -59,7 +83,7 @@ from astropy.io import fits
 def oku(desen):
     dosyalar = sorted(glob.glob(desen))
     veri = [fits.getdata(f).astype(np.float64) for f in dosyalar]
-    basliklar = [fits.getheader(f) for f in dosyalar]
+    basliklar = [fits.getheader(f, 1 if f.endswith(".fz") else 0) for f in dosyalar]  # .fz: başlık 1. uzantıda
     return dosyalar, np.array(veri), basliklar
 
 _, bias, _ = oku("raw/bias/*.fit*")
