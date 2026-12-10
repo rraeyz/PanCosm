@@ -67,6 +67,7 @@ TITLES = {
     "timeseries.mission_products": QT_TRANSLATE_NOOP("Steps", "List a mission's light curves"),
     "timeseries.oc_fit": QT_TRANSLATE_NOOP("Steps", "Fit the O−C diagram"),
     "timeseries.eclipse_times": QT_TRANSLATE_NOOP("Steps", "Times of all eclipses"),
+    "timeseries.timefreq": QT_TRANSLATE_NOOP("Steps", "Time–frequency map"),
     "timeseries.detection_limits": QT_TRANSLATE_NOOP("Steps", "Detection limits"),
     "timeseries.occultation": QT_TRANSLATE_NOOP("Steps", "Occultation timing"),
     "timeseries.read_light_curve": QT_TRANSLATE_NOOP("Steps", "Read a light-curve file"),

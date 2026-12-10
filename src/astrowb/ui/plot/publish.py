@@ -99,6 +99,10 @@ def _panel(ax, panel, colours, st):
         elif s.kind == "span":
             for a, b in zip(x, s.y - offset, strict=True):
                 ax.axvspan(a, b, lw=0, **{**kw, "label": None})
+        elif s.kind == "image":
+            mesh = ax.pcolormesh(x, s.y, np.asarray(s.values, float), cmap="viridis", shading="nearest")
+            if panel.colourbar:
+                ax.figure.colorbar(mesh, ax=ax, label=panel.colourbar)
         elif s.kind == "text":
             for xi, yi, text in zip(x, s.y, s.labels or [], strict=False):
                 ax.text(xi, yi, text, rotation=s.angle, ha="center", va="top", fontsize=st["font"] * 0.75,
@@ -163,6 +167,8 @@ def data_behind(spec, path):
     rows = {"panel": [], "series": [], "x": [], "y": [], "yerr": [], "xerr": [], "values": []}
     for i, panel in enumerate(spec.panels):
         for s in panel.series:
+            if s.kind == "image":  # shortcut: a map is not one row per point; its numbers stay out of the table
+                continue
             n = len(s.x)
             rows["panel"] += [i] * n
             rows["series"] += [s.name] * n
@@ -194,7 +200,7 @@ def script(spec, path, data_file):
             sel = f"t[(t['panel'] == {i}) & (t['series'] == {s.name!r})]"
             style = "'-'" if s.kind in ("line", "steps") else "'o', ms=2"
             lines.append(f"d = {sel}")
-            if s.kind in ("text", "span"):
+            if s.kind in ("text", "span", "image"):
                 continue
             if s.kind in ("vline", "hline"):
                 fn = "axvline" if s.kind == "vline" else "axhline"

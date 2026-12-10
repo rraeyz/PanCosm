@@ -33,13 +33,15 @@ calibration.run  (Calibrate the frames)
 
 Build every master the plan needs, then calibrate every light. Missing corrections are skipped and listed.
 linearity: coefficients c0, c1, c2... of the camera's linearity correction (masters.linearity), or empty.
+resume: lights (and masters) already written with this run's provenance hash are kept, not written again.
 
 inputs:      frames, output_dir
-outputs:     masters, calibrated, missing, failed_masters, arcs, dark_scales, trails, master_methods, lights_report
+outputs:     masters, calibrated, kept, missing, failed_masters, arcs, dark_scales, trails, master_methods, lights_report
   frames  (object)  Frames
   output_dir  (new_folder)  Folder for masters and calibrated frames
   masters  (files)  Master frames
   calibrated  (files)  Calibrated frames
+  kept  (files)  Frames kept from an interrupted run
   missing  (object)  Missing calibration frames
   failed_masters  (object)  Masters that could not be made
   arcs  (files)  Calibrated arc frames
@@ -71,6 +73,7 @@ parameters (default):
   library_folder = ""  (folder)  Library of masters: A light whose night has no master of a kind takes the library's within its validity; empty: none
   name_pattern = "{name}"  (text)  Name of calibrated files: Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders
   data_type = "float32"  (choice, one of float32, float32_rice, int16)  Calibrated files written as: float32: exact; float32_rice: compressed, floats quantised far below the noise; int16: 16-bit for other programs, values rounded. Masters and files with planes stay float32
+  resume = false  (bool)  Resume: Frames already written by an earlier run with the same inputs and settings are kept
 ```
 
 ## calibration.scan

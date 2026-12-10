@@ -58,3 +58,25 @@ def ridge(freqs, z):
         else:
             out[j] = freqs[k]
     return out
+
+
+def sliding_gls(t, y, err, freqs, window, step, min_points=10):
+    """(window centres, GLS power on the grid frequency × time): the generalised Lomb–Scargle (methods.gls's Astropy
+    implementation, standard normalisation 0–1) of the points within ±window/2 of each centre, the centres `step`
+    apart over the data; NaN where a window holds fewer than min_points (gaps and edges, as wwz masks)."""
+    from astropy.timeseries import LombScargle
+
+    order = np.argsort(t)
+    t, y = np.asarray(t, float)[order], np.asarray(y, float)[order]
+    e = None if err is None else np.asarray(err, float)[order]
+    if window <= 0 or step <= 0:
+        raise ValueError(f"the window and its step must be above 0, not {window:g} and {step:g} d")
+    first, last = t[0] + window / 2, t[-1] - window / 2
+    centres = np.arange(first, last + step / 2, step) if last >= first else np.array([(t[0] + t[-1]) / 2])
+    power = np.full((len(freqs), len(centres)), np.nan)
+    for j, tc in enumerate(centres):
+        sl = slice(np.searchsorted(t, tc - window / 2), np.searchsorted(t, tc + window / 2, side="right"))
+        if sl.stop - sl.start < min_points:
+            continue
+        power[:, j] = LombScargle(t[sl], y[sl], None if e is None else e[sl]).power(np.asarray(freqs, float))
+    return centres, power

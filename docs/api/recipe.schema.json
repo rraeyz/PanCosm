@@ -373,6 +373,13 @@
             null
            ]
           },
+          "resume": {
+           "description": "Resume: Frames already written by an earlier run with the same inputs and settings are kept",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
           "linearity": {
            "description": "Linearity correction: Coefficients c0, c1, c2… of the camera's linearity curve; empty: none"
           },
@@ -3499,6 +3506,91 @@
       "if": {
        "properties": {
         "step": {
+         "const": "timeseries.timefreq"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "method": {
+           "description": "Method: Foster's weighted wavelet Z-transform, or the GLS in sliding windows",
+           "enum": [
+            "wwz",
+            "sliding_gls",
+            null
+           ]
+          },
+          "f_min": {
+           "description": "Lowest frequency (c/d): The map starts at this frequency (above 0)",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "f_max": {
+           "description": "Highest frequency (c/d): The map ends at this frequency",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "n_freq": {
+           "description": "Frequencies: Number of frequencies of the map",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 3,
+           "maximum": 5000
+          },
+          "n_times": {
+           "description": "Times: Number of times of the map",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 2,
+           "maximum": 5000
+          },
+          "c": {
+           "description": "Decay constant c: WWZ: smaller is sharper in frequency and blurrier in time (Foster: 0.0125)",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "window": {
+           "description": "Window (d): Sliding GLS: longer is sharper in frequency and blurrier in time; 0: a tenth of the time span",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "min_points": {
+           "description": "Fewest points: A time with fewer points in its window is left empty",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 4
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "timeseries.villanova_minima"
         }
        }
@@ -3585,6 +3677,7 @@
        "timeseries.period",
        "timeseries.read_light_curve",
        "timeseries.survey_lc",
+       "timeseries.timefreq",
        "timeseries.villanova_minima"
       ]
      },

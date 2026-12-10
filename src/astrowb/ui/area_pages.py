@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication
 
-from . import eclipse_times_tab, fold_send, mission_products, period_compare
+from . import eclipse_times_tab, fold_send, mission_products, period_compare, timefreq_tab
 from .image_page import ImagePage
 from .lightcurve_page import LightCurvePage
 from .messages import translate
@@ -327,9 +327,7 @@ def _found(main, vf, out):
         pp._recompute()
 
 
-def make_lightcurve_page(main):
-    page = LightCurvePage(main)
-    page.period_page.search_requested.connect(main.search_period)
+def _connect_varfind(main, page):
     vf = page.varfind_page
     vf.search_requested.connect(
         lambda images, params: main.run_step_for(
@@ -352,6 +350,12 @@ def make_lightcurve_page(main):
             page.setCurrentWidget(page.period_page),
         )
     )
+
+
+def make_lightcurve_page(main):
+    page = LightCurvePage(main)
+    page.period_page.search_requested.connect(main.search_period)
+    _connect_varfind(main, page)
     oc = page.occultation_tab
     oc.fit_requested.connect(
         lambda t, y: main.run_step_for(
@@ -364,6 +368,7 @@ def make_lightcurve_page(main):
         )
     )
     eclipse_times_tab.connect(main, page.eclipse_times_tab)  # OC-3
+    timefreq_tab.connect(main, page.timefreq_tab)  # PER-9
     fp = page.frequency_page
     fp.analyse_requested.connect(
         lambda t, y, params: main.run_step_for(

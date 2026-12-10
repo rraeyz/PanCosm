@@ -240,6 +240,30 @@ parameters (default):
   band = null  (band)  Band: One band of the archive; empty: the first; all: every band together
 ```
 
+## timeseries.timefreq
+
+```text
+timeseries.timefreq  (Time–frequency map)
+
+Time–frequency map (PER-9): WWZ (Z) or the sliding GLS (power) on a frequency × time grid, NaN as None where
+a window holds too few points, and its ridge (the peak frequency at each time).
+
+inputs:      time, flux
+outputs:     timefreq
+  time  (object)  Times
+  flux  (object)  Flux
+  timefreq  (object)  Time–frequency map and its ridge
+parameters (default):
+  method = "wwz"  (choice, one of wwz, sliding_gls)  Method: Foster's weighted wavelet Z-transform, or the GLS in sliding windows
+  f_min = 0.1  (float, c/d, >= 0.0)  Lowest frequency: The map starts at this frequency (above 0)
+  f_max = 5.0  (float, c/d, >= 0.0)  Highest frequency: The map ends at this frequency
+  n_freq = 200  (int, >= 3, <= 5000)  Frequencies: Number of frequencies of the map
+  n_times = 200  (int, >= 2, <= 5000)  Times: Number of times of the map
+  c = 0.0125  (float, >= 0.0)  Decay constant c: WWZ: smaller is sharper in frequency and blurrier in time (Foster: 0.0125)
+  window = 0.0  (float, d, >= 0.0)  Window: Sliding GLS: longer is sharper in frequency and blurrier in time; 0: a tenth of the time span
+  min_points = 10  (int, >= 4)  Fewest points: A time with fewer points in its window is left empty
+```
+
 ## timeseries.villanova_minima
 
 ```text

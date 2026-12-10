@@ -13,6 +13,8 @@ def empty_text(key):
                             "light curve (Load CSV / AAVSO / ZTF / ASAS-SN… or Download)"),
         "frequency": translate("EmptyPlot", "The amplitude spectrum appears here: load a light curve in Period "
                                "search, then press Analyse frequencies"),
+        "timefreq": translate("EmptyPlot", "The light curve and its time–frequency map appear here: load a light "
+                              "curve in Period search, then press Compute"),
         "varfind": translate("EmptyPlot", "The magnitude–scatter diagram of the field appears here: press Choose "
                              "frames…, then Search for variables"),
         "occultation": translate("EmptyPlot", "The light curve and the fitted occultation appear here: press Load "

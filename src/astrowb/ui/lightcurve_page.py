@@ -11,7 +11,7 @@ from .period_page import PeriodPage
 
 class LightCurvePage(QTabWidget):
     """Light curves: period search, frequency analysis, variable star search, occultation timing and the times of all
-    eclipses (OC-3) as tabs."""
+    eclipses (OC-3) and the time–frequency map (PER-9) as tabs."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -36,7 +36,11 @@ class LightCurvePage(QTabWidget):
 
         self.eclipse_times_tab = EclipseTimesTab(self.period_page, self)
         self.addTab(self.eclipse_times_tab, self.tr("Eclipse times"))
-        # six jobs do not fit a narrow window in German or Spanish: shorten the names (each in full as its tooltip and
+        from .timefreq_tab import TimeFreqTab
+
+        self.timefreq_tab = TimeFreqTab(self.period_page, self)
+        self.addTab(self.timefreq_tab, self.tr("Time–frequency"))
+        # seven jobs do not fit a narrow window in German or Spanish: shorten the names (each in full as its tooltip and
         # on the toolbar's job switch) rather than show the tab bar's tiny scroll arrows
         self.setUsesScrollButtons(False)
         self.tabBar().setElideMode(Qt.ElideRight)

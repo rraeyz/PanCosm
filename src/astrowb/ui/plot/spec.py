@@ -13,8 +13,8 @@ import numpy as np
 
 from ..kit import tokens
 
-KINDS = ("points", "line", "steps", "errorbars", "band", "vline", "hline", "histogram", "text", "span")
-NO_LEGEND = ("vline", "hline", "text", "span")  # drawn, but not entries of the legend
+KINDS = ("points", "line", "steps", "errorbars", "band", "vline", "hline", "histogram", "text", "span", "image")
+NO_LEGEND = ("vline", "hline", "text", "span", "image")  # drawn, but not entries of the legend
 # Okabe & Ito (2008) colour-blind-safe palette, in the order series take them
 OKABE_ITO = (*tokens.SERIES, tokens.LIGHT["text"])  # the design system's series palette (kit/tokens.py)
 MAX_POINTS = 50_000  # per series in view; above this the view decimates
@@ -65,6 +65,7 @@ class SeriesSpec:
     left_out: bool = False  # points the user left out: drawn hollow, hidden while "Show left-out points" is off (UI-10)
     hollow: bool = False  # open markers that stay shown (secondary minima in the O−C diagram, OC-12)
     # kind "span": x = left edges, y = right edges of x ranges shaded over the panel's whole height (alpha = opacity)
+    # kind "image": x (n) and y (m) the centres of an even grid, values (m × n) coloured by "viridis"; NaN left clear
 
     def __post_init__(self):
         if self.kind not in KINDS:

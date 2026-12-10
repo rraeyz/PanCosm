@@ -385,6 +385,64 @@ def eclipse_times_step(inputs, params, ctx):
     return {"eclipses": out}
 
 
+@step(
+    "timeseries.timefreq",
+    inputs=("time", "flux"),
+    outputs=("timefreq",),
+    params=(
+        P("method", "choice", "wwz", choices=("wwz", "sliding_gls"), label=QT_TRANSLATE_NOOP("Steps", "Method"),
+          help=QT_TRANSLATE_NOOP("Steps", "Foster's weighted wavelet Z-transform, or the GLS in sliding windows")),
+        P("f_min", "float", 0.1, unit="c/d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Lowest frequency"),
+          help=QT_TRANSLATE_NOOP("Steps", "The map starts at this frequency (above 0)")),
+        P("f_max", "float", 5.0, unit="c/d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Highest frequency"),
+          help=QT_TRANSLATE_NOOP("Steps", "The map ends at this frequency")),
+        P("n_freq", "int", 200, min=3, max=5000, label=QT_TRANSLATE_NOOP("Steps", "Frequencies"),
+          help=QT_TRANSLATE_NOOP("Steps", "Number of frequencies of the map"), advanced=True),
+        P("n_times", "int", 200, min=2, max=5000, label=QT_TRANSLATE_NOOP("Steps", "Times"),
+          help=QT_TRANSLATE_NOOP("Steps", "Number of times of the map"), advanced=True),
+        P("c", "float", 0.0125, min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Decay constant c"),
+          help=QT_TRANSLATE_NOOP("Steps", "WWZ: smaller is sharper in frequency and blurrier in time (Foster: "
+                                 "0.0125)")),
+        P("window", "float", 0.0, unit="d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Window"),
+          help=QT_TRANSLATE_NOOP("Steps", "Sliding GLS: longer is sharper in frequency and blurrier in time; 0: a "
+                                 "tenth of the time span")),
+        P("min_points", "int", 10, min=4, label=QT_TRANSLATE_NOOP("Steps", "Fewest points"),
+          help=QT_TRANSLATE_NOOP("Steps", "A time with fewer points in its window is left empty"), advanced=True),
+    ),
+)  # fmt: skip
+def timefreq_step(inputs, params, ctx):
+    """Time–frequency map (PER-9): WWZ (Z) or the sliding GLS (power) on a frequency × time grid, NaN as None where
+    a window holds too few points, and its ridge (the peak frequency at each time)."""
+    from . import timefreq
+
+    t, y = np.asarray(inputs["time"], float), np.asarray(inputs["flux"], float)
+    ok = np.isfinite(t) & np.isfinite(y)
+    t, y = t[ok], y[ok]
+    f_min, f_max = params["f_min"], params["f_max"]
+    if not 0 < f_min < f_max:
+        raise ValueError(f"the frequencies must rise from above 0, not {f_min:g} to {f_max:g} c/d")
+    if len(t) < params["min_points"]:
+        raise ValueError(f"fewer than {params['min_points']} points with a time and a brightness")
+    freqs = np.linspace(f_min, f_max, params["n_freq"])
+    span = float(np.ptp(t))
+    ctx.progress(0.05, "map")
+    if params["method"] == "wwz":
+        times = np.linspace(t.min(), t.max(), params["n_times"])
+        grid = timefreq.wwz(t, y, freqs, times, params["c"], params["min_points"])[0]
+    else:
+        window = params["window"] or span / 10
+        times, grid = timefreq.sliding_gls(t, y, None, freqs, window, max(span - window, window) / params["n_times"],
+                                           params["min_points"])  # fmt: skip
+    empty = int(np.sum(~np.isfinite(grid).any(axis=0)))
+    notes = [f"{empty} of {len(times)} times have too few points in their window and are left empty"] if empty else []
+
+    def plain(a):
+        return np.where(np.isfinite(a), a, None).tolist()  # NaN is not JSON
+
+    return {"timefreq": {"method": params["method"], "times": np.asarray(times).tolist(), "freqs": freqs.tolist(),
+                         "map": plain(grid), "ridge": plain(timefreq.ridge(freqs, grid)), "notes": notes}}  # fmt: skip
+
+
 @step("timeseries.villanova_minima", inputs=("kic",), outputs=("minima",))
 def villanova_minima_step(inputs, params, ctx):
     """Primary and secondary minima of a Kepler eclipsing binary from the Villanova catalogue's ETVs (needs the

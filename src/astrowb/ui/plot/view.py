@@ -24,6 +24,7 @@ from PySide6.QtWidgets import QApplication, QGraphicsPathItem, QLabel, QVBoxLayo
 from ..kit import tokens
 from . import spec as S
 from .fast_scatter import FastScatter
+from .image_item import image_item
 
 translate = QCoreApplication.translate  # the texts of PlotCanvas ("PlotCanvas" context), so one translation serves both
 PICK_PX = 6  # a click this near a point of a pickable series picks it
@@ -378,6 +379,10 @@ class PlotView(QWidget):
             if s.kind == "span":
                 xs += [e["x"][e["ok"]], s.y[e["ok"]] - off]
                 continue
+            if s.kind == "image":
+                xs.append(e["x"])
+                ys.append(s.y)
+                continue
             xs.append(e["x"][e["ok"]])
             if s.kind == "histogram":  # n + 1 edges against n counts: the edges' mask does not fit the counts
                 ys += [s.y[np.isfinite(s.y)], np.zeros(1)]
@@ -404,8 +409,8 @@ class PlotView(QWidget):
             self._redraw(vb)
 
     def _add_colourbar(self, row, panel):
-        values = [s.values for s in panel.series if s.values is not None and s.kind == "points"]
-        values = np.concatenate(values) if values else np.array([])
+        values = [s.values.ravel() for s in panel.series if s.values is not None and s.kind in ("points", "image")]
+        values = np.concatenate(values).astype(float) if values else np.array([])
         values = values[np.isfinite(values)]
         if not panel.colourbar or not len(values):
             return
@@ -419,7 +424,7 @@ class PlotView(QWidget):
     def _add_series(self, plot, vb, s, colour, offset, legend):
         x = s.x - offset if s.kind != "hline" else s.x
         y = s.y
-        ok = np.isfinite(x) & np.isfinite(y) if y is not None and s.kind not in ("histogram",) else np.isfinite(x)
+        ok = np.isfinite(x) if y is None or s.kind in ("histogram", "image") else np.isfinite(x) & np.isfinite(y)
         ids = s.ids if s.ids is not None else np.arange(len(s.x))
         colour = pg.mkColor(colour)
         colour.setAlphaF(s.alpha)
@@ -456,6 +461,8 @@ class PlotView(QWidget):
             ]
             for region in entry["lines"]:
                 plot.addItem(region, ignoreBounds=True)
+        elif s.kind == "image":
+            entry["item"] = image_item(x, y, s.values, _cmap())
         elif s.kind == "text":  # one label per point, at an angle
             entry["item"] = pg.ItemGroup()
             entry["lines"] = []
@@ -501,7 +508,7 @@ class PlotView(QWidget):
         x0, x1, y0, y1 = self._view_rect(vb)
         width, height = max(int(vb.width()), 100), max(int(vb.height()), 100)
         for e in self.items:
-            if e["vb"] is not vb or e["spec"].kind in ("band", "vline", "hline", "histogram", "text", "span"):
+            if e["vb"] is not vb or e["spec"].kind in ("band", "vline", "hline", "histogram", "text", "span", "image"):
                 continue
             s, x, y, ok = e["spec"], e["x"], e["y"], e["ok"]
             if s.kind in ("line", "steps"):

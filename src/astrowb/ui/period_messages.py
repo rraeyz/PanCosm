@@ -16,4 +16,9 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "the cut-off frequency must be above 0, not {cutoff}"),  # clean.high_pass
     QT_TRANSLATE_NOOP("Messages", "fluxes must be positive to convert to magnitudes"),  # ui/clean_history.py
     QT_TRANSLATE_NOOP("Messages", "the multiband search needs a band for each point and at least two bands"),
+    # timeseries.timefreq (PER-9)
+    QT_TRANSLATE_NOOP("Messages", "the frequencies must rise from above 0, not {f_min} to {f_max} c/d"),
+    QT_TRANSLATE_NOOP("Messages", "fewer than {n} points with a time and a brightness"),
+    QT_TRANSLATE_NOOP("Messages", "{empty} of {n} times have too few points in their window and are left empty"),
+    QT_TRANSLATE_NOOP("Messages", "the window and its step must be above 0, not {window} and {step} d"),
 )
