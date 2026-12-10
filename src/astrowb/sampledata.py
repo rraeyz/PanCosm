@@ -45,7 +45,8 @@ def make(folder, n_lights=48, seed=7, transit=False):
         "SITELAT": 36.82,
         "SITELONG": 30.34,
     }
-    base |= {"SITEELEV": 2500.0, "XBINNING": 1, "YBINNING": 1, "CCD-TEMP": -10.0, "GAIN": gain}
+    # RDNOISE: the 5 ADU of the noise below × the gain, so cosmic-ray cleaning has both values in the header
+    base |= {"SITEELEV": 2500.0, "XBINNING": 1, "YBINNING": 1, "CCD-TEMP": -10.0, "GAIN": gain, "RDNOISE": 5.0 * gain}
 
     def write(name, data, kind, exptime, extra=None):
         h = fits.Header(base | {"IMAGETYP": kind, "EXPTIME": exptime} | (extra or {}))

@@ -1,5 +1,6 @@
 """The Light curves page: the period, frequency and variable-search tabs together (O-C has its own window)."""
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QTabWidget,
 )
@@ -35,3 +36,9 @@ class LightCurvePage(QTabWidget):
 
         self.eclipse_times_tab = EclipseTimesTab(self.period_page, self)
         self.addTab(self.eclipse_times_tab, self.tr("Eclipse times"))
+        # six jobs do not fit a narrow window in German or Spanish: shorten the names (each in full as its tooltip and
+        # on the toolbar's job switch) rather than show the tab bar's tiny scroll arrows
+        self.setUsesScrollButtons(False)
+        self.tabBar().setElideMode(Qt.ElideRight)
+        for i in range(self.count()):
+            self.setTabToolTip(i, self.tabText(i))
