@@ -203,8 +203,12 @@ realisations each, the advised methods find a sine, an RR Lyrae-like saw-tooth a
 **Found:** AoV with n harmonics and the string length score k · P as well as P (the cycles fold on top of each
 other; AoV's spare harmonics even fit some noise in gappy data and scored 9 % higher at 7 P): both take the
 shortest of the near-equal peaks (a true half period scored 0.01–0.1 of the period's own); conditional entropy
-picks half an Algol's period (not advised for it). Left: dcdft, pdm2, jurkevich, tls, falc, acf, multiband,
-cleanest; the grid of item 2; the chooser and "Compare methods" in the window; native and GPU kernels; budgets.
+picks half an Algol's period (not advised for it). Left: dcdft, pdm2, jurkevich, tls, falc, acf, multiband, cleanest;
+the grid of item 2; native and GPU kernels; budgets. Done (2026-12-10): the chooser and "Compare methods" —
+`ui/period_compare.py` (`method_box`: all eight methods of the step with a tooltip each; `compare`: each method as
+its own `timeseries.period` task over the same range, a DataTable of best period, highest power, FAP, alias note or
+the failure's message; a double-click shows that method's periodogram and folds on it). Tests:
+tests/ui/test_period_compare.py.
 - **Read first (the papers, not other programs' code):** Lomb 1976; Scargle 1982; Zechmeister & Kürster 2009 (A&A
   496, 577: generalised LS with floating mean and weights); Ferraz-Mello 1981 (AJ 86, 619: DCDFT); Deeming 1975;
   Schwarzenberg-Czerny 1989 (ANOVA) and 1996 (ApJ 460, L107: multi-harmonic AoV with orthogonal polynomials);
@@ -489,8 +493,11 @@ with the period window's Lomb–Scargle or BLS) and `limit_curve` (the 50 / 90 %
 ### PER-13. Multi-band and sparse survey data together  (P2)
 **partial** — done (2026-11-12): `methods.multiband` (VanderPlas & Ivezić 2015: a mean per band, shared harmonics
 and each band's own, through the same coarse-to-fine search as the other methods): two sparse bands of an RRab with
-different means and amplitudes give the period within 1e-4. Left: the survey readers' cleaning presets, the
-stacked folded plot, the stored RR Lyrae set's alias check.
+different means and amplitudes give the period within 1e-4. Done (2026-12-10): the stacked folded plot,
+`ui/fold_bands.py` (`set_bands`, `stacked_figure`, `stacked_fold`): the Fold stage's "Bands stacked" draws one
+folded panel per band on a shared phase axis, each with its own y range, at the fold's period and T0; one band
+disables it (`tests/test_fold_bands.py`). Left: the survey readers' cleaning presets, a reader that loads several
+bands onto the page (`set_bands`), the stored RR Lyrae set's alias check.
 - **Build:** on PER-3's `multiband` and Clarke's string length: joint period search over g / r (ZTF), V / g
   (ASAS-SN), G / BP / RP (Gaia), o / c (ATLAS) with per-band amplitudes and means; the folded plot stacked by band;
   survey-specific cleaning presets (ASAS-SN camera offsets as sets; ZTF `catflags`; ATLAS error cuts) applied by

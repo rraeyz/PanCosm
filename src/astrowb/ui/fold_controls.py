@@ -4,6 +4,7 @@ import numpy as np
 from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtWidgets import QFormLayout, QPushButton, QSlider
 
+from .fold_bands import bands_checkbox
 from .kit.fields import ChoiceField, NumberField
 from .messages import translate as message
 from .plot.spec import SeriesSpec
@@ -170,6 +171,7 @@ def add_fold_controls(page, lay, box):
     typed.setToolTip(translate("PeriodWindow", "The time of phase 0 when T0 is “Typed” (the data's time scale)"))
     form.addRow(translate("PeriodWindow", "Typed T0"), typed)
     lay.addLayout(form)
+    bands_checkbox(page, lay, box)  # PER-13
     both = QPushButton(translate("PeriodWindow", "P or 2P?"), box)
     both.setToolTip(translate("PeriodWindow", "Folds on twice the period and compares the odd and even minima: "
                               "different depths (beyond 3 σ) make 2P the orbital period"))  # fmt: skip

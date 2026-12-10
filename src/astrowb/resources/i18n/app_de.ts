@@ -15634,454 +15634,542 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
 </context>
 <context>
+    <name>PeriodCompare</name>
+    <message>
+        <location filename="../../ui/period_compare.py" line="64"/>
+        <source>Compare methods</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="67"/>
+        <source>Searches the light curve with every method over the same period range and tables their best periods; double-click a row to fold on its period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="74"/>
+        <source>Double-click a row to fold the light curve on its period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="104"/>
+        <source>Method</source>
+        <translation type="unfinished">Methode</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="104"/>
+        <source>Best period [d]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="105"/>
+        <source>Highest power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="105"/>
+        <source>FAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="106"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="111"/>
+        <source>searching…</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PeriodPage</name>
     <message>
-        <location filename="../../ui/period_page.py" line="110"/>
+        <location filename="../../ui/period_page.py" line="112"/>
         <source>star name, e.g. AI Dra or TIC 12345678</source>
         <translation>Sternname, z. B. AI Dra oder TIC 12345678</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="117"/>
+        <location filename="../../ui/period_page.py" line="119"/>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="60"/>
+        <location filename="../../ui/period_page.py" line="62"/>
         <source>Clean it if needed: outliers, bad points, binning</source>
         <translation>Bei Bedarf bereinigen: Ausreißer, schlechte Punkte, Mittelung</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="62"/>
+        <location filename="../../ui/period_page.py" line="64"/>
         <source>Remove outliers (σ) or Delete points by clicking; Bin in time for dense data. Skip this when the curve looks clean.</source>
         <translation>Ausreißer entfernen (σ) oder Punkte per Klick löschen; bei dichten Daten Zeitlich mitteln. Überspringen, wenn die Kurve sauber aussieht.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="67"/>
+        <location filename="../../ui/period_page.py" line="69"/>
         <source>Search for the period</source>
         <translation>Die Periode suchen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="69"/>
+        <location filename="../../ui/period_page.py" line="71"/>
         <source>Choose the method (Lomb–Scargle for pulsating stars, BLS for transits and Algol-type eclipses, PDM or ANOVA for any shape) and the period range, then press Search.</source>
         <translation>Wählen Sie die Methode (Lomb–Scargle für pulsierende Sterne, BLS für Transits und Bedeckungen vom Algol-Typ, PDM oder ANOVA für jede Form) und den Periodenbereich und drücken Sie dann Suchen.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="74"/>
+        <location filename="../../ui/period_page.py" line="76"/>
         <source>Check the periodogram and the folded light curve</source>
         <translation>Periodogramm und gefaltete Lichtkurve prüfen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="76"/>
+        <location filename="../../ui/period_page.py" line="78"/>
         <source>A right period gives a clean fold. For an eclipsing binary the true period is often twice the strongest Lomb–Scargle peak; check the aliases too. Then go on to Frequency analysis or the O-C diagram.</source>
         <translation>Eine richtige Periode ergibt eine saubere Faltung. Bei einem Bedeckungsveränderlichen ist die wahre Periode oft das Doppelte der stärksten Lomb–Scargle-Spitze; prüfen Sie auch die Aliasse. Dann weiter mit Frequenzanalyse oder dem O-C-Diagramm.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="93"/>
+        <location filename="../../ui/period_page.py" line="95"/>
         <source>Any table with a time column and a brightness column; files downloaded from AAVSO, ZTF and ASAS-SN are recognised</source>
         <translation>Jede Tabelle mit einer Zeit- und einer Helligkeitsspalte; Dateien von AAVSO, ZTF und ASAS-SN werden erkannt</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="98"/>
+        <location filename="../../ui/period_page.py" line="100"/>
         <source>Save light curve (CSV)…</source>
         <translation>Lichtkurve speichern (CSV)…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="53"/>
+        <location filename="../../ui/period_page.py" line="55"/>
         <source>Get a light curve: from the Photometry window, a CSV file or an archive</source>
         <translation>Eine Lichtkurve holen: vom Fenster Photometrie, aus einer CSV-Datei oder einem Archiv</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="55"/>
+        <location filename="../../ui/period_page.py" line="57"/>
         <source>Load a CSV file, or type the star&apos;s name, choose the archive (TESS, Kepler, K2, ZTF, AAVSO) and press Download. A light curve measured in the Photometry window arrives here by itself.</source>
         <translation>Laden Sie eine CSV-Datei oder geben Sie den Namen des Sterns ein, wählen Sie das Archiv (TESS, Kepler, K2, ZTF, AAVSO) und drücken Sie Herunterladen. Eine im Fenster Photometrie gemessene Lichtkurve kommt von selbst hierher.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="86"/>
+        <location filename="../../ui/period_page.py" line="88"/>
         <source>No light curve yet: measure one in the Photometry window or load a CSV file.</source>
         <translation>Noch keine Lichtkurve: im Fenster Photometrie messen oder eine CSV-Datei laden.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="90"/>
+        <location filename="../../ui/period_page.py" line="92"/>
         <source>Load CSV / AAVSO / ZTF / ASAS-SN…</source>
         <translation>CSV / AAVSO / ZTF / ASAS-SN laden…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="101"/>
+        <location filename="../../ui/period_page.py" line="103"/>
         <source>The light curve as shown (downloaded, edited) in a CSV file: open it in the Models window or in another program</source>
         <translation>Die Lichtkurve wie angezeigt (heruntergeladen, bearbeitet) als CSV-Datei: im Fenster Modelle oder in einem anderen Programm öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="112"/>
+        <location filename="../../ui/period_page.py" line="114"/>
         <source>The star&apos;s name or catalogue number as the archive knows it; Enter starts the download</source>
         <translation>Name oder Katalognummer des Sterns, wie das Archiv ihn kennt; Eingabe startet den Download</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="116"/>
+        <location filename="../../ui/period_page.py" line="118"/>
         <source>The archive to download the light curve from</source>
         <translation>Das Archiv, aus dem die Lichtkurve geladen wird</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="119"/>
+        <location filename="../../ui/period_page.py" line="121"/>
         <source>TESS / Kepler / K2 from MAST, ZTF from IRSA, AAVSO observations (needs the internet)</source>
         <translation>TESS / Kepler / K2 von MAST, ZTF von IRSA, AAVSO-Beobachtungen (braucht Internet)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="128"/>
+        <location filename="../../ui/period_compare.py" line="19"/>
         <source>Lomb–Scargle (pulsating stars)</source>
         <translation>Lomb–Scargle (pulsierende Sterne)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="129"/>
+        <location filename="../../ui/period_compare.py" line="22"/>
         <source>BLS (transits, Algol-type eclipses)</source>
         <translation>BLS (Transits, Bedeckungen vom Algol-Typ)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="130"/>
+        <location filename="../../ui/period_compare.py" line="25"/>
         <source>PDM (any shape)</source>
         <translation>PDM (beliebige Form)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="131"/>
+        <location filename="../../ui/period_compare.py" line="28"/>
         <source>ANOVA (multi-harmonic, any smooth shape)</source>
         <translation>ANOVA (mehrharmonisch, jede glatte Form)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="134"/>
+        <location filename="../../ui/period_compare.py" line="20"/>
         <source>Fits a sine wave at every trial period; the power is the share of the variance the sine explains (Lomb 1976, Scargle 1982).</source>
         <translation>Passt bei jeder Testperiode eine Sinuswelle an; die Leistung ist der Anteil der Varianz, den der Sinus erklärt (Lomb 1976, Scargle 1982).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="136"/>
+        <location filename="../../ui/period_compare.py" line="23"/>
         <source>Fits a box-shaped dip (depth, duration, phase) at every trial period (Kovács, Zucker &amp; Mazeh 2002).</source>
         <translation>Passt bei jeder Testperiode einen kastenförmigen Einbruch an (Tiefe, Dauer, Phase) (Kovács, Zucker &amp; Mazeh 2002).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="138"/>
+        <location filename="../../ui/period_compare.py" line="26"/>
         <source>Folds the data on every trial period and compares the scatter inside phase bins with the total scatter (Stellingwerf 1978).</source>
         <translation>Faltet die Daten mit jeder Testperiode und vergleicht die Streuung in den Phasenintervallen mit der Gesamtstreuung (Stellingwerf 1978).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="140"/>
+        <location filename="../../ui/period_compare.py" line="29"/>
         <source>Fits a Fourier series of two harmonics at every trial period; the F statistic of that fit (Schwarzenberg-Czerny 1996).</source>
         <translation>Passt bei jeder Testperiode eine Fourier-Reihe aus zwei Harmonischen an; die F-Statistik dieser Anpassung (Schwarzenberg-Czerny 1996).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="147"/>
+        <location filename="../../ui/period_compare.py" line="31"/>
+        <source>Generalised Lomb–Scargle (pulsating stars, weighted)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="32"/>
+        <source>Fits a sine wave with its own mean level at every trial period, each point weighted by its error (Zechmeister &amp; Kürster 2009).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="34"/>
+        <source>Multi-harmonic AoV (eclipsing binaries, any smooth shape)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="35"/>
+        <source>Fits a Fourier series of eight harmonics at every trial period, which resolves eclipses as narrow as about 1/16 of the cycle; the analysis-of-variance statistic of that fit (Schwarzenberg-Czerny 1996).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="38"/>
+        <source>Conditional entropy (sparse survey data)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="39"/>
+        <source>Folds the data on every trial period and measures how thin the folded curve is: the entropy of the brightness given the phase (Graham et al. 2013). Not for Algol-type binaries: it can pick half their period.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="42"/>
+        <source>String length (eclipsing binaries, few points)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="43"/>
+        <source>Folds the data on every trial period and adds the squared differences of neighbouring points in phase: the shorter the string, the smoother the fold (Lafler &amp; Kinman 1965).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="50"/>
         <source>Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, Mathematics of the methods</source>
         <translation>Lomb–Scargle: sinusartige Kurven (Pulsationen, Flecken); BLS: kurze, kastenförmige Einbrüche; PDM und ANOVA: Kurven jeder Form, z. B. Bedeckungsveränderliche mit zwei Minima. Die Formeln: Anleitung, Mathematik der Methoden</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="157"/>
+        <location filename="../../ui/period_page.py" line="135"/>
         <source>Method</source>
         <translation>Methode</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="159"/>
+        <location filename="../../ui/period_page.py" line="137"/>
         <source>Shortest period (d)</source>
         <translation>Kürzeste Periode (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="162"/>
+        <location filename="../../ui/period_page.py" line="140"/>
         <source>Shortest period searched; shorter than twice the time between points cannot be found</source>
         <translation>Kürzeste gesuchte Periode; kürzer als der doppelte Punktabstand kann nicht gefunden werden</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="164"/>
+        <location filename="../../ui/period_page.py" line="142"/>
         <source>Longest period (d)</source>
         <translation>Längste Periode (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="166"/>
+        <location filename="../../ui/period_page.py" line="144"/>
         <source>Longest period searched; the data should cover at least two cycles of it</source>
         <translation>Längste gesuchte Periode; die Daten sollten mindestens zwei Zyklen davon abdecken</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="172"/>
+        <location filename="../../ui/period_page.py" line="150"/>
         <source>off</source>
         <translation>aus</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="173"/>
+        <location filename="../../ui/period_page.py" line="151"/>
         <source>Mean curve in this many phase bins on the folded plot</source>
         <translation>Mittlere Kurve in so vielen Phasenintervallen in der gefalteten Darstellung</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="175"/>
+        <location filename="../../ui/period_page.py" line="153"/>
         <source>Phase bins</source>
         <translation>Phasenintervalle</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="182"/>
+        <location filename="../../ui/period_page.py" line="160"/>
         <source>Limit in standard deviations for Remove outliers</source>
         <translation>Grenze in Standardabweichungen für Ausreißer entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="183"/>
+        <location filename="../../ui/period_page.py" line="161"/>
         <source>Remove outliers (σ)</source>
         <translation>Ausreißer entfernen (σ)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="184"/>
+        <location filename="../../ui/period_page.py" line="162"/>
         <source>remove outliers</source>
         <translation>Ausreißer entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="187"/>
+        <location filename="../../ui/period_page.py" line="165"/>
         <source>Removes points further than this many standard deviations from the median of their neighbours in time (cosmic rays, bad frames); Ctrl+Z brings them back</source>
         <translation>Entfernt Punkte, die um mehr als so viele Standardabweichungen vom Median ihrer zeitlichen Nachbarn abweichen (kosmische Strahlung, schlechte Bilder); Strg+Z holt sie zurück</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="194"/>
+        <location filename="../../ui/period_page.py" line="172"/>
         <source>Length of a time bin in minutes for Bin in time</source>
         <translation>Länge eines Zeitintervalls in Minuten für Zeitlich mitteln</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="195"/>
+        <location filename="../../ui/period_page.py" line="173"/>
         <source>Bin in time (min)</source>
         <translation>Zeitlich mitteln (min)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="196"/>
+        <location filename="../../ui/period_page.py" line="174"/>
         <source>bin in time</source>
         <translation>zeitlich mitteln</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="199"/>
+        <location filename="../../ui/period_page.py" line="177"/>
         <source>Averages the points in time bins of this length: less noise, fewer points; keep the bins much shorter than an eclipse</source>
         <translation>Mittelt die Punkte in Zeitintervallen dieser Länge: weniger Rauschen, weniger Punkte; die Intervalle viel kürzer als eine Bedeckung halten</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="203"/>
+        <location filename="../../ui/period_page.py" line="181"/>
         <source>Delete points by clicking</source>
         <translation>Punkte per Klick löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="208"/>
+        <location filename="../../ui/period_page.py" line="186"/>
         <source>Flux ↔ magnitude</source>
         <translation>Fluss ↔ Magnitude</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="209"/>
+        <location filename="../../ui/period_page.py" line="187"/>
         <source>flux / magnitude</source>
         <translation>Fluss / Magnitude</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="210"/>
+        <location filename="../../ui/period_page.py" line="188"/>
         <source>Converts relative flux to magnitudes (−2.5 log) or back</source>
         <translation>Rechnet relativen Fluss in Größenklassen (−2,5 log) um oder zurück</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="211"/>
+        <location filename="../../ui/period_page.py" line="189"/>
         <source>Undo edits</source>
         <translation>Bearbeitungen rückgängig</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="212"/>
+        <location filename="../../ui/period_page.py" line="190"/>
         <source>undo edits</source>
         <translation>Bearbeitungen rückgängig</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="213"/>
+        <location filename="../../ui/period_page.py" line="191"/>
         <source>Back to the light curve as it was loaded (Ctrl+Z takes back one step at a time)</source>
         <translation>Zurück zur Lichtkurve wie geladen (Strg+Z nimmt jeweils einen Schritt zurück)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="222"/>
+        <location filename="../../ui/period_page.py" line="200"/>
         <source>Search</source>
         <translation>Suchen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="227"/>
+        <location filename="../../ui/period_page.py" line="205"/>
         <source>Computes the periodogram between the shortest and longest period and folds the curve on the best period; check the folded plot by eye</source>
         <translation>Berechnet das Periodogramm zwischen kürzester und längster Periode und faltet die Kurve mit der besten Periode; prüfen Sie die gefaltete Kurve mit dem Auge</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="246"/>
+        <location filename="../../ui/period_page.py" line="225"/>
         <source>Downloading from {source}…</source>
         <translation>Wird von {source} heruntergeladen…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="252"/>
+        <location filename="../../ui/period_page.py" line="231"/>
         <source>Choose…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="254"/>
+        <location filename="../../ui/period_page.py" line="233"/>
         <source>TESS / Kepler / K2: the light curves MAST has, to choose one per sector, the flux and the flags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="298"/>
+        <location filename="../../ui/period_page.py" line="278"/>
         <source>{n} points from {source}</source>
         <translation>{n} Punkte aus {source}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="318"/>
+        <location filename="../../ui/period_page.py" line="299"/>
         <source>upper limits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="346"/>
+        <location filename="../../ui/period_page.py" line="327"/>
         <source>outliers removed</source>
         <translation>Ausreißer entfernt</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="352"/>
+        <location filename="../../ui/period_page.py" line="333"/>
         <source>binned</source>
         <translation>gemittelt</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="361"/>
+        <location filename="../../ui/period_page.py" line="342"/>
         <source>Fluxes must be positive to convert to magnitudes.</source>
         <translation>Flüsse müssen positiv sein, um in Magnituden umzurechnen.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="370"/>
+        <location filename="../../ui/period_page.py" line="351"/>
         <source>magnitudes</source>
         <translation>Magnituden</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="370"/>
+        <location filename="../../ui/period_page.py" line="351"/>
         <source>flux</source>
         <translation>Fluss</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="421"/>
+        <location filename="../../ui/period_page.py" line="402"/>
         <source>Left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="431"/>
+        <location filename="../../ui/period_page.py" line="412"/>
         <source>points deleted</source>
         <translation>Punkte gelöscht</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="432"/>
+        <location filename="../../ui/period_page.py" line="413"/>
         <source>delete a point</source>
         <translation>Punkt löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="448"/>
+        <location filename="../../ui/period_page.py" line="429"/>
         <source>bring back points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="448"/>
+        <location filename="../../ui/period_page.py" line="429"/>
         <source>points brought back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="465"/>
-        <location filename="../../ui/period_page.py" line="494"/>
+        <location filename="../../ui/period_page.py" line="446"/>
+        <location filename="../../ui/period_page.py" line="475"/>
         <source>Folded at {p:.6f} d (clicked peak).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="478"/>
+        <location filename="../../ui/period_page.py" line="459"/>
         <source>Folded at {p:.6f} d.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="530"/>
+        <location filename="../../ui/period_page.py" line="511"/>
         <source>Time − {t:.0f} (d)</source>
         <translation>Zeit − {t:.0f} (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="530"/>
+        <location filename="../../ui/period_page.py" line="511"/>
         <source>Time (d)</source>
         <translation>Zeit (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="408"/>
-        <location filename="../../ui/period_page.py" line="519"/>
+        <location filename="../../ui/period_page.py" line="389"/>
+        <location filename="../../ui/period_page.py" line="500"/>
         <source>Magnitude</source>
         <translation>Magnitude</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="206"/>
+        <location filename="../../ui/period_page.py" line="184"/>
         <source>Click a point on the light-curve plot to leave it out; click a hollow point to bring it back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="539"/>
+        <location filename="../../ui/period_page.py" line="520"/>
         <source>Load light curve</source>
         <translation>Lichtkurve laden</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="551"/>
-        <location filename="../../ui/period_page.py" line="579"/>
+        <location filename="../../ui/period_page.py" line="532"/>
+        <location filename="../../ui/period_page.py" line="560"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} kann nicht gelesen werden: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="593"/>
+        <location filename="../../ui/period_page.py" line="574"/>
         <source>No light curve to save yet.</source>
         <translation>Noch keine Lichtkurve zum Speichern.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="596"/>
+        <location filename="../../ui/period_page.py" line="577"/>
         <source>Save light curve</source>
         <translation>Lichtkurve speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="602"/>
+        <location filename="../../ui/period_page.py" line="583"/>
         <source>Saved {n} points to {file}</source>
         <translation>{n} Punkte in {file} gespeichert</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="605"/>
+        <location filename="../../ui/period_page.py" line="586"/>
         <source>Searching…</source>
         <translation>Suche…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="618"/>
+        <location filename="../../ui/period_page.py" line="599"/>
         <source>Best period: {p:.6f} d</source>
         <translation>Beste Periode: {p:.6f} d</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="631"/>
+        <location filename="../../ui/period_page.py" line="612"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Die Daten bestehen aus Abschnitten im Abstand von {g:.0f} d: ein Zyklus mehr oder weniger über die Lücke ({p1:.6f} oder {p2:.6f} d) passt fast ebenso gut. Prüfen Sie mit den Minimumszeiten (O−C).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="644"/>
+        <location filename="../../ui/period_page.py" line="625"/>
         <source>(out of date: points were left out)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="657"/>
+        <location filename="../../ui/period_page.py" line="638"/>
         <source>best period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="659"/>
+        <location filename="../../ui/period_page.py" line="640"/>
         <source>aliases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="668"/>
+        <location filename="../../ui/period_page.py" line="651"/>
         <source>binned mean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="642"/>
+        <location filename="../../ui/period_page.py" line="623"/>
         <source>Period (d)</source>
         <translation>Periode (d)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="392"/>
-        <location filename="../../ui/period_page.py" line="652"/>
+        <location filename="../../ui/period_page.py" line="373"/>
+        <location filename="../../ui/period_page.py" line="633"/>
         <source>Power</source>
         <translation>Leistung</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="673"/>
+        <location filename="../../ui/period_page.py" line="656"/>
         <source>Phase</source>
         <translation>Phase</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="408"/>
-        <location filename="../../ui/period_page.py" line="519"/>
+        <location filename="../../ui/period_page.py" line="389"/>
+        <location filename="../../ui/period_page.py" line="500"/>
         <source>Relative flux</source>
         <translation>Relativer Fluss</translation>
     </message>
@@ -16374,117 +16462,117 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="25"/>
+        <location filename="../../ui/fold_controls.py" line="26"/>
         <source>Cycle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="69"/>
+        <location filename="../../ui/fold_controls.py" line="70"/>
         <source>Fine-tunes the folding period by ± 50 resolution elements (1 / time span in frequency); the plot refolds as you drag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="102"/>
+        <location filename="../../ui/fold_controls.py" line="103"/>
         <source>Folded at {p:.6f} d.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="142"/>
+        <location filename="../../ui/fold_controls.py" line="143"/>
         <source>P or 2P? Folded on 2P the odd and even minima differ by {d:.3g} ({z:.1f} σ).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="144"/>
+        <location filename="../../ui/fold_controls.py" line="145"/>
         <source>Beyond 3 σ: the orbital period is 2P = {p:.6f} d.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="146"/>
+        <location filename="../../ui/fold_controls.py" line="147"/>
         <source>Within 3 σ: P = {p:.6f} d stands.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="156"/>
+        <location filename="../../ui/fold_controls.py" line="157"/>
         <source>Period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="157"/>
+        <location filename="../../ui/fold_controls.py" line="158"/>
         <source>Set / band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="158"/>
+        <location filename="../../ui/fold_controls.py" line="159"/>
         <source>Cycle number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="159"/>
+        <location filename="../../ui/fold_controls.py" line="160"/>
         <source>Colours the folded points by their cycle number: a wrong period shows as a drift of colour across the phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="161"/>
+        <location filename="../../ui/fold_controls.py" line="162"/>
         <source>Colour by</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="162"/>
+        <location filename="../../ui/fold_controls.py" line="163"/>
         <source>Faintest point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="163"/>
+        <location filename="../../ui/fold_controls.py" line="164"/>
         <source>Time of minimum</source>
         <translation type="unfinished">Minimumszeit</translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="164"/>
+        <location filename="../../ui/fold_controls.py" line="165"/>
         <source>Time of maximum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="165"/>
+        <location filename="../../ui/fold_controls.py" line="166"/>
         <source>Typed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="166"/>
+        <location filename="../../ui/fold_controls.py" line="167"/>
         <source>Phase 0: the faintest point, the primary minimum of the folded curve, its binned maximum, or the time typed below</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="168"/>
+        <location filename="../../ui/fold_controls.py" line="169"/>
         <source>T0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="170"/>
+        <location filename="../../ui/fold_controls.py" line="171"/>
         <source>The time of phase 0 when T0 is “Typed” (the data&apos;s time scale)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="171"/>
+        <location filename="../../ui/fold_controls.py" line="172"/>
         <source>Typed T0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="173"/>
+        <location filename="../../ui/fold_controls.py" line="175"/>
         <source>P or 2P?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="174"/>
+        <location filename="../../ui/fold_controls.py" line="176"/>
         <source>Folds on twice the period and compares the odd and even minima: different depths (beyond 3 σ) make 2P the orbital period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="176"/>
+        <location filename="../../ui/fold_controls.py" line="178"/>
         <source>Use 2P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/fold_controls.py" line="177"/>
+        <location filename="../../ui/fold_controls.py" line="179"/>
         <source>Folds on twice the period, as &quot;P or 2P?&quot; advised</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16506,6 +16594,31 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     <message>
         <location filename="../../ui/period_window.py" line="54"/>
         <source>(sampling peaks at {f} d⁻¹)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_bands.py" line="43"/>
+        <source>Draws one folded panel per band, stacked, on the same phase axis, each with its own vertical range, at the fold&apos;s period and T0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_bands.py" line="46"/>
+        <source>The light curve has one band only: there is nothing to stack</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_bands.py" line="62"/>
+        <source>{quantity} ({band})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_bands.py" line="64"/>
+        <source>Phase</source>
+        <translation type="unfinished">Phase</translation>
+    </message>
+    <message>
+        <location filename="../../ui/fold_bands.py" line="81"/>
+        <source>Bands stacked</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

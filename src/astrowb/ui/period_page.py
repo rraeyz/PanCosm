@@ -18,6 +18,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import period_compare
+from .fold_bands import stacked_fold
 from .fold_controls import colourbar_label, fold_key, folded_series
 from .kit import tokens
 from .kit.widgets import StepGuide
@@ -124,31 +126,7 @@ class PeriodPage(Undoable, QWidget):
             row.addWidget(w)
         self._archive_rows(lay, row)
         grid = QGridLayout()
-        self.method = QComboBox(self)
-        self.method.addItem(self.tr("Lomb–Scargle (pulsating stars)"), "lomb-scargle")
-        self.method.addItem(self.tr("BLS (transits, Algol-type eclipses)"), "bls")
-        self.method.addItem(self.tr("PDM (any shape)"), "pdm")
-        self.method.addItem(self.tr("ANOVA (multi-harmonic, any smooth shape)"), "anova")
-        for i, about in enumerate(
-            (
-                self.tr("Fits a sine wave at every trial period; the power is the share of the variance the sine "
-                        "explains (Lomb 1976, Scargle 1982)."),
-                self.tr("Fits a box-shaped dip (depth, duration, phase) at every trial period (Kovács, Zucker & "
-                        "Mazeh 2002)."),
-                self.tr("Folds the data on every trial period and compares the scatter inside phase bins with the "
-                        "total scatter (Stellingwerf 1978)."),
-                self.tr("Fits a Fourier series of two harmonics at every trial period; the F statistic of that fit "
-                        "(Schwarzenberg-Czerny 1996)."),
-            )
-        ):  # fmt: skip
-            self.method.setItemData(i, about, Qt.ToolTipRole)
-        self.method.setToolTip(
-            self.tr(
-                "Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and "
-                "ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, "
-                "Mathematics of the methods"
-            )
-        )
+        self.method = period_compare.method_box(self)
         self.p_min, self.p_max = QDoubleSpinBox(self), QDoubleSpinBox(self)
         for w, v in ((self.p_min, 0.05), (self.p_max, 10.0)):
             w.setDecimals(4)
@@ -228,11 +206,12 @@ class PeriodPage(Undoable, QWidget):
                 "the best period; check the folded plot by eye"
             )
         )
-        lay.addWidget(self.search_button)
+        lay.addLayout(period_compare.search_row(self))
         self.result = QLabel(self)
         self.result.setWordWrap(True)
         self.result.setTextInteractionFlags(Qt.TextSelectableByMouse)
         lay.addWidget(self.result)
+        lay.addWidget(self.compared)
         lay.addStretch(1)
         split.addWidget(left)
         split.addWidget(self._plot_box())
@@ -277,6 +256,7 @@ class PeriodPage(Undoable, QWidget):
         self.left_out = list(st.get("left_out", []))
         self.source.setText(st["source"])
         self.search_button.setEnabled(bool(self.time) and len(self.time) > 10)
+        self.compare_button.setEnabled(self.search_button.isEnabled())
         self._plot_light_curve()
 
     def set_light_curve(self, time, flux, label, keep_original=False, err=None):
@@ -297,6 +277,7 @@ class PeriodPage(Undoable, QWidget):
             self.guide.set_state(1, "done")
         self.source.setText(self.tr("{n} points from {source}").format(n=len(self.time), source=label))
         self.search_button.setEnabled(len(self.time) > 10)
+        self.compare_button.setEnabled(self.search_button.isEnabled())
         self._plot_light_curve()
 
     def set_survey_curve(self, lc, label, notes=()):
@@ -659,6 +640,8 @@ class PeriodPage(Undoable, QWidget):
             SeriesSpec(self.tr("aliases"), [self.best * 0.5, self.best * 2.0], kind="vline", colour=red, alpha=0.6),
         ]
         curve += window_series(self, periods, out["power"])
+        if stacked_fold(self, ph, stride):  # PER-13: one folded panel per band instead
+            return
         folded = [folded_series(self, ph, stride)]
         folded += self._left_out_series(lambda x: fold_phase(x, self.best, self._t0()))
         folded += self._upper_series(lambda x: fold_phase(x, self.best, self._t0()))
