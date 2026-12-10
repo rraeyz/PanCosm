@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import period_compare
+from . import clean_history, period_compare
 from .fold_bands import point_bands, stacked_fold
 from .fold_controls import colourbar_label, fold_key, folded_series
 from .kit import tokens
@@ -248,12 +248,14 @@ class PeriodPage(Undoable, QWidget):
             "mag": self.magnitudes,
             "source": self.source.text(),
             "left_out": list(self.left_out),
+            "history": list(self.history),
         }
 
     def set_undo_state(self, st):
         self.time, self.flux, self.magnitudes = st["time"], st["flux"], st["mag"]
         self.err = st.get("err")
-        self.left_out = list(st.get("left_out", []))
+        self.left_out, self.history = list(st.get("left_out", [])), list(st.get("history", []))
+        clean_history.show(self)
         self.source.setText(st["source"])
         self.search_button.setEnabled(bool(self.time) and len(self.time) > 10)
         self.compare_button.setEnabled(self.search_button.isEnabled())
@@ -267,7 +269,8 @@ class PeriodPage(Undoable, QWidget):
         self.err = [float(e) for e in err] if ok and np.all(np.asarray(err, float) > 0) else None
         if not keep_original:
             self.undo_stack.clear()  # another star: the edits of the last one do not apply
-            self.left_out, self.upper = [], ([], [])
+            self.left_out, self.upper, self.history = [], ([], []), []
+            clean_history.show(self)
             set_quality(self, {})
             self.original, self.magnitudes, self.label = (self.time, self.flux, self.err), False, label
             self.best = None  # a new star: the old period does not apply
@@ -310,52 +313,24 @@ class PeriodPage(Undoable, QWidget):
             note = translate(note)
             self.source.setText(self.source.text() + "\n⚠ " + note[:1].upper() + note[1:])
 
-    def _edited(self, t, y, what, err=None):
-        e = None if err is None else np.asarray(err).tolist()
-        self.set_light_curve(np.asarray(t).tolist(), np.asarray(y).tolist(), f"{self.label}, {what}", True, e)
-
-    def _errs(self, idx=None):
-        """The errors (of the points idx), or None."""
-        if self.err is None:
-            return None
-        e = np.asarray(self.err, float)
-        return e if idx is None else e[idx]
-
     def _clip(self):
-        if self.time:
-            keep = fourier_edit().sigma_clip(self.flux, self.clip_sigma.value(), self.time, self.best)
-            t, y = np.asarray(self.time)[keep], np.asarray(self.flux)[keep]
-            self._edited(t, y, self.tr("outliers removed"), self._errs(keep))
+        sigma = self.clip_sigma.value()
+        name = self.tr("outliers removed ({sigma:g} σ)").format(sigma=sigma)
+        clean_history.add(self, "clip", name, {"sigma": sigma, "best": self.best})
 
     def _bin(self):
-        if self.time:
-            self.left_out = []  # single points do not belong in a binned curve (one undo step with the binning)
-            binned = fourier_edit().bin_time(self.time, self.flux, self.bin_minutes.value() / 1440, self._errs())
-            self._edited(*binned[:2], self.tr("binned"), binned[2] if len(binned) > 2 else None)
+        minutes = self.bin_minutes.value()
+        clean_history.add(
+            self, "bin", self.tr("binned ({minutes:g} min)").format(minutes=minutes), {"minutes": minutes}
+        )
 
     def _convert(self):
-        if self.time:
-            from ..core.units import flux_to_mag, mag_to_flux
-
-            y = np.asarray(self.flux, float)
-            out = np.asarray([p[1] for p in self.left_out], float)
-            if not self.magnitudes and (np.any(y <= 0) or np.any(out <= 0)):
-                self.source.setText(self.tr("Fluxes must be positive to convert to magnitudes."))
-                return
-            e = self._errs()
-            self.magnitudes = not self.magnitudes
-            convert = flux_to_mag if self.magnitudes else mag_to_flux  # σm = 1.0857 σF / F, and back
-            y, e = convert(y, e) if e is not None else (convert(y), None)
-            self.left_out = [  # the left-out points change units with the rest
-                (t, float(convert(f)), None if pe is None else float(convert(f, pe)[1])) for t, f, pe in self.left_out
-            ]
-            self._edited(self.time, y, self.tr("magnitudes") if self.magnitudes else self.tr("flux"), e)
+        name = self.tr("flux") if self.magnitudes else self.tr("magnitudes")
+        clean_history.add(self, "units", name, {"to_mag": not self.magnitudes})
 
     def _undo(self):
         if self.original:
-            self.magnitudes, self.left_out = False, []
-            t, y, e = self.original
-            self.set_light_curve(t, y, self.label, True, e)
+            clean_history.set_history(self, [])
 
     def _plot_box(self):
         from .plot.toolbar import plot_box  # pyqtgraph is imported when a plot is first needed
@@ -403,31 +378,15 @@ class PeriodPage(Undoable, QWidget):
         return self.tr("Left out")
 
     def delete_points(self, ids):
-        """Leave out the data points with these indices: one undo step, the page's own edit path; they stay on the
-        plot as hollow markers (when "Show left-out points" is on) and bring_back puts them back."""
+        """Leave out the data points with these indices: one undo step, an entry of the Clean stage's history; they
+        stay on the plot as hollow markers (when "Show left-out points" is on) and bring_back puts them back."""
         self._selection = []
-        t, y = np.asarray(self.time), np.asarray(self.flux)
-        e = None if self.err is None else np.asarray(self.err)
-        gone = [(float(t[i]), float(y[i]), None if e is None else float(e[i])) for i in ids]
-        e = None if e is None else np.delete(e, ids)
-        what = self.tr("points deleted")
-        self.edit(self.tr("delete a point"), self._leave, self.left_out + gone, np.delete(t, ids), np.delete(y, ids),
-                  what, e)  # fmt: skip
-
-    def _leave(self, left_out, *edited):
-        self.left_out = left_out
-        self._edited(*edited)
+        clean_history.leave_out(self, [float(self.time[i]) for i in ids])
 
     def bring_back(self, ids):
-        """Put the left-out points with these indices (into left_out) back into the data, in time order (undoable)."""
+        """Put the left-out points with these indices (into left_out) back into the data (undoable)."""
         self._back, ids = [], set(ids)
-        back = [p for i, p in enumerate(self.left_out) if i in ids]
-        rest = [p for i, p in enumerate(self.left_out) if i not in ids]
-        t = np.concatenate([self.time, [p[0] for p in back]])
-        order = np.argsort(t, kind="stable")
-        y = np.concatenate([self.flux, [p[1] for p in back]])[order]
-        e = None if self.err is None else np.concatenate([self.err, [p[2] for p in back]])[order]
-        self.edit(self.tr("bring back points"), self._leave, rest, t[order], y, self.tr("points brought back"), e)
+        clean_history.bring_back(self, {p[0] for i, p in enumerate(self.left_out) if i in ids})
 
     def _left_out_series(self, to_x):
         """The left-out points, hollow and pickable (a click in delete mode, or Delete, brings them back)."""

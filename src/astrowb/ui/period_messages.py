@@ -14,5 +14,6 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "its double is also plausible: check the folded curve"),
     QT_TRANSLATE_NOOP("Messages", "fewer than 3 points with a time and a brightness"),  # PER-17 folder input
     QT_TRANSLATE_NOOP("Messages", "the cut-off frequency must be above 0, not {cutoff}"),  # clean.high_pass
+    QT_TRANSLATE_NOOP("Messages", "fluxes must be positive to convert to magnitudes"),  # ui/clean_history.py
     QT_TRANSLATE_NOOP("Messages", "the multiband search needs a band for each point and at least two bands"),
 )

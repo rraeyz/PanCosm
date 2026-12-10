@@ -158,7 +158,7 @@ plot check.
   panel, tests.
 
 ### PER-2. Cleaning that does not eat the signal  (P1)
-**partial** — done (2026-11-12), the engine: `timeseries/clean.py`: `segments` (gaps over k × the cadence or a
+**done** — done (2026-11-12), the engine: `timeseries/clean.py`: `segments` (gaps over k × the cadence or a
 given length), `event_mask` (a known ephemeris), `trend` per segment with a mask (time-windowed biweight with the
 scale fixed while the location iterates, sliding median, Savitzky–Golay, polynomial with the order by BIC, spline
 with a knot spacing), `nightly_means`, `outliers` (both / up / down). Tests: the biweight equals wotan 2.1's on a
@@ -171,8 +171,13 @@ High-pass (d⁻¹) and Remove flagged (mission quality) rows (`ui/period_clean.p
 edits, the filter off with a tooltip for non-mission curves). Tests:
 `test_high_pass_keeps_a_pulsation_and_removes_a_slow_drift_per_segment`,
 `test_quality_bits_stay_with_the_points_and_the_filter_removes_the_flagged`,
-`test_clean_stage_high_pass_and_mission_quality_filter_are_undoable`. Left: the history list with its switches (the
-interface).
+`test_clean_stage_high_pass_and_mission_quality_filter_are_undoable`. Done (2026-12-10): the history list with its
+switches (`ui/clean_history.py`: `replay`, `set_history`, `add`, `leave_out`, `bring_back`, `history_list`): the
+page keeps the loaded curve and the clean operations (outliers, bin, flux ↔ magnitude, high-pass, flagged, points
+left out by time) as entries with a check box each; the curve is the entries switched on re-applied in order; one
+undo step per entry and per switch; a new curve empties the list. Tests:
+`test_switching_clean_steps_off_restores_the_earlier_curve_exactly`,
+`test_switching_a_step_off_and_on_gives_the_same_curve`.
 - **Reference:** lightkurve `remove_outliers`, `flatten` (Savitzky–Golay with a break tolerance and a mask),
   `remove_nans`; Wōtan (Hippke et al. 2019, AJ 158, 143: comparison of detrending filters for transit searches —
   the biweight with a window of 3 × the transit duration is the best general choice); Period04 "subtract zero points

@@ -1,11 +1,10 @@
 """The Clean stage's high-pass and mission-quality rows of the Period search page (plans/period.md PER-2): each is
-one undoable edit of the page, like Remove outliers and Bin in time."""
+an entry of the stage's history (ui/clean_history.py), like Remove outliers and Bin in time."""
 
-import numpy as np
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QComboBox, QDoubleSpinBox, QPushButton
 
-from . import messages
+from . import clean_history
 
 translate = QCoreApplication.translate
 
@@ -48,6 +47,7 @@ def add_rows(page, grid):
     grid.addWidget(qb, row + 1, 0)
     grid.addWidget(page.quality_preset, row + 1, 1)
     set_quality(page, {})
+    clean_history.history_list(page, grid)
     return grid
 
 
@@ -68,24 +68,13 @@ def set_quality(page, lc):
 
 
 def _high_pass(page):
-    if not page.time:
-        return
-    from ..timeseries import clean
-
-    try:
-        y = clean.high_pass(page.time, page.flux, page.highpass_cutoff.value())
-    except ValueError as e:
-        page.source.setText(messages.translate(e))
-        return
-    page._edited(page.time, y, translate("PeriodPage", "high-pass"), page._errs())
+    cutoff = page.highpass_cutoff.value()
+    name = translate("PeriodPage", "high-pass ({cutoff:g} d⁻¹)").format(cutoff=cutoff)
+    clean_history.add(page, "high_pass", name, {"cutoff": cutoff})
 
 
 def _remove_flagged(page):
-    if not page.time or not page.quality:
-        return
-    from ..timeseries import archive
-
-    bits = [page.quality.get(t, 0) for t in page.time]  # binned points have no flags
-    keep = ~archive.flagged(bits, page.quality_flags, page.quality_preset.currentData())
-    t, y = np.asarray(page.time)[keep], np.asarray(page.flux)[keep]
-    page._edited(t, y, translate("PeriodPage", "flagged points removed"), page._errs(keep))
+    if page.quality:
+        preset = page.quality_preset
+        name = translate("PeriodPage", "flagged points removed ({flags})").format(flags=preset.currentText())
+        clean_history.add(page, "flagged", name, {"preset": preset.currentData()})
