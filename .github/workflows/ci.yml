@@ -25,7 +25,7 @@ jobs:
       matrix:
         os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45  # a test that hangs (macOS, 2026-11-09: over 80 min) fails with its log instead of 6 hours
+    timeout-minutes: 60  # a hang (macOS, 2026-11-09: over 80 min) fails with its log; ubuntu+coverage took 45 min on 2026-12-10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
