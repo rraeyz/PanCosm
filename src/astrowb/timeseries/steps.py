@@ -154,7 +154,7 @@ def mission_products_step(inputs, params, ctx):
             "band",
             None,
             label=QT_TRANSLATE_NOOP("Steps", "Band"),
-            help=QT_TRANSLATE_NOOP("Steps", "One band of the archive; empty: the first"),
+            help=QT_TRANSLATE_NOOP("Steps", "One band of the archive; empty: the first; all: every band together"),
         ),
     ),
 )

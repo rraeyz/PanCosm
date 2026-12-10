@@ -496,8 +496,13 @@ and each band's own, through the same coarse-to-fine search as the other methods
 different means and amplitudes give the period within 1e-4. Done (2026-12-10): the stacked folded plot,
 `ui/fold_bands.py` (`set_bands`, `stacked_figure`, `stacked_fold`): the Fold stage's "Bands stacked" draws one
 folded panel per band on a shared phase axis, each with its own y range, at the fold's period and T0; one band
-disables it (`tests/test_fold_bands.py`). Left: the survey readers' cleaning presets, a reader that loads several
-bands onto the page (`set_bands`), the stored RR Lyrae set's alias check.
+disables it (`tests/test_fold_bands.py`). Done (2026-12-10): several bands on the page and searched jointly:
+`surveys.to_light_curve(band="all")` (`_all_bands`: every band with ≥ 3 measured points, each normalised on its own,
+joined in time order, "bands" a label per point); a loaded survey file and a downloaded ZTF / AAVSO curve use it,
+`period_compare.take_bands` puts the labels on the page and chooses "multiband", a ninth method of
+`timeseries.period` (input `point_bands`; fewer than two bands refused, said on the page); Compare methods adds the
+multiband row only with bands (`tests/test_multiband_load.py`). Left: the survey readers' cleaning presets, the
+stored RR Lyrae set's alias check.
 - **Build:** on PER-3's `multiband` and Clarke's string length: joint period search over g / r (ZTF), V / g
   (ASAS-SN), G / BP / RP (Gaia), o / c (ATLAS) with per-band amplitudes and means; the folded plot stacked by band;
   survey-specific cleaning presets (ASAS-SN camera offsets as sets; ZTF `catflags`; ATLAS error cuts) applied by

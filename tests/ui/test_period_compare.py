@@ -47,9 +47,9 @@ def test_every_method_gets_a_row_and_the_sinusoid_methods_agree(qtbot):
     assert page.compare_button.isEnabled()
     period_compare.compare(_Main(), page)
     table = page.compared.table
-    assert table.rowCount() == len(choices)
+    assert table.rowCount() == len(choices) - 1  # multiband only for a light curve with two bands or more
     found = {page.compared.key(r): float(table.item(r, 1).text()) for r in range(table.rowCount())}
-    assert set(found) == set(choices)
+    assert set(found) == set(choices) - {"multiband"}
     for m in ("lomb-scargle", "gls", "anova", "aovmh"):
         assert abs(found[m] / P - 1) < 0.01, m
 

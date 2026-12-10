@@ -308,14 +308,14 @@ PEAK_ROWS = 10  # the peak table of the Period search tab (ui/lightcurve_fold.py
     "timeseries.period",
     inputs=("time", "flux"),
     outputs=("periods", "power", "best", "warnings", "peaks", "fap", "peak_faps", "peak_snr"),
-    optional=("err",),
+    optional=("err", "point_bands"),
     method="lomb-scargle",
     p_min=0.05,
     p_max=None,
 )
 def period_step(inputs, params, ctx):
     """Period search of a light curve (Lomb-Scargle, BLS, PDM, ANOVA, generalised LS, multi-harmonic AoV,
-    conditional entropy or string length): the periodogram and the best periods."""
+    conditional entropy, string length or multiband): the periodogram and the best periods."""
     from ..timeseries import period
     from ..timeseries.fourier import anova
 
@@ -332,10 +332,12 @@ def period_step(inputs, params, ctx):
 
     funcs = {"lomb-scargle": period.lomb_scargle, "bls": period.bls, "pdm": period.pdm, "anova": anova,
              "gls": methods.gls, "aovmh": methods.aovmh, "conditional_entropy": methods.conditional_entropy,
-             "string_length": methods.string_length}  # fmt: skip
+             "string_length": methods.string_length, "multiband": methods.multiband}  # fmt: skip
     func = funcs[params["method"]]
     ctx.progress(0.0, params["method"])
     weighted = {"err": e} if e is not None and params["method"] in ("lomb-scargle", "bls", "gls", "aovmh") else {}
+    if params["method"] == "multiband":
+        weighted = {"err": e, "band": _point_bands(inputs.get("point_bands"), ok)}
     periods, power, best = func(t, y, p_min=params["p_min"], p_max=p_max, **weighted)
     from ..timeseries import significance
 
@@ -349,6 +351,16 @@ def period_step(inputs, params, ctx):
     return {"periods": np.asarray(periods).tolist(), "power": np.asarray(power).tolist(), "best": best,
             "warnings": period_warnings(np.ptp(t), params["p_min"], p_max, best, power), "peaks": peaks,
             "fap": fap, "peak_faps": peak_faps, "peak_snr": peak_snr}  # fmt: skip
+
+
+MULTIBAND_NEEDS = "the multiband search needs a band for each point and at least two bands"
+
+
+def _point_bands(labels, ok):
+    """The band labels of the points kept (ok), refused unless there are two bands or more (PER-13)."""
+    if labels is None or len(labels) != len(ok) or len(set(np.asarray(labels)[ok])) < 2:
+        raise ValueError(MULTIBAND_NEEDS)
+    return np.asarray(labels)[ok]
 
 
 def period_warnings(span, p_min, p_max, best, power=()):
@@ -665,12 +677,23 @@ describe(
         "method",
         "choice",
         "lomb-scargle",
-        choices=("lomb-scargle", "bls", "pdm", "anova", "gls", "aovmh", "conditional_entropy", "string_length"),
+        choices=(
+            "lomb-scargle",
+            "bls",
+            "pdm",
+            "anova",
+            "gls",
+            "aovmh",
+            "conditional_entropy",
+            "string_length",
+            "multiband",
+        ),
         label=QT_TRANSLATE_NOOP("Steps", "Method"),
         help=QT_TRANSLATE_NOOP(
             "Steps",
             "Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: "
-            "multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy",
+            "multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; "
+            "several bands together: multiband (needs the band of each point)",
         ),
     ),
     P(

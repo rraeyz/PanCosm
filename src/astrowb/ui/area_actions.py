@@ -132,11 +132,13 @@ class AreaActions:
     def search_period(self, time, flux, params):
         params = dict(params)
         inputs = {"time": time, "flux": flux}
-        if params.get("err") is not None:
-            inputs["err"] = params.pop("err")
-        params.pop("err", None)
+        for key in ("err", "point_bands"):  # inputs of the step, sent with the parameters
+            value = params.pop(key, None)
+            if value is not None:
+                inputs[key] = value
+        pp = self.period_page
         return self.run_step(
-            "timeseries.period", inputs, params, on_done=self.period_page.show_result, area="timeseries"
+            "timeseries.period", inputs, params, on_done=pp.show_result, on_fail=pp.result.setText, area="timeseries"
         )
 
     def time_minimum(self, light_curve, params):

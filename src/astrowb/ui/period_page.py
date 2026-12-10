@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import period_compare
-from .fold_bands import stacked_fold
+from .fold_bands import point_bands, stacked_fold
 from .fold_controls import colourbar_label, fold_key, folded_series
 from .kit import tokens
 from .kit.widgets import StepGuide
@@ -283,6 +283,7 @@ class PeriodPage(Undoable, QWidget):
     def set_survey_curve(self, lc, label, notes=()):
         """A survey light curve (surveys.to_light_curve); its upper limits are drawn beside the points, not searched."""
         self.set_light_curve(lc["time"], lc["rel_flux"], label, err=lc.get("rel_flux_err"))
+        period_compare.take_bands(self, lc.get("point_bands"))  # a label per point when several bands (PER-13)
         set_quality(self, lc)
         limits = lc.get("upper_limits")
         self.upper = (list(limits["time"]), list(limits["rel_flux"])) if limits else ([], [])
@@ -544,7 +545,7 @@ class PeriodPage(Undoable, QWidget):
             rows = []
         if len(rows) >= 3:  # a survey or database export: one band, magnitudes as relative flux
             try:
-                lc = surveys.to_light_curve(rows)
+                lc = surveys.to_light_curve(rows, band="all")
                 text = Path(path).read_text(encoding="utf-8", errors="replace")
                 return self.set_survey_curve(
                     lc, f"{Path(path).name} ({lc['band']})", surveys.hjd_notes(text, lc["time"])
@@ -587,6 +588,8 @@ class PeriodPage(Undoable, QWidget):
         params = {"method": self.method.currentData(), "p_min": self.p_min.value(), "p_max": self.p_max.value()}
         if self.err is not None:
             params["err"] = self.err  # an input of the step (main window), not a parameter
+        if point_bands(self):
+            params["point_bands"] = point_bands(self)
         self.search_requested.emit(self.time, self.flux, params)
 
     def show_result(self, out):

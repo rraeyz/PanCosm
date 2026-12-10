@@ -185,14 +185,15 @@ parameters (default):
 timeseries.period  (Period search)
 
 Period search of a light curve (Lomb-Scargle, BLS, PDM, ANOVA, generalised LS, multi-harmonic AoV,
-conditional entropy or string length): the periodogram and the best periods.
+conditional entropy, string length or multiband): the periodogram and the best periods.
 
 inputs:      time, flux
-optional:    err
+optional:    err, point_bands
 outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr
   time  (object)  Times
   flux  (object)  Flux
   err  (object)  Errors
+  point_bands  (object)  Band of each point
   periods  (object)  Periods
   power  (object)  Periodogram
   best  (object)  Best period
@@ -202,7 +203,7 @@ outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr
   peak_faps  (object)  False-alarm probability of each listed peak
   peak_snr  (object)  Signal-to-noise ratio of each listed peak (Breger et al. 1993)
 parameters (default):
-  method = "lomb-scargle"  (choice, one of lomb-scargle, bls, pdm, anova, gls, aovmh, conditional_entropy, string_length)  Method: Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy
+  method = "lomb-scargle"  (choice, one of lomb-scargle, bls, pdm, anova, gls, aovmh, conditional_entropy, string_length, multiband)  Method: Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)
   p_min = 0.05  (float, d, >= 0.0)  Shortest period: The search starts here
   p_max = null  (float, d, >= 0.0)  Longest period: Empty: half the time span
 ```
@@ -236,7 +237,7 @@ outputs:     light_curve
   light_curve  (file)  Light curve
 parameters (default):
   source = "ZTF"  (choice, one of ZTF, AAVSO)  Archive: Where the light curve comes from
-  band = null  (band)  Band: One band of the archive; empty: the first
+  band = null  (band)  Band: One band of the archive; empty: the first; all: every band together
 ```
 
 ## timeseries.villanova_minima

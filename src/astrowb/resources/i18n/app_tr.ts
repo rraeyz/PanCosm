@@ -5880,32 +5880,32 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>GuidePage</name>
     <message>
-        <location filename="../../ui/guide_page.py" line="77"/>
+        <location filename="../../ui/guide_page.py" line="93"/>
         <source>Start page</source>
         <translation>Başlangıç sayfası</translation>
     </message>
     <message>
-        <location filename="../../ui/guide_page.py" line="78"/>
+        <location filename="../../ui/guide_page.py" line="94"/>
         <source>Back to the start page (Alt+Home)</source>
         <translation>Başlangıç sayfasına dön (Alt+Home)</translation>
     </message>
     <message>
-        <location filename="../../ui/guide_page.py" line="82"/>
+        <location filename="../../ui/guide_page.py" line="98"/>
         <source>Guide</source>
         <translation>Kılavuz</translation>
     </message>
     <message>
-        <location filename="../../ui/guide_page.py" line="84"/>
+        <location filename="../../ui/guide_page.py" line="100"/>
         <source>Search the guide…</source>
         <translation>Kılavuzda ara…</translation>
     </message>
     <message>
-        <location filename="../../ui/guide_page.py" line="86"/>
+        <location filename="../../ui/guide_page.py" line="102"/>
         <source>Shows only the guide sections that contain these words</source>
         <translation>Yalnızca bu sözcükleri içeren kılavuz bölümlerini gösterir</translation>
     </message>
     <message>
-        <location filename="../../ui/guide_page.py" line="148"/>
+        <location filename="../../ui/guide_page.py" line="164"/>
         <source>{n} topics found</source>
         <translation>{n} konu bulundu</translation>
     </message>
@@ -6093,32 +6093,32 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>HelpPanel</name>
     <message>
-        <location filename="../../ui/kit/help.py" line="43"/>
+        <location filename="../../ui/kit/help.py" line="45"/>
         <source>Search the guide</source>
         <translation>Kılavuzda ara</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/help.py" line="55"/>
+        <location filename="../../ui/kit/help.py" line="58"/>
         <source>Open the full guide</source>
         <translation>Kılavuzun tamamını aç</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/help.py" line="81"/>
+        <location filename="../../ui/kit/help.py" line="84"/>
         <source>Related</source>
         <translation>İlgili</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/help.py" line="85"/>
+        <location filename="../../ui/kit/help.py" line="88"/>
         <source>Found</source>
         <translation>Bulunanlar</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/help.py" line="97"/>
+        <location filename="../../ui/kit/help.py" line="113"/>
         <source>There is no guide paragraph for this yet.</source>
         <translation>Bunun için henüz bir kılavuz paragrafı yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/kit/help.py" line="161"/>
+        <location filename="../../ui/kit/help.py" line="200"/>
         <source>More…</source>
         <translation>Ayrıntı…</translation>
     </message>
@@ -8595,7 +8595,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Üst üste eklemek için iki ya da daha çok görüntü açın.</translation>
     </message>
     <message>
-        <location filename="../../ui/area_actions.py" line="221"/>
+        <location filename="../../ui/area_actions.py" line="223"/>
         <source>the Photometry window</source>
         <translation>Fotometri penceresi</translation>
     </message>
@@ -11504,6 +11504,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <location filename="../../ui/period_messages.py" line="16"/>
         <source>the cut-off frequency must be above 0, not {cutoff}</source>
         <translation>kesim frekansı 0&apos;dan büyük olmalı, {cutoff} değil</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_messages.py" line="17"/>
+        <source>the multiband search needs a band for each point and at least two bands</source>
+        <translation>çok bantlı arama her nokta için bir bant ve en az iki bant ister</translation>
     </message>
     <message>
         <location filename="../../ui/oc_messages.py" line="7"/>
@@ -15638,47 +15643,47 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>PeriodCompare</name>
     <message>
-        <location filename="../../ui/period_compare.py" line="64"/>
+        <location filename="../../ui/period_compare.py" line="81"/>
         <source>Compare methods</source>
         <translation>Yöntemleri karşılaştır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="67"/>
+        <location filename="../../ui/period_compare.py" line="84"/>
         <source>Searches the light curve with every method over the same period range and tables their best periods; double-click a row to fold on its period</source>
         <translation>Işık eğrisini aynı periyot aralığında her yöntemle arar ve en iyi periyotlarını tabloya koyar; bir satırı çift tıklayınca eğri o periyotla katlanır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="74"/>
+        <location filename="../../ui/period_compare.py" line="91"/>
         <source>Double-click a row to fold the light curve on its period</source>
         <translation>Işık eğrisini o satırın periyoduyla katlamak için satırı çift tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="104"/>
+        <location filename="../../ui/period_compare.py" line="123"/>
         <source>Method</source>
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="104"/>
+        <location filename="../../ui/period_compare.py" line="123"/>
         <source>Best period [d]</source>
         <translation>En iyi periyot [gün]</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="105"/>
+        <location filename="../../ui/period_compare.py" line="124"/>
         <source>Highest power</source>
         <translation>En yüksek güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="105"/>
+        <location filename="../../ui/period_compare.py" line="124"/>
         <source>FAP</source>
         <translation>FAP</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="106"/>
+        <location filename="../../ui/period_compare.py" line="125"/>
         <source>Note</source>
         <translation>Not</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="111"/>
+        <location filename="../../ui/period_compare.py" line="130"/>
         <source>searching…</source>
         <translation>aranıyor…</translation>
     </message>
@@ -15776,87 +15781,97 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>MAST&apos;tan TESS / Kepler / K2, IRSA&apos;dan ZTF, AAVSO gözlemleri (internet gerekir)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="19"/>
+        <location filename="../../ui/period_compare.py" line="20"/>
         <source>Lomb–Scargle (pulsating stars)</source>
         <translation>Lomb–Scargle (zonklayan yıldızlar)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="22"/>
+        <location filename="../../ui/period_compare.py" line="23"/>
         <source>BLS (transits, Algol-type eclipses)</source>
         <translation>BLS (geçişler, Algol türü örtmeler)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="25"/>
+        <location filename="../../ui/period_compare.py" line="26"/>
         <source>PDM (any shape)</source>
         <translation>PDM (her biçim)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="28"/>
+        <location filename="../../ui/period_compare.py" line="29"/>
         <source>ANOVA (multi-harmonic, any smooth shape)</source>
         <translation>ANOVA (çok harmonikli, her düzgün biçim)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="20"/>
+        <location filename="../../ui/period_compare.py" line="21"/>
         <source>Fits a sine wave at every trial period; the power is the share of the variance the sine explains (Lomb 1976, Scargle 1982).</source>
         <translation>Her deneme periyodunda bir sinüs dalgası uydurur; güç, sinüsün açıkladığı varyans payıdır (Lomb 1976, Scargle 1982).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="23"/>
+        <location filename="../../ui/period_compare.py" line="24"/>
         <source>Fits a box-shaped dip (depth, duration, phase) at every trial period (Kovács, Zucker &amp; Mazeh 2002).</source>
         <translation>Her deneme periyodunda kutu biçimli bir düşüş (derinlik, süre, evre) uydurur (Kovács, Zucker &amp; Mazeh 2002).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="26"/>
+        <location filename="../../ui/period_compare.py" line="27"/>
         <source>Folds the data on every trial period and compares the scatter inside phase bins with the total scatter (Stellingwerf 1978).</source>
         <translation>Veriyi her deneme periyoduyla katlar ve evre kutularının içindeki saçılımı toplam saçılımla karşılaştırır (Stellingwerf 1978).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="29"/>
+        <location filename="../../ui/period_compare.py" line="30"/>
         <source>Fits a Fourier series of two harmonics at every trial period; the F statistic of that fit (Schwarzenberg-Czerny 1996).</source>
         <translation>Her deneme periyodunda iki harmonikli bir Fourier serisi uydurur; o fitin F istatistiği (Schwarzenberg-Czerny 1996).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="31"/>
+        <location filename="../../ui/period_compare.py" line="32"/>
         <source>Generalised Lomb–Scargle (pulsating stars, weighted)</source>
         <translation>Genelleştirilmiş Lomb–Scargle (zonklayan yıldızlar, ağırlıklı)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="32"/>
+        <location filename="../../ui/period_compare.py" line="33"/>
         <source>Fits a sine wave with its own mean level at every trial period, each point weighted by its error (Zechmeister &amp; Kürster 2009).</source>
         <translation>Her deneme periyodunda kendi ortalama düzeyi olan bir sinüs dalgası uydurur; her nokta hatasıyla ağırlıklandırılır (Zechmeister &amp; Kürster 2009).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="34"/>
+        <location filename="../../ui/period_compare.py" line="35"/>
         <source>Multi-harmonic AoV (eclipsing binaries, any smooth shape)</source>
         <translation>Çok harmonikli AoV (örten çiftler, her düzgün biçim)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="35"/>
+        <location filename="../../ui/period_compare.py" line="36"/>
         <source>Fits a Fourier series of eight harmonics at every trial period, which resolves eclipses as narrow as about 1/16 of the cycle; the analysis-of-variance statistic of that fit (Schwarzenberg-Czerny 1996).</source>
         <translation>Her deneme periyodunda sekiz harmonikli bir Fourier serisi uydurur; bu, çevrimin yaklaşık 1/16&apos;sı kadar dar tutulmaları çözer; o uydurmanın varyans analizi istatistiği (Schwarzenberg-Czerny 1996).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="38"/>
+        <location filename="../../ui/period_compare.py" line="39"/>
         <source>Conditional entropy (sparse survey data)</source>
         <translation>Koşullu entropi (seyrek tarama verisi)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="39"/>
+        <location filename="../../ui/period_compare.py" line="40"/>
         <source>Folds the data on every trial period and measures how thin the folded curve is: the entropy of the brightness given the phase (Graham et al. 2013). Not for Algol-type binaries: it can pick half their period.</source>
         <translation>Veriyi her deneme periyodunda katlar ve katlanmış eğrinin ne kadar ince olduğunu ölçer: evreye göre parlaklığın entropisi (Graham ve ark. 2013). Algol türü çiftler için değil: periyotlarının yarısını seçebilir.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="42"/>
+        <location filename="../../ui/period_compare.py" line="43"/>
         <source>String length (eclipsing binaries, few points)</source>
         <translation>İp uzunluğu (örten çiftler, az nokta)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="43"/>
+        <location filename="../../ui/period_compare.py" line="44"/>
         <source>Folds the data on every trial period and adds the squared differences of neighbouring points in phase: the shorter the string, the smoother the fold (Lafler &amp; Kinman 1965).</source>
         <translation>Veriyi her deneme periyodunda katlar ve evrede komşu noktaların farklarının karelerini toplar: ip ne kadar kısaysa katlama o kadar düzgündür (Lafler &amp; Kinman 1965).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="50"/>
+        <location filename="../../ui/period_compare.py" line="47"/>
+        <source>Multiband Lomb–Scargle (several bands together)</source>
+        <translation>Çok bantlı Lomb–Scargle (birkaç bant birlikte)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="48"/>
+        <source>Fits a mean per band and a shared Fourier series at every trial period, so bands sampled at different times are searched together (VanderPlas &amp; Ivezić 2015).</source>
+        <translation>Her deneme periyodunda her banda bir ortalama ve ortak bir Fourier serisi uydurur; böylece farklı zamanlarda örneklenmiş bantlar birlikte aranır (VanderPlas &amp; Ivezić 2015).</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="54"/>
         <source>Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, Mathematics of the methods</source>
         <translation>Lomb–Scargle: sinüs benzeri eğriler (zonklamalar, lekeler); BLS: kısa, kutu biçimli düşüşler; PDM ve ANOVA: her biçimdeki eğriler, örneğin iki minimumlu örten çiftler. Formüller: Kılavuz, Yöntemlerin matematiği</translation>
     </message>
@@ -16006,84 +16021,84 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>{n} nokta, kaynak: {source}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="299"/>
+        <location filename="../../ui/period_page.py" line="301"/>
         <source>upper limits</source>
         <translation>üst sınırlar</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="327"/>
+        <location filename="../../ui/period_page.py" line="329"/>
         <source>outliers removed</source>
         <translation>aykırılar atıldı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="333"/>
+        <location filename="../../ui/period_page.py" line="335"/>
         <source>binned</source>
         <translation>gruplandı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="342"/>
+        <location filename="../../ui/period_page.py" line="344"/>
         <source>Fluxes must be positive to convert to magnitudes.</source>
         <translation>Kadire çevirmek için akılar pozitif olmalı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="351"/>
+        <location filename="../../ui/period_page.py" line="353"/>
         <source>magnitudes</source>
         <translation>kadir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="351"/>
+        <location filename="../../ui/period_page.py" line="353"/>
         <source>flux</source>
         <translation>akı</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="402"/>
+        <location filename="../../ui/period_page.py" line="404"/>
         <source>Left out</source>
         <translation>Dışarıda bırakılan</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="412"/>
+        <location filename="../../ui/period_page.py" line="414"/>
         <source>points deleted</source>
         <translation>noktalar silindi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="413"/>
+        <location filename="../../ui/period_page.py" line="415"/>
         <source>delete a point</source>
         <translation>nokta silme</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="429"/>
+        <location filename="../../ui/period_page.py" line="431"/>
         <source>bring back points</source>
         <translation>noktaları geri getir</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="429"/>
+        <location filename="../../ui/period_page.py" line="431"/>
         <source>points brought back</source>
         <translation>noktalar geri getirildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="446"/>
-        <location filename="../../ui/period_page.py" line="475"/>
+        <location filename="../../ui/period_page.py" line="448"/>
+        <location filename="../../ui/period_page.py" line="477"/>
         <source>Folded at {p:.6f} d (clicked peak).</source>
         <translation>{p:.6f} günde katlandı (tıklanan tepe).</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="459"/>
+        <location filename="../../ui/period_page.py" line="461"/>
         <source>Folded at {p:.6f} d.</source>
         <translation>{p:.6f} günde katlandı.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="511"/>
+        <location filename="../../ui/period_page.py" line="513"/>
         <source>Time − {t:.0f} (d)</source>
         <translation>Zaman − {t:.0f} (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="511"/>
+        <location filename="../../ui/period_page.py" line="513"/>
         <source>Time (d)</source>
         <translation>Zaman (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="389"/>
-        <location filename="../../ui/period_page.py" line="500"/>
+        <location filename="../../ui/period_page.py" line="391"/>
+        <location filename="../../ui/period_page.py" line="502"/>
         <source>Magnitude</source>
         <translation>Kadir</translation>
     </message>
@@ -16093,85 +16108,85 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Işık eğrisi grafiğinde bir noktaya tıklayarak onu dışarıda bırakın; içi boş bir noktaya tıklayarak geri getirin</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="520"/>
+        <location filename="../../ui/period_page.py" line="522"/>
         <source>Load light curve</source>
         <translation>Işık eğrisi yükle</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="532"/>
-        <location filename="../../ui/period_page.py" line="560"/>
+        <location filename="../../ui/period_page.py" line="534"/>
+        <location filename="../../ui/period_page.py" line="562"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="574"/>
+        <location filename="../../ui/period_page.py" line="576"/>
         <source>No light curve to save yet.</source>
         <translation>Henüz kaydedilecek ışık eğrisi yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="577"/>
+        <location filename="../../ui/period_page.py" line="579"/>
         <source>Save light curve</source>
         <translation>Işık eğrisini kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="583"/>
+        <location filename="../../ui/period_page.py" line="585"/>
         <source>Saved {n} points to {file}</source>
         <translation>{n} nokta {file} dosyasına kaydedildi</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="586"/>
+        <location filename="../../ui/period_page.py" line="588"/>
         <source>Searching…</source>
         <translation>Aranıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="599"/>
+        <location filename="../../ui/period_page.py" line="603"/>
         <source>Best period: {p:.6f} d</source>
         <translation>En iyi periyot: {p:.6f} gün</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="612"/>
+        <location filename="../../ui/period_page.py" line="616"/>
         <source>The data come in stretches {g:.0f} d apart: one cycle more or less across the gap ({p1:.6f} or {p2:.6f} d) fits almost as well. Check with the times of minimum (O−C).</source>
         <translation>Veri birbirinden {g:.0f} gün uzak parçalardan oluşuyor: boşluk boyunca bir döngü fazla ya da eksik sayan periyotlar ({p1:.6f} ya da {p2:.6f} gün) neredeyse aynı iyilikte uyar. Minimum zamanlarıyla (O−C) kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="625"/>
+        <location filename="../../ui/period_page.py" line="629"/>
         <source>(out of date: points were left out)</source>
         <translation>(güncel değil: bazı noktalar çıkarıldı)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="638"/>
+        <location filename="../../ui/period_page.py" line="642"/>
         <source>best period</source>
         <translation>en iyi periyot</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="640"/>
+        <location filename="../../ui/period_page.py" line="644"/>
         <source>aliases</source>
         <translation>takma ad periyotları</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="651"/>
+        <location filename="../../ui/period_page.py" line="655"/>
         <source>binned mean</source>
         <translation>bin ortalaması</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="623"/>
+        <location filename="../../ui/period_page.py" line="627"/>
         <source>Period (d)</source>
         <translation>Periyot (gün)</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="373"/>
-        <location filename="../../ui/period_page.py" line="633"/>
+        <location filename="../../ui/period_page.py" line="375"/>
+        <location filename="../../ui/period_page.py" line="637"/>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="656"/>
+        <location filename="../../ui/period_page.py" line="660"/>
         <source>Phase</source>
         <translation>Evre</translation>
     </message>
     <message>
-        <location filename="../../ui/period_page.py" line="389"/>
-        <location filename="../../ui/period_page.py" line="500"/>
+        <location filename="../../ui/period_page.py" line="391"/>
+        <location filename="../../ui/period_page.py" line="502"/>
         <source>Relative flux</source>
         <translation>Göreli akı</translation>
     </message>
@@ -16601,7 +16616,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/fold_bands.py" line="43"/>
         <source>Draws one folded panel per band, stacked, on the same phase axis, each with its own vertical range, at the fold&apos;s period and T0</source>
-        <translation>Her bant için bir katlanmış panel çizer; paneller aynı evre ekseninde üst üste durur, her birinin kendi dikey aralığı vardır; katlamanın periyodu ve T0'ı kullanılır</translation>
+        <translation>Her bant için bir katlanmış panel çizer; paneller aynı evre ekseninde üst üste durur, her birinin kendi dikey aralığı vardır; katlamanın periyodu ve T0&apos;ı kullanılır</translation>
     </message>
     <message>
         <location filename="../../ui/fold_bands.py" line="46"/>
@@ -24682,103 +24697,103 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Görüntüleri dönüştür</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="108"/>
+        <location filename="../../engine/io.py" line="109"/>
         <location filename="../../engine/titles.py" line="19"/>
         <source>Finder chart</source>
         <translation>Bulucu harita</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="109"/>
+        <location filename="../../engine/io.py" line="110"/>
         <source>Spectral classes</source>
         <translation>Tayf sınıfları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="110"/>
+        <location filename="../../engine/io.py" line="111"/>
         <source>Cleaned frequency spectrum</source>
         <translation>Temizlenmiş frekans tayfı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="111"/>
+        <location filename="../../engine/io.py" line="112"/>
         <source>Colour curve</source>
         <translation>Renk eğrisi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="112"/>
+        <location filename="../../engine/io.py" line="113"/>
         <source>Combined spectrum</source>
         <translation>Birleştirilmiş tayf</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="113"/>
+        <location filename="../../engine/io.py" line="114"/>
         <source>Spectra of the components</source>
         <translation>Bileşenlerin tayfları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="114"/>
+        <location filename="../../engine/io.py" line="115"/>
         <source>Light curves</source>
         <translation>Işık eğrileri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="119"/>
+        <location filename="../../engine/io.py" line="120"/>
         <source>Dark scale factors</source>
         <translation>Dark ölçek çarpanları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="121"/>
+        <location filename="../../engine/io.py" line="122"/>
         <source>Merged échelle spectrum</source>
         <translation>Birleştirilmiş eşel tayfı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="122"/>
+        <location filename="../../engine/io.py" line="123"/>
         <source>Masters that could not be made</source>
         <translation>Yapılamayan master kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="124"/>
+        <location filename="../../engine/io.py" line="125"/>
         <source>O−C fit</source>
         <translation>O−C uyumu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="125"/>
+        <location filename="../../engine/io.py" line="126"/>
         <source>Frequencies</source>
         <translation>Frekanslar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="126"/>
+        <location filename="../../engine/io.py" line="127"/>
         <source>Good frames</source>
         <translation>İyi kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="130"/>
+        <location filename="../../engine/io.py" line="131"/>
         <source>Labelled objects</source>
         <translation>Etiketlenmiş cisimler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="131"/>
+        <location filename="../../engine/io.py" line="132"/>
         <source>Master frames</source>
         <translation>Master kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="133"/>
+        <location filename="../../engine/io.py" line="134"/>
         <source>Times of maximum</source>
         <translation>Maksimum zamanları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="135"/>
+        <location filename="../../engine/io.py" line="136"/>
         <source>Missing calibration frames</source>
         <translation>Eksik kalibrasyon kareleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="136"/>
+        <location filename="../../engine/io.py" line="137"/>
         <source>Model fit</source>
         <translation>Model uyumu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="138"/>
+        <location filename="../../engine/io.py" line="139"/>
         <source>The night&apos;s plan</source>
         <translation>Gecenin planı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="139"/>
+        <location filename="../../engine/io.py" line="140"/>
         <location filename="../../engine/titles.py" line="20"/>
         <source>Minor planets in the field</source>
         <translation>Alandaki küçük gezegenler</translation>
@@ -24874,7 +24889,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Karşılaştırma yıldızı öner</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="175"/>
+        <location filename="../../engine/io.py" line="176"/>
         <location filename="../../engine/titles.py" line="43"/>
         <source>Transformation coefficients</source>
         <translation>Dönüşüm katsayıları</translation>
@@ -25025,7 +25040,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Villanova kataloğundan Kepler minimumları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="134"/>
+        <location filename="../../engine/io.py" line="135"/>
         <location filename="../../engine/titles.py" line="65"/>
         <source>Time of minimum</source>
         <translation>Minimum zamanı</translation>
@@ -25125,6 +25140,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <location filename="../../timeseries/steps.py" line="150"/>
         <source>Where the light curve comes from</source>
         <translation>Işık eğrisinin geldiği yer</translation>
+    </message>
+    <message>
+        <location filename="../../timeseries/steps.py" line="157"/>
+        <source>One band of the archive; empty: the first; all: every band together</source>
+        <translation>Arşivin tek bir bandı; boş: ilki; all: bütün bantlar birlikte</translation>
     </message>
     <message>
         <location filename="../../timeseries/steps.py" line="231"/>
@@ -25247,15 +25267,10 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Değerler kadirdir (tutulma onları büyütür)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="774"/>
+        <location filename="../../photometry/steps.py" line="797"/>
         <location filename="../../timeseries/steps.py" line="156"/>
         <source>Band</source>
         <translation>Bant</translation>
-    </message>
-    <message>
-        <location filename="../../timeseries/steps.py" line="157"/>
-        <source>One band of the archive; empty: the first</source>
-        <translation>Arşivin tek bir bandı; boş: ilki</translation>
     </message>
     <message>
         <location filename="../../timeseries/steps.py" line="192"/>
@@ -25268,7 +25283,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Üçüncü cisim (ışık-zaman etkisi) ya da apsidal hareket</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="641"/>
+        <location filename="../../photometry/steps.py" line="653"/>
         <location filename="../../timeseries/steps.py" line="200"/>
         <location filename="../../timeseries/steps.py" line="360"/>
         <source>Reference T0</source>
@@ -25280,57 +25295,57 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Efemerisin sıfır anı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="589"/>
+        <location filename="../../photometry/steps.py" line="601"/>
         <source>Most stars</source>
         <translation>En çok yıldız</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="590"/>
+        <location filename="../../photometry/steps.py" line="602"/>
         <source>The brightest stars of the field that are measured</source>
         <translation>Alanın ölçülen en parlak yıldızları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="597"/>
-        <location filename="../../photometry/steps.py" line="629"/>
-        <location filename="../../photometry/steps.py" line="669"/>
+        <location filename="../../photometry/steps.py" line="609"/>
+        <location filename="../../photometry/steps.py" line="641"/>
+        <location filename="../../photometry/steps.py" line="691"/>
         <location filename="../../spectroscopy/step_params.py" line="75"/>
         <location filename="../../spectroscopy/step_params.py" line="152"/>
         <source>Method</source>
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="598"/>
+        <location filename="../../photometry/steps.py" line="610"/>
         <source>Aperture photometry, or PSF fitting for crowded fields</source>
         <translation>Açıklık fotometrisi ya da kalabalık alanlar için PSF uydurma</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="605"/>
+        <location filename="../../photometry/steps.py" line="617"/>
         <source>Threshold</source>
         <translation>Eşik</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="606"/>
+        <location filename="../../photometry/steps.py" line="618"/>
         <source>How many times its expected scatter a star must vary to be listed</source>
         <translation>Listelenmesi için bir yıldızın beklenen saçılmasının kaç katı değişmesi gerektiği</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="616"/>
+        <location filename="../../photometry/steps.py" line="628"/>
         <source>Rule</source>
         <translation>Kural</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="617"/>
+        <location filename="../../photometry/steps.py" line="629"/>
         <source>snr: the radius of the best signal-to-noise; aij: AstroImageJ&apos;s, from the FWHM</source>
         <translation>snr: en iyi sinyal/gürültünün yarıçapı; aij: AstroImageJ&apos;ninki, FWHM&apos;den</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="642"/>
+        <location filename="../../photometry/steps.py" line="654"/>
         <source>With the period: every eclipse in the curve gets its own time</source>
         <translation>Periyotla birlikte: eğrideki her tutulma kendi zamanını alır</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="27"/>
-        <location filename="../../photometry/steps.py" line="650"/>
+        <location filename="../../photometry/steps.py" line="662"/>
         <location filename="../../timeseries/steps.py" line="209"/>
         <location filename="../../timeseries/steps.py" line="362"/>
         <source>Period</source>
@@ -25555,163 +25570,168 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>[yarıçap, gökyüzü iç, gökyüzü dış] üçlüleri; her yıldız en iyi sonucunu korur. Boş: yukarıdaki tek açıklık</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="651"/>
+        <location filename="../../photometry/steps.py" line="663"/>
         <location filename="../../timeseries/steps.py" line="210"/>
         <source>Period of the ephemeris used to count the cycles</source>
         <translation>Çevrimleri saymakta kullanılan efemeris periyodu</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="46"/>
-        <location filename="../../photometry/steps.py" line="657"/>
+        <location filename="../../photometry/steps.py" line="669"/>
         <source>Detrend against</source>
         <translation>Şunlara karşı eğilim gider</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="658"/>
+        <location filename="../../photometry/steps.py" line="670"/>
         <source>Airmass, sky, position… fitted with the transit (trapezoid only)</source>
         <translation>Hava kütlesi, gök, konum… geçişle birlikte fit edilir (yalnızca yamuk)</translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="52"/>
-        <location filename="../../photometry/steps.py" line="682"/>
+        <location filename="../../photometry/steps.py" line="705"/>
         <source>Shortest period</source>
         <translation>En kısa periyot</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="683"/>
+        <location filename="../../photometry/steps.py" line="706"/>
         <source>The search starts here</source>
         <translation>Arama buradan başlar</translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="61"/>
-        <location filename="../../photometry/steps.py" line="691"/>
+        <location filename="../../photometry/steps.py" line="714"/>
         <source>Longest period</source>
         <translation>En uzun periyot</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="692"/>
+        <location filename="../../photometry/steps.py" line="715"/>
         <source>Empty: half the time span</source>
         <translation>Boş: zaman aralığının yarısı</translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="31"/>
-        <location filename="../../photometry/steps.py" line="703"/>
+        <location filename="../../photometry/steps.py" line="726"/>
         <source>Outer sky radius</source>
         <translation>Dış gök yarıçapı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="422"/>
+        <location filename="../../photometry/steps.py" line="434"/>
         <source>Ask the catalogues again</source>
         <translation>Kataloglara yeniden sor</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="423"/>
+        <location filename="../../photometry/steps.py" line="435"/>
         <source>Not the answers saved from an earlier look-up</source>
         <translation>Önceki aramadan kaydedilmiş cevaplar değil</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="704"/>
+        <location filename="../../photometry/steps.py" line="692"/>
+        <source>Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)</source>
+        <translation>Zonklu yıldızlar: Lomb–Scargle ya da genelleştirilmişi; geçişler: kutu en küçük kareler (BLS); örten çiftler: çok harmonikli AoV, evre dağılımı ya da ip uzunluğu; seyrek tarama verisi: koşullu entropi; birkaç bant birlikte: çok bantlı (her noktanın bandını ister)</translation>
+    </message>
+    <message>
+        <location filename="../../photometry/steps.py" line="727"/>
         <source>No other star may fall inside it</source>
         <translation>İçine başka yıldız düşmemeli</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="712"/>
+        <location filename="../../photometry/steps.py" line="735"/>
         <source>Comparison stars</source>
         <translation>Karşılaştırma yıldızları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="713"/>
+        <location filename="../../photometry/steps.py" line="736"/>
         <source>How many to suggest</source>
         <translation>Kaç tane önerileceği</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="730"/>
+        <location filename="../../photometry/steps.py" line="753"/>
         <source>FWHM limit</source>
         <translation>FWHM sınırı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="731"/>
+        <location filename="../../photometry/steps.py" line="754"/>
         <source>A frame whose FWHM exceeds this times the median is bad (focus, trails)</source>
         <translation>FWHM&apos;si ortancanın bu katını aşan kare kötüdür (odak, iz)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="739"/>
+        <location filename="../../photometry/steps.py" line="762"/>
         <source>Star fraction</source>
         <translation>Yıldız oranı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="740"/>
+        <location filename="../../photometry/steps.py" line="763"/>
         <source>A frame that finds fewer than this share of the stars is bad (clouds)</source>
         <translation>Yıldızların bu payından azını bulan kare kötüdür (bulut)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="747"/>
+        <location filename="../../photometry/steps.py" line="770"/>
         <source>Sky limit</source>
         <translation>Gök sınırı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="748"/>
+        <location filename="../../photometry/steps.py" line="771"/>
         <source>A frame whose sky exceeds this times the median is bad (Moon, twilight)</source>
         <translation>Gök değeri ortancanın bu katını aşan kare kötüdür (Ay, alacakaranlık)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="757"/>
+        <location filename="../../photometry/steps.py" line="780"/>
         <source>First band</source>
         <translation>Birinci bant</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="758"/>
+        <location filename="../../photometry/steps.py" line="781"/>
         <source>The filter of the first image</source>
         <translation>Birinci görüntünün filtresi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="764"/>
+        <location filename="../../photometry/steps.py" line="787"/>
         <source>Second band</source>
         <translation>İkinci bant</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="765"/>
+        <location filename="../../photometry/steps.py" line="788"/>
         <source>The filter of the second image</source>
         <translation>İkinci görüntünün filtresi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="775"/>
+        <location filename="../../photometry/steps.py" line="798"/>
         <source>The band of the standard magnitudes</source>
         <translation>Standart kadirlerin bandı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="783"/>
+        <location filename="../../photometry/steps.py" line="806"/>
         <source>auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field&apos;s AAVSO sequence</source>
         <translation>auto: Gaia GSPC, APASS, Gaia renkleri; apass: önce APASS; aavso: alanın AAVSO dizisi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="795"/>
+        <location filename="../../photometry/steps.py" line="818"/>
         <location filename="../../timeseries/steps.py" line="125"/>
         <source>Mission</source>
         <translation>Görev</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="796"/>
+        <location filename="../../photometry/steps.py" line="819"/>
         <source>The space telescope whose light curves are fetched</source>
         <translation>Işık eğrileri alınan uzay teleskobu</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="811"/>
+        <location filename="../../photometry/steps.py" line="834"/>
         <source>Flagged points left out</source>
         <translation>Dışarıda bırakılan bayraklı noktalar</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="812"/>
+        <location filename="../../photometry/steps.py" line="835"/>
         <source>default: points the pipeline marks as useless; hard: also those that may be good; none: keep all</source>
         <translation>default: işlem hattının işe yaramaz dediği noktalar; hard: iyi olabilecekler de; none: hepsi kalır</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="820"/>
+        <location filename="../../photometry/steps.py" line="843"/>
         <source>Products</source>
         <translation>Ürünler</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="821"/>
+        <location filename="../../photometry/steps.py" line="844"/>
         <source>The archive&apos;s light curves chosen per sector; empty: the usual pipeline</source>
         <translation>Arşivin her sektör için seçilen ışık eğrileri; boş: olağan işlem hattı</translation>
     </message>
@@ -25762,7 +25782,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../engine/io.py" line="29"/>
-        <location filename="../../engine/io.py" line="67"/>
+        <location filename="../../engine/io.py" line="68"/>
         <source>Output file</source>
         <translation>Çıktı dosyası</translation>
     </message>
@@ -25778,627 +25798,627 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../engine/io.py" line="32"/>
+        <source>Band of each point</source>
+        <translation>Her noktanın bandı</translation>
+    </message>
+    <message>
+        <location filename="../../engine/io.py" line="33"/>
         <source>Velocity errors</source>
         <translation>Hız hataları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="33"/>
+        <location filename="../../engine/io.py" line="34"/>
         <source>Velocity errors, second star</source>
         <translation>Hız hataları, ikinci yıldız</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="34"/>
+        <location filename="../../engine/io.py" line="35"/>
         <source>Folder for the exported files</source>
         <translation>Dışa aktarılan dosyaların klasörü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="35"/>
+        <location filename="../../engine/io.py" line="36"/>
         <source>Band formula</source>
         <translation>Bant formülü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="36"/>
+        <location filename="../../engine/io.py" line="37"/>
         <source>The field&apos;s Gaia stars (pixels, G)</source>
         <translation>Alanın Gaia yıldızları (piksel, G)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="37"/>
+        <location filename="../../engine/io.py" line="38"/>
         <source>The stars by the sky (RA, Dec)</source>
         <translation>Gökteki konumlarıyla yıldızlar (RA, Dec)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="38"/>
+        <location filename="../../engine/io.py" line="39"/>
         <source>Check stars and other targets (x y)</source>
         <translation>Kontrol yıldızları ve diğer hedefler (x y)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="39"/>
+        <location filename="../../engine/io.py" line="40"/>
         <source>Identified field</source>
         <translation>Tanımlanan alan</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="40"/>
+        <location filename="../../engine/io.py" line="41"/>
         <source>Position in the first frame (x y)</source>
         <translation>İlk karedeki konum (x y)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="41"/>
+        <location filename="../../engine/io.py" line="42"/>
         <source>Flat frame</source>
         <translation>Flat karesi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="42"/>
-        <location filename="../../photometry/steps.py" line="803"/>
+        <location filename="../../engine/io.py" line="43"/>
+        <location filename="../../photometry/steps.py" line="826"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="43"/>
+        <location filename="../../engine/io.py" line="44"/>
         <source>Folder of the night&apos;s frames</source>
         <translation>Gecenin kareleri klasörü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="44"/>
+        <location filename="../../engine/io.py" line="45"/>
         <source>Frames</source>
         <translation>Kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="45"/>
+        <location filename="../../engine/io.py" line="46"/>
         <source>Green frame</source>
         <translation>Yeşil kare</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="46"/>
+        <location filename="../../engine/io.py" line="47"/>
         <source>Folder of model spectra</source>
         <translation>Model tayflarının klasörü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="47"/>
+        <location filename="../../engine/io.py" line="48"/>
         <source>Line identifications</source>
         <translation>Çizgi tanımları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="48"/>
+        <location filename="../../engine/io.py" line="49"/>
         <source>Image</source>
         <translation>Görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="49"/>
+        <location filename="../../engine/io.py" line="50"/>
         <source>Image in the first filter</source>
         <translation>Birinci filtredeki görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="50"/>
+        <location filename="../../engine/io.py" line="51"/>
         <source>Image in the second filter</source>
         <translation>İkinci filtredeki görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="51"/>
+        <location filename="../../engine/io.py" line="52"/>
         <source>Images</source>
         <translation>Görüntüler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="52"/>
+        <location filename="../../engine/io.py" line="53"/>
         <source>Position in the last frame (x y)</source>
         <translation>Son karedeki konum (x y)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="53"/>
+        <location filename="../../engine/io.py" line="54"/>
         <source>Library of standard spectra</source>
         <translation>Standart tayf kütüphanesi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="55"/>
+        <location filename="../../engine/io.py" line="56"/>
         <source>Light curve</source>
         <translation>Işık eğrisi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="56"/>
+        <location filename="../../engine/io.py" line="57"/>
         <source>Light curves of the transits</source>
         <translation>Geçişlerin ışık eğrileri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="57"/>
+        <location filename="../../engine/io.py" line="58"/>
         <source>Light ratio of the two stars</source>
         <translation>İki yıldızın ışık oranı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="58"/>
+        <location filename="../../engine/io.py" line="59"/>
         <source>Folder of the lights</source>
         <translation>Işık kareleri klasörü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="59"/>
+        <location filename="../../engine/io.py" line="60"/>
         <source>Measures of the visual binary</source>
         <translation>Görsel çiftin ölçümleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="60"/>
+        <location filename="../../engine/io.py" line="61"/>
         <source>Kepler Input Catalogue number (KIC)</source>
         <translation>Kepler Girdi Kataloğu numarası (KIC)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="61"/>
+        <location filename="../../engine/io.py" line="62"/>
         <source>Times of minimum</source>
         <translation>Minimum zamanları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="62"/>
+        <location filename="../../engine/io.py" line="63"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="63"/>
+        <location filename="../../engine/io.py" line="64"/>
         <source>Ordinary images (x y)</source>
         <translation>Olağan görüntüler (x y)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="64"/>
+        <location filename="../../engine/io.py" line="65"/>
         <source>Operation</source>
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="65"/>
+        <location filename="../../engine/io.py" line="66"/>
         <source>Spectroscopic orbit</source>
         <translation>Tayfsal yörünge</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="66"/>
+        <location filename="../../engine/io.py" line="67"/>
         <source>Other images</source>
         <translation>Diğer görüntüler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="68"/>
+        <location filename="../../engine/io.py" line="69"/>
         <source>Folder for masters and calibrated frames</source>
         <translation>Master ve kalibre kareler klasörü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="69"/>
+        <location filename="../../engine/io.py" line="70"/>
         <source>Right ascension (°)</source>
         <translation>Sağ açıklık (°)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="70"/>
+        <location filename="../../engine/io.py" line="71"/>
         <source>Raster image</source>
         <translation>Raster görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="71"/>
+        <location filename="../../engine/io.py" line="72"/>
         <source>Red frame</source>
         <translation>Kırmızı kare</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="72"/>
+        <location filename="../../engine/io.py" line="73"/>
         <source>Frame the stars were marked on</source>
         <translation>Yıldızların işaretlendiği kare</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="73"/>
-        <location filename="../../engine/io.py" line="165"/>
+        <location filename="../../engine/io.py" line="74"/>
+        <location filename="../../engine/io.py" line="166"/>
         <source>Radial velocities</source>
         <translation>Dikine hızlar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="74"/>
+        <location filename="../../engine/io.py" line="75"/>
         <source>Radial velocities, first star</source>
         <translation>Dikine hızlar, birinci yıldız</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="75"/>
+        <location filename="../../engine/io.py" line="76"/>
         <source>Radial velocities, second star</source>
         <translation>Dikine hızlar, ikinci yıldız</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="76"/>
+        <location filename="../../engine/io.py" line="77"/>
         <source>Science frame</source>
         <translation>Bilim karesi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="77"/>
+        <location filename="../../engine/io.py" line="78"/>
         <source>Observatory site</source>
         <translation>Gözlemevi konumu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="78"/>
+        <location filename="../../engine/io.py" line="79"/>
         <source>File to copy</source>
         <translation>Kopyalanacak dosya</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="79"/>
+        <location filename="../../engine/io.py" line="80"/>
         <source>Spectra</source>
         <translation>Tayflar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="80"/>
+        <location filename="../../engine/io.py" line="81"/>
         <source>Spectrum</source>
         <translation>Tayf</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="81"/>
+        <location filename="../../engine/io.py" line="82"/>
         <source>Spectrum of the telluric standard</source>
         <translation>Tellürik standardın tayfı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="82"/>
+        <location filename="../../engine/io.py" line="83"/>
         <source>Starting values</source>
         <translation>Başlangıç değerleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="83"/>
+        <location filename="../../engine/io.py" line="84"/>
         <source>Solar spectrum</source>
         <translation>Güneş tayfı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="84"/>
+        <location filename="../../engine/io.py" line="85"/>
         <source>Target</source>
         <translation>Hedef</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="85"/>
+        <location filename="../../engine/io.py" line="86"/>
         <source>Target position in the first frame (x y)</source>
         <translation>Hedefin ilk karedeki konumu (x y)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="86"/>
+        <location filename="../../engine/io.py" line="87"/>
         <source>Targets</source>
         <translation>Hedefler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="87"/>
+        <location filename="../../engine/io.py" line="88"/>
         <source>Template spectrum</source>
         <translation>Şablon tayf</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="88"/>
+        <location filename="../../engine/io.py" line="89"/>
         <source>Template of the second star</source>
         <translation>İkinci yıldızın şablonu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="89"/>
+        <location filename="../../engine/io.py" line="90"/>
         <source>Times</source>
         <translation>Zamanlar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="90"/>
+        <location filename="../../engine/io.py" line="91"/>
         <source>Radial velocities (time, rv, rv_err)</source>
         <translation>Dikine hızlar (time, rv, rv_err)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="92"/>
+        <location filename="../../engine/io.py" line="93"/>
         <source>Folder for the practice data</source>
         <translation>Alıştırma verisi için klasör</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="98"/>
+        <location filename="../../engine/io.py" line="99"/>
         <source>Measurements at each aperture radius</source>
         <translation>Her açıklık yarıçapındaki ölçümler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="99"/>
+        <location filename="../../engine/io.py" line="100"/>
         <source>Calibrated arc frames</source>
         <translation>Kalibre edilmiş ark kareleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="100"/>
+        <location filename="../../engine/io.py" line="101"/>
         <source>Stellar parameters</source>
         <translation>Yıldız parametreleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="101"/>
+        <location filename="../../engine/io.py" line="102"/>
         <source>Best period</source>
         <translation>En iyi periyot</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="102"/>
+        <location filename="../../engine/io.py" line="103"/>
         <source>Calibrated frames</source>
         <translation>Kalibre edilmiş kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="103"/>
+        <location filename="../../engine/io.py" line="104"/>
         <source>Difference-imaging flux changes</source>
         <translation>Fark görüntüleme akı değişimleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="104"/>
+        <location filename="../../engine/io.py" line="105"/>
         <location filename="../../engine/titles.py" line="40"/>
         <source>Nearby-eclipsing-binary check</source>
         <translation>Yakın örten çift denetimi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="105"/>
+        <location filename="../../engine/io.py" line="106"/>
         <source>Transit fit</source>
         <translation>Geçiş uydurması</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="106"/>
+        <location filename="../../engine/io.py" line="107"/>
         <source>Catalogue magnitudes</source>
         <translation>Katalog kadirleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="107"/>
+        <location filename="../../engine/io.py" line="108"/>
         <source>Catalogue stars</source>
         <translation>Katalog yıldızları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="115"/>
+        <location filename="../../engine/io.py" line="116"/>
         <source>How each master was combined</source>
         <translation>Her ana karenin birleştirilme yöntemi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="116"/>
+        <location filename="../../engine/io.py" line="117"/>
         <source>Flat corrected with the night sky</source>
         <translation>Gece göğüyle düzeltilmiş flat</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="117"/>
+        <location filename="../../engine/io.py" line="118"/>
         <source>Illumination correction</source>
         <translation>Aydınlatma düzeltmesi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="118"/>
+        <location filename="../../engine/io.py" line="119"/>
         <source>Range of the illumination correction (%)</source>
         <translation>Aydınlatma düzeltmesinin aralığı (%)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="120"/>
+        <location filename="../../engine/io.py" line="121"/>
         <source>Satellite trails found in the lights</source>
         <translation>Işık karelerinde bulunan uydu izleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="123"/>
+        <location filename="../../engine/io.py" line="124"/>
         <source>The lights before and after calibration</source>
         <translation>Light kareler kalibrasyondan önce ve sonra</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="127"/>
+        <location filename="../../engine/io.py" line="128"/>
         <source>Afρ of the comet</source>
         <translation>Kuyruklu yıldızın Afρ değeri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="128"/>
+        <location filename="../../engine/io.py" line="129"/>
         <source>Timing methods compared</source>
         <translation>Karşılaştırılan zamanlama yöntemleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="129"/>
+        <location filename="../../engine/io.py" line="130"/>
         <source>Isophote profile</source>
         <translation>İzofot profili</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="132"/>
+        <location filename="../../engine/io.py" line="133"/>
         <source>Recovered fraction over periods and amplitudes</source>
         <translation>Periyotlar ve genlikler üzerinde geri bulunan oran</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="137"/>
+        <location filename="../../engine/io.py" line="138"/>
         <source>Parameter scan</source>
         <translation>Parametre taraması</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="140"/>
+        <location filename="../../engine/io.py" line="141"/>
         <source>Times of the eclipses (cycle, time, error, kind)</source>
         <translation>Tutulmaların zamanları (çevrim, zaman, hata, tür)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="141"/>
+        <location filename="../../engine/io.py" line="142"/>
         <source>Occultation fit</source>
         <translation>Örtülme uydurması</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="142"/>
+        <location filename="../../engine/io.py" line="143"/>
         <source>Échelle orders</source>
         <translation>Eşel düzenleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="143"/>
+        <location filename="../../engine/io.py" line="144"/>
         <source>Passed</source>
         <translation>Geçti</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="144"/>
+        <location filename="../../engine/io.py" line="145"/>
         <source>Path</source>
         <translation>Yol</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="145"/>
+        <location filename="../../engine/io.py" line="146"/>
         <source>Highest peaks and their aliases</source>
         <translation>En yüksek tepeler ve örtüşmeleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="146"/>
+        <location filename="../../engine/io.py" line="147"/>
         <source>False-alarm probability</source>
         <translation>Yanlış alarm olasılığı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="148"/>
+        <location filename="../../engine/io.py" line="149"/>
         <source>Signal-to-noise ratio of each listed peak (Breger et al. 1993)</source>
         <translation>Listelenen her tepenin sinyal/gürültü oranı (Breger ve ark. 1993)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="150"/>
+        <location filename="../../engine/io.py" line="151"/>
         <source>False-alarm probability of each listed peak</source>
         <translation>Listelenen her tepenin yanlış alarm olasılığı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="151"/>
+        <location filename="../../engine/io.py" line="152"/>
         <source>Periods</source>
         <translation>Periyotlar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="152"/>
+        <location filename="../../engine/io.py" line="153"/>
         <source>Polarisation</source>
         <translation>Kutuplanma</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="153"/>
+        <location filename="../../engine/io.py" line="154"/>
         <source>Positions</source>
         <translation>Konumlar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="154"/>
+        <location filename="../../engine/io.py" line="155"/>
         <source>Periodogram</source>
         <translation>Periyodogram</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="155"/>
+        <location filename="../../engine/io.py" line="156"/>
         <source>Problems found</source>
         <translation>Bulunan sorunlar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="156"/>
+        <location filename="../../engine/io.py" line="157"/>
         <source>Product image</source>
         <translation>Ürün görüntüsü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="157"/>
+        <location filename="../../engine/io.py" line="158"/>
         <source>Light curves in the archive</source>
         <translation>Arşivdeki ışık eğrileri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="158"/>
+        <location filename="../../engine/io.py" line="159"/>
         <source>Frame quality</source>
         <translation>Kare kalitesi</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="159"/>
+        <location filename="../../engine/io.py" line="160"/>
         <source>Camera raw files converted to FITS</source>
         <translation>FITS&apos;e çevrilen kamera ham dosyaları</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="160"/>
+        <location filename="../../engine/io.py" line="161"/>
         <source>Report</source>
         <translation>Rapor</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="161"/>
+        <location filename="../../engine/io.py" line="162"/>
         <source>Residual frequency spectrum</source>
         <translation>Artık frekans tayfı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="162"/>
+        <location filename="../../engine/io.py" line="163"/>
         <source>Colour image</source>
         <translation>Renkli görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="163"/>
+        <location filename="../../engine/io.py" line="164"/>
         <source>Scatter of the residuals</source>
         <translation>Artıkların saçılması</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="164"/>
+        <location filename="../../engine/io.py" line="165"/>
         <source>Global fit</source>
         <translation>Genel uydurma</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="166"/>
+        <location filename="../../engine/io.py" line="167"/>
         <source>TESS sectors (camera, CCD)</source>
         <translation>TESS sektörleri (kamera, CCD)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="167"/>
+        <location filename="../../engine/io.py" line="168"/>
         <source>Spectra left out</source>
         <translation>Dışarıda bırakılan tayflar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="168"/>
+        <location filename="../../engine/io.py" line="169"/>
         <source>Plate-solved image</source>
         <translation>Plaka çözümü yapılmış görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="169"/>
+        <location filename="../../engine/io.py" line="170"/>
         <source>Stacked image</source>
         <translation>Yığılmış görüntü</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="54"/>
-        <location filename="../../engine/io.py" line="170"/>
+        <location filename="../../engine/io.py" line="55"/>
+        <location filename="../../engine/io.py" line="171"/>
         <source>Light-curve file (.lc.ecsv)</source>
         <translation>Işık eğrisi dosyası (.lc.ecsv)</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="172"/>
+        <location filename="../../engine/io.py" line="173"/>
         <source>Status</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="173"/>
+        <location filename="../../engine/io.py" line="174"/>
         <source>Reference time</source>
         <translation>Referans zamanı</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="174"/>
+        <location filename="../../engine/io.py" line="175"/>
         <source>Telluric-corrected spectrum</source>
         <translation>Tellürik düzeltmesi yapılmış tayf</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="176"/>
+        <location filename="../../engine/io.py" line="177"/>
         <source>True values of the practice data</source>
         <translation>Alıştırma verisinin gerçek değerleri</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="177"/>
+        <location filename="../../engine/io.py" line="178"/>
         <source>Frames without a solution</source>
         <translation>Çözümü olmayan kareler</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="178"/>
+        <location filename="../../engine/io.py" line="179"/>
         <source>Variability of the stars</source>
         <translation>Yıldızların değişkenliği</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="179"/>
+        <location filename="../../engine/io.py" line="180"/>
         <source>Quick period of each candidate</source>
         <translation>Her adayın hızlı periyodu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="180"/>
+        <location filename="../../engine/io.py" line="181"/>
         <source>Warnings</source>
         <translation>Uyarılar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="181"/>
+        <location filename="../../engine/io.py" line="182"/>
         <source>Spectral window</source>
         <translation>Tayfsal pencere</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="182"/>
+        <location filename="../../engine/io.py" line="183"/>
         <source>Files written</source>
         <translation>Yazılan dosyalar</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="183"/>
+        <location filename="../../engine/io.py" line="184"/>
         <location filename="../../photometry/comet_step.py" line="72"/>
         <location filename="../../photometry/isophote_step.py" line="44"/>
         <source>Zero point</source>
         <translation>Sıfır noktası</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="630"/>
+        <location filename="../../photometry/steps.py" line="642"/>
         <source>Kwee–van Woerden for eclipses, a trapezoid for transits; or Mikulášek&apos;s eclipse model, a Gaussian, a Lorentzian, the bisector or a polynomial (each with its three errors)</source>
         <translation>Örten çiftler için Kwee–van Woerden, geçişler için yamuk; ya da Mikulášek&apos;in tutulma modeli, Gauss, Lorentz, açıortay (bisektör) veya polinom (her biri üç hatasıyla)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="670"/>
-        <source>Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy</source>
-        <translation>Zonklu yıldızlar: Lomb–Scargle ya da genelleştirilmişi; geçişler: kutu en küçük kareler (BLS); örten çiftler: çok harmonikli AoV, evre dağılımı ya da ip uzunluğu; seyrek tarama verisi: koşullu entropi</translation>
-    </message>
-    <message>
-        <location filename="../../photometry/steps.py" line="719"/>
+        <location filename="../../photometry/steps.py" line="742"/>
         <source>Comparison-star rules</source>
         <translation>Karşılaştırma yıldızı kuralları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="720"/>
+        <location filename="../../photometry/steps.py" line="743"/>
         <source>The rules&apos; settings; each star left out is given its reason (with a field)</source>
         <translation>Kuralların ayarları; dışarıda bırakılan her yıldızın gerekçesi verilir (alan tanımlıysa)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="782"/>
+        <location filename="../../photometry/steps.py" line="805"/>
         <source>Magnitudes from</source>
         <translation>Kadirlerin kaynağı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="804"/>
+        <location filename="../../photometry/steps.py" line="827"/>
         <source>PDCSAP: corrected for the spacecraft; SAP: as measured</source>
         <translation>PDCSAP: uzay aracı için düzeltilmiş; SAP: ölçüldüğü gibi</translation>
     </message>
@@ -26652,22 +26672,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Aynı anda ölçülen başka açıklık yarıçapları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="833"/>
+        <location filename="../../photometry/steps.py" line="856"/>
         <source>Colour coefficient</source>
         <translation>Renk katsayısı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="834"/>
+        <location filename="../../photometry/steps.py" line="857"/>
         <source>T_ab of the transformation; with the comparison colour, a standard colour</source>
         <translation>Dönüşümün T_ab&apos;si; karşılaştırma rengiyle standart bir renk verir</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="841"/>
+        <location filename="../../photometry/steps.py" line="864"/>
         <source>Comparison colour</source>
         <translation>Karşılaştırma rengi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="842"/>
+        <location filename="../../photometry/steps.py" line="865"/>
         <source>The comparison ensemble&apos;s catalogue colour</source>
         <translation>Karşılaştırma topluluğunun katalog rengi</translation>
     </message>
@@ -27477,7 +27497,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Çapraz ilişki (ikinci şablonla TODCOR) ya da genişleme fonksiyonu</translation>
     </message>
     <message>
-        <location filename="../../engine/io.py" line="171"/>
+        <location filename="../../engine/io.py" line="172"/>
         <location filename="../../spectroscopy/step_params.py" line="161"/>
         <source>Stars</source>
         <translation>Yıldızlar</translation>

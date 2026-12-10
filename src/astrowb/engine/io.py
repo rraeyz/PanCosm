@@ -29,6 +29,7 @@ INPUTS = {
     "destination": IO("new_file", QT_TRANSLATE_NOOP("Steps", "Output file")),
     "e_xy": IO("positions", QT_TRANSLATE_NOOP("Steps", "Extraordinary images (x y)")),
     "err": IO("object", QT_TRANSLATE_NOOP("Steps", "Errors")),
+    "point_bands": IO("object", QT_TRANSLATE_NOOP("Steps", "Band of each point")),
     "error": IO("object", QT_TRANSLATE_NOOP("Steps", "Velocity errors")),
     "error2": IO("object", QT_TRANSLATE_NOOP("Steps", "Velocity errors, second star")),
     "export_dir": IO("new_folder", QT_TRANSLATE_NOOP("Steps", "Folder for the exported files")),

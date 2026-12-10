@@ -6,6 +6,7 @@ import numpy as np
 from PySide6.QtCore import QCoreApplication, Qt
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QPushButton
 
+from .fold_bands import band_names, point_bands, set_bands
 from .kit.table_view import DataTable
 from .messages import translate as message
 
@@ -43,6 +44,9 @@ def method_box(page):
          translate("PeriodPage", "Folds the data on every trial period and adds the squared differences of "
                    "neighbouring points in phase: the shorter the string, the smoother the fold (Lafler & Kinman "
                    "1965).")),
+        ("multiband", translate("PeriodPage", "Multiband Lomb–Scargle (several bands together)"),
+         translate("PeriodPage", "Fits a mean per band and a shared Fourier series at every trial period, so bands "
+                   "sampled at different times are searched together (VanderPlas & Ivezić 2015).")),
     ):  # fmt: skip
         box.addItem(label, key)
         box.setItemData(box.count() - 1, about, Qt.ToolTipRole)
@@ -55,6 +59,19 @@ def method_box(page):
         )
     )
     return box
+
+
+def take_bands(page, labels):
+    """A light curve just loaded with a band per point (or None): two bands or more choose the multiband search."""
+    set_bands(page, labels)
+    if len(band_names(page)) > 1:
+        page.method.setCurrentIndex(page.method.findData("multiband"))
+
+
+def compared(page):
+    """The chooser's methods to compare: multiband only when the light curve has two bands or more."""
+    keys = [page.method.itemData(i) for i in range(page.method.count())]
+    return [m for m in keys if m != "multiband" or len(band_names(page)) > 1]
 
 
 def search_row(page):
@@ -83,7 +100,9 @@ def compare(main, page):
     """Every method of the chooser as its own timeseries.period task (off the interface's thread)."""
     page.compare_runs = runs = {}  # a newer comparison replaces this dict: late answers of the old one are dropped
     inputs = {"time": page.time, "flux": page.flux} | ({} if page.err is None else {"err": page.err})
-    for m in (page.method.itemData(i) for i in range(page.method.count())):
+    inputs |= {"point_bands": point_bands(page)} if len(band_names(page)) > 1 else {}
+    page.compare_methods = compared(page)
+    for m in page.compare_methods:
 
         def answer(value, m=m):
             if page.compare_runs is runs:
@@ -105,17 +124,17 @@ def show(page):
               translate("PeriodCompare", "Highest power"), translate("PeriodCompare", "FAP"),
               translate("PeriodCompare", "Note")]  # fmt: skip
     cells, keys = [], []
-    for i in range(page.method.count()):
-        m, out = page.method.itemData(i), page.compare_runs.get(page.method.itemData(i))
+    for m in page.compare_methods:
+        out, name = page.compare_runs.get(m), page.method.itemText(page.method.findData(m))
         if not isinstance(out, dict):
             note = translate("PeriodCompare", "searching…") if out is None else message(out)
-            cells.append([page.method.itemText(i), "", "", "", note])
+            cells.append([name, "", "", "", note])
             keys.append(None)
             continue
         peaks = out.get("peaks") or [{}]
         fap = out.get("fap")
         note = message(peaks[0]["note"]) if peaks[0].get("note") else ""
-        cells.append([page.method.itemText(i), f"{out['best']:.6f}", f"{np.nanmax(out['power']):.4g}",
+        cells.append([name, f"{out['best']:.6f}", f"{np.nanmax(out['power']):.4g}",
                       "" if fap is None else f"{fap:.2g}", note])  # fmt: skip
         keys.append(m)
     page.compared.set_data(header, cells, keys)

@@ -12,6 +12,7 @@ position (barycentric correction and TDB-UTC), so they can be joined with TESS o
 
 import csv
 import io
+from collections import Counter
 
 import numpy as np
 
@@ -98,9 +99,12 @@ def _limit(row):
 def to_light_curve(rows, coord=None, band=None, source=""):
     """Relative-flux light curve of one band's measurements. With coord (SkyCoord) times become BJD_TDB.
     Beside it, on the same flux scale and never in it: "upper_limits" (of the band and the visual estimates) and,
-    when the band is not visual, "visual" (AAVSO's visual estimates), each {time, rel_flux, mag}."""
+    when the band is not visual, "visual" (AAVSO's visual estimates), each {time, rel_flux, mag}.
+    band "all": every band at once (_all_bands)."""
     if not rows:
         raise ValueError("no measurements in the file")
+    if band == "all":
+        return _all_bands(rows, coord, source)
     bands = [r[4] for r in rows]
     measured = [r[4] for r in rows if not _limit(r)]
     band = band or (max(set(measured), key=measured.count) if measured else bands[0])
@@ -146,6 +150,33 @@ def to_light_curve(rows, coord=None, band=None, source=""):
         "bands": sorted(set(bands)),
         "source": f"{source} {band}".strip(),
     } | extra
+
+
+def _all_bands(rows, coord, source):
+    """Every band with at least 3 measured points (visual estimates stay aside), each converted and normalised on its
+    own as one band is, joined in time order (PER-13): "point_bands" holds a label per point, "band" the names joined by
+    "+". With one such band, that band's light curve as above. Upper limits seen by several bands are kept once, on
+    the first band's scale; "visual" comes on the first (most numerous) band's scale."""
+    count = Counter(r[4] for r in rows if not _limit(r) and r[4] != VISUAL)
+    names = [b for b, n in sorted(count.items(), key=lambda bn: (-bn[1], bn[0])) if n >= 3]
+    if len(names) < 2:
+        return to_light_curve(rows, coord, names[0] if names else None, source)
+    parts = [to_light_curve(rows, coord, b, source) for b in names]
+    order = np.argsort(np.concatenate([p["time"] for p in parts]), kind="stable")
+    out = parts[0] | {
+        k: np.concatenate([np.asarray(p[k], float) for p in parts])[order].tolist()
+        for k in ("time", "rel_flux", "rel_flux_err", "mag")
+    }
+    limits = {}
+    for p in parts:
+        u = p["upper_limits"]
+        for t, f, m in zip(u["time"], u["rel_flux"], u["mag"], strict=True):
+            limits.setdefault((t, m), (t, f, m))
+    kept = sorted(limits.values())
+    out["upper_limits"] = {k: [row[i] for row in kept] for i, k in enumerate(("time", "rel_flux", "mag"))}
+    labels = np.concatenate([[b] * len(p["time"]) for b, p in zip(names, parts, strict=True)])[order]
+    band = "+".join(names)
+    return out | {"point_bands": labels.tolist(), "band": band, "source": f"{source} {band}".strip()}
 
 
 def hjd_notes(text, times):

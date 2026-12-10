@@ -389,7 +389,7 @@ def make_lightcurve_page(main):
                 "timeseries",
                 "timeseries.survey_lc",
                 inputs,
-                {"source": mission},
+                {"source": mission, "band": "all"},  # PER-13: every band, searched together
                 on_done=done,
                 on_fail=pp.source.setText,
             )

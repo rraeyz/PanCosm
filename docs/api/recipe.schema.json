@@ -3378,7 +3378,7 @@
          "type": "object",
          "properties": {
           "method": {
-           "description": "Method: Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy",
+           "description": "Method: Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)",
            "enum": [
             "lomb-scargle",
             "bls",
@@ -3388,6 +3388,7 @@
             "aovmh",
             "conditional_entropy",
             "string_length",
+            "multiband",
             null
            ]
           },
@@ -3453,7 +3454,7 @@
            ]
           },
           "band": {
-           "description": "Band: One band of the archive; empty: the first",
+           "description": "Band: One band of the archive; empty: the first; all: every band together",
            "type": [
             "string",
             "null"
