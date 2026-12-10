@@ -21,4 +21,5 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "fewer than {n} points with a time and a brightness"),
     QT_TRANSLATE_NOOP("Messages", "{empty} of {n} times have too few points in their window and are left empty"),
     QT_TRANSLATE_NOOP("Messages", "the window and its step must be above 0, not {window} and {step} d"),
+    QT_TRANSLATE_NOOP("Messages", "map"),  # timeseries.timefreq's progress word
 )

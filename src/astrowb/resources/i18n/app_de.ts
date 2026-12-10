@@ -11869,6 +11869,11 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/period_messages.py" line="24"/>
+        <source>map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/oc_messages.py" line="7"/>
         <source>no parameter {name} to put a prior on</source>
         <translation type="unfinished"></translation>

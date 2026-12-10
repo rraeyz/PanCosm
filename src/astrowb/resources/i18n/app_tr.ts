@@ -11871,6 +11871,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>pencere ve adımı 0&apos;ın üstünde olmalı, {window} ve {step} g değil</translation>
     </message>
     <message>
+        <location filename="../../ui/period_messages.py" line="24"/>
+        <source>map</source>
+        <translation>harita</translation>
+    </message>
+    <message>
         <location filename="../../ui/oc_messages.py" line="7"/>
         <source>no parameter {name} to put a prior on</source>
         <translation>önsel konulacak {name} adlı parametre yok</translation>
