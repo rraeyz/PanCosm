@@ -59,6 +59,7 @@ parameters (default):
   cosmic_objlim = 5.0  (float, >= 0.5)  Cosmic-ray contrast to stars (objlim): Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits
   optimize_dark = false  (bool)  Scale the dark: The dark is scaled to remove the most noise (as PixInsight's optimisation)
   fix_defects = false  (bool)  Mend bad pixels: Hot and cold pixels found in the masters are replaced by their neighbours
+  defect_repair = "neighbours"  (choice, one of neighbours, rows, none)  Bad pixels: neighbours: the median of the good ones; rows: along the row; none: only flagged (right for photometry)
   divide_flat = true  (bool)  Divide by the flat: Off: bias and dark only
   split_colour = true  (bool)  Split colour frames: A colour camera's frames become one file per colour
   linearity = []  (table)  Linearity correction: Coefficients c0, c1, c2… of the camera's linearity curve; empty: none

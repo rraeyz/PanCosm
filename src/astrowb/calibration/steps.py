@@ -9,7 +9,18 @@ from ..engine.steps import step
 from ..hdr import get
 from ..io import bayer
 from ..io.lzw import readable
-from . import extensions, iraf_keys, library_use, lights_report, master_method, masters, naming, planes_out, trails_run
+from . import (
+    badpix,
+    extensions,
+    iraf_keys,
+    library_use,
+    lights_report,
+    master_method,
+    masters,
+    naming,
+    planes_out,
+    trails_run,
+)
 from .frames import Frame, scan
 from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
 
@@ -138,6 +149,7 @@ def _unused_groups(plan, reps, temp_tol):
     cosmic_objlim=5.0,
     optimize_dark=False,
     fix_defects=False,
+    defect_repair="neighbours",
     divide_flat=True,
     split_colour=True,
     linearity=(),
@@ -288,11 +300,9 @@ def _run(inputs, params, ctx):
             header["DARKSCAL"] = (round(k, 4), "dark scale that minimised the noise")
             dark_scales.append(float(k))
         if params["fix_defects"] and (d is not None or f is not None):
-            defects = _defects(entry, b, d, dh, f, defect_maps, out, header)
+            defects = _defects(entry, b, d, dh, f, defect_maps, out, header, params.get("defect_repair", "neighbours"))
         pattern = bayer.pattern_of(header) if params["split_colour"] else None
-        data = masters.calibrate(light, exptime, b, d, dh, f, dark_factor=k, defects=None if pattern else defects)
-        if pattern and defects is not None:  # fill from pixels of the same colour only
-            data = bayer.repair_cfa(data, defects, masters.repair)
+        data = _repair(masters.calibrate(light, exptime, b, d, dh, f, dark_factor=k), defects, pattern, params)
         _record_masters(header, entry, built, f is not None, params)
         stem = naming.path(out, params.get("name_pattern"), header, entry["light"], n + 1, taken)
         # a colour mosaic: each colour its own half-size image (cosmic rays are found per colour, after the split)
@@ -339,7 +349,22 @@ def _read_light(path, seen):
         return None, None
 
 
-def _defects(entry, b, d, dh, f, defect_maps, out, header):
+def _repair(data, defects, pattern, params):
+    """CAL-8: the defects repaired by the run's choice (badpix.repair): "neighbours" (median of the good neighbours,
+    as before), "rows" (along each row) or "none" (left as they are, only flagged in the DQ plane). A colour mosaic
+    is repaired per colour, so "rows" interpolates between pixels of the same colour along the row."""
+    mode = params.get("defect_repair", "neighbours")
+    if defects is None or mode == "none":
+        return data
+    mode = "columns" if mode == "rows" else mode  # badpix's name of the repair along the rows
+
+    def fill(image, bad):
+        return badpix.repair(image, bad, mode)
+
+    return bayer.repair_cfa(data, defects, fill) if pattern else fill(data, defects)
+
+
+def _defects(entry, b, d, dh, f, defect_maps, out, header, mode="neighbours"):
     """The hot / dead pixel map of the light's dark and flat: one per pair, saved next to the masters."""
     import numpy as np
     from astropy.io import fits
@@ -352,7 +377,10 @@ def _defects(entry, b, d, dh, f, defect_maps, out, header):
         masters.save(path, bad.astype(np.float32), fits.Header({"IMAGETYP": "Defect map", "NBAD": int(bad.sum())}))
         defect_maps[pair] = (bad, path)
     bad, path = defect_maps[pair]
-    header["CALDEF"] = (path.name, f"{int(bad.sum())} hot / dead pixels repaired")
+    header["CALDEF"] = (
+        path.name,
+        f"{int(bad.sum())} hot / dead pixels {'flagged, not repaired' if mode == 'none' else 'repaired'}",
+    )
     return bad
 
 

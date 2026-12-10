@@ -28,6 +28,7 @@ from ..calibration.library_use import shown_plan
 from ..photometry.multifilter import by_filter  # noqa: F401  (imported from here by other pages)
 from . import automatic
 from .calibrate_cosmics import cosmic_params
+from .calibrate_defects import add_defect_options, defect_params
 from .calibrate_edits import add_frame_edits, grey, used, with_kinds
 from .calibrate_estimate import add_estimate_label, refused
 from .calibrate_estimate import refresh as refresh_estimate
@@ -226,13 +227,7 @@ class CalibratePage(Undoable, QWidget):
         self.optimize_dark.setToolTip(
             self.tr("Finds the dark scale that leaves the least noise; useful when the camera temperature drifted")
         )
-        self.fix_defects = QCheckBox(self.tr("Repair hot and dead pixels (defect map from the masters)"), self)
-        self.fix_defects.setToolTip(
-            self.tr(
-                "Hot pixels (from the master dark) and dead pixels (from the master flat) are replaced by "
-                "the median of their neighbours in every light; the map is saved with the masters"
-            )
-        )
+        add_defect_options(self)  # CAL-8: the check box and how to repair
         self.spectra = QCheckBox(self.tr("Spectra: do not divide by the flat"), self)
         self.spectra.setToolTip(
             self.tr(
@@ -275,7 +270,7 @@ class CalibratePage(Undoable, QWidget):
             )
         )
         self.more_options = Collapsible(self.tr("More calibration options"), self)
-        for w in (self.optimize_dark, self.fix_defects, self.split_colour, self.spectra, self.linearity):
+        for w in (self.optimize_dark, self.defect_box, self.split_colour, self.spectra, self.linearity):
             self.more_options.body.addWidget(w)
         lay.addWidget(self.more_options)
         add_estimate_label(self, lay)  # CAL-14
@@ -625,7 +620,7 @@ class CalibratePage(Undoable, QWidget):
             "cosmic_rays": self.cosmics.isChecked(),
             "find_trails": self.find_trails.isChecked(),
         } | cosmic_params(self)
-        params |= {"optimize_dark": self.optimize_dark.isChecked(), "fix_defects": self.fix_defects.isChecked()}
+        params |= {"optimize_dark": self.optimize_dark.isChecked()} | defect_params(self)
         params["divide_flat"] = not self.spectra.isChecked()
         params["split_colour"] = self.split_colour.isChecked()
         params |= self._camera_params()

@@ -25,7 +25,7 @@ def frame(data, light, header, exptime, params, used, k=1.0, defects=None):
     raw = planes.Frame.from_raw(light, gain or 1.0, rn, sat, bias_level=0.0 if b[0] is None else np.median(b[0]))
     dq = raw.dq
     if defects is not None:
-        dq[defects] |= planes.BAD | planes.REPAIRED
+        dq[defects] |= planes.BAD if params.get("defect_repair") == "none" else planes.REPAIRED  # CAL-8: never both
     note = []
     if gain:
         with np.errstate(all="ignore"):

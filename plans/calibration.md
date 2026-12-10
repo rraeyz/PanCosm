@@ -379,8 +379,13 @@ table and a note. Tests (tests/test_library_dialog.py). Left: QC values in the i
 `from_masters`: the masters' defect map with them; `read` / `write`: a FITS mask image or IRAF text regions
 "x1 x2 y1 y2", round trip exact; `repair`: none / neighbours / along the rows). Tests (tests/test_badpix.py): a
 bad column, 300 hot pixels and a dead cluster all masked with hardly anything else; both formats round trip;
-repairs within the noise on a smooth sky; "none" leaves the data. Left: Siril lists and DS9 regions, the
-ccdmask method on two flats, the library per camera and binning, the DQ plane, the masters panel's choice.
+repairs within the noise on a smooth sky; "none" leaves the data. Done (2026-12-10), the run's choice and the DQ
+plane: step param `defect_repair` (neighbours, as before / rows / none: flag only), `steps._repair` (per colour on a
+mosaic), `planes_out.frame` (DQ BAD when flagged, REPAIRED when repaired, never both; CALDEF's comment says which),
+the Calibrate page's choice (`ui/calibrate_defects.py`). Tests (tests/test_calibration_defect_repair.py):
+neighbours equals the old repair exactly, rows mends a hot column within the noise, none leaves the data and sets
+BAD only, the page passes the choice. Left: Siril lists and DS9 regions, the ccdmask method on two flats, the
+library per camera and binning.
 - **Reference:** IRAF `fixpix` and its bad-pixel file formats (text regions; mask images `.pl`), `ccdmask` (from a
   flat ratio); ccdproc `ccdmask` (after IRAF); Siril cosmetic correction (hot / cold sigma from the dark, or a list
   file); MaxIm DL bad-pixel maps and column repair.

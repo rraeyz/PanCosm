@@ -137,6 +137,17 @@ describe(
         help=QT_TRANSLATE_NOOP("Steps", "Hot and cold pixels found in the masters are replaced by their neighbours"),
     ),
     P(
+        "defect_repair",
+        "choice",
+        "neighbours",
+        choices=("neighbours", "rows", "none"),
+        label=QT_TRANSLATE_NOOP("Steps", "Bad pixels"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps",
+            "neighbours: the median of the good ones; rows: along the row; none: only flagged (right for photometry)",
+        ),
+    ),
+    P(
         "divide_flat",
         "bool",
         True,

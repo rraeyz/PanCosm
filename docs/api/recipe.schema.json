@@ -296,6 +296,15 @@
             "null"
            ]
           },
+          "defect_repair": {
+           "description": "Bad pixels: neighbours: the median of the good ones; rows: along the row; none: only flagged (right for photometry)",
+           "enum": [
+            "neighbours",
+            "rows",
+            "none",
+            null
+           ]
+          },
           "divide_flat": {
            "description": "Divide by the flat: Off: bias and dark only",
            "type": [
