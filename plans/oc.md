@@ -512,8 +512,14 @@ practice minima's peak near 2900 d, then the button). Tests (`tests/ui/test_oc_m
 **partial** — done (2026-11-12): `timeseries/oc_report.py`: `paren` / `plusminus` (the error's two significant
 digits), `parameter_table` (every model side by side, a dash where a model lacks a parameter; AASTeX deluxetable or
 A&A table; the A&A text stored in the test), `next_minima` (primaries and secondaries in a window, from the linear
-ephemeris or any model's prediction), `methods_text`. Left: compiling the tables in both classes on CI, the
-two-panel figure, the observers' submission layouts, sending predictions to Planning, the interface.
+ephemeris or any model's prediction), `methods_text`. (2026-12-10) The two-panel figure: the O−C diagram's spec
+(`OCPage._draw_oc`: O−C with the model curve(s), residuals below, shared epoch axis, years on top by `oc_years`)
+written by the plot toolbar's "Publication figure…" through `ui/plot/publish`; symbols by kind and method
+(`ui/oc_symbols.py` `point_series`: primary filled, secondary open via the new `SeriesSpec.hollow`, one palette colour
+per method, one legend entry per (kind, method)); no figure before a fit; `tests/ui/test_oc_figure.py`
+(`test_the_publication_figure_has_two_panels_years_on_top_and_a_legend_per_kind_and_method`,
+`test_the_window_writes_the_figure_after_a_fit`). Left: compiling the tables in both classes on CI, the observers'
+submission layouts, sending predictions to Planning, the interface.
 - **Ours now:** `ui/oc_page.py` → Export results (CSV / LaTeX through `ui/export.save_results`), the O−C plot's publication figure.
 - **Build:** the minima table (OC-1.6 writers); the parameters table with errors in the journal style (value(err)
   and ± forms), for every fitted model side by side; the O−C figure through `ui/plot/publish` (two-panel: O−C with

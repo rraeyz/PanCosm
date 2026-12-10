@@ -81,7 +81,7 @@ def _panel(ax, panel, colours, st):
                 if panel.colourbar:
                     ax.figure.colorbar(coloured, ax=ax, label=panel.colourbar)
             else:
-                hollow = {"mfc": "none", "mew": st["line"] * 0.5} if s.left_out else {"mew": 0}  # left out: hollow
+                hollow = {"mfc": "none", "mew": st["line"] * 0.5} if s.left_out or s.hollow else {"mew": 0}
                 ax.plot(x, s.y, ls="none", marker=_MARKERS.get(s.symbol, "o"), ms=size, rasterized=many, **hollow, **kw)
         elif s.kind in ("line", "steps"):
             style = "steps-post" if s.kind == "steps" else "default"

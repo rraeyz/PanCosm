@@ -63,6 +63,7 @@ class SeriesSpec:
     angle: float = 0.0
     values: np.ndarray | None = None  # kind "points": one number per point, coloured by the "viridis" map over min..max
     left_out: bool = False  # points the user left out: drawn hollow, hidden while "Show left-out points" is off (UI-10)
+    hollow: bool = False  # open markers that stay shown (secondary minima in the O−C diagram, OC-12)
     # kind "span": x = left edges, y = right edges of x ranges shaded over the panel's whole height (alpha = opacity)
 
     def __post_init__(self):

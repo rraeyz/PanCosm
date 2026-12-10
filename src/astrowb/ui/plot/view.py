@@ -429,7 +429,8 @@ class PlotView(QWidget):
         if s.values is not None and s.kind == "points":
             entry["brushes"] = np.array([pg.mkBrush(c) for c in _colours(s.values)], dtype=object)
         if s.kind == "points" or s.kind == "errorbars":
-            fill = {"pen": pen, "brush": None} if s.left_out else {"pen": None, "brush": brush}  # left out: hollow
+            open_ = s.left_out or s.hollow
+            fill = {"pen": pen, "brush": None} if open_ else {"pen": None, "brush": brush}
             entry["item"] = FastScatter(size=s.size, symbol=_SYMBOLS.get(s.symbol, "o"), **fill)
             entry["item"].sigClicked.connect(vb.picked)
             entry["finite"] = np.flatnonzero(ok), x[ok], y[ok]  # once, not on every pan (PER-W: 10^6 points)
