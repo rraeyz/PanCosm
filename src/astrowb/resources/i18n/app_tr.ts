@@ -1777,6 +1777,139 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
 </context>
 <context>
+    <name>CalibrateCosmics</name>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="43"/>
+        <source>Imaging</source>
+        <translation>Görüntüleme</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="44"/>
+        <source>Under-sampled stars</source>
+        <translation>Az örneklenmiş yıldızlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="45"/>
+        <source>Spectra</source>
+        <translation>Tayflar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="48"/>
+        <source>sigclip 4.5, sigfrac 0.3, objlim 5: well-sampled stars</source>
+        <translation>sigclip 4.5, sigfrac 0.3, objlim 5: iyi örneklenmiş yıldızlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="49"/>
+        <source>objlim 15 for stars only 1–2 px wide, which look like hits. Warning: star cores may be touched; check with the preview.</source>
+        <translation>Yalnızca 1–2 px genişliğinde, ışın izine benzeyen yıldızlar için objlim 15. Uyarı: yıldız merkezlerine dokunulabilir; önizlemeyle denetleyin.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="54"/>
+        <source>sigclip 5, sigfrac 0.3: long-slit and echelle frames</source>
+        <translation>sigclip 5, sigfrac 0.3: uzun yarık ve eşel kareleri</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="60"/>
+        <source>Limits of the cosmic-ray search for this kind of frame; fills the limits below</source>
+        <translation>Bu tür kare için kozmik ışın aramasının sınırları; aşağıdaki sınırları doldurur</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="62"/>
+        <source>Preview on one frame</source>
+        <translation>Bir karede önizle</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="64"/>
+        <source>Cleans the selected frame (else the first light) with these limits and shows the original, the cleaned frame and the mask in turn; nothing is written</source>
+        <translation>Seçili kareyi (yoksa ilk light kareyi) bu sınırlarla temizler ve özgün kareyi, temizlenmiş kareyi ve maskeyi sırayla gösterir; hiçbir şey yazılmaz</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="71"/>
+        <source>Preset:</source>
+        <translation>Hazır ayar:</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="76"/>
+        <source>Cosmic-ray limits</source>
+        <translation>Kozmik ışın sınırları</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="80"/>
+        <source>Detection limit (sigclip):</source>
+        <translation>Algılama sınırı (sigclip):</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="81"/>
+        <source>A hit stands this many noise units above its surroundings</source>
+        <translation>Bir ışın izi çevresinin bu kadar gürültü birimi üzerindedir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="82"/>
+        <source>Neighbour limit (sigfrac):</source>
+        <translation>Komşu sınırı (sigfrac):</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="83"/>
+        <source>A hit&apos;s neighbours are taken down to this fraction of the limit</source>
+        <translation>Bir ışın izinin komşuları sınırın bu kesrine kadar alınır</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="84"/>
+        <source>Contrast to stars (objlim):</source>
+        <translation>Yıldızlara karşıtlık (objlim):</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="85"/>
+        <source>Higher keeps sharp star cores, but misses faint hits</source>
+        <translation>Yüksek değer keskin yıldız merkezlerini korur, ama sönük izleri kaçırır</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="138"/>
+        <source>Add the lights first: the preview cleans one of them.</source>
+        <translation>Önce light kareleri ekleyin: önizleme bunlardan birini temizler.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="142"/>
+        <source>Cleaning {name}…</source>
+        <translation>{name} temizleniyor…</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="166"/>
+        <source>{name}: {n} pixels flagged as cosmic rays.</source>
+        <translation>{name}: {n} piksel kozmik ışın olarak işaretlendi.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="181"/>
+        <source>Cosmic rays in {name}</source>
+        <translation>{name} içindeki kozmik ışınlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="185"/>
+        <source>Original</source>
+        <translation>Özgün</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="186"/>
+        <source>Cleaned</source>
+        <translation>Temizlenmiş</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="187"/>
+        <source>Mask</source>
+        <translation>Maske</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="192"/>
+        <source>Shows the frame before and after cleaning, or the pixels flagged</source>
+        <translation>Kareyi temizlemeden önce ve sonra ya da işaretlenen pikselleri gösterir</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_cosmics.py" line="204"/>
+        <source>{n} pixels flagged</source>
+        <translation>{n} piksel işaretlendi</translation>
+    </message>
+</context>
+<context>
     <name>CalibrateEstimate</name>
     <message>
         <location filename="../../ui/calibrate_estimate.py" line="34"/>
@@ -1813,12 +1946,12 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Önce ana kareleri üretin ya da seçin</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_follow.py" line="108"/>
+        <location filename="../../ui/calibrate_follow.py" line="109"/>
         <source>Following {folder}: {n} frames calibrated, last {name}</source>
         <translation>İzlenen {folder}: {n} kare kalibre edildi, sonuncusu {name}</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_follow.py" line="111"/>
+        <location filename="../../ui/calibrate_follow.py" line="112"/>
         <source>Photometry is not measuring yet: set the stars and start live photometry there</source>
         <translation>Fotometri henüz ölçmüyor: yıldızları ayarlayıp canlı fotometriyi orada başlatın</translation>
     </message>
@@ -1849,660 +1982,660 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>CalibratePage</name>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="67"/>
+        <location filename="../../ui/calibrate_page.py" line="68"/>
         <source>Choose the folders of the lights and of the bias, dark and flat frames, then Scan</source>
         <translation>Bilim karelerinin ve bias, dark, flat karelerinin klasörlerini seçin, sonra Tara</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="69"/>
+        <location filename="../../ui/calibrate_page.py" line="70"/>
         <source>Choose the light frames&apos; folder and the calibration frames&apos; folder (Browse…), then press Scan.</source>
         <translation>Bilim karelerinin klasörünü ve kalibrasyon karelerinin klasörünü seçin (Gözat…), sonra Tara düğmesine basın.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="73"/>
+        <location filename="../../ui/calibrate_page.py" line="74"/>
         <source>Check the frame types found (IRAF ccdlist)</source>
         <translation>Bulunan kare türlerini denetleyin (IRAF ccdlist)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="75"/>
+        <location filename="../../ui/calibrate_page.py" line="76"/>
         <source>Check the table: each frame&apos;s type, exposure, filter and temperature. Double-click a wrong type to change it, and read the problems listed under the table.</source>
         <translation>Tabloyu denetleyin: her karenin türü, pozu, filtresi ve sıcaklığı. Yanlış bir türü değiştirmek için üzerine çift tıklayın; tablonun altında listelenen sorunları okuyun.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="81"/>
+        <location filename="../../ui/calibrate_page.py" line="82"/>
         <source>Combine the masters and calibrate the lights (zerocombine, darkcombine, flatcombine, ccdproc)</source>
         <translation>Ana kareleri birleştirin ve bilim karelerini kalibre edin (zerocombine, darkcombine, flatcombine, ccdproc)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="84"/>
+        <location filename="../../ui/calibrate_page.py" line="85"/>
         <source>Choose where to write the results and press 3. Calibrate. For spectra tick Spectra: do not divide by the flat.</source>
         <translation>Sonuçların yazılacağı yeri seçin ve 3. Kalibre et düğmesine basın. Tayflar için Tayf: flat&apos;e bölme kutusunu işaretleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="89"/>
+        <location filename="../../ui/calibrate_page.py" line="90"/>
         <source>Measure them, or stack them (phot, imcombine)</source>
         <translation>Ölçün ya da üst üste ekleyin (phot, imcombine)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="96"/>
+        <location filename="../../ui/calibrate_page.py" line="97"/>
         <source>1. Choose your frames: the lights and the calibration frames (BDF).</source>
         <translation>1. Karelerinizi seçin: light&apos;lar ve kalibrasyon kareleri (BDF).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="100"/>
+        <location filename="../../ui/calibrate_page.py" line="101"/>
         <source>light frames (data) folder</source>
         <translation>light kareleri (veri) klasörü</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="102"/>
+        <location filename="../../ui/calibrate_page.py" line="103"/>
         <source>Every frame here is a light, unless its header says bias, dark or flat. Sub-folders are read too.</source>
         <translation>Buradaki her kare light&apos;tır; yalnızca başlığı bias, dark ya da flat diyorsa öyle sayılır. Alt klasörler de okunur.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="104"/>
-        <location filename="../../ui/calibrate_page.py" line="120"/>
-        <location filename="../../ui/calibrate_page.py" line="198"/>
+        <location filename="../../ui/calibrate_page.py" line="105"/>
+        <location filename="../../ui/calibrate_page.py" line="121"/>
+        <location filename="../../ui/calibrate_page.py" line="199"/>
         <source>Browse…</source>
         <translation>Gözat…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="106"/>
-        <location filename="../../ui/calibrate_page.py" line="122"/>
-        <location filename="../../ui/calibrate_page.py" line="206"/>
+        <location filename="../../ui/calibrate_page.py" line="107"/>
+        <location filename="../../ui/calibrate_page.py" line="123"/>
+        <location filename="../../ui/calibrate_page.py" line="207"/>
         <source>Choose the folder in a dialog</source>
         <translation>Klasörü bir pencereden seçin</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="107"/>
+        <location filename="../../ui/calibrate_page.py" line="108"/>
         <source>Lights</source>
         <translation>Light&apos;lar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="113"/>
+        <location filename="../../ui/calibrate_page.py" line="114"/>
         <source>bias / dark / flat folder; another folder; …</source>
         <translation>bias / dark / flat klasörü; başka bir klasör; …</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="116"/>
+        <location filename="../../ui/calibrate_page.py" line="117"/>
         <source>Calibration frames, sorted into bias, dark and flat. Several folders separated by &apos;;&apos; (e.g. a calibration library). Everything in one folder: give it here only.</source>
         <translation>Kalibrasyon kareleri, bias, dark ve flat olarak ayrılır. Birkaç klasör &apos;;&apos; ile ayrılır (örn. bir kalibrasyon kütüphanesi). Her şey tek klasördeyse: yalnızca buraya verin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="123"/>
+        <location filename="../../ui/calibrate_page.py" line="124"/>
         <source>Add folder…</source>
         <translation>Klasör ekle…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="125"/>
+        <location filename="../../ui/calibrate_page.py" line="126"/>
         <source>Read frames from one more folder, e.g. master or calibration frames kept elsewhere</source>
         <translation>Bir klasörden daha kare oku, örn. başka yerde duran master ya da kalibrasyon kareleri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="128"/>
+        <location filename="../../ui/calibrate_page.py" line="129"/>
         <source>BDF</source>
         <translation>BDF</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="133"/>
+        <location filename="../../ui/calibrate_page.py" line="134"/>
         <source>Scan</source>
         <translation>Tara</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="137"/>
+        <location filename="../../ui/calibrate_page.py" line="138"/>
         <source>Reads every frame and sorts it by its header into bias, dark, flat, arc and light; nothing is changed yet, check the table</source>
         <translation>Her kareyi okur ve başlığına göre bias, dark, flat, ark ve light olarak ayırır; henüz hiçbir şey değişmez, tabloyu kontrol edin</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="144"/>
+        <location filename="../../ui/calibrate_page.py" line="145"/>
         <source>DSLR clock − UTC: </source>
         <translation>DSLR saati − UTC: </translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="145"/>
+        <location filename="../../ui/calibrate_page.py" line="146"/>
         <source> h</source>
         <translation> sa</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="148"/>
+        <location filename="../../ui/calibrate_page.py" line="149"/>
         <source>Camera raw files (CR2, NEF, ARW, DNG…) are converted to FITS in the folder fits_from_raw. Their time is the camera clock: give how many hours it is ahead of UTC (0 if the camera is set to UTC), and check the clock against a time signal — timing errors go straight into minima and O−C.</source>
         <translation>Kamera ham dosyaları (CR2, NEF, ARW, DNG…) fits_from_raw klasöründe FITS&apos;e dönüştürülür. Zamanları kamera saatidir: saatin UTC&apos;den kaç saat ileri olduğunu girin (kamera UTC&apos;ye ayarlıysa 0) ve saati bir zaman sinyaliyle karşılaştırın — zaman hataları doğrudan minimumlara ve O−C&apos;ye geçer.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="160"/>
+        <location filename="../../ui/calibrate_page.py" line="161"/>
         <source>Remove from the list</source>
         <translation>Listeden çıkar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="163"/>
+        <location filename="../../ui/calibrate_page.py" line="164"/>
         <source>Leaves the selected frames out of the calibration (Delete key; Ctrl+Z brings them back). The files are not deleted.</source>
         <translation>Seçili kareleri kalibrasyonun dışında bırakır (Delete tuşu; Ctrl+Z geri getirir). Dosyalar silinmez.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="168"/>
+        <location filename="../../ui/calibrate_page.py" line="169"/>
         <source>Clear</source>
         <translation>Temizle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="169"/>
+        <location filename="../../ui/calibrate_page.py" line="170"/>
         <source>Empties the folders and the frame list, to choose the folders again (Ctrl+Z undoes)</source>
         <translation>Klasörleri ve kare listesini boşaltır; klasörleri yeniden seçmek için (Ctrl+Z geri alır)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="177"/>
+        <location filename="../../ui/calibrate_page.py" line="178"/>
         <source>File</source>
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="177"/>
+        <location filename="../../ui/calibrate_page.py" line="178"/>
         <source>Type</source>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="177"/>
+        <location filename="../../ui/calibrate_page.py" line="178"/>
         <source>Exposure (s)</source>
         <translation>Poz (sn)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="177"/>
+        <location filename="../../ui/calibrate_page.py" line="178"/>
         <source>Filter</source>
         <translation>Filtre</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="178"/>
+        <location filename="../../ui/calibrate_page.py" line="179"/>
         <source>Temp. (°C)</source>
         <translation>Sıcaklık (°C)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="178"/>
+        <location filename="../../ui/calibrate_page.py" line="179"/>
         <source>Binning</source>
         <translation>Binning</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="187"/>
+        <location filename="../../ui/calibrate_page.py" line="188"/>
         <source>Double-click a frame&apos;s type to change it</source>
         <translation>Bir karenin türünü değiştirmek için üzerine çift tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="192"/>
+        <location filename="../../ui/calibrate_page.py" line="193"/>
         <source>Problems and missing calibration frames are listed here.</source>
         <translation>Sorunlar ve eksik kalibrasyon kareleri burada listelenir.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="195"/>
+        <location filename="../../ui/calibrate_page.py" line="196"/>
         <source>2. Choose where to write master frames and calibrated images.</source>
         <translation>2. Master karelerin ve kalibre görüntülerin yazılacağı yeri seçin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="202"/>
+        <location filename="../../ui/calibrate_page.py" line="203"/>
         <source>Folder for the master frames and the calibrated images; created if it does not exist. The raw frames are never changed.</source>
         <translation>Ana kareler ve kalibre edilmiş görüntüler için klasör; yoksa oluşturulur. Ham karelere hiç dokunulmaz.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="211"/>
+        <location filename="../../ui/calibrate_page.py" line="212"/>
         <source>Rejection (sigma):</source>
         <translation>Reddetme (sigma):</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="218"/>
+        <location filename="../../ui/calibrate_page.py" line="219"/>
         <source>A pixel further than this many standard deviations from the other frames&apos; values is left out when the masters are combined and when images are stacked; 3 is the usual value</source>
         <translation>Diğer karelerdeki değerlerden bu kadar standart sapmadan daha uzak bir piksel, ana kareler birleştirilirken ve görüntüler yığılırken dışarıda bırakılır; 3 olağan değerdir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_light_checks.py" line="11"/>
+        <location filename="../../ui/calibrate_light_checks.py" line="13"/>
         <source>Remove cosmic rays from lights</source>
         <translation>Light karelerden kozmik ışınları temizle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_light_checks.py" line="13"/>
+        <location filename="../../ui/calibrate_light_checks.py" line="15"/>
         <source>Finds cosmic-ray hits in each light by their sharp edges (L.A.Cosmic, astroscrappy) and replaces them. Useful for long exposures and spectra; not needed when many frames are stacked with rejection. The slowest part of calibrating the lights: switch it off for a quick pass.</source>
         <translation>Her ışık karesindeki kozmik ışın vuruşlarını keskin kenarlarından bulur (L.A.Cosmic, astroscrappy) ve değiştirir. Uzun pozlar ve tayflar için yararlıdır; çok kare reddetmeyle yığılıyorsa gerekmez. Işık karelerinin kalibrasyonunda en yavaş kısımdır: hızlı geçiş için kapatın.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_light_checks.py" line="20"/>
+        <location filename="../../ui/calibrate_light_checks.py" line="22"/>
         <source>Find satellite trails in lights</source>
         <translation>Işıklarda uydu izlerini bul</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_light_checks.py" line="22"/>
+        <location filename="../../ui/calibrate_light_checks.py" line="24"/>
         <source>Searches each calibrated light for a satellite or aircraft trail; costs about 2-3 s per 2k frame. Trails are listed under Problems and flagged in the image&apos;s DQ plane, not repaired.</source>
         <translation>Kalibre edilen her ışık karesinde uydu veya uçak izi arar; 2k kare başına yaklaşık 2-3 sn sürer. İzler Sorunlar altında listelenir ve görüntünün DQ düzleminde işaretlenir, onarılmaz.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_light_checks.py" line="32"/>
+        <location filename="../../ui/calibrate_light_checks.py" line="35"/>
         <source>{file}: satellite trail across the frame (angle {angle:.1f}°)</source>
         <translation>{file}: karenin karşıdan karşıya uydu izi (açı {angle:.1f}°)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="224"/>
+        <location filename="../../ui/calibrate_page.py" line="225"/>
         <source>Scale the dark to each light (dark optimisation)</source>
         <translation>Dark&apos;ı her ışık karesine ölçekle (dark optimizasyonu)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="226"/>
+        <location filename="../../ui/calibrate_page.py" line="227"/>
         <source>Finds the dark scale that leaves the least noise; useful when the camera temperature drifted</source>
         <translation>En az gürültü bırakan dark ölçeğini bulur; kamera sıcaklığı kaydığında işe yarar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="228"/>
+        <location filename="../../ui/calibrate_page.py" line="229"/>
         <source>Repair hot and dead pixels (defect map from the masters)</source>
         <translation>Sıcak ve ölü pikselleri onar (master&apos;lardan kusur haritası)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="231"/>
+        <location filename="../../ui/calibrate_page.py" line="232"/>
         <source>Hot pixels (from the master dark) and dead pixels (from the master flat) are replaced by the median of their neighbours in every light; the map is saved with the masters</source>
         <translation>Sıcak pikseller (ana dark&apos;tan) ve ölü pikseller (ana flat&apos;tan) her light karesinde komşularının medyanıyla değiştirilir; harita ana karelerle birlikte kaydedilir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="235"/>
+        <location filename="../../ui/calibrate_page.py" line="236"/>
         <source>Spectra: do not divide by the flat</source>
         <translation>Tayf: flat&apos;e bölme</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="242"/>
+        <location filename="../../ui/calibrate_page.py" line="243"/>
         <source>Colour camera: each colour as its own image</source>
         <translation>Renkli kamera: her renk ayrı görüntü</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="246"/>
+        <location filename="../../ui/calibrate_page.py" line="247"/>
         <source>Frames with a Bayer pattern (BAYERPAT) are calibrated as a mosaic, then written as three half-size images R, G, B (filters TR, TG, TB) without interpolation; G is closest to V. Monochrome frames are not affected.</source>
         <translation>Bayer deseni (BAYERPAT) olan kareler mozaik olarak kalibre edilir, sonra ara değerleme yapılmadan yarı boyutlu üç görüntü R, G, B (filtreler TR, TG, TB) olarak yazılır; G, V&apos;ye en yakın olandır. Tek renkli kareler etkilenmez.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="252"/>
+        <location filename="../../ui/calibrate_page.py" line="253"/>
         <source>3. Calibrate</source>
         <translation>3. Kalibre et</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="257"/>
+        <location filename="../../ui/calibrate_page.py" line="258"/>
         <source>Makes the master bias, dark and flat and writes every light as (light − bias − dark) / flat into the output folder</source>
         <translation>Ana bias, dark ve flat&apos;ı oluşturur ve her light karesini (light − bias − dark) / flat olarak çıktı klasörüne yazar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="269"/>
+        <location filename="../../ui/calibrate_page.py" line="270"/>
         <source>linearity correction c0 c1 c2 … (empty: none)</source>
         <translation>doğrusallık düzeltmesi c0 c1 c2 … (boş: yok)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="272"/>
+        <location filename="../../ui/calibrate_page.py" line="273"/>
         <source>The camera&apos;s non-linearity: every raw value v becomes c0 + c1·v + c2·v² + … before calibration (from the maker&apos;s sheet or a series of flats of rising exposure)</source>
         <translation>Kameranın doğrusal olmayışı: her ham değer v, kalibrasyondan önce c0 + c1·v + c2·v² + … olur (üreticinin belgesinden ya da artan pozlu bir flat dizisinden)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="276"/>
+        <location filename="../../ui/calibrate_page.py" line="277"/>
         <source>More calibration options</source>
         <translation>Diğer kalibrasyon seçenekleri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="90"/>
+        <location filename="../../ui/calibrate_page.py" line="91"/>
         <source>Press 4. Measure them in the Photometry window →, or stack them into one deep picture.</source>
         <translation>4. Fotometri penceresinde ölç → düğmesine basın ya da kareleri tek bir derin görüntüde üst üste ekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="63"/>
+        <location filename="../../ui/calibrate_page.py" line="64"/>
         <source>Calibration</source>
         <translation>Kalibrasyon</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="238"/>
+        <location filename="../../ui/calibrate_page.py" line="239"/>
         <source>For echelle and long-slit frames: the flat between the orders is near zero, so dividing by it would blow up the noise. The master flat is still made; give it to the Spectroscopy window.</source>
         <translation>Eşel ve uzun yarık kareleri için: flat order/mertebeler arasında sıfıra yakındır, ona bölmek gürültüyü patlatır. Master flat yine yapılır; onu Tayf penceresine verin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="284"/>
+        <location filename="../../ui/calibrate_page.py" line="285"/>
         <source>4. Measure them in the Photometry window →</source>
         <translation>4. Fotometri penceresinde ölç →</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="288"/>
+        <location filename="../../ui/calibrate_page.py" line="289"/>
         <source>Sends the calibrated lights to the Photometry window and opens it (a light curve, a variable star)</source>
         <translation>Kalibre edilmiş light&apos;ları Fotometri penceresine gönderir ve açar (ışık eğrisi, değişen yıldız)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="294"/>
+        <location filename="../../ui/calibrate_page.py" line="295"/>
         <source>Or: stack them into one deep picture (not for a light curve)</source>
         <translation>Ya da: tek bir derin görüntüde yığ (ışık eğrisi için değil)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="299"/>
+        <location filename="../../ui/calibrate_page.py" line="300"/>
         <source>Aligns the calibrated images on their stars and adds them into one image per filter: fainter stars and nebulae show, for a picture, astrometry or a colour image. Not needed for photometry: a light curve measures every single image (a stack has one time only).</source>
         <translation>Kalibre edilmiş görüntüleri yıldızlarına göre hizalar ve her filtre için tek görüntüde toplar: daha sönük yıldızlar ve bulutsular görünür; bir fotoğraf, astrometri ya da renkli görüntü için. Fotometri için gerekmez: ışık eğrisi her bir görüntüyü ayrı ölçer (yığının tek bir zamanı vardır).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="309"/>
+        <location filename="../../ui/calibrate_page.py" line="310"/>
         <source>Combine</source>
         <translation>Birleştir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="310"/>
+        <location filename="../../ui/calibrate_page.py" line="311"/>
         <source>mean</source>
         <translation>ortalama</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="310"/>
+        <location filename="../../ui/calibrate_page.py" line="311"/>
         <source>median</source>
         <translation>medyan</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="310"/>
+        <location filename="../../ui/calibrate_page.py" line="311"/>
         <source>sum</source>
         <translation>toplam</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="313"/>
+        <location filename="../../ui/calibrate_page.py" line="314"/>
         <source>Reject</source>
         <translation>Reddet</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="315"/>
+        <location filename="../../ui/calibrate_page.py" line="316"/>
         <source>sigma clipping</source>
         <translation>sigma kırpma</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="316"/>
+        <location filename="../../ui/calibrate_page.py" line="317"/>
         <source>sigma clipping, median / MAD spread</source>
         <translation>sigma kırpma, medyan / MAD yayılımı</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="317"/>
+        <location filename="../../ui/calibrate_page.py" line="318"/>
         <source>winsorized sigma clipping</source>
         <translation>winsorized sigma kırpma</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="318"/>
+        <location filename="../../ui/calibrate_page.py" line="319"/>
         <source>min / max (drop lowest and highest)</source>
         <translation>min / maks (en düşük ve en yükseği at)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="319"/>
+        <location filename="../../ui/calibrate_page.py" line="320"/>
         <source>percentile clipping</source>
         <translation>yüzdelik kırpma</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="320"/>
-        <location filename="../../ui/calibrate_page.py" line="326"/>
+        <location filename="../../ui/calibrate_page.py" line="321"/>
+        <location filename="../../ui/calibrate_page.py" line="327"/>
         <source>none</source>
         <translation>yok</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="324"/>
+        <location filename="../../ui/calibrate_page.py" line="325"/>
         <source>Normalise</source>
         <translation>Normalleştir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="327"/>
+        <location filename="../../ui/calibrate_page.py" line="328"/>
         <source>multiplicative (scale to the first frame)</source>
         <translation>çarpımsal (ilk kareye ölçekle)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="328"/>
+        <location filename="../../ui/calibrate_page.py" line="329"/>
         <source>additive (shift to the first frame)</source>
         <translation>toplamsal (ilk kareye kaydır)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="332"/>
+        <location filename="../../ui/calibrate_page.py" line="333"/>
         <source>Weights</source>
         <translation>Ağırlıklar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="334"/>
+        <location filename="../../ui/calibrate_page.py" line="335"/>
         <source>equal</source>
         <translation>eşit</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="335"/>
+        <location filename="../../ui/calibrate_page.py" line="336"/>
         <source>by noise (1 / σ²)</source>
         <translation>gürültüye göre (1 / σ²)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="336"/>
+        <location filename="../../ui/calibrate_page.py" line="337"/>
         <source>per pixel, by the variance planes (1 / VAR)</source>
         <translation>piksel piksel, varyans düzlemlerine göre (1 / VAR)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="340"/>
+        <location filename="../../ui/calibrate_page.py" line="341"/>
         <source>Align</source>
         <translation>Hizala</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="342"/>
+        <location filename="../../ui/calibrate_page.py" line="343"/>
         <source>shift only</source>
         <translation>yalnızca kaydırma</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="343"/>
+        <location filename="../../ui/calibrate_page.py" line="344"/>
         <source>star patterns (rotation and scale too)</source>
         <translation>yıldız desenleri (döndürme ve ölçek de)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="348"/>
+        <location filename="../../ui/calibrate_page.py" line="349"/>
         <source>mean: the least noise; median: robust without rejection; sum: keeps the counts</source>
         <translation>ortalama: en az gürültü; medyan: reddetme olmadan da sağlam; toplam: sayımları korur</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="350"/>
+        <location filename="../../ui/calibrate_page.py" line="351"/>
         <source>Pixels unlike the others (satellites, cosmic rays, hot pixels) are left out before combining; sigma clipping is IRAF imcombine&apos;s (median ± σ × rms) where ten or more frames cover a pixel and the median / MAD spread where fewer do; min / max and percentile also work with few frames</source>
         <translation>Diğerlerine benzemeyen pikseller (uydular, kozmik ışınlar, sıcak pikseller) birleştirmeden önce dışarıda bırakılır; sigma kırpma, pikseli on ya da daha çok kare kapsıyorsa IRAF imcombine&apos;ınkidir (medyan ± σ × rms), daha az kare kapsıyorsa medyan / MAD yayılımı kullanılır; min / maks ve yüzdelik az kareyle de çalışır</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="355"/>
+        <location filename="../../ui/calibrate_page.py" line="356"/>
         <source>Brings the frames to the same level before rejection: multiplicative when the transparency changed, additive when the sky background changed</source>
         <translation>Reddetmeden önce kareleri aynı düzeye getirir: saydamlık değiştiyse çarpımsal, gökyüzü arka planı değiştiyse toplamsal</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="358"/>
+        <location filename="../../ui/calibrate_page.py" line="359"/>
         <source>By noise: noisier frames (thin cloud, twilight) count less</source>
         <translation>Gürültüye göre: daha gürültülü kareler (ince bulut, alacakaranlık) daha az sayılır</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="360"/>
+        <location filename="../../ui/calibrate_page.py" line="361"/>
         <source>Shift only: an equatorial mount without field rotation; star patterns: the field rotates or the scale differs (alt-az mount, meridian flip, another telescope)</source>
         <translation>Yalnız kaydırma: alan dönmesi olmayan ekvatoral kundak; yıldız desenleri: alan dönüyor ya da ölçek farklı (alt-az kundak, meridyen dönüşü, başka teleskop)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="377"/>
+        <location filename="../../ui/calibrate_page.py" line="378"/>
         <source>min / max: how many values to drop; percentile: the fraction of the median</source>
         <translation>min / maks: kaç değer atılacağı; yüzdelik: medyanın kesri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="378"/>
+        <location filename="../../ui/calibrate_page.py" line="379"/>
         <source>Low / high</source>
         <translation>Alt / üst</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="383"/>
+        <location filename="../../ui/calibrate_page.py" line="384"/>
         <source>Stacking options</source>
         <translation>Yığma seçenekleri</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="385"/>
+        <location filename="../../ui/calibrate_page.py" line="386"/>
         <source>Drizzle onto a 2× finer grid (undersampled, dithered frames)</source>
         <translation>2× ince ızgaraya drizzle (az örneklenmiş, dither&apos;lı kareler)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="388"/>
+        <location filename="../../ui/calibrate_page.py" line="389"/>
         <source>For stars only one or two pixels wide (FWHM under about 2 px) in frames shifted a little between exposures: recovers detail on a grid twice as fine (Fruchter &amp; Hook 2002). Needs many frames; otherwise leave it off.</source>
         <translation>Pozlar arasında biraz kaydırılmış karelerde yalnızca bir iki piksel genişliğindeki yıldızlar için (FWHM yaklaşık 2 pikselden küçük): ayrıntıyı iki kat ince bir ızgarada geri kazanır (Fruchter &amp; Hook 2002). Çok kare gerekir; yoksa kapalı bırakın.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="427"/>
+        <location filename="../../ui/calibrate_page.py" line="428"/>
         <source>Stacking…</source>
         <translation>Hizala ve birleştir…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="429"/>
+        <location filename="../../ui/calibrate_page.py" line="430"/>
         <source>Only one frame through {f}: nothing to stack.</source>
         <translation>{f} filtresinde yalnızca bir kare var: yığılacak bir şey yok.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="442"/>
+        <location filename="../../ui/calibrate_page.py" line="443"/>
         <source>Choose folder</source>
         <translation>Klasör seçin</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="457"/>
+        <location filename="../../ui/calibrate_page.py" line="458"/>
         <source>Add folder</source>
         <translation>Klasör ekle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="469"/>
-        <location filename="../../ui/calibrate_page.py" line="677"/>
+        <location filename="../../ui/calibrate_page.py" line="470"/>
+        <location filename="../../ui/calibrate_page.py" line="678"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="470"/>
-        <location filename="../../ui/calibrate_page.py" line="677"/>
+        <location filename="../../ui/calibrate_page.py" line="471"/>
+        <location filename="../../ui/calibrate_page.py" line="678"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="471"/>
-        <location filename="../../ui/calibrate_page.py" line="677"/>
+        <location filename="../../ui/calibrate_page.py" line="472"/>
+        <location filename="../../ui/calibrate_page.py" line="678"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="472"/>
+        <location filename="../../ui/calibrate_page.py" line="473"/>
         <source>light</source>
         <translation>light</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="473"/>
+        <location filename="../../ui/calibrate_page.py" line="474"/>
         <source>arc lamp</source>
         <translation>ark lambası</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="474"/>
+        <location filename="../../ui/calibrate_page.py" line="475"/>
         <source>unknown</source>
         <translation>bilinmiyor</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="499"/>
+        <location filename="../../ui/calibrate_page.py" line="500"/>
         <source>remove frames from the list</source>
         <translation>kareleri listeden çıkar</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="509"/>
+        <location filename="../../ui/calibrate_page.py" line="510"/>
         <source>clear the frame list</source>
         <translation>kare listesini temizle</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="539"/>
+        <location filename="../../ui/calibrate_page.py" line="540"/>
         <source>({n} camera raw files read; times: camera clock − {h} h)</source>
         <translation>({n} kamera ham dosyası okundu; zamanlar: kamera saati − {h} sa)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="544"/>
+        <location filename="../../ui/calibrate_page.py" line="545"/>
         <source>Cannot read {file}: {error}</source>
         <translation>{file} okunamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="546"/>
+        <location filename="../../ui/calibrate_page.py" line="547"/>
         <source>Type unknown, ignored: {file}</source>
         <translation>Türü bilinmiyor, atlandı: {file}</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="553"/>
+        <location filename="../../ui/calibrate_page.py" line="554"/>
         <source>No light frames found, so there is nothing to calibrate yet. If the lights are in another folder, choose the folder that holds both (sub-folders are read) or add it with “Add folder…”.</source>
         <translation>Light karesi bulunamadı, bu yüzden henüz kalibre edilecek bir şey yok. Light&apos;lar başka bir klasördeyse ikisini birden içeren klasörü seçin (alt klasörler okunur) ya da “Klasör ekle…” ile ekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="560"/>
+        <location filename="../../ui/calibrate_page.py" line="561"/>
         <source>Needs at least one light frame</source>
         <translation>En az bir light karesi gerekir</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="566"/>
+        <location filename="../../ui/calibrate_page.py" line="567"/>
         <source>no flat for filter &apos;{filter}&apos; ({size}); will be calibrated without flat</source>
         <translation>&apos;{filter}&apos; filtresi için flat yok ({size}); flat&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="571"/>
+        <location filename="../../ui/calibrate_page.py" line="572"/>
         <source>no dark for {t} s within {tol} °C of {temp} °C (darks of another exposure need bias frames to be scaled); will be calibrated without dark</source>
         <translation>{t} sn için {temp} °C&apos;nin ±{tol} °C yakınında dark yok (başka pozlamadaki darkların ölçeklenmesi için bias gerekir); dark&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="576"/>
+        <location filename="../../ui/calibrate_page.py" line="577"/>
         <source>no bias ({size}); will be calibrated without bias</source>
         <translation>bias yok ({size}); bias&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="580"/>
+        <location filename="../../ui/calibrate_page.py" line="581"/>
         <source>noise beyond what averaging leaves ({v:.2f} ADU)</source>
         <translation>ortalamanın bırakacağından fazla gürültü ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="581"/>
+        <location filename="../../ui/calibrate_page.py" line="582"/>
         <source>row or column banding ({v:.2f} ADU)</source>
         <translation>satır ya da sütun bantlaşması ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="582"/>
+        <location filename="../../ui/calibrate_page.py" line="583"/>
         <source>{v:.0f} hot pixels</source>
         <translation>{v:.0f} sıcak piksel</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="583"/>
+        <location filename="../../ui/calibrate_page.py" line="584"/>
         <source>an input flat at {v:.0%} of full well (20–80 % advised)</source>
         <translation>tam kuyunun {v:.0%} düzeyinde bir düz alan karesi (%20–80 önerilir)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="584"/>
+        <location filename="../../ui/calibrate_page.py" line="585"/>
         <source>a dust shadow {v:.1%} deep</source>
         <translation>{v:.1%} derinliğinde bir toz gölgesi</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="585"/>
+        <location filename="../../ui/calibrate_page.py" line="586"/>
         <source>an input flat differs from the others by {v:.2%} on large scales</source>
         <translation>bir giriş düz alanı geniş ölçekte diğerlerinden {v:.2%} farklı</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="586"/>
+        <location filename="../../ui/calibrate_page.py" line="587"/>
         <source>{v:.0f} hot pixels in one dark and not in the others</source>
         <translation>{v:.0f} sıcak piksel yalnızca bir karanlık karede var, diğerlerinde yok</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="591"/>
+        <location filename="../../ui/calibrate_page.py" line="592"/>
         <source>{master}: {what}.</source>
         <translation>{master}: {what}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="598"/>
+        <location filename="../../ui/calibrate_page.py" line="599"/>
         <source>{dark} has amplifier glow: scaling it from {t:g} s to {others} s leaves the glow wrong; take darks of the lights&apos; exposure or accept the residual.</source>
         <translation>{dark} karesinde yükselteç parlaması var: onu {t:g} s&apos;den {others} s&apos;ye ölçeklemek parlamayı yanlış bırakır; ışık karelerinin pozunda dark çekin ya da kalıntıyı kabul edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="619"/>
+        <location filename="../../ui/calibrate_page.py" line="620"/>
         <source>Calibrating…</source>
         <translation>Kalibre ediliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="633"/>
+        <location filename="../../ui/calibrate_page.py" line="634"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Doğrusallık düzeltmesi: c0 c1 c2 … sayılarını yazın, ör. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="645"/>
+        <location filename="../../ui/calibrate_page.py" line="646"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Bitti: {n} görüntü kalibre edildi, {m} master kare {folder} klasörüne yazıldı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="649"/>
+        <location filename="../../ui/calibrate_page.py" line="650"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} ark lambası karesi kalibre edildi (yalnızca bias ve dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="655"/>
+        <location filename="../../ui/calibrate_page.py" line="656"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark {lo:.3f}–{hi:.3f} ile ölçeklendi (her dosyanın başlığında DARKSCAL).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="669"/>
+        <location filename="../../ui/calibrate_page.py" line="670"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} kalibrasyon karesi grubu hiçbir bilim karesine uymadığı için birleştirilmedi (örn. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="679"/>
+        <location filename="../../ui/calibrate_page.py" line="680"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>{n} kareden (örn. {file}) master {kind} yapılamadı, onsuz kalibre edildi: {why}</translation>
     </message>
@@ -9475,6 +9608,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <location filename="../../ui/calibration_messages.py" line="18"/>
         <source>{file} was flat-fielded with {used}, not with {flat}</source>
         <translation>{file}, {flat} ile değil {used} ile flat düzeltmesi yapılmış</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_messages.py" line="20"/>
+        <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile</source>
+        <translation>kozmik ışın temizliği için kameranın kazanç ve okuma gürültüsü değerleri gerekir: karenin başlığında (EGAIN, RDNOISE) da kamera profilinde de yok</translation>
     </message>
     <message>
         <location filename="../../ui/messages.py" line="114"/>
@@ -19353,7 +19491,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>PhotometryTools</name>
     <message>
-        <location filename="../../ui/photometry_tools.py" line="51"/>
+        <location filename="../../ui/photometry_tools.py" line="53"/>
         <source>Measurements</source>
         <translation>Ölçümler</translation>
     </message>
@@ -25716,7 +25854,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Gök halkası burada biter</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="134"/>
+        <location filename="../../calibration/step_params.py" line="166"/>
         <location filename="../../photometry/measure_params.py" line="40"/>
         <location filename="../../spectroscopy/step_params.py" line="231"/>
         <source>Gain</source>
@@ -26440,220 +26578,215 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Okuma gürültüsü</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="91"/>
-        <source>For the cosmic-ray search when the header does not give it</source>
-        <translation>Başlık vermediğinde kozmik ışın araması için</translation>
-    </message>
-    <message>
-        <location filename="../../calibration/step_params.py" line="97"/>
+        <location filename="../../calibration/step_params.py" line="129"/>
         <source>Scale the dark</source>
         <translation>Darkı ölçekle</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="98"/>
+        <location filename="../../calibration/step_params.py" line="130"/>
         <source>The dark is scaled to remove the most noise (as PixInsight&apos;s optimisation)</source>
         <translation>Dark, en çok gürültüyü giderecek şekilde ölçeklenir (PixInsight&apos;ın eniyilemesi gibi)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="104"/>
+        <location filename="../../calibration/step_params.py" line="136"/>
         <source>Mend bad pixels</source>
         <translation>Kötü pikselleri onar</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="105"/>
+        <location filename="../../calibration/step_params.py" line="137"/>
         <source>Hot and cold pixels found in the masters are replaced by their neighbours</source>
         <translation>Ana karelerde bulunan sıcak ve soğuk pikseller komşularıyla değiştirilir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="111"/>
+        <location filename="../../calibration/step_params.py" line="143"/>
         <source>Divide by the flat</source>
         <translation>Flat&apos;e böl</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="112"/>
+        <location filename="../../calibration/step_params.py" line="144"/>
         <source>Off: bias and dark only</source>
         <translation>Kapalı: yalnızca bias ve dark</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="118"/>
+        <location filename="../../calibration/step_params.py" line="150"/>
         <source>Split colour frames</source>
         <translation>Renkli kareleri ayır</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="119"/>
+        <location filename="../../calibration/step_params.py" line="151"/>
         <source>A colour camera&apos;s frames become one file per colour</source>
         <translation>Renkli kameranın kareleri her renk için bir dosya olur</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="125"/>
+        <location filename="../../calibration/step_params.py" line="157"/>
         <source>Write variance and quality planes</source>
         <translation>Varyans ve kalite düzlemlerini yaz</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="126"/>
+        <location filename="../../calibration/step_params.py" line="158"/>
         <source>Calibrated images as SCI / VAR / DQ extensions; off: plain FITS images</source>
         <translation>Kalibre görüntüler SCI / VAR / DQ eklentileri olarak; kapalı: düz FITS görüntüler</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="135"/>
+        <location filename="../../calibration/step_params.py" line="167"/>
         <source>For the variance plane when the header does not give it (0: unknown)</source>
         <translation>Başlık vermiyorsa varyans düzlemi için (0: bilinmiyor)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="144"/>
+        <location filename="../../calibration/step_params.py" line="176"/>
         <source>Camera read noise</source>
         <translation>Kamera okuma gürültüsü</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="145"/>
+        <location filename="../../calibration/step_params.py" line="177"/>
         <source>For combining the darks by the noise model, with the gain (0: unknown)</source>
         <translation>Dark karelerini gürültü modeliyle birleştirmek için, kazançla birlikte (0: bilinmiyor)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="154"/>
+        <location filename="../../calibration/step_params.py" line="186"/>
         <source>Saturation</source>
         <translation>Doygunluk</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="155"/>
+        <location filename="../../calibration/step_params.py" line="187"/>
         <source>Raw values from here on are flagged saturated when the header lacks it (0: none)</source>
         <translation>Başlıkta yoksa bu değerden itibaren ham değerler doygun işaretlenir (0: yok)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="164"/>
+        <location filename="../../calibration/step_params.py" line="196"/>
         <source>Library of masters</source>
         <translation>Ana kare kütüphanesi</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="165"/>
+        <location filename="../../calibration/step_params.py" line="197"/>
         <source>A light whose night has no master of a kind takes the library&apos;s within its validity; empty: none</source>
         <translation>Gecesinde bir türün ana karesi olmayan light kütüphanedekini geçerlilik süresi içindeyse kullanır; boş: kullanma</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="174"/>
+        <location filename="../../calibration/step_params.py" line="206"/>
         <source>Linearity correction</source>
         <translation>Doğrusallık düzeltmesi</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="175"/>
+        <location filename="../../calibration/step_params.py" line="207"/>
         <source>Coefficients c0, c1, c2… of the camera&apos;s linearity curve; empty: none</source>
         <translation>Kameranın doğrusallık eğrisinin c0, c1, c2… katsayıları; boş: yok</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="182"/>
+        <location filename="../../calibration/step_params.py" line="214"/>
         <source>Masters chosen by hand</source>
         <translation>Elle seçilen masterlar</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="183"/>
+        <location filename="../../calibration/step_params.py" line="215"/>
         <source>{filter or *: {bias / dark / flat: a file of the group, or none}}; empty: matched</source>
         <translation>{filtre ya da *: {bias / dark / flat: grubun bir dosyası ya da yok}}; boş: eşleştirilen</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="204"/>
+        <location filename="../../calibration/step_params.py" line="236"/>
         <source>Combine</source>
         <translation>Birleştir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="205"/>
+        <location filename="../../calibration/step_params.py" line="237"/>
         <location filename="../../spectroscopy/step_params.py" line="76"/>
         <source>mean: the least noise; median: robust; sum: keeps the counts</source>
         <translation>ortalama: en az gürültü; ortanca: dayanıklı; toplam: sayımları korur</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="212"/>
+        <location filename="../../calibration/step_params.py" line="244"/>
         <location filename="../../spectroscopy/step_params.py" line="83"/>
         <source>Rejection</source>
         <translation>Ayıklama</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="213"/>
+        <location filename="../../calibration/step_params.py" line="245"/>
         <source>Pixels left out before combining (satellites, cosmic rays)</source>
         <translation>Birleştirmeden önce dışarıda bırakılan pikseller (uydular, kozmik ışınlar)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="220"/>
+        <location filename="../../calibration/step_params.py" line="252"/>
         <source>Low</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="222"/>
+        <location filename="../../calibration/step_params.py" line="254"/>
         <source>Frames or percent dropped at the low end (min / max, percentile)</source>
         <translation>Alt uçta atılan kare ya da yüzde (min / maks, yüzdelik)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="229"/>
+        <location filename="../../calibration/step_params.py" line="261"/>
         <source>High</source>
         <translation>Üst</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="231"/>
+        <location filename="../../calibration/step_params.py" line="263"/>
         <source>Frames or percent dropped at the high end (min / max, percentile)</source>
         <translation>Üst uçta atılan kare ya da yüzde (min / maks, yüzdelik)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="238"/>
+        <location filename="../../calibration/step_params.py" line="270"/>
         <source>Normalise</source>
         <translation>Normalleştir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="239"/>
+        <location filename="../../calibration/step_params.py" line="271"/>
         <source>Each frame shifted or scaled to the first before combining</source>
         <translation>Birleştirmeden önce her kare ilkine kaydırılır ya da ölçeklenir</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="247"/>
+        <location filename="../../calibration/step_params.py" line="279"/>
         <source>noise: 1/σ² weights</source>
         <translation>gürültü: 1/σ² ağırlıkları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="254"/>
+        <location filename="../../calibration/step_params.py" line="286"/>
         <location filename="../../engine/step_params.py" line="276"/>
         <source>Align</source>
         <translation>Hizala</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="255"/>
+        <location filename="../../calibration/step_params.py" line="287"/>
         <source>Shift only, star patterns, none (aligned already) or on the stars picked</source>
         <translation>Yalnızca kayma, yıldız desenleri, yok (zaten hizalı) ya da seçilen yıldızlara göre</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="261"/>
+        <location filename="../../calibration/step_params.py" line="293"/>
         <source>Stars to align on</source>
         <translation>Hizalama yıldızları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="262"/>
+        <location filename="../../calibration/step_params.py" line="294"/>
         <source>Positions on the first frame (x y) for the picked alignment</source>
         <translation>Seçilen hizalama için ilk karedeki konumlar (x y)</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="268"/>
+        <location filename="../../calibration/step_params.py" line="300"/>
         <source>Variance and mask planes</source>
         <translation>Varyans ve maske katmanları</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="270"/>
+        <location filename="../../calibration/step_params.py" line="302"/>
         <source>When the frames carry them, the stack gets VAR and DQ extensions too</source>
         <translation>Karelerde varsa yığına da VAR ve DQ uzantıları yazılır</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="281"/>
+        <location filename="../../calibration/step_params.py" line="313"/>
         <source>Scale</source>
         <translation>Ölçek</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="282"/>
+        <location filename="../../calibration/step_params.py" line="314"/>
         <source>The output pixels are this many times finer</source>
         <translation>Çıktı pikselleri bu kadar kat daha ince</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="290"/>
+        <location filename="../../calibration/step_params.py" line="322"/>
         <source>Drop size</source>
         <translation>Damla boyu</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="291"/>
+        <location filename="../../calibration/step_params.py" line="323"/>
         <source>The share of each input pixel that is dropped (pixfrac)</source>
         <translation>Her girdi pikselinin bırakılan payı (pixfrac)</translation>
     </message>
@@ -26664,13 +26797,48 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="46"/>
-        <location filename="../../calibration/step_params.py" line="196"/>
+        <location filename="../../calibration/step_params.py" line="228"/>
         <location filename="../../spectroscopy/step_params.py" line="91"/>
         <source>Sigma</source>
         <translation>Sigma</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="197"/>
+        <location filename="../../calibration/step_params.py" line="91"/>
+        <source>For the cosmic-ray search when the header does not give it (0: the camera profile&apos;s)</source>
+        <translation>Başlık vermediğinde kozmik ışın araması için (0: kamera profilindeki)</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="100"/>
+        <source>Cosmic-ray limit (sigclip)</source>
+        <translation>Kozmik ışın sınırı (sigclip)</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="101"/>
+        <source>L.A.Cosmic&apos;s detection limit in noise units (imaging 4.5, spectra 5)</source>
+        <translation>L.A.Cosmic'in gürültü birimi cinsinden algılama sınırı (görüntüleme 4.5, tayflar 5)</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="110"/>
+        <source>Cosmic-ray neighbour limit (sigfrac)</source>
+        <translation>Kozmik ışın komşu sınırı (sigfrac)</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="111"/>
+        <source>Neighbours of a hit are taken down to this fraction of the limit</source>
+        <translation>Bir ışın izinin komşuları sınırın bu kesrine kadar alınır</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="119"/>
+        <source>Cosmic-ray contrast to stars (objlim)</source>
+        <translation>Kozmik ışının yıldızlara karşıtlığı (objlim)</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="120"/>
+        <source>Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits</source>
+        <translation>Yüksek değer keskin yıldız merkezlerini korur (az örneklenmiş yıldızlar 10–20), ama sönük izleri kaçırır</translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="229"/>
         <location filename="../../spectroscopy/step_params.py" line="92"/>
         <source>Rejection limit in standard deviations</source>
         <translation>Standart sapma cinsinden ayıklama sınırı</translation>
@@ -26686,7 +26854,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Her tayf ortak düzeye (ortanca) ya da ortak biçime de</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="246"/>
+        <location filename="../../calibration/step_params.py" line="278"/>
         <location filename="../../spectroscopy/step_params.py" line="107"/>
         <source>Weights</source>
         <translation>Ağırlıklar</translation>

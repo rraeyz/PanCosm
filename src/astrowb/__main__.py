@@ -53,7 +53,7 @@ def smoke_test(workdir: Path) -> None:
     out = win.engine.run_chain(
         ["calibration.scan", "calibration.run"],
         {"folder": str(raw), "output_dir": str(workdir / "cal")},
-        {"calibration.run": {"cosmic_rays": True}},
+        {"calibration.run": {"cosmic_rays": True, "gain": 1.0, "read_noise": 10.0}},
     )
     assert len(out["calibrated"]) == 3
     from astropy.coordinates import AltAz, EarthLocation, SkyCoord

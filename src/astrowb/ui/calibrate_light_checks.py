@@ -4,6 +4,8 @@
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QCheckBox
 
+from .calibrate_cosmics import add_cosmic_options
+
 translate = QCoreApplication.translate
 
 
@@ -25,6 +27,7 @@ def add_light_checks(page):
             "Trails are listed under Problems and flagged in the image's DQ plane, not repaired.",
         )
     )
+    add_cosmic_options(page)
 
 
 def trail_lines(out):

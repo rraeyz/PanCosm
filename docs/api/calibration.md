@@ -53,7 +53,10 @@ parameters (default):
   camera_read_noise = 0.0  (float, e⁻, >= 0.0)  Camera read noise: For combining the darks by the noise model, with the gain (0: unknown)
   temp_tol = 2.0  (float, °C, >= 0.0)  Temperature tolerance: A dark is used for a light within this sensor temperature
   cosmic_rays = false  (bool)  Remove cosmic rays: L.A.Cosmic (astroscrappy) on every light
-  read_noise = 10.0  (float, e⁻, >= 0.0)  Read noise: For the cosmic-ray search when the header does not give it
+  read_noise = 0.0  (float, e⁻, >= 0.0)  Read noise: For the cosmic-ray search when the header does not give it (0: the camera profile's)
+  cosmic_sigclip = 4.5  (float, >= 0.5)  Cosmic-ray limit (sigclip): L.A.Cosmic's detection limit in noise units (imaging 4.5, spectra 5)
+  cosmic_sigfrac = 0.3  (float, >= 0.01, <= 1.0)  Cosmic-ray neighbour limit (sigfrac): Neighbours of a hit are taken down to this fraction of the limit
+  cosmic_objlim = 5.0  (float, >= 0.5)  Cosmic-ray contrast to stars (objlim): Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits
   optimize_dark = false  (bool)  Scale the dark: The dark is scaled to remove the most noise (as PixInsight's optimisation)
   fix_defects = false  (bool)  Mend bad pixels: Hot and cold pixels found in the masters are replaced by their neighbours
   divide_flat = true  (bool)  Divide by the flat: Off: bias and dark only

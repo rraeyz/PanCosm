@@ -52,13 +52,14 @@ def _toggled(page, on):
         page.follow_button.setChecked(False)
         return
     from ..calibration.live import LiveCalibrator
+    from .calibrate_cosmics import cosmic_params
 
     try:
         live = LiveCalibrator(
             masters,
             page.output.text(),
             cosmic_rays=page.cosmics.isChecked(),
-            params=page._camera_params() | {"find_trails": page.find_trails.isChecked()},
+            params=page._camera_params() | {"find_trails": page.find_trails.isChecked()} | cosmic_params(page),
             library=library,
         )
     except (OSError, ValueError) as e:

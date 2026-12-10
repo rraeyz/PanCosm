@@ -117,7 +117,8 @@ def test_live_cosmic_rays_equal_the_batch(tmp_path):
     def spike(img):
         img[80, 80] += 5000
 
-    _, _, dq = _same(tmp_path, spike, {"cosmic_rays": True}, {"cosmic_rays": True})
+    on = {"cosmic_rays": True, "read_noise": 10.0}
+    _, _, dq = _same(tmp_path, spike, on, on)
     assert dq[80, 80] != 0
 
 

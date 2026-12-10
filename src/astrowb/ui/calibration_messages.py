@@ -16,4 +16,10 @@ TEMPLATES = (
     ),
     QT_TRANSLATE_NOOP("Messages", "{file} is corrected with the night sky already: calibrate the night again first"),
     QT_TRANSLATE_NOOP("Messages", "{file} was flat-fielded with {used}, not with {flat}"),
+    # calibration/steps.py cosmic_noise (CAL-12)
+    QT_TRANSLATE_NOOP(
+        "Messages",
+        "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "
+        "(EGAIN, RDNOISE) or the camera profile",
+    ),
 )

@@ -17,7 +17,7 @@ from . import library_use, masters, planes_out, trails_run
 
 class LiveCalibrator:
     def __init__(
-        self, master_paths, output_dir, cosmic_rays=False, read_noise=10.0, divide_flat=True, params=None, library=None
+        self, master_paths, output_dir, cosmic_rays=False, read_noise=0.0, divide_flat=True, params=None, library=None
     ):
         from ..photometry.live import load_masters
         from .frames import classify
@@ -69,7 +69,7 @@ class LiveCalibrator:
             header[f"CAL{kind[0].upper()}"] = (used or "none", f"{kind} used for calibration")
         cosmic = []
         if self.cosmic_rays:
-            data = _remove_cosmic_rays(data, header, self.read_noise, cosmic)
+            data = _remove_cosmic_rays(data, header, self.params, cosmic)
         trail, band = trails_run.search(data, self.params, Path(path).name)
         self.trails += [trail] if trail else []
         used = {

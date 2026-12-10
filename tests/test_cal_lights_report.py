@@ -62,7 +62,7 @@ def test_cosmic_rays_are_counted(tmp_path):
     out = execute(
         "calibration.run",
         {"frames": scan["frames"], "output_dir": str(tmp_path / "cal")},
-        {"cosmic_rays": True},
+        {"cosmic_rays": True, "gain": 1.0, "read_noise": 10.0},
         Ctx(),
     )
     assert out["lights_report"][0]["cosmic_rays"] == pytest.approx(ys.size, rel=0.1)

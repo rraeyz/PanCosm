@@ -314,6 +314,9 @@ class AreaActions:
         def advance(out=None):
             try:
                 call = next(gen) if out is None else gen.send(out)
+                if call[0] == "calibration.run":  # CAL-12: the cosmic-ray cleaning takes these, it never guesses
+                    cam = self.calibrate_page._camera_params()
+                    call = (*call[:2], {"gain": cam["gain"], "read_noise": cam["camera_read_noise"]} | call[2])
                 n[0] += 1
                 page.step_started(n[0], call[0])
                 failed = lambda m: advance(automation.Failed(m))  # noqa: E731  # the step's on_error decides

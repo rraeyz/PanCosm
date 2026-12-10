@@ -226,7 +226,7 @@ def test_calibration_steps_end_to_end(night, tmp_path):
             out = eng.run_chain(
                 ["calibration.scan", "calibration.run"],
                 {"folder": str(night), "output_dir": str(tmp_path / "cal")},
-                {"calibration.run": {"cosmic_rays": True}},
+                {"calibration.run": {"cosmic_rays": True, "gain": 1.0, "read_noise": 10.0}},
             )
             assert len(out["masters"]) == 3 and len(out["calibrated"]) == 4
             assert [m[1] for m in out["missing"]] == ["flat"]  # R light: calibrated without flat, and reported

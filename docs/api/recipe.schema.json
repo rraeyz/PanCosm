@@ -250,12 +250,37 @@
            ]
           },
           "read_noise": {
-           "description": "Read noise (e⁻): For the cosmic-ray search when the header does not give it",
+           "description": "Read noise (e⁻): For the cosmic-ray search when the header does not give it (0: the camera profile's)",
            "type": [
             "number",
             "null"
            ],
            "minimum": 0.0
+          },
+          "cosmic_sigclip": {
+           "description": "Cosmic-ray limit (sigclip): L.A.Cosmic's detection limit in noise units (imaging 4.5, spectra 5)",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.5
+          },
+          "cosmic_sigfrac": {
+           "description": "Cosmic-ray neighbour limit (sigfrac): Neighbours of a hit are taken down to this fraction of the limit",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.01,
+           "maximum": 1.0
+          },
+          "cosmic_objlim": {
+           "description": "Cosmic-ray contrast to stars (objlim): Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.5
           },
           "optimize_dark": {
            "description": "Scale the dark: The dark is scaled to remove the most noise (as PixInsight's optimisation)",

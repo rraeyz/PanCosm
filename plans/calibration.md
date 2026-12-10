@@ -483,6 +483,17 @@ Done (2026-11-28): the run option `find_trails` (step parameter, default off; Ca
 `trails` per light, listed in the Problems (`ui/calibrate_light_checks.trail_lines`). Tests (tests/test_calibration_planes.py):
 `test_trails_found_listed_and_flagged_in_dq` (file listed, TRAIL bits on the line and none far from it, clean light none),
 `test_option_off_never_searches`.
+Done (2026-12-10): the presets and the preview. `ui/calibrate_cosmics.py`: a preset beside the cosmic-ray option
+(Imaging sigclip 4.5 / sigfrac 0.3 / objlim 5, the cleaning's defaults; Under-sampled stars objlim 15, its tooltip warns
+that star cores may be touched; Spectra sigclip 5 / sigfrac 0.3) filling the limits in a "Cosmic-ray limits" section;
+step parameters `cosmic_sigclip`, `cosmic_sigfrac`, `cosmic_objlim` (`steps.cosmic_limits`); "Preview on one frame"
+(the selected frame, else the first light) cleans off the window's thread and blinks original / cleaned / mask in a
+small dialog with the count flagged, nothing written. Gain and read noise (`steps.cosmic_noise`): the header's
+(EGAIN/GAIN, RDNOISE/READNOIS/READNOISE), else the run's / camera profile's, else refused (it guessed gain 1 and
+read noise 10 before; `read_noise` now defaults to 0, automations get the profile's values). Tests
+(tests/ui/test_calibration_cosmics.py): `test_each_preset_puts_its_values_in_the_run`,
+`test_preview_flags_the_hits_and_writes_nothing`, `test_no_gain_or_read_noise_is_refused_not_guessed`. Left: the
+spectra preset's dispersion-direction variant, the real frame with a trail, the trail search in follow mode.
 - **Reference:** van Dokkum 2001 (PASP 113, 1420: L.A.Cosmic; `sigclip`, `sigfrac`, `objlim`, iterations; separate
   recipes for imaging and spectra); astroscrappy (BSD; in use); satellite trails: Hough / Radon detection (Nir,
   Zackay & Ofek 2018, AJ 156, 229; the ACS `satdet` approach; ASTRiDE, Kim 2016).

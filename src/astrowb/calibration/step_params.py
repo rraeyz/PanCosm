@@ -84,11 +84,43 @@ describe(
     P(
         "read_noise",
         "float",
-        10.0,
+        0.0,
         unit="e⁻",
         min=0.0,
         label=QT_TRANSLATE_NOOP("Steps", "Read noise"),
-        help=QT_TRANSLATE_NOOP("Steps", "For the cosmic-ray search when the header does not give it"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "For the cosmic-ray search when the header does not give it (0: the camera profile's)"
+        ),
+    ),
+    P(
+        "cosmic_sigclip",
+        "float",
+        4.5,
+        min=0.5,
+        label=QT_TRANSLATE_NOOP("Steps", "Cosmic-ray limit (sigclip)"),
+        help=QT_TRANSLATE_NOOP("Steps", "L.A.Cosmic's detection limit in noise units (imaging 4.5, spectra 5)"),
+        advanced=True,
+    ),
+    P(
+        "cosmic_sigfrac",
+        "float",
+        0.3,
+        min=0.01,
+        max=1.0,
+        label=QT_TRANSLATE_NOOP("Steps", "Cosmic-ray neighbour limit (sigfrac)"),
+        help=QT_TRANSLATE_NOOP("Steps", "Neighbours of a hit are taken down to this fraction of the limit"),
+        advanced=True,
+    ),
+    P(
+        "cosmic_objlim",
+        "float",
+        5.0,
+        min=0.5,
+        label=QT_TRANSLATE_NOOP("Steps", "Cosmic-ray contrast to stars (objlim)"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits"
+        ),
+        advanced=True,
     ),
     P(
         "optimize_dark",

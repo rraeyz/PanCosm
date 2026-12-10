@@ -133,7 +133,10 @@ def _unused_groups(plan, reps, temp_tol):
     camera_read_noise=0.0,
     temp_tol=2.0,
     cosmic_rays=False,
-    read_noise=10.0,
+    read_noise=0.0,
+    cosmic_sigclip=4.5,
+    cosmic_sigfrac=0.3,
+    cosmic_objlim=5.0,
     optimize_dark=False,
     fix_defects=False,
     divide_flat=True,
@@ -293,7 +296,7 @@ def _run(inputs, params, ctx):
         for colour, plane in channels:
             h = bayer.channel_header(header, pattern, colour) if pattern else header
             if params["cosmic_rays"]:
-                plane = _remove_cosmic_rays(plane, h, params["read_noise"], cosmic)
+                plane = _remove_cosmic_rays(plane, h, params, cosmic)
             trail, band = trails_run.search(plane, params, Path(entry["light"]).name)
             found_trails += [trail] if trail else []
             used = planes_out.used_masters(entry, built, variances, f is not None)
@@ -388,17 +391,36 @@ def _quality(kind, data, header, paths, bias, dark, params):
         return {}
 
 
-def _remove_cosmic_rays(data, header, read_noise, mask_out=None):
+def cosmic_noise(header, params):
+    """(gain e⁻/ADU, read noise e⁻) for the cosmic-ray search: the header's, else the run's (the camera profile).
+    Refused when neither gives them: a wrong value is the main cause of a bad cleaning (CAL-12), so none is guessed."""
+    gain = get(header, "EGAIN", "GAIN", default=0.0) or params.get("gain") or 0.0
+    rn = get(header, "RDNOISE", "READNOIS", "READNOISE", default=0.0)
+    rn = rn or params.get("read_noise") or params.get("camera_read_noise") or 0.0
+    if gain <= 0 or rn <= 0:
+        raise AppError(
+            "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "
+            "(EGAIN, RDNOISE) or the camera profile"
+        )
+    return float(gain), float(rn)
+
+
+def _remove_cosmic_rays(data, header, params, mask_out=None):
     import numpy as np
 
     from .cosmics import detect_cosmics  # astroscrappy's answer, its later passes only where they can differ
 
-    gain = get(header, "EGAIN", "GAIN", default=1.0) or 1.0
-    mask, clean = detect_cosmics(np.nan_to_num(data), gain=gain, readnoise=read_noise)
+    gain, rn = cosmic_noise(header, params)
+    mask, clean = detect_cosmics(np.nan_to_num(data), gain=gain, readnoise=rn, **cosmic_limits(params))
     if mask_out is not None:
         mask_out.append(mask)
     header["CRCLEAN"] = (int(mask.sum()), "pixels replaced by astroscrappy")
     return np.where(np.isnan(data), np.nan, clean).astype(np.float32)
+
+
+def cosmic_limits(params):
+    """L.A.Cosmic's limits from the run's parameters (the imaging preset when not given)."""
+    return {k: float(params.get(f"cosmic_{k}", d)) for k, d in (("sigclip", 4.5), ("sigfrac", 0.3), ("objlim", 5.0))}
 
 
 @step("stacking.drizzle", inputs=("images", "output"), outputs=("stack",), scale=2, pixfrac=0.6)

@@ -27,6 +27,7 @@ from ..calibration.frames import Frame
 from ..calibration.library_use import shown_plan
 from ..photometry.multifilter import by_filter  # noqa: F401  (imported from here by other pages)
 from . import automatic
+from .calibrate_cosmics import cosmic_params
 from .calibrate_edits import add_frame_edits, grey, used, with_kinds
 from .calibrate_estimate import add_estimate_label, refused
 from .calibrate_estimate import refresh as refresh_estimate
@@ -261,7 +262,7 @@ class CalibratePage(Undoable, QWidget):
         add_masters_button(self, row, lay)  # "Choose the masters by hand…" on its line, then Calibrate
         add_follow_button(self, lay)  # CAL-22
         lay.addLayout(row)
-        lay.addWidget(self.cosmics)
+        lay.addWidget(self.cosmic_box)  # the check box, preset, limits and preview (CAL-12)
         lay.addWidget(
             self.find_trails
         )  # their own line: beside the button it kept the column wider than a small window
@@ -621,7 +622,7 @@ class CalibratePage(Undoable, QWidget):
             "sigma": self.sigma.value(),
             "cosmic_rays": self.cosmics.isChecked(),
             "find_trails": self.find_trails.isChecked(),
-        }
+        } | cosmic_params(self)
         params |= {"optimize_dark": self.optimize_dark.isChecked(), "fix_defects": self.fix_defects.isChecked()}
         params["divide_flat"] = not self.spectra.isChecked()
         params["split_colour"] = self.split_colour.isChecked()
