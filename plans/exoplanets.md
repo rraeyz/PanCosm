@@ -314,9 +314,12 @@ velocities…" in Data and "Global fit" in Fit); the walk `tests/ui/walks/test_w
 nights (one transit named, archive answered in the test, fitted: three clicks; the ephemeris of two nights; the
 global fit's K), `tests/test_exo_global.py::test_the_step_gives_the_window_its_terms`. One transit with archive and
 table priors to the paper tables (2026-12-10): `tests/test_exo_one_transit.py`. Left: the seven-click accept
-with MCMC on the Qatar-1 night (blocked, 2026-12-10: no Qatar-1 light curve and no recorded archive answer for
-Qatar-1 b in the repo; `data/photometry/qatar1-lco` holds only SOURCE.md — the night's 265 frames must be fetched and
-measured first); several planets and velocity instruments in the window; the guide chapter is
+with MCMC on the Qatar-1 night as a walk in the repo (tried by hand 2026-12-11: the 265 frames fetched with
+SOURCE.md's query and measured with its stars (`photometry.light_curve`, auto radii, saved as .lc.ecsv); in the
+window, Turkish: One transit (1) → "Qatar-1 b" typed → archive (2; Collins et al. 2017 the default set, Teff 5013)
+→ Fit (3): k 0.1486 ± 0.0026, a/R★ 6.25 ± 0.11, b 0.656 ± 0.022, χ²ᵣ 2.8; MCMC needs its step count typed (the
+spin box starts at 0), so "no number typed" is not met yet; a recorded archive answer for Qatar-1 b is still not in
+the repo, so the walk would need the network); several planets and velocity instruments in the window; the guide chapter is
 `14-exoplanets.md`, not 09b.
 - `plans/interface.md` UI-16.7: stages Data, Star, Planets, Model, Fit, Uncertainty, Results. Three ways in,
   offered by the empty state: **One transit** (a light curve of tonight → PHO-26's fit in this window's fuller
