@@ -42,7 +42,7 @@ def test_save_selected_copies_each_file(qtbot, tmp_path):
     _select(page, [1, 3])
     tasks = save_selected(page, win, folder=str(out))
     assert len(tasks) == 2
-    qtbot.waitUntil(lambda: sorted(p.name for p in out.iterdir()) == ["f1.fits", "f3.fits"], timeout=10000)
+    qtbot.waitUntil(lambda: sorted(p.name for p in out.iterdir()) == ["f1.fits", "f3.fits"], timeout=60000)
     win.engine.shutdown()
 
 

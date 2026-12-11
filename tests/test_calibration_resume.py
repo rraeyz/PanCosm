@@ -45,8 +45,8 @@ def _counted(monkeypatch):
 
 
 def _data(path):
-    with fits.open(path) as hdul:
-        return [np.asarray(h.data) for h in hdul if h.data is not None]
+    with fits.open(path, memmap=False) as hdul:  # a memory map keeps the file open: Windows refused the unlink
+        return [np.array(h.data) for h in hdul if h.data is not None]
 
 
 def test_resume_writes_only_the_missing_lights(tmp_path, monkeypatch):
