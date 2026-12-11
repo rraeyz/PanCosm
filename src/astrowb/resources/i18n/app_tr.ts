@@ -2531,19 +2531,19 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="465"/>
-        <location filename="../../ui/calibrate_page.py" line="679"/>
+        <location filename="../../ui/calibrate_page.py" line="681"/>
         <source>bias</source>
         <translation>bias</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="466"/>
-        <location filename="../../ui/calibrate_page.py" line="679"/>
+        <location filename="../../ui/calibrate_page.py" line="681"/>
         <source>dark</source>
         <translation>dark</translation>
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="467"/>
-        <location filename="../../ui/calibrate_page.py" line="679"/>
+        <location filename="../../ui/calibrate_page.py" line="681"/>
         <source>flat</source>
         <translation>flat</translation>
     </message>
@@ -2604,91 +2604,96 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     </message>
     <message>
         <location filename="../../ui/calibrate_page.py" line="567"/>
+        <source>no dark frames; will be calibrated without dark</source>
+        <translation>dark karesi yok; dark'sız kalibre edilecek</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibrate_page.py" line="569"/>
         <source>no dark for {t} s within {tol} °C of {temp} °C (darks of another exposure need bias frames to be scaled); will be calibrated without dark</source>
         <translation>{t} sn için {temp} °C&apos;nin ±{tol} °C yakınında dark yok (başka pozlamadaki darkların ölçeklenmesi için bias gerekir); dark&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="572"/>
+        <location filename="../../ui/calibrate_page.py" line="574"/>
         <source>no bias ({size}); will be calibrated without bias</source>
         <translation>bias yok ({size}); bias&apos;sız kalibre edilecek</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="576"/>
+        <location filename="../../ui/calibrate_page.py" line="578"/>
         <source>noise beyond what averaging leaves ({v:.2f} ADU)</source>
         <translation>ortalamanın bırakacağından fazla gürültü ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="577"/>
+        <location filename="../../ui/calibrate_page.py" line="579"/>
         <source>row or column banding ({v:.2f} ADU)</source>
         <translation>satır ya da sütun bantlaşması ({v:.2f} ADU)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="578"/>
+        <location filename="../../ui/calibrate_page.py" line="580"/>
         <source>{v:.0f} hot pixels</source>
         <translation>{v:.0f} sıcak piksel</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="579"/>
+        <location filename="../../ui/calibrate_page.py" line="581"/>
         <source>an input flat at {v:.0%} of full well (20–80 % advised)</source>
         <translation>tam kuyunun {v:.0%} düzeyinde bir düz alan karesi (%20–80 önerilir)</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="580"/>
+        <location filename="../../ui/calibrate_page.py" line="582"/>
         <source>a dust shadow {v:.1%} deep</source>
         <translation>{v:.1%} derinliğinde bir toz gölgesi</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="581"/>
+        <location filename="../../ui/calibrate_page.py" line="583"/>
         <source>an input flat differs from the others by {v:.2%} on large scales</source>
         <translation>bir giriş düz alanı geniş ölçekte diğerlerinden {v:.2%} farklı</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="582"/>
+        <location filename="../../ui/calibrate_page.py" line="584"/>
         <source>{v:.0f} hot pixels in one dark and not in the others</source>
         <translation>{v:.0f} sıcak piksel yalnızca bir karanlık karede var, diğerlerinde yok</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="587"/>
+        <location filename="../../ui/calibrate_page.py" line="589"/>
         <source>{master}: {what}.</source>
         <translation>{master}: {what}.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="594"/>
+        <location filename="../../ui/calibrate_page.py" line="596"/>
         <source>{dark} has amplifier glow: scaling it from {t:g} s to {others} s leaves the glow wrong; take darks of the lights&apos; exposure or accept the residual.</source>
         <translation>{dark} karesinde yükselteç parlaması var: onu {t:g} s&apos;den {others} s&apos;ye ölçeklemek parlamayı yanlış bırakır; ışık karelerinin pozunda dark çekin ya da kalıntıyı kabul edin.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="618"/>
+        <location filename="../../ui/calibrate_page.py" line="620"/>
         <source>Calibrating…</source>
         <translation>Kalibre ediliyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="633"/>
+        <location filename="../../ui/calibrate_page.py" line="635"/>
         <source>Linearity correction: write numbers c0 c1 c2 …, e.g. 0 1 4e-6</source>
         <translation>Doğrusallık düzeltmesi: c0 c1 c2 … sayılarını yazın, ör. 0 1 4e-6</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="645"/>
+        <location filename="../../ui/calibrate_page.py" line="647"/>
         <source>Done: {n} images calibrated, {m} master frames written to {folder}.</source>
         <translation>Bitti: {n} görüntü kalibre edildi, {m} master kare {folder} klasörüne yazıldı.</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="649"/>
+        <location filename="../../ui/calibrate_page.py" line="651"/>
         <source>{n} arc lamp frames calibrated (bias and dark only).</source>
         <translation>{n} ark lambası karesi kalibre edildi (yalnızca bias ve dark).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="655"/>
+        <location filename="../../ui/calibrate_page.py" line="657"/>
         <source>Dark scaled by {lo:.3f}–{hi:.3f} (DARKSCAL in each file&apos;s header).</source>
         <translation>Dark {lo:.3f}–{hi:.3f} ile ölçeklendi (her dosyanın başlığında DARKSCAL).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="669"/>
+        <location filename="../../ui/calibrate_page.py" line="671"/>
         <source>{n} groups of calibration frames fit no light and were not combined (e.g. {file}).</source>
         <translation>{n} kalibrasyon karesi grubu hiçbir bilim karesine uymadığı için birleştirilmedi (örn. {file}).</translation>
     </message>
     <message>
-        <location filename="../../ui/calibrate_page.py" line="681"/>
+        <location filename="../../ui/calibrate_page.py" line="683"/>
         <source>Master {kind} not made from {n} frames (e.g. {file}), calibrated without it: {why}</source>
         <translation>{n} kareden (örn. {file}) master {kind} yapılamadı, onsuz kalibre edildi: {why}</translation>
     </message>
@@ -9008,12 +9013,12 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Üç kareden biri okunamadı.</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="416"/>
+        <location filename="../../ui/image_actions.py" line="419"/>
         <source>The solution gives {solved:.3f} ″/px, the profile {mine:.3f} ″/px: check the focal length and pixel size in Settings → Profiles.</source>
         <translation>Çözüm {solved:.3f} ″/piksel veriyor, profil {mine:.3f} ″/piksel: Ayarlar → Profiller&apos;de odak uzunluğunu ve piksel boyutunu denetleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="451"/>
+        <location filename="../../ui/image_actions.py" line="454"/>
         <source>Open two or more images to stack them.</source>
         <translation>Üst üste eklemek için iki ya da daha çok görüntü açın.</translation>
     </message>
@@ -9206,7 +9211,7 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
     <message>
         <location filename="../../ui/file_actions.py" line="203"/>
         <location filename="../../ui/image_actions.py" line="91"/>
-        <location filename="../../ui/image_actions.py" line="457"/>
+        <location filename="../../ui/image_actions.py" line="460"/>
         <source>Save FITS as</source>
         <translation>FITS&apos;i farklı kaydet</translation>
     </message>
@@ -9280,37 +9285,37 @@ Bu eklenti yeni ya da değişmiş. Bir eklenti, her program gibi sizin yetkileri
         <translation>Bu dosyada birden çok görüntü var:</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="334"/>
+        <location filename="../../ui/image_actions.py" line="337"/>
         <source>Save picture</source>
         <translation>Resmi kaydet</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="351"/>
+        <location filename="../../ui/image_actions.py" line="354"/>
         <source>Images to convert</source>
         <translation>Dönüştürülecek görüntüler</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="359"/>
+        <location filename="../../ui/image_actions.py" line="362"/>
         <source>TIFF, 32-bit data</source>
         <translation>TIFF, 32 bit veri</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="362"/>
+        <location filename="../../ui/image_actions.py" line="365"/>
         <source>Convert images</source>
         <translation>Görüntüleri dönüştür</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="363"/>
+        <location filename="../../ui/image_actions.py" line="366"/>
         <source>Format:</source>
         <translation>Biçim:</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="372"/>
+        <location filename="../../ui/image_actions.py" line="375"/>
         <source>Folder for the pictures</source>
         <translation>Resimler için klasör</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="381"/>
+        <location filename="../../ui/image_actions.py" line="384"/>
         <source>{n} pictures written to {folder}.</source>
         <translation>{folder} klasörüne {n} resim yazıldı.</translation>
     </message>
@@ -9345,22 +9350,22 @@ Bu eklenti yeni ya da değişmiş. Bir eklenti, her program gibi sizin yetkileri
         <translation>Görev başarısız</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="394"/>
+        <location filename="../../ui/image_actions.py" line="397"/>
         <source>No plate solver</source>
         <translation>Plaka çözücü yok</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="395"/>
+        <location filename="../../ui/image_actions.py" line="398"/>
         <source>Install ASTAP and one of its star databases (hnsky.org/astap.htm), or astrometry.net, then try again. Nothing is sent over the internet.</source>
         <translation>ASTAP&apos;ı ve yıldız veritabanlarından birini (hnsky.org/astap.htm) ya da astrometry.net&apos;i kurup tekrar deneyin. İnternete hiçbir şey gönderilmez.</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="481"/>
+        <location filename="../../ui/image_actions.py" line="484"/>
         <source>Stack written: {path}</source>
         <translation>Birleştirilmiş görüntü yazıldı: {path}</translation>
     </message>
     <message>
-        <location filename="../../ui/image_actions.py" line="489"/>
+        <location filename="../../ui/image_actions.py" line="492"/>
         <source>value</source>
         <translation>değer</translation>
     </message>
@@ -10235,6 +10240,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/calibration_messages.py" line="22"/>
+        <source>cosmic-ray cleaning needs the camera&apos;s read noise: none in the frame&apos;s header (RDNOISE) or the camera profile. Enter it in the camera profile (Measure the camera… finds it from biases) or turn cosmic-ray cleaning off</source>
+        <translation>kozmik ışın temizliği için kameranın okuma gürültüsü gerekir: karenin başlığında (RDNOISE) da kamera profilinde de yok. Bunu kamera profiline girin (Kamerayı ölç… onu bias karelerinden bulur) ya da kozmik ışın temizliğini kapatın</translation>
+    </message>
+    <message>
+        <location filename="../../ui/calibration_messages.py" line="28"/>
         <source>cosmic-ray cleaning needs the camera&apos;s gain and read noise: none in the frame&apos;s header (EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them from biases and flats) or turn cosmic-ray cleaning off</source>
         <translation>kozmik ışın temizliği için kameranın kazanç ve okuma gürültüsü değerleri gerekir: karenin başlığında (EGAIN, RDNOISE) da kamera profilinde de yok. Bunları kamera profiline girin (Kamerayı ölç… onları bias ve flat karelerinden bulur) ya da kozmik ışın temizliğini kapatın</translation>
     </message>
@@ -17908,7 +17918,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/photometry_minimum_methods.py" line="27"/>
         <source>The phenomenological eclipse profile of Mikulášek (2015, A&amp;A 584, A8): depth, width and shape fitted on a linear baseline</source>
-        <translation>Mikulášek'in (2015, A&amp;A 584, A8) olgusal tutulma profili: derinlik, genişlik ve biçim doğrusal bir taban üzerinde uydurulur</translation>
+        <translation>Mikulášek&apos;in (2015, A&amp;A 584, A8) olgusal tutulma profili: derinlik, genişlik ve biçim doğrusal bir taban üzerinde uydurulur</translation>
     </message>
     <message>
         <location filename="../../ui/photometry_minimum_methods.py" line="32"/>
@@ -17928,7 +17938,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../ui/photometry_minimum_methods.py" line="41"/>
         <source>The mid-points of the two branches at 20 % to 80 % of the depth, averaged</source>
-        <translation>İki kolun derinliğin %20 ile %80'i arasındaki orta noktalarının ortalaması</translation>
+        <translation>İki kolun derinliğin %20 ile %80&apos;i arasındaki orta noktalarının ortalaması</translation>
     </message>
     <message>
         <location filename="../../ui/photometry_minimum_methods.py" line="57"/>

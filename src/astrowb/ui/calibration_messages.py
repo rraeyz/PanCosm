@@ -21,6 +21,12 @@ TEMPLATES = (
     # calibration/steps.py cosmic_noise (CAL-12)
     QT_TRANSLATE_NOOP(
         "Messages",
+        "cosmic-ray cleaning needs the camera's read noise: none in the frame's header (RDNOISE) or the camera "
+        "profile. Enter it in the camera profile (Measure the camera… finds it from biases) or turn cosmic-ray "
+        "cleaning off",
+    ),
+    QT_TRANSLATE_NOOP(
+        "Messages",
         "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "
         "(EGAIN, RDNOISE) or the camera profile. Enter them in the camera profile (Measure the camera… finds them "
         "from biases and flats) or turn cosmic-ray cleaning off",

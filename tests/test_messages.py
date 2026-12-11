@@ -217,6 +217,7 @@ def test_task_error_drops_the_generic_value_error_name():
     trace = 'Traceback (most recent call last):\n  File "x.py", line 1, in f\n    g()\n'
     trace += "ValueError: identify at least two lines"
     assert task_error(trace) == "identify at least two lines"
+    assert task_error(trace.replace("ValueError", "astrowb.core.errors.AppError")) == "identify at least two lines"
 
 
 def test_advice_belongs_to_real_templates_and_is_found_for_a_message():

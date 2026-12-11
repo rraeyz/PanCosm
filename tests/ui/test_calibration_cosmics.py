@@ -88,6 +88,8 @@ def test_no_gain_or_read_noise_is_refused_not_guessed(qtbot, tmp_path, monkeypat
     with pytest.raises(ValueError, match="gain and read noise"):
         cosmic_noise(fits.Header(), {"gain": 0.0, "read_noise": 0.0})
     assert cosmic_noise(fits.Header({"EGAIN": 1.5}), {"camera_read_noise": 7.0}) == (1.5, 7.0)  # header, profile
+    with pytest.raises(ValueError, match="needs the camera's read noise: none"):  # the gain is there: say what is not
+        cosmic_noise(fits.Header({"EGAIN": 0.57}), {})
     _frame(tmp_path / "l0.fits")
     page = _page(qtbot, tmp_path, monkeypatch)
     monkeypatch.setattr(page, "_camera_params", lambda: {"gain": 0.0, "camera_read_noise": 0.0})

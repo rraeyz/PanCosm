@@ -440,6 +440,12 @@ def cosmic_noise(header, params):
     gain = get(header, "EGAIN", "GAIN", default=0.0) or params.get("gain") or 0.0
     rn = get(header, "RDNOISE", "READNOIS", "READNOISE", default=0.0)
     rn = rn or params.get("read_noise") or params.get("camera_read_noise") or 0.0
+    if gain > 0 and rn <= 0:  # most cameras write their gain but not their read noise: say which one is missing
+        raise AppError(
+            "cosmic-ray cleaning needs the camera's read noise: none in the frame's header (RDNOISE) or the camera "
+            "profile. Enter it in the camera profile (Measure the camera… finds it from biases) or turn cosmic-ray "
+            "cleaning off"
+        )
     if gain <= 0 or rn <= 0:
         raise AppError(
             "cosmic-ray cleaning needs the camera's gain and read noise: none in the frame's header "

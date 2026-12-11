@@ -9,7 +9,8 @@ TEMPLATES = (QT_TRANSLATE_NOOP("Messages", "cannot reach {host}: the connection 
 
 
 def plain(text):
-    text = re.sub(r"^ValueError: ", "", text)  # Python's generic type says nothing to an observer; SafetyError etc. do
+    # Python's generic type and the program's own say nothing to an observer; SafetyError etc. do
+    text = re.sub(r"^(?:ValueError|AppError): ", "", text)
     # requests' / urllib3's connection failures name the host deep inside a long repr
     net = re.match(r"(?:ConnectionError|ProxyError|ConnectTimeout|SSLError): \w*\(?host='([^']+)'", text)
     return f"cannot reach {net[1]}: the connection failed" if net else text

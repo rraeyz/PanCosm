@@ -318,6 +318,9 @@ class ImageActions:
         from .blink_dialog import BlinkDialog
 
         dlg = BlinkDialog(self)
+        paths = self.image_page.open_paths()
+        if len(paths) >= 2:  # the open images, as MaxIm DL blinks its open windows; Choose images… picks others
+            dlg.set_images(paths)
         dlg.show()
         return dlg
 

@@ -563,6 +563,8 @@ class CalibratePage(Undoable, QWidget):
                 filter=w["filter"] or "—", size=size
             )
         if kind == "dark":
+            if not any(f["kind"] == "dark" for f in used(self)):  # none at all: the scaling note would mislead
+                return self.tr("no dark frames; will be calibrated without dark")
             return self.tr(
                 "no dark for {t} s within {tol} °C of {temp} °C (darks of another exposure need bias "
                 "frames to be scaled); will be calibrated without dark"

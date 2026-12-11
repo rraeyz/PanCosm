@@ -113,6 +113,24 @@ def test_blink_aligns_the_frames(qtbot, tmp_path):
     assert not dlg.timer.isActive()
 
 
+def test_blink_from_the_menu_starts_with_the_open_images(qtbot, tmp_path):
+    from astrowb.ui.main_window import MainWindow
+
+    paths = []
+    for i in range(2):
+        fits.PrimaryHDU(np.full((20, 30), 100.0 + i, np.float32)).writeto(tmp_path / f"o{i}.fits")
+        paths.append(str(tmp_path / f"o{i}.fits"))
+    win = MainWindow(Settings(tmp_path / "s"))
+    qtbot.addWidget(win)
+    try:
+        win.open_many(paths)
+        dlg = win.blink_dialog()
+        assert len(dlg.paths) == 2 and dlg.viewer.data is not None
+        dlg.close()
+    finally:
+        win.engine.shutdown()
+
+
 def test_marked_stars_stay_visible_on_a_zoomed_out_frame(qtbot):
     """On a large frame fitted to the window a 4-pixel aperture is a dot: a cross of fixed screen size shows each
     marked star while the real rings are too small to see; the rings themselves are in image pixels and grow with the

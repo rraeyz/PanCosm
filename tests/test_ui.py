@@ -192,6 +192,7 @@ def test_calibrate_page_scan_and_run(window, qtbot, tmp_path):
     window.scan_raw(str(raw)).result(60)
     qtbot.waitUntil(lambda: page.table.rowCount() == 6 and bool(page.output.text()), timeout=5000)
     assert page.run_button.isEnabled() and "dark" in page.warnings.toPlainText()  # no darks/flats: reported
+    assert "no dark frames" in page.warnings.toPlainText() and "scaled" not in page.warnings.toPlainText()
     assert page.output.text().endswith("calibrated")
     page.linearity.setText("0 one")
     page.run_button.click()
