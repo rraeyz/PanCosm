@@ -134,6 +134,18 @@ def test_scan_and_plan(night):
     assert [(m[1]) for m in plan.missing] == ["flat"] and plan.missing[0][2]["filter"] == "R"
 
 
+def test_scan_follows_linked_folders_once(night, tmp_path):
+    linked = tmp_path / "linked"
+    linked.mkdir()
+    (linked / "night").symlink_to(night, target_is_directory=True)
+    (linked / "again").symlink_to(night, target_is_directory=True)  # the same folder twice: read once
+    (night / "loop").symlink_to(linked, target_is_directory=True)  # a loop back up ends
+    try:
+        assert len(scan(linked)[0]) == len(scan(night)[0]) > 0
+    finally:
+        (night / "loop").unlink()
+
+
 def test_masters_recover_truth(built):
     bias, dark, dh, flat = built
     bias_pattern, dark_rate, true_flat, _ = _truth()

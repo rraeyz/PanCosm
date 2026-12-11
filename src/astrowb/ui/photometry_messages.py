@@ -12,4 +12,8 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP(
         "Messages", "the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)"
     ),
+    # photometry/steps.py suggest_step: an automation whose scan or quality check gave no frame
+    QT_TRANSLATE_NOOP(
+        "Messages", "no frames to measure: none were found in the folder, or the quality check left them all out"
+    ),
 )

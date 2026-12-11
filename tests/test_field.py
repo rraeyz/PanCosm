@@ -212,6 +212,8 @@ def test_the_suggest_step_with_rules_gives_a_reason_for_every_star(tmp_path):
     assert all(r["verdict"] in (*REASONS, "chosen", "not_needed") for r in table)
     with pytest.raises(ValueError, match="no comparison star passed"):
         execute("photometry.suggest_comparisons", inputs, {"rules": {"min_snr": 1e9}}, _Ctx())
+    with pytest.raises(ValueError, match="no frames to measure"):  # an automation whose scan found none
+        execute("photometry.suggest_comparisons", inputs | {"images": []}, {}, _Ctx())
 
 
 @pytest.mark.parametrize("answer", ["fails", "empty"])

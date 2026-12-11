@@ -11,21 +11,10 @@ from ..timeseries.minima import kwee_van_woerden, o_minus_c, trapezoid_fit
 from .aperture import SCINT_C_Y
 from .lightcurve import light_curve
 from .measure_params import MEASURE as _MEASURE
+from .positions import check_positions as _check_positions
+from .positions import first_frame
 from .recipe import placed_by_sky
 from .stacked import combined
-
-
-def _check_positions(image, target, comps=()):
-    """Stars given outside the frame (a typo, the wrong frame's coordinates) are named, before photometry fails
-    with a message about arrays."""
-    from ..calibration.masters import load
-
-    ny, nx = load(image)[0].shape[-2:]
-    if not (0 <= target[0] < nx and 0 <= target[1] < ny):
-        raise ValueError(f"the target position {target[0]:g}, {target[1]:g} is outside the image ({nx} × {ny} px)")
-    for i, xy in enumerate(comps or (), 1):
-        if not (0 <= xy[0] < nx and 0 <= xy[1] < ny):
-            raise ValueError(f"comparison star {i} at {xy[0]:g}, {xy[1]:g} is outside the image ({nx} × {ny} px)")
 
 
 @step("photometry.save_light_curve", inputs=("light_curve", "output"), outputs=("file",))
@@ -193,7 +182,7 @@ def apertures_step(inputs, params, ctx):
     from ..calibration.masters import load
     from .aperture import choose_apertures
 
-    first = inputs["images"][0]  # the frame the stars were marked on (the Photometry page sends it first)
+    first = first_frame(inputs["images"])  # the frame the stars were marked on (the Photometry page sends it first)
     _check_positions(first, inputs["target_xy"], inputs.get("comps_xy"))
     data, header = load(first)
     ctx.progress(0.2, "photometry")
@@ -405,7 +394,7 @@ def suggest_step(inputs, params, ctx):
     from ..io.inspect import saturation_level
     from .aperture import judge_pixels
 
-    images = [inputs["images"][0], *timing.chronological(inputs["images"][1:])]  # the marked frame first
+    images = [first_frame(inputs["images"]), *timing.chronological(inputs["images"][1:])]  # the marked frame first
     _check_positions(images[0], inputs["target_xy"])
     data, header = load(images[0])
     # stars must stay in the frame for the whole series: a tenth of a binned pixel is plenty for that check

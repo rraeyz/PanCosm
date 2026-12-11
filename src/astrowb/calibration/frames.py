@@ -5,6 +5,7 @@ IRAF, observatory pipelines), so several keywords and spellings are accepted. Wh
 header says nothing, the file name decides; a zero exposure is a bias.
 """
 
+import os
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -172,11 +173,24 @@ def read_frame(path: Path) -> Frame:
     )
 
 
+def _tree(folder):
+    """Every file below `folder`, through linked folders too (rglob skips them before Python 3.13: a night of
+    linked bias/flat/light folders scanned as empty); each real folder once, so a link loop ends."""
+    seen = set()
+    for root, dirs, names in os.walk(folder, followlinks=True):
+        real = os.path.realpath(root)
+        if real in seen:
+            dirs.clear()
+            continue
+        seen.add(real)
+        yield from (Path(root) / n for n in names)
+
+
 def scan(folder: Path, recursive: bool = True) -> tuple[list[Frame], list[tuple[str, str]]]:
     """Return (frames, problems). Unreadable files are reported, never fatal."""
     files = sorted(
         p
-        for p in (Path(folder).rglob("*") if recursive else Path(folder).iterdir())
+        for p in (_tree(Path(folder)) if recursive else Path(folder).iterdir())
         if p.is_file() and p.name.lower().endswith(FITS_SUFFIXES)
     )
     frames, problems = [], []
