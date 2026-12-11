@@ -4,6 +4,13 @@ messages.TEMPLATES."""
 from PySide6.QtCore import QT_TRANSLATE_NOOP
 
 TEMPLATES = (
+    # services/minima_bav.py
+    QT_TRANSLATE_NOOP("Messages", "the BAV database failed to answer for {star} (server error {code})"),
+    QT_TRANSLATE_NOOP(
+        "Messages",
+        "the BAV answer was for another star: the database may not know this name, or another user asked at the "
+        "same moment; check the name and try again",
+    ),
     QT_TRANSLATE_NOOP("Messages", "no parameter {name} to put a prior on"),
     QT_TRANSLATE_NOOP("Messages", "unknown prior {kind}"),
     QT_TRANSLATE_NOOP("Messages", "the prior of {name} needs two numbers"),  # ui/oc_priors.read

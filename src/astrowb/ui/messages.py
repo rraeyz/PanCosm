@@ -219,7 +219,6 @@ TEMPLATES = (
     # services/mast.py
     QT_TRANSLATE_NOOP("Messages", "no TESS full-frame images of {target}"),
     # services/minima_bav.py
-    QT_TRANSLATE_NOOP("Messages", "the BAV answer was for another star; try again"),
     # services/minima_villanova.py
     QT_TRANSLATE_NOOP("Messages", "no eclipse timing variations for KIC {kic} in the Villanova catalogue"),
     # timeseries/surveys.py

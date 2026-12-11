@@ -55,3 +55,16 @@ def test_another_stars_answer_is_not_cached(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match="another star"):
         minima_bav.fetch("XX Tst")
     assert len(minima_bav.minima("XX Tst")) == 4
+
+
+def test_a_server_failure_is_said_with_the_star(monkeypatch, tmp_path):
+    from urllib.error import HTTPError
+
+    monkeypatch.setattr("astrowb.services.cache.folder", lambda: tmp_path / "cache")
+
+    def fail(url, form, **kw):
+        raise HTTPError(url, 500, "Internal Server Error", None, None)
+
+    monkeypatch.setattr(http, "post", fail)
+    with pytest.raises(ValueError, match="the BAV database failed to answer for NY Vir \\(server error 500\\)"):
+        minima_bav.minima("NY  Vir")
