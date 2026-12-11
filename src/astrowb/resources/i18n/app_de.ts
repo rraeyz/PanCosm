@@ -12771,7 +12771,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../ui/models_history.py" line="60"/>
-        <location filename="../../ui/models_residuals.py" line="79"/>
+        <location filename="../../ui/models_residuals.py" line="85"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12876,22 +12876,22 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="70"/>
+        <location filename="../../ui/models_residuals.py" line="76"/>
         <source>Data set {n}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="79"/>
+        <location filename="../../ui/models_residuals.py" line="85"/>
         <source>Data set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="80"/>
+        <location filename="../../ui/models_residuals.py" line="86"/>
         <source>Normality test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/models_residuals.py" line="81"/>
+        <location filename="../../ui/models_residuals.py" line="87"/>
         <source>Flagged ranges</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16326,47 +16326,47 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>PeriodCompare</name>
     <message>
-        <location filename="../../ui/period_compare.py" line="81"/>
+        <location filename="../../ui/period_compare.py" line="91"/>
         <source>Compare methods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="84"/>
+        <location filename="../../ui/period_compare.py" line="94"/>
         <source>Searches the light curve with every method over the same period range and tables their best periods; double-click a row to fold on its period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="91"/>
+        <location filename="../../ui/period_compare.py" line="101"/>
         <source>Double-click a row to fold the light curve on its period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="123"/>
+        <location filename="../../ui/period_compare.py" line="133"/>
         <source>Method</source>
         <translation type="unfinished">Methode</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="123"/>
+        <location filename="../../ui/period_compare.py" line="133"/>
         <source>Best period [d]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="124"/>
+        <location filename="../../ui/period_compare.py" line="134"/>
         <source>Highest power</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="124"/>
+        <location filename="../../ui/period_compare.py" line="134"/>
         <source>FAP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="125"/>
+        <location filename="../../ui/period_compare.py" line="135"/>
         <source>Note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="130"/>
+        <location filename="../../ui/period_compare.py" line="140"/>
         <source>searching…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16554,7 +16554,37 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/period_compare.py" line="50"/>
+        <source>PDM with covers (any shape)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="51"/>
+        <source>Folds the data on every trial period and compares the scatter inside ten phase bins, counted twice with the bins shifted by half a bin, with the total scatter (Stellingwerf 1978).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="53"/>
+        <source>Jurkevich (eclipsing binaries, any shape)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/period_compare.py" line="54"/>
+        <source>Folds the data on every trial period and adds the squared deviations from the mean of each of ten phase bins, over those from the overall mean (Jurkevich 1971).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="56"/>
+        <source>Date-compensated DFT (pulsating stars)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="57"/>
+        <source>Fits a sine wave and a mean level at every trial period with functions made orthogonal over the actual observation times, each point weighted by its error (Ferraz-Mello 1981).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="64"/>
         <source>Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, Mathematics of the methods</source>
         <translation>Lomb–Scargle: sinusartige Kurven (Pulsationen, Flecken); BLS: kurze, kastenförmige Einbrüche; PDM und ANOVA: Kurven jeder Form, z. B. Bedeckungsveränderliche mit zwei Minima. Die Formeln: Anleitung, Mathematik der Methoden</translation>
     </message>
@@ -22387,63 +22417,63 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
 <context>
     <name>ProfileChooser</name>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="28"/>
+        <location filename="../../ui/profile_chooser.py" line="29"/>
         <source>New…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="29"/>
+        <location filename="../../ui/profile_chooser.py" line="30"/>
         <source>A copy of this profile under a new name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="30"/>
+        <location filename="../../ui/profile_chooser.py" line="31"/>
         <source>Remove</source>
         <translation>Entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="31"/>
+        <location filename="../../ui/profile_chooser.py" line="32"/>
         <source>Forget this profile; the next one becomes active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="32"/>
+        <location filename="../../ui/profile_chooser.py" line="33"/>
         <source>Export…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="33"/>
+        <location filename="../../ui/profile_chooser.py" line="34"/>
         <source>Write this profile to a file for another computer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="34"/>
+        <location filename="../../ui/profile_chooser.py" line="35"/>
         <source>Import…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="35"/>
+        <location filename="../../ui/profile_chooser.py" line="36"/>
         <source>Read a profile file; it is added, not made active</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="59"/>
+        <location filename="../../ui/profile_chooser.py" line="60"/>
         <source>New profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="60"/>
+        <location filename="../../ui/profile_chooser.py" line="61"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="90"/>
+        <location filename="../../ui/profile_chooser.py" line="93"/>
         <source>Export profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/profile_chooser.py" line="105"/>
-        <location filename="../../ui/profile_chooser.py" line="112"/>
+        <location filename="../../ui/profile_chooser.py" line="108"/>
+        <location filename="../../ui/profile_chooser.py" line="115"/>
         <source>Import profile</source>
         <translation type="unfinished"></translation>
     </message>
@@ -26182,7 +26212,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="798"/>
+        <location filename="../../photometry/steps.py" line="757"/>
         <location filename="../../timeseries/steps.py" line="156"/>
         <source>Band</source>
         <translation>Band</translation>
@@ -26198,7 +26228,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="654"/>
+        <location filename="../../photometry/steps.py" line="657"/>
         <location filename="../../timeseries/steps.py" line="200"/>
         <location filename="../../timeseries/steps.py" line="360"/>
         <source>Reference T0</source>
@@ -26210,19 +26240,19 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="602"/>
+        <location filename="../../photometry/steps.py" line="605"/>
         <source>Most stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="603"/>
+        <location filename="../../photometry/steps.py" line="606"/>
         <source>The brightest stars of the field that are measured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="610"/>
-        <location filename="../../photometry/steps.py" line="642"/>
-        <location filename="../../photometry/steps.py" line="692"/>
+        <location filename="../../engine/step_params.py" line="325"/>
+        <location filename="../../photometry/steps.py" line="613"/>
+        <location filename="../../photometry/steps.py" line="645"/>
         <location filename="../../spectroscopy/step_params.py" line="75"/>
         <location filename="../../spectroscopy/step_params.py" line="152"/>
         <location filename="../../timeseries/steps.py" line="393"/>
@@ -26230,38 +26260,38 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation>Methode</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="611"/>
+        <location filename="../../photometry/steps.py" line="614"/>
         <source>Aperture photometry, or PSF fitting for crowded fields</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="618"/>
+        <location filename="../../photometry/steps.py" line="621"/>
         <source>Threshold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="619"/>
+        <location filename="../../photometry/steps.py" line="622"/>
         <source>How many times its expected scatter a star must vary to be listed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="629"/>
+        <location filename="../../photometry/steps.py" line="632"/>
         <source>Rule</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="630"/>
+        <location filename="../../photometry/steps.py" line="633"/>
         <source>snr: the radius of the best signal-to-noise; aij: AstroImageJ&apos;s, from the FWHM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="655"/>
+        <location filename="../../photometry/steps.py" line="658"/>
         <source>With the period: every eclipse in the curve gets its own time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="27"/>
-        <location filename="../../photometry/steps.py" line="663"/>
+        <location filename="../../photometry/steps.py" line="666"/>
         <location filename="../../timeseries/steps.py" line="209"/>
         <location filename="../../timeseries/steps.py" line="362"/>
         <source>Period</source>
@@ -26486,183 +26516,183 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="664"/>
+        <location filename="../../photometry/steps.py" line="667"/>
         <location filename="../../timeseries/steps.py" line="210"/>
         <source>Period of the ephemeris used to count the cycles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="46"/>
-        <location filename="../../photometry/steps.py" line="670"/>
+        <location filename="../../photometry/steps.py" line="673"/>
         <source>Detrend against</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="671"/>
+        <location filename="../../photometry/steps.py" line="674"/>
         <source>Airmass, sky, position… fitted with the transit (trapezoid only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="52"/>
-        <location filename="../../photometry/steps.py" line="706"/>
+        <location filename="../../engine/step_params.py" line="53"/>
+        <location filename="../../engine/step_params.py" line="340"/>
         <source>Shortest period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="707"/>
+        <location filename="../../engine/step_params.py" line="326"/>
+        <source>Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../engine/step_params.py" line="341"/>
         <source>The search starts here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="61"/>
-        <location filename="../../photometry/steps.py" line="715"/>
+        <location filename="../../engine/step_params.py" line="62"/>
+        <location filename="../../engine/step_params.py" line="349"/>
         <source>Longest period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="716"/>
+        <location filename="../../engine/step_params.py" line="350"/>
         <source>Empty: half the time span</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="31"/>
-        <location filename="../../photometry/steps.py" line="727"/>
+        <location filename="../../photometry/steps.py" line="686"/>
         <source>Outer sky radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="425"/>
+        <location filename="../../photometry/steps.py" line="428"/>
         <source>Ask the catalogues again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="426"/>
+        <location filename="../../photometry/steps.py" line="429"/>
         <source>Not the answers saved from an earlier look-up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="693"/>
-        <source>Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../photometry/steps.py" line="728"/>
+        <location filename="../../photometry/steps.py" line="687"/>
         <source>No other star may fall inside it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="736"/>
+        <location filename="../../photometry/steps.py" line="695"/>
         <source>Comparison stars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="737"/>
+        <location filename="../../photometry/steps.py" line="696"/>
         <source>How many to suggest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="754"/>
+        <location filename="../../photometry/steps.py" line="713"/>
         <source>FWHM limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="755"/>
+        <location filename="../../photometry/steps.py" line="714"/>
         <source>A frame whose FWHM exceeds this times the median is bad (focus, trails)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="763"/>
+        <location filename="../../photometry/steps.py" line="722"/>
         <source>Star fraction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="764"/>
+        <location filename="../../photometry/steps.py" line="723"/>
         <source>A frame that finds fewer than this share of the stars is bad (clouds)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="771"/>
+        <location filename="../../photometry/steps.py" line="730"/>
         <source>Sky limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="772"/>
+        <location filename="../../photometry/steps.py" line="731"/>
         <source>A frame whose sky exceeds this times the median is bad (Moon, twilight)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="781"/>
+        <location filename="../../photometry/steps.py" line="740"/>
         <source>First band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="782"/>
+        <location filename="../../photometry/steps.py" line="741"/>
         <source>The filter of the first image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="788"/>
+        <location filename="../../photometry/steps.py" line="747"/>
         <source>Second band</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="789"/>
+        <location filename="../../photometry/steps.py" line="748"/>
         <source>The filter of the second image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="799"/>
+        <location filename="../../photometry/steps.py" line="758"/>
         <source>The band of the standard magnitudes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="817"/>
+        <location filename="../../photometry/steps.py" line="776"/>
         <source>Typed magnitudes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="818"/>
+        <location filename="../../photometry/steps.py" line="777"/>
         <source>One standard magnitude per comparison star, empty for none (source typed)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="825"/>
+        <location filename="../../photometry/steps.py" line="784"/>
         <source>Sky coordinates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="826"/>
+        <location filename="../../photometry/steps.py" line="785"/>
         <source>A FITS header with the field&apos;s WCS, used instead of the image&apos;s own</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="837"/>
+        <location filename="../../photometry/steps.py" line="796"/>
         <location filename="../../timeseries/steps.py" line="125"/>
         <source>Mission</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="838"/>
+        <location filename="../../photometry/steps.py" line="797"/>
         <source>The space telescope whose light curves are fetched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="853"/>
+        <location filename="../../photometry/steps.py" line="812"/>
         <source>Flagged points left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="854"/>
+        <location filename="../../photometry/steps.py" line="813"/>
         <source>default: points the pipeline marks as useless; hard: also those that may be good; none: keep all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="862"/>
+        <location filename="../../photometry/steps.py" line="821"/>
         <source>Products</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="863"/>
+        <location filename="../../photometry/steps.py" line="822"/>
         <source>The archive&apos;s light curves chosen per sector; empty: the usual pipeline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -26784,7 +26814,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../engine/io.py" line="43"/>
-        <location filename="../../photometry/steps.py" line="845"/>
+        <location filename="../../photometry/steps.py" line="804"/>
         <source>Flux</source>
         <translation>Fluss</translation>
     </message>
@@ -27345,32 +27375,32 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="643"/>
+        <location filename="../../photometry/steps.py" line="646"/>
         <source>Kwee–van Woerden for eclipses, a trapezoid for transits; or Mikulášek&apos;s eclipse model, a Gaussian, a Lorentzian, the bisector or a polynomial (each with its three errors)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="743"/>
+        <location filename="../../photometry/steps.py" line="702"/>
         <source>Comparison-star rules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="744"/>
+        <location filename="../../photometry/steps.py" line="703"/>
         <source>The rules&apos; settings; each star left out is given its reason (with a field)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="806"/>
+        <location filename="../../photometry/steps.py" line="765"/>
         <source>Magnitudes from</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="807"/>
+        <location filename="../../photometry/steps.py" line="766"/>
         <source>auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field&apos;s AAVSO sequence; typed: the magnitudes in typed (one per comparison star, empty for none), no look-up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="846"/>
+        <location filename="../../photometry/steps.py" line="805"/>
         <source>PDCSAP: corrected for the spacecraft; SAP: as measured</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27401,7 +27431,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="197"/>
+        <location filename="../../calibration/step_params.py" line="209"/>
         <location filename="../../photometry/measure_params.py" line="40"/>
         <location filename="../../spectroscopy/step_params.py" line="231"/>
         <source>Gain</source>
@@ -27624,22 +27654,22 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="875"/>
+        <location filename="../../photometry/steps.py" line="834"/>
         <source>Colour coefficient</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="876"/>
+        <location filename="../../photometry/steps.py" line="835"/>
         <source>T_ab of the transformation; with the comparison colour, a standard colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="883"/>
+        <location filename="../../photometry/steps.py" line="842"/>
         <source>Comparison colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="884"/>
+        <location filename="../../photometry/steps.py" line="843"/>
         <source>The comparison ensemble&apos;s catalogue colour</source>
         <translation type="unfinished"></translation>
     </message>
@@ -27664,127 +27694,127 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="17"/>
+        <location filename="../../engine/step_params.py" line="18"/>
         <source>Lowest altitude</source>
         <translation>Niedrigste Höhe</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="18"/>
+        <location filename="../../engine/step_params.py" line="19"/>
         <source>A target lower than this is not observable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="26"/>
+        <location filename="../../engine/step_params.py" line="27"/>
         <source>Time step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="27"/>
+        <location filename="../../engine/step_params.py" line="28"/>
         <source>The night is computed at this spacing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="36"/>
-        <location filename="../../engine/step_params.py" line="184"/>
+        <location filename="../../engine/step_params.py" line="37"/>
+        <location filename="../../engine/step_params.py" line="185"/>
         <source>Catalogue</source>
         <translation>Katalog</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="37"/>
+        <location filename="../../engine/step_params.py" line="38"/>
         <source>auto: VSX for variable stars, the NASA Exoplanet Archive for planets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="40"/>
+        <location filename="../../engine/step_params.py" line="41"/>
         <source>Classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="41"/>
+        <location filename="../../engine/step_params.py" line="42"/>
         <source>How many k-means classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="42"/>
+        <location filename="../../engine/step_params.py" line="43"/>
         <source>Components</source>
         <translation>Komponenten</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="43"/>
+        <location filename="../../engine/step_params.py" line="44"/>
         <source>How many principal components are kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="53"/>
+        <location filename="../../engine/step_params.py" line="54"/>
         <source>With the longest: the search stays inside; empty: free</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="62"/>
+        <location filename="../../engine/step_params.py" line="63"/>
         <source>With the shortest: the search stays inside; empty: free</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="70"/>
+        <location filename="../../engine/step_params.py" line="71"/>
         <source>Parallax</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="71"/>
+        <location filename="../../engine/step_params.py" line="72"/>
         <source>Gives the total mass; empty: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="80"/>
+        <location filename="../../engine/step_params.py" line="81"/>
         <location filename="../../models/steps.py" line="114"/>
         <source>Free parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="82"/>
+        <location filename="../../engine/step_params.py" line="83"/>
         <source>The model&apos;s parameters that are fitted; empty: the usual set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="88"/>
+        <location filename="../../engine/step_params.py" line="89"/>
         <location filename="../../models/steps.py" line="119"/>
         <source>Limits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="90"/>
+        <location filename="../../engine/step_params.py" line="91"/>
         <source>Lower and upper limit per parameter; empty: the engine&apos;s own limits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="96"/>
+        <location filename="../../engine/step_params.py" line="97"/>
         <location filename="../../timeseries/steps.py" line="249"/>
         <source>Priors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="98"/>
+        <location filename="../../engine/step_params.py" line="99"/>
         <source>Prior per parameter for the MCMC: uniform or log-uniform; empty: uniform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="104"/>
+        <location filename="../../engine/step_params.py" line="105"/>
         <source>Limb darkening, star 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="105"/>
-        <location filename="../../engine/step_params.py" line="112"/>
+        <location filename="../../engine/step_params.py" line="106"/>
+        <location filename="../../engine/step_params.py" line="113"/>
         <source>Quadratic coefficients u1, u2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="111"/>
+        <location filename="../../engine/step_params.py" line="112"/>
         <source>Limb darkening, star 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="120"/>
+        <location filename="../../engine/step_params.py" line="121"/>
         <location filename="../../exoplanets/steps.py" line="57"/>
         <location filename="../../photometry/fit_steps.py" line="52"/>
         <location filename="../../timeseries/steps.py" line="218"/>
@@ -27792,194 +27822,194 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="122"/>
+        <location filename="../../engine/step_params.py" line="123"/>
         <location filename="../../timeseries/steps.py" line="220"/>
         <source>The most steps of the Markov chains for the errors (they stop earlier once converged); 0: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="131"/>
+        <location filename="../../engine/step_params.py" line="132"/>
         <source>Export for</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="132"/>
+        <location filename="../../engine/step_params.py" line="133"/>
         <source>PHOEBE, Wilson–Devinney or a transit-fitting program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="141"/>
+        <location filename="../../engine/step_params.py" line="142"/>
         <location filename="../../models/steps.py" line="118"/>
         <source>Exposure time</source>
         <translation>Belichtungszeit</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="142"/>
+        <location filename="../../engine/step_params.py" line="143"/>
         <source>The model is averaged over each exposure; 0: short exposures</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="154"/>
+        <location filename="../../engine/step_params.py" line="155"/>
         <location filename="../../photometry/fit_steps.py" line="104"/>
         <source>Search radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="155"/>
+        <location filename="../../engine/step_params.py" line="156"/>
         <source>Around the header&apos;s position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="161"/>
+        <location filename="../../engine/step_params.py" line="162"/>
         <source>Refine on Gaia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="162"/>
+        <location filename="../../engine/step_params.py" line="163"/>
         <source>The solution is fitted again on Gaia DR3 stars (higher-order distortion)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="174"/>
+        <location filename="../../engine/step_params.py" line="175"/>
         <source>Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="175"/>
+        <location filename="../../engine/step_params.py" line="176"/>
         <source>The object is looked for in a box this wide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="185"/>
+        <location filename="../../engine/step_params.py" line="186"/>
         <source>The stars shown over the image: gaia, vsx or aavso (the AAVSO comparison sequence)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../engine/step_params.py" line="194"/>
-        <location filename="../../engine/step_params.py" line="238"/>
-        <location filename="../../engine/step_params.py" line="250"/>
-        <source>Faintest magnitude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="195"/>
         <location filename="../../engine/step_params.py" line="239"/>
+        <location filename="../../engine/step_params.py" line="251"/>
+        <source>Faintest magnitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../engine/step_params.py" line="196"/>
+        <location filename="../../engine/step_params.py" line="240"/>
         <source>Fainter stars are left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="204"/>
+        <location filename="../../engine/step_params.py" line="205"/>
         <source>Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="205"/>
+        <location filename="../../engine/step_params.py" line="206"/>
         <source>png, jpg or tif</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="211"/>
+        <location filename="../../engine/step_params.py" line="212"/>
         <source>Levels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="212"/>
+        <location filename="../../engine/step_params.py" line="213"/>
         <source>How the black and white points are chosen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="218"/>
-        <location filename="../../engine/step_params.py" line="261"/>
+        <location filename="../../engine/step_params.py" line="219"/>
+        <location filename="../../engine/step_params.py" line="262"/>
         <source>Stretch</source>
         <translation>Streckung</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="219"/>
+        <location filename="../../engine/step_params.py" line="220"/>
         <source>linear, log, sqrt, asinh…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="230"/>
+        <location filename="../../engine/step_params.py" line="231"/>
         <source>Field of view</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="231"/>
+        <location filename="../../engine/step_params.py" line="232"/>
         <source>Width of the chart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="245"/>
+        <location filename="../../engine/step_params.py" line="246"/>
         <source>Title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="246"/>
+        <location filename="../../engine/step_params.py" line="247"/>
         <source>Above the chart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="251"/>
+        <location filename="../../engine/step_params.py" line="252"/>
         <source>Fainter bodies are left out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="252"/>
+        <location filename="../../engine/step_params.py" line="253"/>
         <source>Arguments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="253"/>
+        <location filename="../../engine/step_params.py" line="254"/>
         <source>The operation&apos;s own settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="262"/>
+        <location filename="../../engine/step_params.py" line="263"/>
         <source>Lupton&apos;s stretch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="269"/>
+        <location filename="../../engine/step_params.py" line="270"/>
         <source>Softening</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="270"/>
+        <location filename="../../engine/step_params.py" line="271"/>
         <source>Lupton&apos;s Q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="277"/>
+        <location filename="../../engine/step_params.py" line="278"/>
         <source>The three images are aligned on their stars first</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="286"/>
+        <location filename="../../engine/step_params.py" line="287"/>
         <source>Overwrite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="287"/>
+        <location filename="../../engine/step_params.py" line="288"/>
         <source>An existing file of that name is replaced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="293"/>
+        <location filename="../../engine/step_params.py" line="294"/>
         <source>Header cards to set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="294"/>
+        <location filename="../../engine/step_params.py" line="295"/>
         <source>Keyword: value pairs written into the header</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="300"/>
+        <location filename="../../engine/step_params.py" line="301"/>
         <source>Header cards to delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="301"/>
+        <location filename="../../engine/step_params.py" line="302"/>
         <source>Keywords taken out of the header</source>
         <translation type="unfinished"></translation>
     </message>
@@ -28186,214 +28216,224 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="181"/>
-        <source>Split colour frames</source>
+        <source>Equalise colour flats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="182"/>
+        <source>Each colour of a Bayer master flat is scaled to one median before it divides, so the flat corrects vignetting and dust but not the colour balance (Siril&apos;s &quot;equalise CFA&quot;); mono frames are not changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="193"/>
+        <source>Split colour frames</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../calibration/step_params.py" line="194"/>
         <source>A colour camera&apos;s frames become one file per colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="188"/>
+        <location filename="../../calibration/step_params.py" line="200"/>
         <source>Write variance and quality planes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="189"/>
+        <location filename="../../calibration/step_params.py" line="201"/>
         <source>Calibrated images as SCI / VAR / DQ extensions; off: plain FITS images</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="198"/>
+        <location filename="../../calibration/step_params.py" line="210"/>
         <source>For the variance plane when the header does not give it (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="207"/>
+        <location filename="../../calibration/step_params.py" line="219"/>
         <source>Camera read noise</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="208"/>
+        <location filename="../../calibration/step_params.py" line="220"/>
         <source>For combining the darks by the noise model, with the gain (0: unknown)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="217"/>
+        <location filename="../../calibration/step_params.py" line="229"/>
         <source>Saturation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="218"/>
+        <location filename="../../calibration/step_params.py" line="230"/>
         <source>Raw values from here on are flagged saturated when the header lacks it (0: none)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="227"/>
+        <location filename="../../calibration/step_params.py" line="239"/>
         <source>Library of masters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="228"/>
+        <location filename="../../calibration/step_params.py" line="240"/>
         <source>A light whose night has no master of a kind takes the library&apos;s within its validity; empty: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="237"/>
+        <location filename="../../calibration/step_params.py" line="249"/>
         <source>Name of calibrated files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="238"/>
+        <location filename="../../calibration/step_params.py" line="250"/>
         <source>Tokens {name} {object} {filter} {date} {night} {exptime} {n} {type}; / makes sub-folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="248"/>
+        <location filename="../../calibration/step_params.py" line="260"/>
         <source>Calibrated files written as</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="249"/>
+        <location filename="../../calibration/step_params.py" line="261"/>
         <source>float32: exact; float32_rice: compressed, floats quantised far below the noise; int16: 16-bit for other programs, values rounded. Masters and files with planes stay float32</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="260"/>
+        <location filename="../../calibration/step_params.py" line="272"/>
         <source>Resume</source>
         <translation type="unfinished">Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="261"/>
+        <location filename="../../calibration/step_params.py" line="273"/>
         <source>Frames already written by an earlier run with the same inputs and settings are kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="269"/>
+        <location filename="../../calibration/step_params.py" line="281"/>
         <source>Linearity correction</source>
         <translation type="unfinished">Linearitätskorrektur</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="270"/>
+        <location filename="../../calibration/step_params.py" line="282"/>
         <source>Coefficients c0, c1, c2… of the camera&apos;s linearity curve; empty: none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="277"/>
+        <location filename="../../calibration/step_params.py" line="289"/>
         <source>Masters chosen by hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="278"/>
+        <location filename="../../calibration/step_params.py" line="290"/>
         <source>{filter or *: {bias / dark / flat: a file of the group, or none}}; empty: matched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="299"/>
+        <location filename="../../calibration/step_params.py" line="311"/>
         <source>Combine</source>
         <translation>Kombinieren</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="300"/>
+        <location filename="../../calibration/step_params.py" line="312"/>
         <location filename="../../spectroscopy/step_params.py" line="76"/>
         <source>mean: the least noise; median: robust; sum: keeps the counts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="307"/>
+        <location filename="../../calibration/step_params.py" line="319"/>
         <location filename="../../spectroscopy/step_params.py" line="83"/>
         <source>Rejection</source>
         <translation type="unfinished">Verwerfung</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="308"/>
+        <location filename="../../calibration/step_params.py" line="320"/>
         <source>Pixels left out before combining (satellites, cosmic rays)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="315"/>
+        <location filename="../../calibration/step_params.py" line="327"/>
         <source>Low</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="317"/>
+        <location filename="../../calibration/step_params.py" line="329"/>
         <source>Frames or percent dropped at the low end (min / max, percentile)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="324"/>
+        <location filename="../../calibration/step_params.py" line="336"/>
         <source>High</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="326"/>
+        <location filename="../../calibration/step_params.py" line="338"/>
         <source>Frames or percent dropped at the high end (min / max, percentile)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="333"/>
+        <location filename="../../calibration/step_params.py" line="345"/>
         <source>Normalise</source>
         <translation>Normieren</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="334"/>
+        <location filename="../../calibration/step_params.py" line="346"/>
         <source>Each frame shifted or scaled to the first before combining</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="342"/>
+        <location filename="../../calibration/step_params.py" line="354"/>
         <source>noise: 1/σ² weights</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="349"/>
-        <location filename="../../engine/step_params.py" line="276"/>
+        <location filename="../../calibration/step_params.py" line="361"/>
+        <location filename="../../engine/step_params.py" line="277"/>
         <source>Align</source>
         <translation>Ausrichten</translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="350"/>
+        <location filename="../../calibration/step_params.py" line="362"/>
         <source>Shift only, star patterns, none (aligned already) or on the stars picked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="356"/>
+        <location filename="../../calibration/step_params.py" line="368"/>
         <source>Stars to align on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="357"/>
+        <location filename="../../calibration/step_params.py" line="369"/>
         <source>Positions on the first frame (x y) for the picked alignment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="363"/>
+        <location filename="../../calibration/step_params.py" line="375"/>
         <source>Variance and mask planes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="365"/>
+        <location filename="../../calibration/step_params.py" line="377"/>
         <source>When the frames carry them, the stack gets VAR and DQ extensions too</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="376"/>
+        <location filename="../../calibration/step_params.py" line="388"/>
         <source>Scale</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="377"/>
+        <location filename="../../calibration/step_params.py" line="389"/>
         <source>The output pixels are this many times finer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="385"/>
+        <location filename="../../calibration/step_params.py" line="397"/>
         <source>Drop size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="386"/>
+        <location filename="../../calibration/step_params.py" line="398"/>
         <source>The share of each input pixel that is dropped (pixfrac)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -28404,7 +28444,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
     </message>
     <message>
         <location filename="../../calibration/step_params.py" line="47"/>
-        <location filename="../../calibration/step_params.py" line="291"/>
+        <location filename="../../calibration/step_params.py" line="303"/>
         <location filename="../../spectroscopy/step_params.py" line="91"/>
         <source>Sigma</source>
         <translation type="unfinished"></translation>
@@ -28445,7 +28485,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="292"/>
+        <location filename="../../calibration/step_params.py" line="304"/>
         <location filename="../../spectroscopy/step_params.py" line="92"/>
         <source>Rejection limit in standard deviations</source>
         <translation type="unfinished"></translation>
@@ -28461,7 +28501,7 @@ Die verwendeten Tabellen bleiben; nichts hört auf zu funktionieren. Versuchen S
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../calibration/step_params.py" line="341"/>
+        <location filename="../../calibration/step_params.py" line="353"/>
         <location filename="../../spectroscopy/step_params.py" line="107"/>
         <source>Weights</source>
         <translation>Gewichte</translation>

@@ -28,10 +28,11 @@ def algol(t):  # a 40 % primary and a 10 % secondary, each 3 % of the cycle wide
 
 
 ADVISED = {  # the methods the guide advises for each shape (conditional entropy picks half an Algol's period)
-    "sine": (sine, 0.3, ("gls", "aovmh", "conditional_entropy", "pdm")),
-    "sawtooth": (sawtooth, 0.1, ("gls", "aovmh", "conditional_entropy", "pdm")),
-    "algol": (algol, 0.01, ("aovmh", "string_length", "pdm")),
+    "sine": (sine, 0.3, ("gls", "aovmh", "conditional_entropy", "pdm", "pdm_covers", "jurkevich", "dcdft")),
+    "sawtooth": (sawtooth, 0.1, ("gls", "aovmh", "conditional_entropy", "pdm", "pdm_covers", "jurkevich", "dcdft")),
+    "algol": (algol, 0.01, ("aovmh", "string_length", "pdm", "pdm_covers", "jurkevich")),
 }
+FUNCS = {"pdm": period.pdm, "pdm_covers": methods.pdm}  # the step's names
 
 
 @pytest.mark.slow
@@ -39,7 +40,7 @@ ADVISED = {  # the methods the guide advises for each shape (conditional entropy
 def test_the_advised_methods_find_the_period(shape):
     curve, noise, advised = ADVISED[shape]
     for name in advised:
-        func = getattr(methods, name, None) or getattr(period, name)
+        func = FUNCS.get(name) or getattr(methods, name)
         found = 0
         for seed in range(12):  # light: these run beside timing tests on CI
             rng = np.random.default_rng(seed)
@@ -62,6 +63,27 @@ def test_statistics_from_their_papers_on_small_data():
     assert aov[0] > 1e6 and aov[1] < 100  # a noise-free sine: the residual vanishes at its period
 
 
+def test_pdm_jurkevich_and_dcdft_from_their_papers():
+    t = np.sort(np.random.default_rng(3).uniform(0, 20, 400))
+    tt, yy, w = methods._prepare(t, sawtooth(t))
+    f = np.array([1 / P, 1 / 0.77])
+    for power in (methods._pdm_power(tt, yy, f), methods._jurkevich_power(tt, yy, f)):
+        assert power[0] > 0.9 and power[1] < 0.1  # θ and V_m² / V²: the ramp inside ten bins only, at the period
+    fine = methods._pdm_power(tt, yy, f, n_bins=100), methods._jurkevich_power(tt, yy, f, n_bins=100)
+    assert min(p[0] for p in fine) > 0.995  # narrow bins: a noise-free fold has no scatter left
+    y = 0.4 + 2 * np.sin(2 * np.pi * t / 2.5 + 1)
+    tt, yy, w = methods._prepare(t, y, np.full(t.size, 0.1))
+    dc = methods._dcdft_power(tt, yy, w, np.array([1 / 2.5, 1 / 3.7]))
+    assert dc[0] == pytest.approx(1, abs=1e-9) and dc[1] < 0.2  # the fitted sinusoid holds all the variance
+    from astropy.timeseries import LombScargle  # the same least-squares fit: GLS with a floating mean
+
+    noisy = yy + np.random.default_rng(4).normal(0, 1, t.size)
+    e = np.random.default_rng(5).uniform(0.5, 2, t.size)
+    f = np.linspace(0.05, 2, 50)
+    gls = LombScargle(tt, noisy, e).power(f)
+    assert methods._dcdft_power(tt, noisy, 1 / e**2, f) == pytest.approx(gls, rel=1e-6, abs=1e-9)
+
+
 def test_the_period_step_runs_every_method():
     from types import SimpleNamespace
 
@@ -71,6 +93,6 @@ def test_the_period_step_runs_every_method():
     rng = np.random.default_rng(1)
     t = nightly(rng)
     y = sawtooth(t) + rng.normal(0, 0.05, t.size)
-    for method in ("gls", "aovmh", "conditional_entropy", "string_length"):
+    for method in ("gls", "aovmh", "conditional_entropy", "string_length", "pdm_covers", "jurkevich", "dcdft"):
         out = execute("timeseries.period", {"time": list(t), "flux": list(y)}, {"method": method, "p_max": 5.0}, ctx)
         assert abs(out["best"] / P - 1) < 0.005, method

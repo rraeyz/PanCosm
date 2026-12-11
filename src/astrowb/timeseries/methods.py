@@ -10,7 +10,13 @@
   10 × 5 grid of the unit square, lower when the folded curve is thin; power = 1 − H / ln 5 — sparse survey data;
 - string_length: Lafler & Kinman 1965: the sum of squared differences of neighbours in phase over the total
   variance (about 2 for no period), power = 1 − Θ / 2 — sharp eclipses, few points; two cycles folded on top of
-  each other score the same, so the shortest of k · P within 3 % of the best is taken.
+  each other score the same, so the shortest of k · P within 3 % of the best is taken;
+- pdm: Stellingwerf 1978 (ApJ 224, 953): θ = s² / σ², the variance pooled over 10 phase bins in 2 covers over the
+  total variance, power = 1 − θ — any shape (period.pdm: 20 bins, no covers, with its GPU twin);
+- jurkevich: Jurkevich 1971: the sum of squares about the bin means in 10 phase bins over the sum of squares about
+  the mean (V_m² / V²), power = 1 − V_m² / V² — any shape;
+- dcdft: Ferraz-Mello 1981 (AJ 86, 619): the date-compensated DFT, 1, cos and sin orthonormalised over the actual
+  times (weights from the errors), power = the share of the variance of the fitted sinusoid — pulsators.
 """
 
 import numpy as np
@@ -123,6 +129,81 @@ def string_length(t, y, err=None, p_min=0.05, p_max=None, oversample=3, budget=2
     step = res / np.ptp(t)
     best_f = 1 / _fine(score, best, step)
     return 1 / freqs, power, float(1 / _shortest(score, best_f, step, 1 / p_min, 4, 0.97))
+
+
+def _binned(t, y, f, n_bins, shift=0.0):
+    """Count, sum and sum of squares of y in n_bins phase bins at frequency f, the bins shifted by `shift` in phase."""
+    bins = np.minimum(((t * f - shift) % 1.0 * n_bins).astype(int), n_bins - 1)
+    return np.bincount(bins, minlength=n_bins), np.bincount(bins, y, n_bins), np.bincount(bins, y * y, n_bins)
+
+
+def _pdm_power(t, y, freqs, n_bins=10, n_covers=2):
+    """1 − θ; θ = s² / σ², s² = Σ (n_j − 1) s_j² / (Σ n_j − M) over the M = n_bins · n_covers samples with two
+    points or more (each cover shifted by 1 / M in phase), σ² the variance of all points (Stellingwerf 1978)."""
+    total = np.var(y, ddof=1)
+    out = np.empty(len(freqs))
+    for i, f in enumerate(freqs):
+        n, s, s2 = np.hstack([_binned(t, y, f, n_bins, c / (n_bins * n_covers)) for c in range(n_covers)])
+        ok = n > 1
+        out[i] = 1 - (s2[ok] - s[ok] ** 2 / n[ok]).sum() / (n[ok] - 1).sum() / total
+    return out
+
+
+def pdm(t, y, err=None, p_min=0.05, p_max=None, n_bins=10, n_covers=2, oversample=3, budget=2e8):
+    t, y, _w = _prepare(t, y, err)
+    p_max = p_max or np.ptp(t) / 2
+    res = 1 / (n_bins * oversample)
+    freqs, power, best = search(t, p_min, p_max, res, lambda i, f: _pdm_power(t[i], y[i], f, n_bins, n_covers), budget)
+    return 1 / freqs, power, _fine(lambda f: _pdm_power(t, y, f, n_bins, n_covers), best, res / np.ptp(t))
+
+
+def _jurkevich_power(t, y, freqs, n_bins=10):
+    """1 − V_m² / V²: V_m² the sum over the bins of Σ y² − n ȳ² (each bin's sum of squares about its mean), V² the
+    same about the mean of all points (Jurkevich 1971)."""
+    total = np.sum((y - y.mean()) ** 2)
+    out = np.empty(len(freqs))
+    for i, f in enumerate(freqs):
+        n, s, s2 = _binned(t, y, f, n_bins)
+        ok = n > 0
+        out[i] = 1 - (s2[ok] - s[ok] ** 2 / n[ok]).sum() / total
+    return out
+
+
+def jurkevich(t, y, err=None, p_min=0.05, p_max=None, n_bins=10, oversample=3, budget=2e8):
+    t, y, _w = _prepare(t, y, err)
+    p_max = p_max or np.ptp(t) / 2
+    res = 1 / (n_bins * oversample)
+    freqs, power, best = search(t, p_min, p_max, res, lambda i, f: _jurkevich_power(t[i], y[i], f, n_bins), budget)
+    return 1 / freqs, power, _fine(lambda f: _jurkevich_power(t, y, f, n_bins), best, res / np.ptp(t))
+
+
+def _dcdft_power(t, y, w, freqs):
+    """Ferraz-Mello 1981: under ⟨u, v⟩ = Σ w u v / Σ w, 1, cos and sin are made orthonormal (Gram–Schmidt) over the
+    times observed; power = (⟨y, h_cos⟩² + ⟨y, h_sin⟩²) / ⟨y − ȳ, y − ȳ⟩, the fitted sinusoid's share of the
+    variance."""
+    w = w / w.sum()
+    y = y - w @ y
+    var = w @ y**2
+    out = np.empty(len(freqs))
+    chunk = max(1, int(2e6 // len(t)))  # frequencies × points arrays of a few tens of MB
+    for a in range(0, len(freqs), chunk):
+        arg = 2 * np.pi * freqs[a : a + chunk, None] * t[None, :]
+        h1 = np.cos(arg)
+        h1 -= (h1 @ w)[:, None]
+        h1 /= np.sqrt(np.maximum(h1**2 @ w, 1e-300))[:, None]
+        h2 = np.sin(arg)
+        h2 -= (h2 @ w)[:, None]
+        h2 -= ((h2 * h1) @ w)[:, None] * h1
+        h2 /= np.sqrt(np.maximum(h2**2 @ w, 1e-300))[:, None]
+        out[a : a + chunk] = (((h1 * y) @ w) ** 2 + ((h2 * y) @ w) ** 2) / var
+    return out
+
+
+def dcdft(t, y, err=None, p_min=0.05, p_max=None, oversample=5, budget=2e8):
+    t, y, w = _prepare(t, y, err)
+    p_max = p_max or np.ptp(t) / 2
+    freqs, power, best = search(t, p_min, p_max, 1 / oversample, lambda i, f: _dcdft_power(t[i], y[i], w[i], f), budget)
+    return 1 / freqs, power, _fine(lambda f: _dcdft_power(t, y, w, f), best, 1 / oversample / np.ptp(t))
 
 
 def _shortest(score, best_f, step, f_max, k_max, ratio):

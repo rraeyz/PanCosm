@@ -161,6 +161,7 @@ def _unused_groups(plan, reps, temp_tol, scale=True):
     fix_defects=False,
     defect_repair="neighbours",
     divide_flat=True,
+    equalise_cfa=False,
     split_colour=True,
     linearity=(),
     use={},
@@ -309,7 +310,7 @@ def _run(inputs, params, ctx):
         d, dh = (built[entry["dark"]][0], built[entry["dark"]][1]) if entry["dark"] else (None, None)
         # spectra: an echelle / long-slit flat is not a sensitivity map (its gaps between orders are near zero);
         # it is built as a master and used by the spectroscopy page for tracing and the blaze instead
-        f = built[entry["flat"]][0] if entry["flat"] and params["divide_flat"] else None
+        f = _flat(entry, built, header, params, variances)
         pattern = bayer.pattern_of(header) if params["split_colour"] else None
         stem = naming.path(out, params.get("name_pattern"), header, entry["light"], n + 1, taken)
         if done := resume.kept(stem, pattern, entry, built, f is not None, params):  # CAL-14: written before
@@ -356,6 +357,32 @@ def _run(inputs, params, ctx):
         "dark_scales": dark_scales,  # shown to the user: a scale far from 1 points to a wrong dark
         "lights_report": lights_report.summary(seen, frames),
     }
+
+
+def _flat(entry, built, header, params, variances):
+    """The master flat this light is divided by, or None. equalise_cfa (CAL-17): for a colour light (its BAYERPAT,
+    as the split reads it; master headers do not keep it) each colour of the flat is scaled to one median first
+    (cfa.equalise), once per flat (its variance scaled alike), and the light's header says so."""
+    if not entry["flat"] or not params["divide_flat"]:
+        return None
+    data, h, path = built[entry["flat"]]
+    pattern = bayer.pattern_of(header)
+    if not params.get("equalise_cfa") or not pattern:
+        return data
+    note = f"flat: each colour equalised to one median ({pattern}, equalise CFA)"  # one card: < 72 characters
+    if note not in str(h.get("HISTORY", "")).split("\n"):  # in the in-memory master only: its file is written
+        import numpy as np
+
+        from .cfa import equalise
+
+        eq = equalise(data, pattern)
+        if variances.get(entry["flat"]) is not None:
+            s = np.divide(eq, data, out=np.ones(eq.shape), where=data != 0)
+            variances[entry["flat"]] = variances[entry["flat"]] * s**2
+        h.add_history(note)
+        built[entry["flat"]], data = (eq, h, path), eq
+    header.add_history(note)
+    return data
 
 
 def _unused_list(plan, unused):

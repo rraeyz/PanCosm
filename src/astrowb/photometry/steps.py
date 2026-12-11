@@ -304,7 +304,8 @@ PEAK_ROWS = 10  # the peak table of the Period search tab (ui/lightcurve_fold.py
 )
 def period_step(inputs, params, ctx):
     """Period search of a light curve (Lomb-Scargle, BLS, PDM, ANOVA, generalised LS, multi-harmonic AoV,
-    conditional entropy, string length or multiband): the periodogram and the best periods."""
+    conditional entropy, string length, multiband, PDM with covers, Jurkevich or DCDFT): the periodogram and the best
+    periods."""
     from ..timeseries import period
     from ..timeseries.fourier import anova
 
@@ -323,10 +324,12 @@ def period_step(inputs, params, ctx):
 
     funcs = {"lomb-scargle": period.lomb_scargle, "bls": period.bls, "pdm": period.pdm, "anova": anova,
              "gls": methods.gls, "aovmh": methods.aovmh, "conditional_entropy": methods.conditional_entropy,
-             "string_length": methods.string_length, "multiband": methods.multiband}  # fmt: skip
+             "string_length": methods.string_length, "multiband": methods.multiband, "pdm_covers": methods.pdm,
+             "jurkevich": methods.jurkevich, "dcdft": methods.dcdft}  # fmt: skip
     func = funcs[params["method"]]
     ctx.progress(0.0, params["method"])
-    weighted = {"err": e} if e is not None and params["method"] in ("lomb-scargle", "bls", "gls", "aovmh") else {}
+    weights = ("lomb-scargle", "bls", "gls", "aovmh", "dcdft")
+    weighted = {"err": e} if e is not None and params["method"] in weights else {}
     if params["method"] == "multiband":
         weighted = {"err": e, "band": _point_bands(inputs.get("point_bands"), ok)}
     periods, power, best = func(t, y, p_min=params["p_min"], p_max=p_max, **weighted)
@@ -670,50 +673,6 @@ describe(
         label=QT_TRANSLATE_NOOP("Steps", "Detrend against"),
         help=QT_TRANSLATE_NOOP("Steps", "Airmass, sky, position… fitted with the transit (trapezoid only)"),
         advanced=True,
-    ),
-)
-describe(
-    "timeseries.period",
-    P(
-        "method",
-        "choice",
-        "lomb-scargle",
-        choices=(
-            "lomb-scargle",
-            "bls",
-            "pdm",
-            "anova",
-            "gls",
-            "aovmh",
-            "conditional_entropy",
-            "string_length",
-            "multiband",
-        ),
-        label=QT_TRANSLATE_NOOP("Steps", "Method"),
-        help=QT_TRANSLATE_NOOP(
-            "Steps",
-            "Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: "
-            "multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; "
-            "several bands together: multiband (needs the band of each point)",
-        ),
-    ),
-    P(
-        "p_min",
-        "float",
-        0.05,
-        unit="d",
-        min=0.0,
-        label=QT_TRANSLATE_NOOP("Steps", "Shortest period"),
-        help=QT_TRANSLATE_NOOP("Steps", "The search starts here"),
-    ),
-    P(
-        "p_max",
-        "float",
-        None,
-        unit="d",
-        min=0.0,
-        label=QT_TRANSLATE_NOOP("Steps", "Longest period"),
-        help=QT_TRANSLATE_NOOP("Steps", "Empty: half the time span"),
     ),
 )
 describe(

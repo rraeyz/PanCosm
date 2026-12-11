@@ -1,5 +1,6 @@
-"""The settings of the image, planning, models, remote-sensing and astrometry steps described (plans/automation.md
-AUT-1.4 … 1.8): kind, unit, range, label, help. Imported once every step is registered (engine/builtin.py)."""
+"""The settings of the image, planning, models, remote-sensing, astrometry and period-search steps described
+(plans/automation.md AUT-1.4 … 1.8): kind, unit, range, label, help. Imported once every step is registered
+(engine/builtin.py)."""
 
 from . import builtin as _builtin  # noqa: F401  (every step first, whichever module is imported first)
 from .params import QT_TRANSLATE_NOOP, P
@@ -299,5 +300,53 @@ describe(
         [],
         label=QT_TRANSLATE_NOOP("Steps", "Header cards to delete"),
         help=QT_TRANSLATE_NOOP("Steps", "Keywords taken out of the header"),
+    ),
+)
+describe(
+    "timeseries.period",
+    P(
+        "method",
+        "choice",
+        "lomb-scargle",
+        choices=(
+            "lomb-scargle",
+            "bls",
+            "pdm",
+            "anova",
+            "gls",
+            "aovmh",
+            "conditional_entropy",
+            "string_length",
+            "multiband",
+            "pdm_covers",
+            "jurkevich",
+            "dcdft",
+        ),
+        label=QT_TRANSLATE_NOOP("Steps", "Method"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps",
+            "Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least "
+            "squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or "
+            "string length; sparse survey data: conditional entropy; several bands together: multiband (needs the "
+            "band of each point)",
+        ),
+    ),
+    P(
+        "p_min",
+        "float",
+        0.05,
+        unit="d",
+        min=0.0,
+        label=QT_TRANSLATE_NOOP("Steps", "Shortest period"),
+        help=QT_TRANSLATE_NOOP("Steps", "The search starts here"),
+    ),
+    P(
+        "p_max",
+        "float",
+        None,
+        unit="d",
+        min=0.0,
+        label=QT_TRANSLATE_NOOP("Steps", "Longest period"),
+        help=QT_TRANSLATE_NOOP("Steps", "Empty: half the time span"),
     ),
 )

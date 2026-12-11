@@ -208,12 +208,20 @@ realisations each, the advised methods find a sine, an RR Lyrae-like saw-tooth a
 **Found:** AoV with n harmonics and the string length score k · P as well as P (the cycles fold on top of each
 other; AoV's spare harmonics even fit some noise in gappy data and scored 9 % higher at 7 P): both take the
 shortest of the near-equal peaks (a true half period scored 0.01–0.1 of the period's own); conditional entropy
-picks half an Algol's period (not advised for it). Left: dcdft, pdm2, jurkevich, tls, falc, acf, multiband, cleanest;
-the grid of item 2; native and GPU kernels; budgets. Done (2026-12-10): the chooser and "Compare methods" —
+picks half an Algol's period (not advised for it). Left: pdm2 (Stellingwerf 2011's binless statistic and its
+significance: the definition is not written down here), tls, falc, acf, multiband, cleanest; the grid of item 2;
+native and GPU kernels; budgets. Done (2026-12-10): the chooser and "Compare methods" —
 `ui/period_compare.py` (`method_box`: all eight methods of the step with a tooltip each; `compare`: each method as
 its own `timeseries.period` task over the same range, a DataTable of best period, highest power, FAP, alias note or
 the failure's message; a double-click shows that method's periodogram and folds on it). Tests:
-tests/ui/test_period_compare.py.
+tests/ui/test_period_compare.py. Done (2026-12-11): `methods.pdm` (Stellingwerf 1978: θ = s² / σ² pooled over 10
+bins in 2 covers, power 1 − θ; the step's `pdm_covers`, beside period.pdm's 20 bins without covers and its GPU
+twin), `methods.jurkevich` (Jurkevich 1971: V_m² / V² in 10 bins, power 1 − ratio), `methods.dcdft` (Ferraz-Mello
+1981: 1, cos, sin orthonormalised over the times by Gram–Schmidt, weights from the errors; power the fitted
+sinusoid's share of the variance — equals GLS with a floating mean to 1e-6); all three through period.search's
+budget, in the step's choice and the chooser; the step's description moved to `engine/step_params.py` (size).
+Tests: `test_pdm_jurkevich_and_dcdft_from_their_papers` (noise-free saw-tooth and sine; DCDFT = Astropy's GLS) and
+the advised-method recovery (sine, saw-tooth, Algol; 250 points on 30 nights) in tests/test_period_methods.py.
 - **Read first (the papers, not other programs' code):** Lomb 1976; Scargle 1982; Zechmeister & Kürster 2009 (A&A
   496, 577: generalised LS with floating mean and weights); Ferraz-Mello 1981 (AJ 86, 619: DCDFT); Deeming 1975;
   Schwarzenberg-Czerny 1989 (ANOVA) and 1996 (ApJ 460, L107: multi-harmonic AoV with orthogonal polynomials);

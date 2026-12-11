@@ -692,8 +692,12 @@ selection table in the window, WCS mosaics (reproject), comet two-pass stacks, l
 **partial** — done (2026-11-14): `calibration/cfa.py` (`equalise`: each colour of a mosaic flat to one median —
 Siril's "equalise CFA"; `debayer`: a bilinear picture for looking at, apart from the photometric superpixel path).
 Tests (tests/test_cfa.py): a reddish-green flat panel's cast removed (grey within 1 %), the picture keeps each
-colour, the superpixel green equals the mono truth within the noise. Left: equalise as a flat option in the run,
-X-Trans, Malvar–He–Cutler debayering, DSLR black / white levels and ISO, CFA drizzle.
+colour, the superpixel green equals the mono truth within the noise. Done (2026-12-11): equalise as a flat option
+of the run — `calibration.run` parameter `equalise_cfa` (off by default, advanced; `calibration/steps.py` `_flat`): a
+colour light's master flat (pattern from the light's BAYERPAT; master headers do not keep it) equalised once per flat,
+its variance scaled alike, a HISTORY line in the light. Tests (tests/test_cal_equalise_cfa.py): a reddish panel keeps
+the light's colour ratios within 1 % with the vignetting removed, off is bit-identical to before, a mono night is not
+changed. Left: X-Trans, Malvar–He–Cutler debayering, DSLR black / white levels and ISO, CFA drizzle.
 - **Ours now:** `io/bayer.py`: superpixel split, CFA-aware repair, DSLR raw through rawpy.
 - **Build:** per-channel statistics and flats (colour flats normalised per channel: "equalise CFA" as Siril);
   X-Trans handling (6 × 6 pattern) for classification and repair; debayering for pictures only (bilinear, and a

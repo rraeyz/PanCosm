@@ -330,6 +330,13 @@
             "null"
            ]
           },
+          "equalise_cfa": {
+           "description": "Equalise colour flats: Each colour of a Bayer master flat is scaled to one median before it divides, so the flat corrects vignetting and dust but not the colour balance (Siril's \"equalise CFA\"); mono frames are not changed",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
           "split_colour": {
            "description": "Split colour frames: A colour camera's frames become one file per colour",
            "type": [
@@ -3439,7 +3446,7 @@
          "type": "object",
          "properties": {
           "method": {
-           "description": "Method: Pulsators: Lomb–Scargle or the generalised one; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)",
+           "description": "Method: Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)",
            "enum": [
             "lomb-scargle",
             "bls",
@@ -3450,6 +3457,9 @@
             "conditional_entropy",
             "string_length",
             "multiband",
+            "pdm_covers",
+            "jurkevich",
+            "dcdft",
             null
            ]
           },

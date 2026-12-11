@@ -47,6 +47,16 @@ def method_box(page):
         ("multiband", translate("PeriodPage", "Multiband Lomb–Scargle (several bands together)"),
          translate("PeriodPage", "Fits a mean per band and a shared Fourier series at every trial period, so bands "
                    "sampled at different times are searched together (VanderPlas & Ivezić 2015).")),
+        ("pdm_covers", translate("PeriodPage", "PDM with covers (any shape)"),
+         translate("PeriodPage", "Folds the data on every trial period and compares the scatter inside ten phase bins, "
+                   "counted twice with the bins shifted by half a bin, with the total scatter (Stellingwerf 1978).")),
+        ("jurkevich", translate("PeriodPage", "Jurkevich (eclipsing binaries, any shape)"),
+         translate("PeriodPage", "Folds the data on every trial period and adds the squared deviations from the mean "
+                   "of each of ten phase bins, over those from the overall mean (Jurkevich 1971).")),
+        ("dcdft", translate("PeriodPage", "Date-compensated DFT (pulsating stars)"),
+         translate("PeriodPage", "Fits a sine wave and a mean level at every trial period with functions made "
+                   "orthogonal over the actual observation times, each point weighted by its error (Ferraz-Mello "
+                   "1981).")),
     ):  # fmt: skip
         box.addItem(label, key)
         box.setItemData(box.count() - 1, about, Qt.ToolTipRole)

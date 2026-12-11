@@ -175,6 +175,18 @@ describe(
         help=QT_TRANSLATE_NOOP("Steps", "Off: bias and dark only"),
     ),
     P(
+        "equalise_cfa",
+        "bool",
+        False,
+        label=QT_TRANSLATE_NOOP("Steps", "Equalise colour flats"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps",
+            "Each colour of a Bayer master flat is scaled to one median before it divides, so the flat corrects "
+            'vignetting and dust but not the colour balance (Siril\'s "equalise CFA"); mono frames are not changed',
+        ),
+        advanced=True,
+    ),
+    P(
         "split_colour",
         "bool",
         True,
