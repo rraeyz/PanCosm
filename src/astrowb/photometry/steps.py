@@ -818,6 +818,14 @@ describe(
         help=QT_TRANSLATE_NOOP("Steps", "One standard magnitude per comparison star, empty for none (source typed)"),
         advanced=True,
     ),
+    P(
+        "wcs",
+        "text",
+        None,
+        label=QT_TRANSLATE_NOOP("Steps", "Sky coordinates"),
+        help=QT_TRANSLATE_NOOP("Steps", "A FITS header with the field's WCS, used instead of the image's own"),
+        advanced=True,
+    ),
 )
 describe(
     "timeseries.mission_lc",

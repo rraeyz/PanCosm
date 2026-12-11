@@ -1066,6 +1066,13 @@
           },
           "typed": {
            "description": "Typed magnitudes: One standard magnitude per comparison star, empty for none (source typed)"
+          },
+          "wcs": {
+           "description": "Sky coordinates: A FITS header with the field's WCS, used instead of the image's own",
+           "type": [
+            "string",
+            "null"
+           ]
           }
          },
          "additionalProperties": false

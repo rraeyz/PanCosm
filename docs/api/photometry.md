@@ -65,7 +65,7 @@ parameters (default):
   filter = "V"  (band)  Band: The band of the standard magnitudes
   source = "auto"  (choice, one of auto, apass, aavso, typed)  Magnitudes from: auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence; typed: the magnitudes in typed (one per comparison star, empty for none), no look-up
   typed = null  (table)  Typed magnitudes: One standard magnitude per comparison star, empty for none (source typed)
-  wcs = null
+  wcs = null  (text)  Sky coordinates: A FITS header with the field's WCS, used instead of the image's own
 ```
 
 ## photometry.compare_minimum_methods

@@ -75,13 +75,13 @@ def test_frames_are_removed_and_the_list_cleared_with_undo(qtbot, tmp_path):
 
     for name, kind, t in (("b1.fits", "Bias Frame", 0.0), ("master_bias_00.fits", "Master bias", 0.0)):
         write(tmp_path / "BDF", name, kind, t)
-    write(tmp_path / "Light", "l1.fits", "Light Frame")  # 10 s, no dark: the message rounds the temperature
+    write(tmp_path / "Light", "l1.fits", "Light Frame")  # 10 s, no dark at all: said, no raw temperature
     frames = execute("calibration.scan", {"folder": str(tmp_path)}, {}, Ctx())["frames"]
     page = CalibratePage()
     qtbot.addWidget(page)
     page.folder.setText(str(tmp_path))
     page.show_frames(frames, [])
-    assert "-95.5 °C" in page.warnings.toPlainText() and "-95.54999" not in page.warnings.toPlainText()
+    assert "no dark frames" in page.warnings.toPlainText() and "-95.54999" not in page.warnings.toPlainText()
     master = next(r for r, f in enumerate(page.frames) if "master" in f["path"])
     page.table.selectRow(master)
     qtbot.keyClick(page.table, Qt.Key_Delete)
