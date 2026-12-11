@@ -107,3 +107,12 @@ def test_the_residual_periodogram_finds_an_8_year_wave_in_years_with_a_small_fap
     assert page.peak_period / 365.25 == pytest.approx(8, rel=0.05) and page.peak_fap < 1e-3
     text = page.periodogram_label.text()
     assert f"{page.peak_period / 365.25:.2f} yr" in text and f"{page.peak_period / P:.0f} cycles" in text
+
+
+def test_third_body_errors_that_cannot_be_estimated_are_explained(qtbot, tmp_path):
+    from types import SimpleNamespace
+
+    _, page = _window(qtbot, tmp_path, _ltte_times())
+    f = SimpleNamespace(errors={"p3": float("nan"), "amplitude": float("nan")})
+    assert "could not be estimated" in page._unconstrained_line(f)[0]
+    assert page._unconstrained_line(SimpleNamespace(errors={"p3": 1.0})) == []

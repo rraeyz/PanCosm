@@ -1,5 +1,6 @@
 """The O-C page: times of minimum, ephemeris, O-C diagram and its models."""
 
+import math
 from pathlib import Path
 
 import numpy as np
@@ -458,22 +459,37 @@ class OCPage(Undoable, QWidget):
 
     def _oc_model_text(self, f, n):
         if hasattr(f, "p3"):
-            return [
-                self.tr(
-                    "Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°"
-                ).format(
-                    p=f.p3 / 365.25,
-                    pe=f.errors["p3"] / 365.25,
-                    a=f.amplitude * 1440,
-                    ae=f.errors["amplitude"] * 1440,
-                    e=f.e,
-                    w=f.omega,
-                ),
-                self.tr("f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima").format(
-                    fm=f.mass_function, t0=f.t0, p=f.period, c=f.chi2r, n=n
-                ),
-            ] + self._dynamical_line(f)
+            return (
+                [
+                    self.tr(
+                        "Third body: P3 = {p:.2f} ± {pe:.2f} yr, A = {a:.2f} ± {ae:.2f} min, e = {e:.2f}, ω = {w:.0f}°"
+                    ).format(
+                        p=f.p3 / 365.25,
+                        pe=f.errors["p3"] / 365.25,
+                        a=f.amplitude * 1440,
+                        ae=f.errors["amplitude"] * 1440,
+                        e=f.e,
+                        w=f.omega,
+                    ),
+                    self.tr("f(m3) = {fm:.4f} M☉, T0 = {t0:.6f}, P = {p:.8f} d, χ²ᵣ = {c:.2f}, {n} minima").format(
+                        fm=f.mass_function, t0=f.t0, p=f.period, c=f.chi2r, n=n
+                    ),
+                ]
+                + self._unconstrained_line(f)
+                + self._dynamical_line(f)
+            )
         return self._apsidal_text(f, n)
+
+    def _unconstrained_line(self, f):
+        """A singular covariance gives NaN errors: say why instead of leaving a bare "nan"."""
+        if all(math.isfinite(v) for v in f.errors.values()):
+            return []
+        return [
+            self.tr(
+                "Uncertainties marked nan could not be estimated: the minima do not constrain this model "
+                "(too short a span or too few cycles); MCMC uncertainties give them"
+            )
+        ]
 
     def _dynamical_line(self, f):
         """OC-10: a third star this close also changes the period itself; LTTE alone then misfits."""
