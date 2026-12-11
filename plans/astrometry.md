@@ -97,7 +97,7 @@ Order of work: AST-W, then P1: 1, 3, 4, 6; P2: 2, 5, 7, 8; P3: 9, 10, 11.
 - **Files:** `ui/astrometry/{window,controller,state,menus}.py`, `ui/astrometry/panels/{images,solve,find,measure,report}.py`, `tests/ui/walks/astrometry.py`, guide 05 (new chapter section) in four languages
 
 ### AST-1. Solving with hints: robust for any telescope  (P1)
-**open**
+**open** — (2026-12-11) a frame whose pixels sit in an extension (a calibrated SCI frame) is given to the external solvers as a primary HDU (`astrometry._primary_copy`, `test_an_image_in_an_extension_is_given_to_the_solver_as_a_primary_hdu`); the owner's calibrated frame solved: 0.619″/px, Gaia rms 0.18″ on 56 stars.
 - **Read first:** Groth 1986 and Valdes et al. 1995 (triangle matching: have); Lang et al. 2010 §2–3 (quads,
   verification by counting predicted against found stars); Calabretta & Greisen 2002 (TAN), Shupe et al. 2005
   (SIP); Astropy `fit_wcs_from_points`.
@@ -161,7 +161,7 @@ Order of work: AST-W, then P1: 1, 3, 4, 6; P2: 2, 5, 7, 8; P3: 9, 10, 11.
 - **Files:** `astrometry/{reduce,centroid}.py`, step `astrometry.reduce`, `tests/test_astrometry_reduce.py`
 
 ### AST-4. Known moving objects: overlay, measure, magnitudes  (P1)
-**open**
+**partial** — (2026-12-11) the accept's Eros check is met with the pieces we have: the frames solved by `astrometry.solve` (astrometry.net) and refitted on Gaia (`gaia.refine_wcs`), the two-click track (`photometry/moving.py` `track`): O − C 0.06″, 0.11″, 0.03″ against Horizons, no offset above 0.1″ (see below). Left: everything under Build (known objects predicted per frame, measured around the prediction, blends, magnitudes, the trail centroid), `tests/validation/test_eros_horizons.py` (needs the solver and its index in CI).
 - **Read first:** the SkyBoT service documentation (cone search at an epoch, observer location); JPL's small-body
   identification and Horizons APIs; the MPC's MPCORB format (for offline use); the MPC band and catalogue codes.
 - **Ours now:** SkyBoT overlay; two-click track; linear-motion residuals.
