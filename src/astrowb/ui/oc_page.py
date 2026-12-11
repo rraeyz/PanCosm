@@ -390,8 +390,12 @@ class OCPage(Undoable, QWidget):
             steps = self.mcmc_steps.value() if self.use_mcmc.isChecked() and self.use_mcmc.isEnabled() else 0
             model = "ltte" if self.ltte.isChecked() else "apsidal" if self.apsidal.isChecked() else None
             priors = read_priors(self) if steps else None
-            if steps and self.background:  # the chain runs as a task: the page stays usable, Tasks can cancel it
-                self.result.setText(self.tr("Fitting, then the MCMC ({s} steps) runs as a task…").format(s=steps))
+            if model and self.background:  # a task: the search (~2 s) and the chain must not freeze the page
+                self.result.setText(
+                    self.tr("Fitting, then the MCMC ({s} steps) runs as a task…").format(s=steps)
+                    if steps
+                    else self.tr("Fitting as a task…")
+                )
                 self.background(model, as_text(minima), t0, period, steps, minima, p3_range, priors)
                 return None
             if model == "ltte":

@@ -36,6 +36,7 @@ def test_the_highest_residual_peak_seeds_a_third_body_fit_that_recovers_its_peri
     assert page.peak_period == pytest.approx(P3, rel=0.1) and page.peak_button.isEnabled()
     assert "result_periodogram" in win.docks
     page.peak_button.click()
+    qtbot.waitUntil(lambda: hasattr(page.fit_result, "p3"), timeout=60000)  # the third-body fit runs as a task
     f = page.fit_result
     assert page.ltte.isChecked() and hasattr(f, "p3")
     assert f.p3 == pytest.approx(P3, abs=3 * f.errors["p3"]) and f.amplitude == pytest.approx(A, rel=0.15)
@@ -76,7 +77,9 @@ def test_the_applegate_check_uses_the_third_body_term(qtbot, tmp_path):
     win, page = _window(qtbot, tmp_path, _ltte_times())
     assert "compare the models" in dialog(page).result.text()
     page.ltte.setChecked(True)
-    f = page.run_fit()
+    page.run_fit()
+    qtbot.waitUntil(lambda: hasattr(page.fit_result, "p3"), timeout=60000)  # the third-body fit runs as a task
+    f = page.fit_result
     d = dialog(page)
     for box, v in zip(d.values, (0.4, 0.4, 3500.0, 0.03, 2.0), strict=True):
         box.setValue(v)
@@ -95,6 +98,7 @@ def test_the_guides_case_the_practice_minima_peak_near_2900_days(qtbot, tmp_path
     page.run_fit()
     assert page.peak_period == pytest.approx(2900, rel=0.05)
     page.peak_button.click()
+    qtbot.waitUntil(lambda: hasattr(page.fit_result, "p3"), timeout=60000)  # the third-body fit runs as a task
     assert page.fit_result.p3 == pytest.approx(2900, rel=0.05)
 
 

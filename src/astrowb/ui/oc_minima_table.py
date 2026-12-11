@@ -22,7 +22,15 @@ def add_minima_table(page, layout):
     """The table under the paste box and a Paste button; the box stays the way text comes in."""
     frame = DataTable(page)
     frame.prepare(
-        [translate("OcMinimaTable", h) for h in ("Use", "Time", "Error (d)", "Type", "Source", "Weight", "Method")]
+        [
+            translate("OcMinimaTable", "Use"),
+            translate("OcMinimaTable", "Time"),  # one call each: lupdate reads literals only
+            translate("OcMinimaTable", "Error (d)"),
+            translate("OcMinimaTable", "Type"),
+            translate("OcMinimaTable", "Source"),
+            translate("OcMinimaTable", "Weight"),
+            translate("OcMinimaTable", "Method"),
+        ]
     )
     frame.table.setObjectName("minima_input_table")
     frame.table.horizontalHeaderItem(METHOD).setToolTip(
