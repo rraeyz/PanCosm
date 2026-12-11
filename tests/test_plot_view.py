@@ -219,6 +219,21 @@ def test_publication_figure_matches_the_spec(tmp_path):
     assert box[2] - box[0] == pytest.approx(3.5 * 72, abs=0.5)  # AAS single column
 
 
+def test_a_periodogram_on_a_log_axis_is_labelled_with_plain_numbers():
+    from astrowb.ui.plot import publish as P
+    from astrowb.ui.plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
+
+    periods = np.geomspace(0.3, 5, 400)
+    line = SeriesSpec("power", periods, np.exp(-((periods - 1.09) ** 2) / 0.001), kind="line")
+    spec = FigureSpec([PanelSpec(AxisSpec("Period", "d", scale="log"), AxisSpec("Power"), [line])])
+    ax = P.figure(spec).axes[0]
+    ax.figure.canvas.draw()
+    lo, hi = ax.get_xlim()
+    labels = ax.get_xticklabels(minor=True) + ax.get_xticklabels()
+    shown = {t.get_text() for t in labels if t.get_text() and lo <= t.get_position()[0] <= hi}
+    assert {"0.3", "0.5", "1", "2", "3", "5"} <= shown and not any("×" in t or "^" in t for t in shown), shown
+
+
 def test_data_behind_and_the_script_redraw_the_figure(tmp_path):
     import os
     import subprocess

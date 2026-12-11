@@ -121,6 +121,7 @@ def _panel(ax, panel, colours, st):
         ax.invert_yaxis()
     if panel.equal:
         ax.set_aspect("equal", adjustable="datalim")
+    _plain_log_labels(ax, panel)
     for axis_spec, shift, put in ((panel.x, offset, ax.set_xticks), (panel.y, 0.0, ax.set_yticks)):
         if axis_spec.ticks:
             put([v - shift for v, _ in axis_spec.ticks], [t for _, t in axis_spec.ticks])
@@ -138,6 +139,22 @@ def _panel(ax, panel, colours, st):
         ax.grid(alpha=0.3, lw=st["line"] * 0.5)
     if sum(1 for s in panel.series if s.visible and s.kind not in S.NO_LEGEND) > 1:
         ax.legend(frameon=False)
+
+
+def _plain_log_labels(ax, panel):
+    """A log axis of less than three decades labelled 0.3, 0.5, 1, 2… as on the screen: matplotlib's own labels
+    there are 3×10⁻¹, 4×10⁻¹ … and run into each other."""
+    from matplotlib.ticker import FuncFormatter, NullFormatter
+
+    def plain(v, _pos):
+        m = v / 10 ** np.floor(np.log10(v)) if v > 0 else 0
+        return f"{v:g}" if np.isclose(m, round(m)) and round(m) in (1, 2, 3, 5) else ""
+
+    for axis, spec, (lo, hi) in ((ax.xaxis, panel.x, ax.get_xlim()), (ax.yaxis, panel.y, ax.get_ylim())):
+        if spec.scale == "log" and min(lo, hi) > 0:
+            narrow = np.log10(max(lo, hi) / min(lo, hi)) < 3
+            axis.set_major_formatter(FuncFormatter(plain))
+            axis.set_minor_formatter(FuncFormatter(plain) if narrow else NullFormatter())
 
 
 def publish(spec, path, style="aas", width="single", dpi=600):
