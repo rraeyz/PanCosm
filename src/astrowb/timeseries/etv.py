@@ -15,7 +15,7 @@ minima.each_minimum.
 
 import numpy as np
 
-from .minima import _smooth
+from .minima import _smooth, kwee_van_woerden
 
 
 def template_from_fold(t, y, t0, period, kind="I", half_width=0.08, times=None, bins=None):
@@ -44,7 +44,12 @@ def template_from_fold(t, y, t0, period, kind="I", half_width=0.08, times=None, 
             values.append(np.median(inside))
     if len(centres) < 10:
         raise ValueError("too few points around this kind of minimum to make its template")
-    return np.array(centres), _smooth(np.array(values), 3)
+    x, v = np.array(centres), _smooth(np.array(values), 3)
+    try:  # zero at the template's own minimum (KvW): else every time carries the error of the t0 it was folded on
+        x = x - kwee_van_woerden(x, v, bootstrap=0)[0]
+    except ValueError:
+        pass
+    return x, v
 
 
 def time_by_template(t, y, template, guess, err=None):

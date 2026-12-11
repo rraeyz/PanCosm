@@ -70,3 +70,14 @@ def test_odd_even_average_cancels_an_alternating_shift():
     oc = np.array(same["time"]) - (T0 + np.array(same["cycle"]) * P)
     assert np.mean(np.abs(oc)) < 3 * sigma and same["cycle"][0] == 0.5 and same["kind"][0] is None
     np.testing.assert_allclose(same["error"], sigma / np.sqrt(2))
+
+
+def test_times_do_not_carry_the_error_of_the_t0_given():
+    """A T0 15 minutes off (a guess from a coarse fold): the times are still the eclipses' own, primary and
+    secondary, so they mix with ground minima in the O−C diagram."""
+    t = np.arange(T0, T0 + 27, 2 / 1440)
+    y = light_curve(t, 0.0, 20.0) + np.random.default_rng(2).normal(0, 0.002, t.size)
+    for kind, shift in (("I", 0.0), ("II", 0.5)):
+        tm, e = np.array([(tm, e) for tm, e, k in eclipse_times(t, y, T0 + 15 / 1440, P) if k == kind]).T
+        oc = tm - (T0 + (np.round((tm - T0) / P - shift) + shift) * P)
+        assert abs(np.mean(oc)) < 3 * np.median(e) / np.sqrt(len(oc)) + 1 / 86400, (kind, np.mean(oc) * 86400)
