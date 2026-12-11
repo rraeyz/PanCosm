@@ -15,6 +15,8 @@ def table(got):
     t_ref = got["model"].t_ref
     names, values, errors = [], {}, {}
     for key in got["best"]:
+        if not got["model"].rv and key.startswith(("secosw_", "sesinw_", "K_")):
+            continue  # held at the start (circular) without velocities: not measured
         v = post[key]["median"] if post else got["best"][key]
         e = (post[key]["minus"] + post[key]["plus"]) / 2 if post else got["errors"].get(key)
         name = key.replace("ln_a", "a_rs").replace("ln_jitter", "jitter")
@@ -23,8 +25,8 @@ def table(got):
         if key.startswith(("ln_a", "ln_jitter")):
             v = np.exp(v)
             e = None if e is None else v * e
-        if (key.startswith("K_") and not got["model"].rv) or (key.startswith("ln_jitter") and not post):
-            continue  # K without velocities is not measured; the jitter is only sampled, never least-squares fitted
+        if key.startswith("ln_jitter") and not post:
+            continue  # the jitter is only sampled, never least-squares fitted
         names.append(name)
         values[name] = float(v)
         if e is not None:

@@ -113,16 +113,25 @@ def fit(nights, rv_sets, starts, ld, order=1, steps=0, seed=1):
         return np.concatenate([m.transit_residuals(planets), m.rv_terms(planets, np.exp(x[8 * m.n :]))[0]])
 
     k = 8 * m.n
-    sol = least_squares(lambda y: whitened(np.r_[y, x0[k:]]), x0[:k])  # x_scale="jac" stalled at tc = e = 0
-    x = np.r_[sol.x, x0[k:]]
+    # transits alone do not tell e, ω or K: without velocities the orbit stays circular (e, ω and K held at the start)
+    free = np.array([i for i in range(k) if rv_sets or i % 8 < 5])
+
+    def full(y):
+        x = x0.copy()
+        x[free] = y
+        return x
+
+    sol = least_squares(lambda y: whitened(full(y)), x0[free])  # x_scale="jac" stalled at tc = e = 0
+    x = full(sol.x)
     names = m.names()
     best = dict(zip(names, map(float, x), strict=True))
     sigma = np.sqrt(np.clip(np.diag(np.linalg.pinv(sol.jac.T @ sol.jac)), 0, None))  # first order, whitened residuals
-    errors = dict(zip(names, map(float, sigma), strict=False))
+    errors = {names[i]: float(e) for i, e in zip(free, sigma, strict=True)}
     post = None
     if steps:
+        sampled = [names[i] for i in free] + names[k:]
         scale = np.r_[np.clip(sigma, 1e-7, None), np.full(len(rv_sets), 0.3)]
-        problem = Problem({n: (Flat(), v, s) for n, v, s in zip(names, x, scale, strict=True)},
-                          lambda vals: m.log_likelihood(np.array([vals[n] for n in names])))  # fmt: skip
+        problem = Problem({n: (Flat(), best[n], s) for n, s in zip(sampled, scale, strict=True)},
+                          lambda vals: m.log_likelihood(np.array([vals.get(n, best[n]) for n in names])))  # fmt: skip
         post = mcmc.run(problem, seed=seed, max_steps=steps, check_every=100)
     return {"best": best, "errors": errors, "posterior": post, "model": m}

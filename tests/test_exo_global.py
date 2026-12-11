@@ -57,3 +57,12 @@ def test_the_step_gives_the_window_its_terms():
     g = api.run("exoplanets.global_fit", light_curves=lcs, velocities=rv, period=P, tc=TC)["global_fit"]
     assert g["values"]["K_1"] == pytest.approx(KV, abs=4 * g["errors"]["K_1"]) and g["velocities"] == 18
     assert set(g["rv_periodogram"]) == {"period", "power", "best_period", "fap"}  # EXO-2: the residual periodogram
+
+
+def test_transits_alone_keep_the_orbit_circular():
+    """Without velocities e and ω are not measurable: held at zero, so they cannot pull a/R★ away (WASP-12 b from four
+    TESS transits gave a/R★ 5.6 ± 9.5 and e 0.85 when they were free)."""
+    nights, _ = data()
+    got = gf.fit(nights, [], [{"period": P, "tc": TC, "k": 0.1, "a_rs": 8.0, "b": 0.3}], LD)
+    assert got["best"]["secosw_1"] == got["best"]["sesinw_1"] == 0.0 and "secosw_1" not in got["errors"]
+    assert np.exp(got["best"]["ln_a_1"]) == pytest.approx(A, abs=3 * A * got["errors"]["ln_a_1"])
