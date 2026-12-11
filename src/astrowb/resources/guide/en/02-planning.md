@@ -27,7 +27,7 @@ For eclipsing binaries and exoplanets fill in the columns of the target table:
 - **Period (d)** and **Duration (d)** of the eclipse or transit.
 - **Secondary:** tick it to also list secondary minima (at phase 0.5).
 
-The plan then lists every event of the night with its start, middle and end in UTC and whether it is **observable** (*yes*, *partly* or not at all) given the altitude limit and darkness.
+The plan then lists every event of the night with its start, middle and end in UTC and whether it is **Observable**: *yes* when the target is above your lowest altitude in the dark from start to end, *partly* when it is so at only some of the start, middle and end, *no* when at none of them (below the limit or in daylight throughout).
 
 ## Reading the plot {#planning-reading-plot}
 **Plan the night** draws the altitude of each target against UTC time for the whole night, with the local time on the top axis (**Local time (hours from UTC)**: *Auto* takes this computer's time zone on that date, summer time included; type the offset for an observatory elsewhere, e.g. 1 for La Palma in summer). The chart's texts are in English whatever the interface language, so it can go into a paper or report as it is:

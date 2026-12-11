@@ -29,7 +29,7 @@ Cevabı bilinen benzetim verisiyle eksiksiz bir alıştırma: ham karelerden bir
 
 ![Çalışmaya hazır Örten çift gecesi otomasyonu](images/tr/first-night-automation.png)
 
-6. Daha ileri gitmek için: minimumu kendi referans T0 ve periyodunuzla **O-C** sekmesine yapıştırın, ışık eğrisini dışa aktarın (**CSV olarak dışa aktar…**) ya da **Modeller** penceresinde fit edin.
+6. Daha ileri gitmek için: minimumu kendi referans T0 ve periyodunuzla **O−C** penceresine yapıştırın, ışık eğrisini dışa aktarın (**CSV olarak dışa aktar…**) ya da **Modeller** penceresinde fit edin.
 
 ## Pencere {#getting-started-window}
 - **Alan blokları:** her alan, bir gözlem gecesinin sırasıyla, kendi penceresinde açılır; her pencerenin **Pencere** menüsü de onları Başlangıç, Proje ve bu Kılavuz ile birlikte listeler.

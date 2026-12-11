@@ -29,7 +29,7 @@ A complete exercise with simulated data whose answer is known: from raw frames t
 
 ![The Eclipsing binary night automation ready to run](images/en/first-night-automation.png)
 
-6. To go further: paste the minimum into the **O-C** tab with your own reference T0 and period, export the light curve (**Export CSV…**), or fit it in the **Models** window.
+6. To go further: paste the minimum into the **O−C** window with your own reference T0 and period, export the light curve (**Export CSV…**), or fit it in the **Models** window.
 
 ## The window {#getting-started-window}
 - **Area blocks:** each area, in the order of an observing night, opens in a window of its own; the **Window** menu of every window lists them too, with Start, Project and this Guide.

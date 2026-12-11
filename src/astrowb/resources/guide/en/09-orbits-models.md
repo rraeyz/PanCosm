@@ -12,6 +12,13 @@ Two limb-darkened spheres on a Keplerian orbit. It suits detached binaries and t
 3. Starting values: **r1 + r2** (sum of radii as a fraction of the separation a), **k = r2 / r1**, **Inclination (°)**, **Surface brightness ratio J**, **Third light**, eccentricity terms, and the limb darkening **u1, u2** of each star. Tick the parameters to fit.
 4. **Fit**: the result gives i, r1, r2, the light ratio L2/L1 and e with errors, the rms and χ²ᵣ. The plot shows the data, the model and the residuals (O−C) against phase. **Export results (CSV / LaTeX)…** writes every parameter (free ones with errors, fixed ones marked, MCMC values when sampled), the derived and absolute quantities, as a table for a paper.
 
+The controls are stages down the left rail: **Data**, **System**, **Stars**, **Extras**, **Fit** and **Uncertainty**. After a fit, the result tabs include:
+- **Residual checks:** for each data set, the residuals against phase with their binned means, their autocorrelation beside them, and a table of the points, rms, χ²ᵣ, the Durbin–Watson statistic, a normality test (Shapiro–Wilk; D'Agostino–Pearson from 5000 points) with its p value, and the **Flagged ranges**: phases where the binned mean residual is off zero by more than 3 of its standard errors, shaded on the plot. Correlated or flagged residuals say the model misses something; the ranges are named by phase and sign only.
+- **Fit history:** every fit of this session; **Restore these values** puts a run's parameters back.
+- **Report:** the result text with the table caption.
+
+**Scan a parameter…** (in the Fit stage) holds one ticked parameter at each value of a grid (**From**, **To**, **Steps**) and fits the other ticked ones at each: χ² against the parameter, with its minimum and 1σ range, says how sharply the data decide it. **Use the best value as the start** takes the minimum back into the table.
+
 ## MCMC uncertainties {#orbits-models-mcmc-uncertainties}
 The errors of a least-squares fit assume the parameters are independent; in eclipsing binaries and transits they are not (inclination, radii and limb darkening trade off). Tick **MCMC uncertainties** to sample the posterior around the fit (differential-evolution chains that stop once converged) with the number of **steps** you choose: the result gives each free parameter as median −/+ its 16th/84th percentiles, and **Posterior…** shows the corner plot (histograms and pairs), where correlations are seen at once. It takes about a minute per 1000 points for 2000 steps; it runs in the background and can be cancelled.
 

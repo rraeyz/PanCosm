@@ -12,6 +12,13 @@ Keplerci bir yörüngede kenar kararmalı iki küre. Ayrık çiftlere ve geçiş
 3. Başlangıç değerleri: **r1 + r2** (yarıçaplar toplamı, a cinsinden), **k = r2 / r1**, **Yörünge eğimi (°)**, **Yüzey parlaklığı oranı J**, **Üçüncü ışık**, dış merkezlilik terimleri ve her yıldızın kenar kararması **u1, u2**. Fit edilecek parametreleri işaretleyin.
 4. **Fit**: sonuç i, r1, r2, ışık oranı L2/L1 ve e'yi hatalarıyla, rms'i ve χ²ᵣ'yi verir. Grafik veriyi, modeli ve artıkları (O−C) evreye karşı gösterir. **Sonuçları dışa aktar (CSV / LaTeX)…** tüm parametreleri (serbestler hatalarıyla, sabitler işaretli, örneklenmişse MCMC değerleri), türetilen ve mutlak büyüklükleri makaleye hazır bir tablo olarak yazar.
 
+Denetimler sol rayda yukarıdan aşağı aşamalardır: **Veri**, **Sistem**, **Yıldızlar**, **Ekler**, **Uyumla** ve **Belirsizlik**. Bir uydurmadan sonra sonuç sekmeleri arasında şunlar vardır:
+- **Artık denetimleri:** her veri kümesi için artıklar evreye karşı gruplanmış ortalamalarıyla, yanında öz ilintileri, ve nokta sayısı, rms, χ²ᵣ, Durbin–Watson istatistiği, p değeriyle bir normallik testi (Shapiro–Wilk; 5000 noktadan itibaren D'Agostino–Pearson) ve **İşaretli aralıklar** tablosu: gruplanmış ortalama artığın sıfırdan kendi standart hatasının 3 katından fazla saptığı, grafikte gölgelenen evreler. İlintili ya da işaretli artıklar modelin bir şeyi kaçırdığını söyler; aralıklar yalnızca evre ve işaretle adlandırılır.
+- **Uyum geçmişi:** bu oturumun her uydurması; **Bu değerleri geri yükle** bir çalıştırmanın parametrelerini geri koyar.
+- **Rapor:** tablo başlığıyla birlikte sonuç metni.
+
+**Bir parametreyi tara…** (Uyumla aşamasında) işaretli bir parametreyi bir ızgaranın her değerinde (**Başlangıç**, **Bitiş**, **Adım**) sabit tutar ve diğer işaretli parametreleri her birinde uydurur: parametreye karşı χ², en küçüğü ve 1σ aralığıyla, verinin onu ne kadar keskin belirlediğini söyler. **En iyi değeri başlangıç olarak kullan** en küçük değeri tabloya geri alır.
+
 ## MCMC belirsizlikleri {#orbits-models-mcmc-uncertainties}
 En küçük kareler fitinin hataları parametrelerin bağımsız olduğunu varsayar; örten çiftlerde ve geçişlerde değildirler (eğim, yarıçaplar ve kenar kararması birbirinin yerini tutar). **MCMC belirsizlikleri**'ni işaretleyin; fitin çevresinde sonsal dağılım, seçtiğiniz **adım** sayısıyla örneklenir (yakınsayınca duran diferansiyel evrim zincirleri): her serbest parametre medyan −/+ 16. ve 84. yüzdelikleriyle verilir; **Sonsal dağılım…** köşe grafiğini (histogramlar ve çiftler) gösterir, ilişkiler bir bakışta görünür. 2000 adım için 1000 nokta başına yaklaşık bir dakika sürer; arka planda çalışır ve iptal edilebilir.
 

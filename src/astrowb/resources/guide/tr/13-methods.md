@@ -11,7 +11,7 @@ Doğrusal problemler (efemeris, polinomlar, Thiele–Innes sabitleri, ışık or
 **MCMC** ("MCMC belirsizlikleri" kutuları): snooker adımlı diferansiyel evrim Markov zincirleri (ter Braak 2006; ter Braak & Vrugt 2008) parametre takımlarını exp(−χ²/2) ile orantılı olasılıkla çeker (fiziksel sınırlar içinde düz önseller); en küçük kareler çözümünün çevresine saçılarak başlar. Isınma, her zincirin son çeyreğin ortanca olasılığına ulaştığı yerde kesilir (EXOFAST gibi); zincirler her parametrenin sıra-normalleştirilmiş R̂ değeri 1,01'in altına ve etkin örnek sayısı 1000'in üstüne çıkınca (Vehtari ve ark. 2021) ya da seçtiğiniz adım sayısında durur; sonuç yakınsayıp yakınsamadığını söyler. Her parametre ortanca ve 16. ile 84. yüzdelikleriyle verilir. Kovaryanstan farklı olarak, parametreler birbirine bağlı olduğunda da (eğim ve yarıçaplar, e ve ω) doğrudur.
 
 ## Periyot arama {#methods-period-search}
-Dört yöntemin hepsi bir frekans ızgarası (f = 1/P) dener; adımı son noktanın evresini sabit küçük bir miktar kaydırır, böylece hiçbir tepe iki deneme periyodu arasına düşemez. En iyi tepe sonra 50 kat sık bir ızgarada inceltilir.
+Her yöntem bir frekans ızgarası (f = 1/P) dener; adımı son noktanın evresini sabit küçük bir miktar kaydırır, böylece hiçbir tepe iki deneme periyodu arasına düşemez. BLS dışında en iyi tepe sonra çevresindeki daha sık bir ızgarada inceltilir.
 
 **Lomb–Scargle** (Lomb 1976, Ap&SS 39, 447; Scargle 1982, ApJ 263, 835; kayan ortalama ve hatalarla Zechmeister & Kürster 2009, A&A 496, 577). Her f'de bir sinüs dalgası artı sabit en küçük karelerle uydurulur:
 
@@ -36,6 +36,19 @@ ve açıkladığı varyans, varyans analizinin F istatistiğiyle artık varyansl
     Θ = [(N − 2n − 1) / 2n] · P / (1 − P)
 
 (P açıklanan pay, Lomb–Scargle'daki gibi). İki harmonik sinüs olmayan biçimleri izler (RR Lyrae, sefeidler, çiftler) ve F istatistiğinin dağılımı bilinir; böylece farklı eğrilerin tepeleri karşılaştırılabilir.
+
+Seçicideki diğer yöntemler, her biri kendi makalesinden:
+
+- **Genelleştirilmiş Lomb–Scargle** (Zechmeister & Kürster 2009, A&A 496, 577): kayan ortalamalı ve 1/σ² ağırlıklı sinüs, yukarıdaki gibi.
+- **Çok harmonikli AoV** (Schwarzenberg-Czerny 1996, ApJ 460, L107): n = 8 harmonikli ANOVA istatistiği Θ; n harmonik, çevrimin yaklaşık 1/(2n)'i kadar dar tutulmaları ayırır.
+- **Koşullu entropi** (Graham vd. 2013, MNRAS 434, 2629): katlanmış evre ve ölçeklenmiş parlaklığın birim karesindeki 10 × 5 ızgarada, evreye göre parlaklığın entropisi H; ince bir katlanmış eğrinin H'si düşüktür; güç 1 − H / ln 5.
+- **İp uzunluğu** (Lafler & Kinman 1965, ApJS 11, 216): evrede komşu noktaların farklarının kareleri toplamının toplam varyansa oranı Θ (periyot yoksa yaklaşık 2); güç 1 − Θ / 2.
+- **Çok bantlı Lomb–Scargle** (VanderPlas & Ivezić 2015, ApJ 812, 18): her bant için bir ortalama ve tüm bantların ortak harmonikleri; güç 1 − χ²(f) / χ²₀, χ²₀ yalnız bant ortalamalarıyla.
+- **Örtülü PDM** (Stellingwerf 1978): yukarıdaki θ, 2 örtüde 10 evre kutusuyla, ikinci örtü yarım kutu kaydırılmış; güç 1 − θ.
+- **Jurkevich** (Jurkevich 1971, Ap&SS 13, 154): V_m² / V², 10 evre kutusunun ortalamaları çevresindeki kareler toplamının tüm noktaların ortalaması çevresindekine oranı; güç 1 − V_m² / V².
+- **DCDFT — tarih dengelemeli ayrık Fourier dönüşümü** (Ferraz-Mello 1981, AJ 86, 619): 1, cos 2πft ve sin 2πft fonksiyonları gerçek zamanlar üzerinde dikleştirilir (Gram–Schmidt, ağırlıklar hatalardan); güç, uydurulan sinüsün açıkladığı varyans payıdır.
+
+İp uzunluğu ve çok harmonikli AoV, üst üste katlanmış iki çevrimi bir çevrim kadar iyi puanlar; bu yüzden en iyiye yakın puan alan periyot katlarının en kısasını seçerler.
 
 **Örtüşmeler (alias).** Örnekleme (geceler, uydu yörüngeleri) tekrarlanır; her gerçek f frekansı f ± 1/T_boşluk'ta da tepe verir. Minimumları eşit örten çiftlerde en güçlü tepe çoğu zaman gerçek periyodun yarısındadır: katlanmış eğriye bakın.
 
@@ -78,14 +91,13 @@ Her minimum 1/σ² ile ağırlıklandırılır. Fit ortadaki devir çevresinde y
 
     τ = A [ (1 − e²) / (1 + e cos ν) · sin(ν + ω) + e sin ω ],     A = a₁₂ sin i / c
 
-ν, üçüncü cisim yörüngesinin (periyot P₃, periastron T₃) gerçek ayrıklığıdır; Kepler denklemi M = E − e sin E'den bulunur. T = T₀ + P E + τ modeli uydurulur; kütle fonksiyonu buradan çıkar: f(m₃) = (a₁₂ sin i)³ / P₃² (AU, yıl, güneş kütlesi).
+ν, üçüncü cisim yörüngesinin (periyot P₃, periastron T₃) gerçek ayrıklığıdır; Kepler denklemi M = E − e sin E'den bulunur. T = T₀ + P E + τ modeli başlangıç değeri olmadan uydurulur: sabit P₃, T₃, e ve ω için model T₀, P ve A'da doğrusaldır ve bunlar tam çözülür; diferansiyel evrim P₃'ü, T₃'ün evresini ve √e cos ω, √e sin ω'yı arar; sonra en küçük kareler tüm parametreleri iyileştirir. Kütle fonksiyonu buradan çıkar: f(m₃) = (a₁₂ sin i)³ / P₃² (AU, yıl, güneş kütlesi).
 
-**Aps hareketi** (Giménez & García-Pelayo 1983, Ap&SS 92, 203; e'de birinci derece, i ≈ 90°). ω = ω₀ + ω̇ E ve anomalistik periyot Pₐ = Pₛ / (1 − ω̇/360°) ile:
+**Aps hareketi** (Lacy 1992, AJ 104, 2213'ün tam yöntemi). ω = ω₀ + ω̇ E ile periastrondan geçiş her anomalistik periyotta, Pₐ = Pₛ / (1 − ω̇/360°), bir kez olur. Minimum, yıldızların izdüşüm uzaklığının en küçük olduğu andadır,
 
-    T_I  = T₀ + Pₛ E − (Pₐ/π) e cos ω
-    T_II = T₀ + Pₛ E + Pₐ/2 + (Pₐ/π) e cos ω
+    d² = [(1 − e²) / (1 + e cos ν)]² · [1 − sin² i sin²(ν + ω)]
 
-Birincil ve ikincil minimumlar ters yönlerde salınır; aps periyodu U = 360° / ω̇ devirdir. e yaklaşık 0,1'in üstündeyse yüksek dereceli terimler önem kazanır.
+ν = 90° − ω (birincil) ya da 270° − ω (ikincil) yakınında; zamanı T_peri + Pₐ M / 2π'dir, M ortalama ayrıklık Kepler denkleminden. O−C penceresi i = 90° alır; orada minimumlar tam bu ayrıklıklara düşer. T₀, Pₛ, e, ω₀ ve ω̇ e ve ω̇ üzerindeki bir ızgaranın en iyi noktasından başlar ve en küçük karelerle iyileştirilir; aps periyodu U = 360° / ω̇ devirdir. Birincil ve ikincil minimumlar ters yönlerde salındığından ikisi de gerekir (her birinden en az üç).
 
 ## Örten çift ışık eğrisi {#methods-eclipsing-binary-light-curve}
 Kepler yörüngesinde iki küre (EBOP / JKTEBOP'un küresel yaklaşımı, Popper & Etzel 1981, AJ 86, 102; Southworth 2013, A&A 557, A119). Yarıçaplar r₁, r₂ büyük yarı eksen biriminde olmak üzere izdüşüm uzaklığı:

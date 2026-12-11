@@ -11,7 +11,7 @@ over the parameters p. Linear problems (ephemerides, polynomials, Thiele–Innes
 **MCMC** (the "MCMC uncertainties" boxes): differential-evolution Markov chains with snooker moves (ter Braak 2006; ter Braak & Vrugt 2008) draw parameter sets with probability ∝ exp(−χ²/2) (flat priors inside the physical limits), starting spread around the least-squares solution. The burn-in is cut where every chain has reached the median probability of the last quarter (as EXOFAST); the chains stop once every parameter's rank-normalised R̂ is below 1.01 and its effective sample size above 1000 (Vehtari et al. 2021), or at the number of steps you set, and the result says whether they converged. Each parameter is given as the median with the 16th and 84th percentiles. Unlike the covariance, this is right when parameters depend on each other (inclination and radii, e and ω).
 
 ## Period search {#methods-period-search}
-All four methods try a grid of frequencies f = 1/P whose step moves the phase of the last point by a fixed small amount, so no peak can fall between two trial periods; the best peak is then refined on a 50× finer grid.
+Every method tries a grid of frequencies f = 1/P whose step moves the phase of the last point by a fixed small amount, so no peak can fall between two trial periods; except for BLS, the best peak is then refined on a finer grid around it.
 
 **Lomb–Scargle** (Lomb 1976, Ap&SS 39, 447; Scargle 1982, ApJ 263, 835; with a floating mean and the errors, Zechmeister & Kürster 2009, A&A 496, 577). At every f a sine wave plus a constant is fitted by least squares:
 
@@ -36,6 +36,19 @@ and its explained variance is compared with the residual variance by the F stati
     Θ = [(N − 2n − 1) / 2n] · P / (1 − P)
 
 (P the explained share, as for Lomb–Scargle). Two harmonics follow non-sinusoidal shapes (RR Lyrae, Cepheids, binaries) and the F statistic has a known distribution, so peaks of different curves can be compared.
+
+The other methods of the chooser, each from its paper:
+
+- **Generalised Lomb–Scargle** (Zechmeister & Kürster 2009, A&A 496, 577): the sine with a floating mean and weights 1/σ², as above.
+- **Multi-harmonic AoV** (Schwarzenberg-Czerny 1996, ApJ 460, L107): the ANOVA statistic Θ with n = 8 harmonics; n harmonics resolve eclipses as narrow as about 1/(2n) of the cycle.
+- **Conditional entropy** (Graham et al. 2013, MNRAS 434, 2629): the entropy H of the brightness given the phase, in a 10 × 5 grid of the unit square of folded phase and scaled brightness; a thin folded curve has a low H; power 1 − H / ln 5.
+- **String length** (Lafler & Kinman 1965, ApJS 11, 216): the sum of squared differences of neighbouring points in phase over the total variance, Θ (about 2 for no period); power 1 − Θ / 2.
+- **Multiband Lomb–Scargle** (VanderPlas & Ivezić 2015, ApJ 812, 18): a mean per band and harmonics shared by all bands; power 1 − χ²(f) / χ²₀, χ²₀ with the band means only.
+- **PDM with covers** (Stellingwerf 1978): θ as above over 10 phase bins in 2 covers, the second shifted by half a bin; power 1 − θ.
+- **Jurkevich** (Jurkevich 1971, Ap&SS 13, 154): V_m² / V², the sum of squares about the means of 10 phase bins over the sum of squares about the mean of all points; power 1 − V_m² / V².
+- **DCDFT — date-compensated discrete Fourier transform** (Ferraz-Mello 1981, AJ 86, 619): the functions 1, cos 2πft and sin 2πft are made orthonormal over the actual times (Gram–Schmidt, weights from the errors); the power is the share of the variance of the fitted sinusoid.
+
+String length and multi-harmonic AoV score two cycles folded on top of each other almost as well as one, so they take the shortest of the multiples of the period that scores nearly as well as the best.
 
 **Aliases.** The sampling (nights, satellite orbits) repeats, so every true frequency f also gives peaks at f ± 1/T_gap. For eclipsing binaries with equal minima the strongest peak is often at half the true period: check the folded curve.
 
@@ -78,14 +91,13 @@ weighted by 1/σ² of each minimum. The fit is made around the middle epoch (whe
 
     τ = A [ (1 − e²) / (1 + e cos ν) · sin(ν + ω) + e sin ω ],     A = a₁₂ sin i / c
 
-ν is the true anomaly of the third-body orbit (period P₃, periastron T₃) from Kepler's equation M = E − e sin E. The model T = T₀ + P E + τ is fitted; the mass function follows: f(m₃) = (a₁₂ sin i)³ / P₃² (AU, years, solar masses).
+ν is the true anomaly of the third-body orbit (period P₃, periastron T₃) from Kepler's equation M = E − e sin E. The model T = T₀ + P E + τ is fitted without starting values: for fixed P₃, T₃, e and ω it is linear in T₀, P and A, which are solved exactly, while differential evolution searches P₃, the phase of T₃ and √e cos ω, √e sin ω; least squares then refine all parameters. The mass function follows: f(m₃) = (a₁₂ sin i)³ / P₃² (AU, years, solar masses).
 
-**Apsidal motion** (Giménez & García-Pelayo 1983, Ap&SS 92, 203; first order in e, i ≈ 90°). With ω = ω₀ + ω̇ E and the anomalistic period Pₐ = Pₛ / (1 − ω̇/360°):
+**Apsidal motion** (the exact method of Lacy 1992, AJ 104, 2213). With ω = ω₀ + ω̇ E, periastron passes once every anomalistic period Pₐ = Pₛ / (1 − ω̇/360°). A minimum falls at the least projected separation of the stars,
 
-    T_I  = T₀ + Pₛ E − (Pₐ/π) e cos ω
-    T_II = T₀ + Pₛ E + Pₐ/2 + (Pₐ/π) e cos ω
+    d² = [(1 − e²) / (1 + e cos ν)]² · [1 − sin² i sin²(ν + ω)]
 
-Primary and secondary minima swing in opposite directions; the apsidal period is U = 360° / ω̇ cycles. For e above ~0.1 the higher-order terms matter.
+near ν = 90° − ω (primary) or 270° − ω (secondary); its time is T_peri + Pₐ M / 2π, with M the mean anomaly from Kepler's equation. The O−C window takes i = 90°, where the minima fall exactly at those anomalies. T₀, Pₛ, e, ω₀ and ω̇ start from the best point of a grid over e and ω̇ and are refined by least squares; the apsidal period is U = 360° / ω̇ cycles. Primary and secondary minima swing in opposite directions, so both are needed (at least three of each).
 
 ## Eclipsing binary light curve {#methods-eclipsing-binary-light-curve}
 Two spheres on a Keplerian orbit (the spherical approximation of EBOP / JKTEBOP, Popper & Etzel 1981, AJ 86, 102; Southworth 2013, A&A 557, A119). With radii r₁, r₂ in units of the semi-major axis, the projected separation is

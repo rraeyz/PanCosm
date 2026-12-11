@@ -19,9 +19,12 @@ Alt klasörler de okunur. Light'lar ve kalibrasyon kareleri ayrı klasörlerdeys
 Arşivlerden gelen ham kareler olduğu gibi kullanılır: ESO'nun `.fits.Z` dosyaları (Unix compress) fits_from_raw klasörüne açılır, ESO kare türleri (DPR TYPE: BIAS, FLAT, STD, WAVE, OBJECT) tanınır ve bir tayfçekerin grizması ya da ağı filtrenin parçası sayılır; böylece başka bir grizmayla alınmış flat asla kullanılmaz.
 
 ## Master'lar nasıl eşlenir {#calibration-how-masters-matched}
-- **Bias:** aynı binning ve boyut.
-- **Dark:** aynı binning, aynı poz süresi ve 2 °C içinde sıcaklık. Başka pozdaki bir dark, light'ın pozuna yalnızca bias kareleri varsa ölçeklenir (bias çıkarılınca karanlık akım süreyle orantılıdır).
-- **Flat:** aynı filtre ve binning; flat'lerden bias/dark çıkarılır ve medyanı 1 olacak şekilde normalleştirilir.
+Her eşleşme için kare boyutu ve binning aynı olmalı; iki başlık da belirtiyorsa kazanç (gain), ofset ve okuma kipi de aynı olmalı (flat'lerde yalnızca okuma kipi).
+
+- **Bias:** algılayıcı sıcaklığı en yakın olan.
+- **Dark:** 2 °C içinde sıcaklık; tercihen aynı poz süresi. Başka pozdaki bir dark, light'ın pozuna yalnızca kendi bias'ı varsa ölçeklenir (bias çıkarılınca karanlık akım süreyle orantılıdır), CMOS kamerada ise ölçeklenmez: kamera profilinin **Algılayıcı** alanını verin (Ayarlar → Profiller: bilinmiyor, CCD ya da CMOS) — CMOS algılayıcının yükselteç parlaması zamanla büyümez, bu yüzden dark'ları light'ların pozunda çekin.
+- **Flat:** aynı filtre, zamanca en yakın olan; flat'lerden bias/dark çıkarılır ve medyanı 1 olacak şekilde normalleştirilir. Flat'lerin pozunun ±%10'u içindeki bir dark (**flat-dark**) bias olmadan, olduğu gibi çıkarılır; yoksa flat'ler bir light gibi bias ve dark alır.
+- **Bias'sız bir gece:** light'ların kendi pozlarında dark'ı ve flat'lerin flat-dark'ı varsa bias gerekmez ve eksik diye bildirilmez.
 - Her master, karelerinin sigma kırpmalı ortalamasıdır; **Reddetme (sigma)** (varsayılan 3) yalnızca bazı karelerde görünen uyduları, kozmik ışınları ve sıcak pikselleri atar.
 
 ## 2. Çıktı klasörü ve seçenekler {#calibration-2-output-folder-options}
@@ -33,6 +36,8 @@ Master karelerin ve kalibre görüntülerin yazılacağı yeri seçin. Ham dosya
 - **Sıcak ve ölü pikselleri onar (master'lardan kusur haritası):** master dark düzeyinin çok üstündeki (sıcak) ya da master flat düzeyinin yarısının altındaki (ölü, düzeltilemeyecek kadar koyu toz gölgeleri) pikseller her kalibre karede iyi komşularının medyanıyla değiştirilir. Harita master'ların yanına kaydedilir (`defects_00.fits`) ve başlıkta adı yazar (CALDEF).
 - **Overscan ve kırpma** karelerin başlığında BIASSEC (overscan şeridi: düzeyi satır satır fit edilir — okuma yönünde kırpmalı kübik, IRAF'ın overscan fiti gibi — ve çıkarılır; okuma boyunca bias yapısı da gider) ve TRIMSEC ya da DATASEC (yalnızca o bölüm tutulur) varsa kendiliğinden yapılır; profesyonel CCD'ler için IRAF ccdproc'un yaptığı gibi.
 - **Doğrusallık düzeltmesi** (Diğer kalibrasyon seçenekleri içinde): kameranızın doğrusal olmayışının c0 c1 c2 … katsayılarını yazın, ör. `0 1 4e-6`; her ham değer v, overscan, bias, dark ve flat'ten önce c0 + c1·v + c2·v² + … olur (AstroImageJ'deki gibi). Katsayıları üreticinin belgesinden ya da artan pozlu flatlardan alın (saniye başına sayım sabit kalmalı). Doğrusal bir kamerada boş bırakın. Düzeltilen karelerin başlığında LINCORR olur.
+
+- **Renkli flat'ları eşitle** (`equalise_cfa`, varsayılan kapalı): bu pencerede bir kutu değil, otomasyondaki kalibrasyon adımının bir ayarıdır. Renkli kameranın master flat'ının her rengi bölmeden önce tek bir medyana ölçeklenir; böylece flat vinyetlemeyi ve tozu düzeltir ama renk dengesini değiştirmez (Siril'in "equalise CFA" seçeneği); tek renkli kareler değişmez. Aynı adımın **Başka pozdaki dark karelerini ölçekle** ayarı (`scale_darks`: auto, on, off) algılayıcının varsayılanını geçersiz kılar: *auto* CMOS'ta kapalı, diğerlerinde açıktır.
 
 - **Tayf: flat'e bölme:** eşel ve uzun yarık kareleri için işaretleyin. Bunların flat'i order/mertebeler arasında sıfıra yakındır, ona bölmek gürültüyü patlatır (IRAF kullanıcıları böyle bir flat'i önce apflatten / apnormalize ile normalize eder). Bias ve dark yine çıkarılır; master flat yine yapılır — onu Tayf penceresine verin; mertebeleri onun üzerinde izler ve blaze'ine böler. Kusur haritası o zaman yalnızca dark'tan çıkar.
 

@@ -19,9 +19,12 @@ Sub-folders are read too. If the lights and the calibration frames are in separa
 Archive raw frames work as they come: ESO's `.fits.Z` files (Unix compress) are decompressed into fits_from_raw, ESO frame types (DPR TYPE: BIAS, FLAT, STD, WAVE, OBJECT) are recognised, and the grism or grating of a spectrograph is part of the filter, so a flat taken with another grism is never used.
 
 ## How masters are matched {#calibration-how-masters-matched}
-- **Bias:** same binning and size.
-- **Dark:** same binning, the same exposure time and a temperature within 2 °C. A dark of another exposure is scaled to the light's exposure only when bias frames exist (dark current is proportional to time once the bias is removed).
-- **Flat:** same filter and binning; flats are bias/dark-subtracted and normalised to a median of 1.
+Every match needs the same frame size and binning, and the same gain, offset and read-out mode where both headers state them (for flats the read-out mode only).
+
+- **Bias:** the one nearest in sensor temperature.
+- **Dark:** a temperature within 2 °C, the same exposure time preferred. A dark of another exposure is scaled to the light's exposure only when it has a bias of its own (dark current is proportional to time once the bias is removed), and not for a CMOS camera: give the camera profile's **Sensor** (Settings → Profiles: unknown, CCD or CMOS) — a CMOS sensor's amplifier glow does not grow with time, so take darks at the lights' exposure.
+- **Flat:** same filter, the one nearest in time; flats are bias/dark-subtracted and normalised to a median of 1. A dark within ±10 % of the flats' exposure (a **flat-dark**) is subtracted from them as it is, without a bias; otherwise they get a bias and a dark as a light does.
+- **A night without bias:** when the lights have darks of their own exposure and the flats have flat-darks, no bias is needed and none is reported missing.
 - Each master is the sigma-clipped mean of its frames; **Rejection (sigma)** (default 3) removes satellites, cosmic rays and hot pixels that appear in only some frames.
 
 ## 2. Output folder and options {#calibration-2-output-folder-options}
@@ -33,6 +36,8 @@ Choose where master frames and calibrated images are written. Raw files are neve
 - **Repair hot and dead pixels (defect map from the masters):** pixels far above the master dark's level (hot) or below half of the master flat's (dead, dust shadows too deep to correct) are replaced in every calibrated light by the median of their good neighbours. The map is saved next to the masters (`defects_00.fits`) and named in the header (CALDEF).
 - **Overscan and trimming** happen by themselves when the frames' headers have BIASSEC (the overscan strip: its level is fitted row by row — a cubic along the readout with clipping, as IRAF's overscan fit — and subtracted, so bias structure along the readout goes too) and TRIMSEC or DATASEC (only that part is kept), as IRAF ccdproc does for professional CCDs.
 - **Linearity correction** (in More calibration options): type the coefficients c0 c1 c2 … of your camera's non-linearity, e.g. `0 1 4e-6`; every raw value v becomes c0 + c1·v + c2·v² + … before overscan, bias, dark and flat, as in AstroImageJ. Take them from the maker's sheet or from flats of rising exposure (the counts per second must stay constant). Leave it empty for a linear camera. Corrected frames carry LINCORR in the header.
+
+- **Equalise colour flats** (`equalise_cfa`, off by default): a setting of the calibration step in an automation, not a box in this window. Each colour of a colour camera's master flat is scaled to one median before it divides, so the flat corrects vignetting and dust but not the colour balance (Siril's "equalise CFA"); monochrome frames are not changed. The same step's **Scale darks of another exposure** (`scale_darks`: auto, on, off) overrides the sensor's default: *auto* is off for CMOS and on otherwise.
 
 - **Spectra: do not divide by the flat:** tick it for echelle and long-slit frames. Their flat is near zero between the orders, so dividing by it would blow up the noise (IRAF users normalise such a flat first with apflatten / apnormalize). Bias and dark are still subtracted; the master flat is still made — give it to the Spectroscopy window, which traces the orders on it and divides by its blaze. The defect map then comes from the dark only.
 

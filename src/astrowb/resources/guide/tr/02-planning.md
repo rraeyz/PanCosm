@@ -27,7 +27,7 @@ Bir **ad** (SIMBAD'da aranır, ör. `HAT-P-32`, `V523 Cas`, `M 42`) ya da **koor
 - Örtmenin ya da geçişin **Periyodu (g)** ve **Süresi (g)**.
 - **İkincil:** ikinci minimumları da (evre 0,5) listelemek için işaretleyin.
 
-Plan, gecenin her olayını UTC olarak başlangıç, orta ve bitiş zamanıyla, yükseklik sınırına ve karanlığa göre **gözlenebilir** olup olmadığıyla (*evet*, *kısmen* ya da hiç) listeler.
+Plan, gecenin her olayını UTC olarak başlangıç, orta ve bitiş zamanıyla ve **Gözlenebilir** sütunuyla listeler: hedef başlangıçtan bitişe kadar karanlıkta ve en düşük yüksekliğinizin üstündeyse *evet*, başlangıç, orta ve bitişten yalnızca bazılarında öyleyse *kısmen*, hiçbirinde değilse (baştan sona sınırın altında ya da gün ışığında) *hayır*.
 
 ## Grafiği okumak {#planning-reading-plot}
 **Geceyi planla** her hedefin yüksekliğini bütün gece boyunca UTC zamana karşı çizer; üst eksende yerel saat vardır (**Yerel saat (UTC'den fark, saat)**: *Otomatik*, bu bilgisayarın o tarihteki saat dilimini yaz saatiyle birlikte alır; başka yerdeki bir gözlemevi için farkı yazın, örn. yazın La Palma için 1). Grafiğin yazıları, makaleye ya da rapora olduğu gibi girebilmesi için arayüz dili ne olursa olsun İngilizcedir:
