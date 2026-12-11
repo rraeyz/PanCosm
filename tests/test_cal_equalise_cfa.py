@@ -27,11 +27,11 @@ def mosaic(r, g, b):
     return m
 
 
-def night(tmp_path, colour=True):
+def night(tmp_path, colour=True, blue=10000.0):
     rng = np.random.default_rng(5)
     common = {"BAYERPAT": "RGGB"} if colour else {}
     common |= {"EGAIN": 1.0}
-    panel = mosaic(30000.0, 20000.0, 10000.0) if colour else np.full(SHAPE, 20000.0)  # a reddish flat panel
+    panel = mosaic(30000.0, 20000.0, blue) if colour else np.full(SHAPE, 20000.0)  # a reddish flat panel
     sky = mosaic(300.0, 900.0, 150.0) if colour else np.full(SHAPE, 900.0)
     for kind in ("flat", "light"):
         (tmp_path / "raw" / kind).mkdir(parents=True)
@@ -78,4 +78,14 @@ def test_mono_night_is_not_changed(tmp_path):
     on, out = run(tmp_path, frames, "on", equalise_cfa=True)
     off, _ = run(tmp_path, frames, "off")
     assert sorted(on) == ["l", "m"] and np.array_equal(on["l"], off["l"])
+    assert "equalise CFA" not in str(fits.getheader(out["calibrated"][0]).get("HISTORY", ""))
+
+
+def test_a_flat_with_a_colour_without_signal_is_used_as_it_is(tmp_path):
+    """A colour whose flat median is 0: not equalised (no division by 0), the flat used as it is, one warning."""
+    frames = night(tmp_path, blue=0.0)
+    eq, out = run(tmp_path, frames, "eq", equalise_cfa=True)
+    plain, _ = run(tmp_path, frames, "plain")
+    assert all(np.array_equal(eq[k], plain[k], equal_nan=True) for k in plain)
+    assert out["warnings"] == ["the flat was not equalised: one colour has no signal (median 0)"]
     assert "equalise CFA" not in str(fits.getheader(out["calibrated"][0]).get("HISTORY", ""))

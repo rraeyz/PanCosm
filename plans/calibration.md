@@ -197,9 +197,12 @@ done: the code reads OFFSET only as a read-out setting, not as a level in ADU, s
 still takes the flats raw and says the bias is missing. Tests (tests/test_cal_cmos.py: a CMOS night without bias,
 glow growing as t^1.6, < 0.2σ residual; no flat-darks → the bias still asked for; 300 s darks: left out for CMOS,
 scaled for CCD and when forced on, with the glow warning and the predicted corner residual; test_ui
-`test_settings_profile_filled_from_a_header`: the sensor kept per profile). Left: item 2 (the matching score: its
-penalty weights are not written down), the sensor guessed from INSTRUME and `resources/cameras.toml` (no model data
-in the repo).
+`test_settings_profile_filled_from_a_header`: the sensor kept per profile). Done (2026-12-11): the Calibration
+window's check box "Scale darks to the lights' exposure" (`ui/calibrate_dark_scaling.py`: `add_dark_scaling`,
+ticked unless the profile's sensor is CMOS; `scale_params` sends `scale_darks` "on" / "off"). Left: item 2 (the
+matching score: its penalty weights are not written down), the sensor guessed from INSTRUME (no maker's page found
+that states one sensor kind for a whole camera line — zwoastro.com's pages name CMOS per model only — so no row of the
+table is verified) and `resources/cameras.toml` (no model data in the repo).
 - **Why:** most new amateur and many observatory cameras are CMOS: bias frames are unstable at the shortest
   exposure, amplifier glow does not scale with time, gain and offset change the pattern.
 - **Reference:** Siril's and PixInsight's guidance for CMOS (darks at the lights' exposure, gain, offset and
@@ -697,7 +700,11 @@ of the run — `calibration.run` parameter `equalise_cfa` (off by default, advan
 colour light's master flat (pattern from the light's BAYERPAT; master headers do not keep it) equalised once per flat,
 its variance scaled alike, a HISTORY line in the light. Tests (tests/test_cal_equalise_cfa.py): a reddish panel keeps
 the light's colour ratios within 1 % with the vignetting removed, off is bit-identical to before, a mono night is not
-changed. Left: X-Trans, Malvar–He–Cutler debayering, DSLR black / white levels and ISO, CFA drizzle.
+changed. Done (2026-12-11): a colour whose flat median is 0 or not finite is not divided by — `cfa.equalise` returns
+None, `_flat` uses the flat unequalised (once per flat) and the run's new output "warnings" says so (shown under
+Problems: `calibrate_light_checks.run_lines`). Tests (test_cfa `test_a_colour_without_signal_is_not_divided_by`,
+test_cal_equalise_cfa `test_a_flat_with_a_colour_without_signal_is_used_as_it_is`). Left: X-Trans, Malvar–He–Cutler
+debayering, DSLR black / white levels and ISO, CFA drizzle.
 - **Ours now:** `io/bayer.py`: superpixel split, CFA-aware repair, DSLR raw through rawpy.
 - **Build:** per-channel statistics and flats (colour flats normalised per channel: "equalise CFA" as Siril);
   X-Trans handling (6 × 6 pattern) for classification and repair; debayering for pictures only (bilinear, and a

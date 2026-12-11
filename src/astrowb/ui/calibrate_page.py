@@ -28,6 +28,7 @@ from ..calibration.library_use import shown_plan
 from ..photometry.multifilter import by_filter  # noqa: F401  (imported from here by other pages)
 from . import automatic
 from .calibrate_cosmics import cosmic_params
+from .calibrate_dark_scaling import add_dark_scaling, scale_params
 from .calibrate_defects import add_defect_options, defect_params
 from .calibrate_edits import add_frame_edits, grey, used, with_kinds
 from .calibrate_estimate import add_estimate_label, add_resume, kept_line, refused
@@ -35,7 +36,7 @@ from .calibrate_estimate import refresh as refresh_estimate
 from .calibrate_folders import add_folder_checks
 from .calibrate_follow import add_follow_button
 from .calibrate_library import library_line, library_text
-from .calibrate_light_checks import add_light_checks, rounding_lines, trail_lines
+from .calibrate_light_checks import add_light_checks, run_lines
 from .kit.table_view import DataTable
 from .kit.widgets import Collapsible, StepGuide, _title
 from .master_choice import add_button as add_masters_button
@@ -271,6 +272,7 @@ class CalibratePage(Undoable, QWidget):
         self.more_options = Collapsible(self.tr("More calibration options"), self)
         for w in (self.optimize_dark, self.defect_box, self.split_colour, self.spectra, self.linearity):
             self.more_options.body.addWidget(w)
+        add_dark_scaling(self)  # CAL-3
         add_resume(self)  # CAL-14
         lay.addWidget(self.more_options)
         add_estimate_label(self, lay)  # CAL-14
@@ -623,7 +625,7 @@ class CalibratePage(Undoable, QWidget):
             "cosmic_rays": self.cosmics.isChecked(),
             "find_trails": self.find_trails.isChecked(),
         } | cosmic_params(self)
-        params |= {"optimize_dark": self.optimize_dark.isChecked()} | defect_params(self)
+        params |= {"optimize_dark": self.optimize_dark.isChecked()} | defect_params(self) | scale_params(self)
         params["divide_flat"] = not self.spectra.isChecked()
         params["split_colour"] = self.split_colour.isChecked()
         params["resume"] = self.resume.isChecked()  # CAL-14
@@ -687,8 +689,7 @@ class CalibratePage(Undoable, QWidget):
             ]
             self.warnings.setPlainText("\n".join(lines + [self.warnings.toPlainText()]).strip())
         amber = (
-            trail_lines(out)
-            + rounding_lines(out)
+            run_lines(out)
             + self._quality_lines(out.get("quality") or {})
             + self._glow_lines(out.get("scaled_glow") or [])
         )

@@ -222,6 +222,11 @@ sinusoid's share of the variance — equals GLS with a floating mean to 1e-6); a
 budget, in the step's choice and the chooser; the step's description moved to `engine/step_params.py` (size).
 Tests: `test_pdm_jurkevich_and_dcdft_from_their_papers` (noise-free saw-tooth and sine; DCDFT = Astropy's GLS) and
 the advised-method recovery (sine, saw-tooth, Algol; 250 points on 30 nights) in tests/test_period_methods.py.
+Done (2026-12-11): citations — `@cites` on every method of `timeseries/methods.py` (gls: zechmeister2009 and
+vanderplas2015; aovmh: schwarzenbergczerny1996; conditional_entropy: graham2013; string_length: lafler1965; pdm:
+stellingwerf1978; jurkevich: jurkevich1971; dcdft: ferrazmello1981; multiband: vanderplas2015), their entries in
+`resources/citations/citations.bib` checked against Crossref's records of their DOIs (and IOP's page for the ApJ
+letter page L107). Test: tests/test_citations.py `test_every_cited_key_has_an_entry` (imports methods).
 - **Read first (the papers, not other programs' code):** Lomb 1976; Scargle 1982; Zechmeister & Kürster 2009 (A&A
   496, 577: generalised LS with floating mean and weights); Ferraz-Mello 1981 (AJ 86, 619: DCDFT); Deeming 1975;
   Schwarzenberg-Czerny 1989 (ANOVA) and 1996 (ApJ 460, L107: multi-harmonic AoV with orthogonal polynomials);

@@ -4,6 +4,7 @@
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtWidgets import QCheckBox
 
+from . import messages
 from .calibrate_cosmics import add_cosmic_options
 
 translate = QCoreApplication.translate
@@ -42,3 +43,8 @@ def rounding_lines(out):
     if not out.get("rounded_adu"):
         return []
     return [translate("CalibratePage", "16-bit: values rounded to {bscale:.3g} ADU").format(bscale=out["rounded_adu"])]
+
+
+def run_lines(out):
+    """The lights' trails, the 16-bit rounding and the run's own warnings (e.g. a flat not equalised)."""
+    return trail_lines(out) + rounding_lines(out) + [messages.translate(w) for w in out.get("warnings") or []]

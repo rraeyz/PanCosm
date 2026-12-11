@@ -44,3 +44,11 @@ def test_the_picture_and_the_superpixel_green():
     green = split(noisy, "RGGB")["G"]
     mono = 0.5 * (truth[0::2, 1::2] + truth[1::2, 0::2])
     assert np.std(green - mono) < 2.5  # the two greens averaged: the noise / √2
+
+
+def test_a_colour_without_signal_is_not_divided_by():
+    flat = mosaic(np.full(SHAPE, 2e4), np.full(SHAPE, 3e4), np.zeros(SHAPE))
+    assert cfa.equalise(flat, "RGGB") is None
+    assert (
+        cfa.equalise(mosaic(np.full(SHAPE, np.nan), np.full(SHAPE, 3e4), np.full(SHAPE, 1e4)), "RGGB") is None
+    )  # red not finite

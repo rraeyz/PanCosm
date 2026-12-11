@@ -16,6 +16,8 @@ TEMPLATES = (
     ),
     QT_TRANSLATE_NOOP("Messages", "{file} is corrected with the night sky already: calibrate the night again first"),
     QT_TRANSLATE_NOOP("Messages", "{file} was flat-fielded with {used}, not with {flat}"),
+    # calibration/steps.py _flat (CAL-17, equalise CFA): a run warning
+    QT_TRANSLATE_NOOP("Messages", "the flat was not equalised: one colour has no signal (median 0)"),
     # calibration/naming.py check (CAL-14)
     QT_TRANSLATE_NOOP("Messages", "unknown token in the file name pattern: {token} (known: {tokens})"),
     # calibration/steps.py cosmic_noise (CAL-12)

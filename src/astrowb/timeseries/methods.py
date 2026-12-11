@@ -33,7 +33,7 @@ def _prepare(t, y, err=None):
     return t - t[0], y, w
 
 
-@cites("zechmeister2009")
+@cites("zechmeister2009", "vanderplas2015")
 def gls(t, y, err=None, p_min=0.05, p_max=None, nterms=1, oversample=5):
     from astropy.timeseries import LombScargle
 
@@ -66,6 +66,7 @@ def _aovmh_power(t, y, w, freqs, n):
     return out
 
 
+@cites("schwarzenbergczerny1996")
 def aovmh(t, y, err=None, p_min=0.05, p_max=None, n_harmonics=8, oversample=5, budget=2e8):
     """n harmonics resolve eclipses as narrow as about 1 / (2n) of the cycle; k times the period fits as well as
     the period itself whenever its harmonics cover the shape — with gaps its spare harmonics fit some noise and it
@@ -99,6 +100,7 @@ def _ce_power(t, y, freqs, n_phase=10, n_mag=5):
     return out
 
 
+@cites("graham2013")
 def conditional_entropy(t, y, err=None, p_min=0.05, p_max=None, oversample=3, budget=2e8):
     t, y, _w = _prepare(t, y, err)
     p_max = p_max or np.ptp(t) / 2
@@ -117,6 +119,7 @@ def _sl_power(t, y, freqs):
     return out
 
 
+@cites("lafler1965")
 def string_length(t, y, err=None, p_min=0.05, p_max=None, oversample=3, budget=2e8):
     t, y, _w = _prepare(t, y, err)
     p_max = p_max or np.ptp(t) / 2
@@ -149,6 +152,7 @@ def _pdm_power(t, y, freqs, n_bins=10, n_covers=2):
     return out
 
 
+@cites("stellingwerf1978")
 def pdm(t, y, err=None, p_min=0.05, p_max=None, n_bins=10, n_covers=2, oversample=3, budget=2e8):
     t, y, _w = _prepare(t, y, err)
     p_max = p_max or np.ptp(t) / 2
@@ -169,6 +173,7 @@ def _jurkevich_power(t, y, freqs, n_bins=10):
     return out
 
 
+@cites("jurkevich1971")
 def jurkevich(t, y, err=None, p_min=0.05, p_max=None, n_bins=10, oversample=3, budget=2e8):
     t, y, _w = _prepare(t, y, err)
     p_max = p_max or np.ptp(t) / 2
@@ -199,6 +204,7 @@ def _dcdft_power(t, y, w, freqs):
     return out
 
 
+@cites("ferrazmello1981")
 def dcdft(t, y, err=None, p_min=0.05, p_max=None, oversample=5, budget=2e8):
     t, y, w = _prepare(t, y, err)
     p_max = p_max or np.ptp(t) / 2
@@ -253,6 +259,7 @@ def _multiband_power(t, y, w, band_idx, n_bands, freqs, n_base, n_band, chunk=50
     return out
 
 
+@cites("vanderplas2015")
 def multiband(t, y, band, err=None, p_min=0.05, p_max=None, n_base=1, n_band=0, oversample=5, budget=2e8):
     """The multiband Lomb–Scargle periodogram (VanderPlas & Ivezić 2015): bands sampled at different times
     (ZTF g / r, Gaia G / BP / RP, ATLAS o / c) searched together; band: a label per point."""

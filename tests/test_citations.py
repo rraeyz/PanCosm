@@ -6,6 +6,7 @@ from astrowb.core import citations
 def test_every_cited_key_has_an_entry():
     import astrowb.photometry.psf  # noqa: F401  (modules with marked functions register them on import)
     import astrowb.photometry.systematics  # noqa: F401
+    import astrowb.timeseries.methods  # noqa: F401
     import astrowb.timeseries.minima  # noqa: F401
 
     assert citations.USED, "no function is marked"
