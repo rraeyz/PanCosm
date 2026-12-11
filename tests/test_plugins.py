@@ -67,6 +67,10 @@ def test_plugins_load_and_run(plugin_folder, qtbot, monkeypatch, tmp_path):
         win.run_plugin(steps.REGISTRY["plugin.double"], ({"value": 21}, {"factor": 2}))  # in a worker process
         qtbot.waitUntil(lambda: win.plugin_result is not None, timeout=60000)
         assert win.plugin_result == {"result": 42}
+        warned = []
+        monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: warned.append(a[2]))
+        assert win.run_plugin(steps.REGISTRY["plugin.double"], ({}, {"factor": 2})) is None  # OK with an empty field
+        assert warned and "missing input" in warned[0]
     finally:
         win.engine.shutdown()
 

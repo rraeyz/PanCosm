@@ -299,4 +299,10 @@ class FileActions:
             self.plugin_result = out
             QMessageBox.information(self, step.id, text[:4000] + ("…" if len(text) > 4000 else ""))
 
-        return self.run_step(step.id, inputs, params, on_done=done)
+        from ..engine.steps import MissingInput
+
+        try:
+            return self.run_step(step.id, inputs, params, on_done=done)
+        except (MissingInput, ValueError) as e:  # an input left empty in the dialog: said, never a crash
+            QMessageBox.warning(self, step.id, message_text(str(e)))
+            return None
