@@ -32,6 +32,8 @@ Templates with an observing sequence have **To the Observing window**: it fills 
    - the other lines are the step's parameters; type numbers, `true`/`false`, `null`, lists like `[1, 2]`, or text.
 4. **Save as…** stores it under a name in your settings folder (`automations`), where it appears in the list next time.
 
+The steps show as a chain of cards, each with its title and a one-line summary of its settings; a step can also be dragged from the step library onto the chain, to the place where it is dropped. For the selected step, **On error:** chooses *stop* (a failed step ends the run), *skip* (the step is left out; later steps that need its results fail) or *continue* (the run goes on with the next step, or the next item of a repeated step). Right-click a card for **Run from here**. Before a run, the **Run plan** lists every step's inputs and where each comes from (an earlier step's output, the form, the automation's own value) and what is missing; tick **Don't ask again** to skip the question. **Stop** ends a run. **Schedule…** runs the automation at a local time you choose (today, else tomorrow); **Save as template** keeps it in the list as a template.
+
 Automations are plain JSON files, so they can be shared: copy the file into another user's `automations` folder.
 
 ## Scripting and the command line {#automation-plugins-scripting}

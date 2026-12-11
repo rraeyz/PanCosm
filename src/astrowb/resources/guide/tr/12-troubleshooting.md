@@ -7,7 +7,7 @@ Görevler paneli *başarısız* gösterir ve bir pencere hatayı verir. Tipik ne
 Hata penceresi hatanın kendisini gösterir; **Ayrıntıları Göster…** tam raporu içerir. Kurulumu ve uygulamanın kullandığı her web servisini (SIMBAD, VizieR, MAST, ZTF, AAVSO, SkyBoT, …) denetlemek için **Yardım → Kurulumu ve internet servislerini denetle**'yi seçin (ya da uygulamayı terminalden `--check-online` ile çalıştırın): her satır OK ya da FAIL ve nedenini söyler. Tek bir servisteki FAIL genelde o servisten ya da ağınızdan kaynaklanır; ilk satırlardaki bir FAIL kurulumun bir parçasının eksik olduğu anlamına gelir — lütfen bildirin.
 
 ## Kalibrasyon karelerin eksik olduğunu söylüyor {#troubleshooting-calibration-frames-missing}
-"no flat for filter …", "no dark for … s", "no bias" — o light'lar yine o düzeltme olmadan kalibre edilir. Eksik kareleri alın (aynı filtre, binning, poz ve sıcaklık) ya da sonucu kabul edin. Başka pozdaki dark'lar yalnızca bias kareleriyle kullanılabilir.
+"no flat for filter …", "no dark for … s", "no bias" — o light'lar yine o düzeltme olmadan kalibre edilir. Eksik kareleri alın (aynı filtre, binning, poz ve sıcaklık) ya da sonucu kabul edin. Başka pozdaki dark'lar yalnızca bias kareleriyle ölçeklenebilir, CMOS kamerada ise **Dark'ları ışık karelerinin pozuna ölçekle** işaretli değilse ölçeklenmez; light'ların pozunda dark'lar ve flat'ler için flat-dark'lar varsa bias gerekmez.
 
 ## Yıldızlar bulunmuyor ya da ışık eğrisi sıçrıyor {#troubleshooting-stars-not-found-light}
 - Görüntülerin kalibre ve tek filtreden olduğundan emin olun.

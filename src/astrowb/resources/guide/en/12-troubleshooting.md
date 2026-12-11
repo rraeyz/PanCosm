@@ -7,7 +7,7 @@ The Tasks panel shows *failed* and a window gives the error. Typical causes: a f
 The error window shows the error itself; **Show Details…** has the full report. To check the installation and every web service the application uses (SIMBAD, VizieR, MAST, ZTF, AAVSO, SkyBoT, …), choose **Help → Check the installation and internet services** (or run the application from a terminal with `--check-online`): each line says OK or FAIL and why. A FAIL for one service is usually that service or your network; a FAIL in the first lines means part of the installation is missing — please report it.
 
 ## The calibration says frames are missing {#troubleshooting-calibration-frames-missing}
-"no flat for filter …", "no dark for … s", "no bias" — those lights are still calibrated without that correction. Take the missing frames (same filter, binning, exposure and temperature) or accept the result. Darks of another exposure can be used only with bias frames.
+"no flat for filter …", "no dark for … s", "no bias" — those lights are still calibrated without that correction. Take the missing frames (same filter, binning, exposure and temperature) or accept the result. Darks of another exposure can be scaled only with bias frames, and not for a CMOS camera unless **Scale darks to the lights' exposure** is ticked; with darks at the lights' exposure and flat-darks for the flats, no bias is needed.
 
 ## Stars are not found or the light curve jumps {#troubleshooting-stars-not-found-light}
 - Make sure the images are calibrated and of one filter.

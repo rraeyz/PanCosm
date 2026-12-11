@@ -9,13 +9,15 @@ Keplerci bir yörüngede kenar kararmalı iki küre. Ayrık çiftlere ve geçiş
 ## Işık eğrisi fit etmek {#orbits-models-fitting-light-curve}
 1. **Işık eğrisini** seçin (Fotometri penceresinden ya da başka bir kaynaktan CSV; bir zaman sütunu ve göreli akı ya da kadir).
 2. **Periyot (gün)** ve **Birincil minimum (BJD)** verin (O−C penceresinden).
-3. Başlangıç değerleri: **r1 + r2** (yarıçaplar toplamı, a cinsinden), **k = r2 / r1**, **Yörünge eğimi (°)**, **Yüzey parlaklığı oranı J**, **Üçüncü ışık**, dış merkezlilik terimleri ve her yıldızın kenar kararması **u1, u2**. Fit edilecek parametreleri işaretleyin.
+3. Başlangıç değerleri: **r1 + r2** (yarıçaplar toplamı, a cinsinden), **k = r2 / r1**, **Yörünge eğimi (°)**, **Yüzey parlaklığı oranı J**, **Üçüncü ışık**, dış merkezlilik terimleri ve her yıldızın kenar kararması **u1, u2**. Fit edilecek parametreleri işaretleyin. Her birinin yanında **Alt** ve **Üst** onu sınırlar (boş: programın kendi sınırları), **Önsel dağılım** da sınırlar arasındaki MCMC önselini seçer: *Düzgün* (varsayılan) ya da *Log-düzgün* (yalnızca pozitif sınırlarla).
 4. **Fit**: sonuç i, r1, r2, ışık oranı L2/L1 ve e'yi hatalarıyla, rms'i ve χ²ᵣ'yi verir. Grafik veriyi, modeli ve artıkları (O−C) evreye karşı gösterir. **Sonuçları dışa aktar (CSV / LaTeX)…** tüm parametreleri (serbestler hatalarıyla, sabitler işaretli, örneklenmişse MCMC değerleri), türetilen ve mutlak büyüklükleri makaleye hazır bir tablo olarak yazar.
 
 Denetimler sol rayda yukarıdan aşağı aşamalardır: **Veri**, **Sistem**, **Yıldızlar**, **Ekler**, **Uyumla** ve **Belirsizlik**. Bir uydurmadan sonra sonuç sekmeleri arasında şunlar vardır:
 - **Artık denetimleri:** her veri kümesi için artıklar evreye karşı gruplanmış ortalamalarıyla, yanında öz ilintileri, ve nokta sayısı, rms, χ²ᵣ, Durbin–Watson istatistiği, p değeriyle bir normallik testi (Shapiro–Wilk; 5000 noktadan itibaren D'Agostino–Pearson) ve **İşaretli aralıklar** tablosu: gruplanmış ortalama artığın sıfırdan kendi standart hatasının 3 katından fazla saptığı, grafikte gölgelenen evreler. İlintili ya da işaretli artıklar modelin bir şeyi kaçırdığını söyler; aralıklar yalnızca evre ve işaretle adlandırılır.
 - **Uyum geçmişi:** bu oturumun her uydurması; **Bu değerleri geri yükle** bir çalıştırmanın parametrelerini geri koyar.
 - **Rapor:** tablo başlığıyla birlikte sonuç metni.
+
+Işık eğrisinin altındaki **Sistem** paneli uydurulan yıldızları grafikte farenin altındaki evrede çizer: **Gözlemcinin gördüğü gibi** ya da **Yörünge düzleminin üstünden** (gözlemcinin göremediği yüzler soluk); **Resmi kaydet…** onu PNG olarak yazar.
 
 **Bir parametreyi tara…** (Uyumla aşamasında) işaretli bir parametreyi bir ızgaranın her değerinde (**Başlangıç**, **Bitiş**, **Adım**) sabit tutar ve diğer işaretli parametreleri her birinde uydurur: parametreye karşı χ², en küçüğü ve 1σ aralığıyla, verinin onu ne kadar keskin belirlediğini söyler. **En iyi değeri başlangıç olarak kullan** en küçük değeri tabloya geri alır.
 

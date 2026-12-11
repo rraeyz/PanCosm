@@ -32,6 +32,8 @@ Gözlem sekansı olan şablonlarda **Gözlem penceresine** vardır: hedefi, baş
    - diğer satırlar adımın parametreleridir; sayı, `true`/`false`, `null`, `[1, 2]` gibi liste ya da metin yazın.
 4. **Farklı kaydet…** onu bir adla ayar klasörünüzde (`automations`) saklar; listede bir dahaki sefere görünür.
 
+Adımlar kartlardan bir zincir olarak görünür; her kartta adımın başlığı ve ayarlarının tek satırlık özeti vardır. Bir adım, adım kitaplığından zincire, bırakıldığı yere sürüklenerek de eklenebilir. Seçili adım için **Hata olursa:** *dur* (başarısız bir adım çalıştırmayı bitirir), *atla* (adım dışarıda kalır; onun sonuçlarına gereken sonraki adımlar başarısız olur) ya da *devam et* (çalıştırma sonraki adımla, ya da yinelenen bir adımın sonraki öğesiyle sürer) seçer. **Buradan çalıştır** için bir karta sağ tıklayın. Bir çalıştırmadan önce **Çalıştırma planı** her adımın girdilerini ve her birinin nereden geldiğini (önceki bir adımın çıktısı, form, otomasyonun kendi değeri) ve neyin eksik olduğunu listeler; soruyu atlamak için **Bir daha sorma**'yı işaretleyin. **Durdur** bir çalıştırmayı bitirir. **Zamanla…** otomasyonu seçtiğiniz yerel saatte çalıştırır (bugün, geçtiyse yarın); **Şablon olarak kaydet** onu listede şablon olarak tutar.
+
 Otomasyonlar düz JSON dosyalarıdır; paylaşılabilir: dosyayı başka bir kullanıcının `automations` klasörüne kopyalayın.
 
 ## Betik ve komut satırı {#automation-plugins-scripting}
