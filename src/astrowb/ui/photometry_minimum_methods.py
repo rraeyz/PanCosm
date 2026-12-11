@@ -20,18 +20,27 @@ def method_names():
 
 
 def _tips():
-    c = "PhotometryMinimum"
     return {
-        "kvw": translate(c, "Kwee & van Woerden (1956): the time about which the two branches are most symmetric"),
+        "kvw": translate(
+            "PhotometryMinimum", "Kwee & van Woerden (1956): the time about which the two branches are most symmetric"
+        ),
         "mikulasek": translate(
-            c,
+            "PhotometryMinimum",
             "The phenomenological eclipse profile of Mikulášek (2015, A&A 584, A8): depth, width and shape "
             "fitted on a linear baseline",
         ),
-        "polynomial": translate(c, "A polynomial (order 2–8, chosen by BIC) fitted around the deepest point"),
-        "gaussian": translate(c, "Assumes a symmetric profile: a Gaussian on a linear baseline is fitted"),
-        "lorentzian": translate(c, "Assumes a symmetric profile: a Lorentzian on a linear baseline is fitted"),
-        "bisector": translate(c, "The mid-points of the two branches at 20 % to 80 % of the depth, averaged"),
+        "polynomial": translate(
+            "PhotometryMinimum", "A polynomial (order 2–8, chosen by BIC) fitted around the deepest point"
+        ),
+        "gaussian": translate(
+            "PhotometryMinimum", "Assumes a symmetric profile: a Gaussian on a linear baseline is fitted"
+        ),
+        "lorentzian": translate(
+            "PhotometryMinimum", "Assumes a symmetric profile: a Lorentzian on a linear baseline is fitted"
+        ),
+        "bisector": translate(
+            "PhotometryMinimum", "The mid-points of the two branches at 20 % to 80 % of the depth, averaged"
+        ),
     }
 
 

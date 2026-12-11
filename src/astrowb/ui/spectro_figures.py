@@ -71,15 +71,17 @@ def reduce_figure(s, atlas):
 def echelle_figure(r, k, atlas, arc_name):
     """(figure, index of the arc panel or None, the fit's lines as an array or None) of an echelle result `r`,
     order index k; the fit's residuals are coloured by order number. atlas: as for reduce_figure."""
-    tab = "EchelleTab"
     lines = (r.get("solution") or {}).get("lines") or []
     flux = r["flux"][k]
     if r.get("merged"):
-        wave, xname = r["merged"]["wave"], translate(tab, "Wavelength (Å)")
-        merged = _line(translate(tab, "Flux"), wave, r["merged"]["flux"], width=0.6)
+        wave, xname = r["merged"]["wave"], translate("EchelleTab", "Wavelength (Å)")
+        merged = _line(translate("EchelleTab", "Flux"), wave, r["merged"]["flux"], width=0.6)
     else:
-        xname, merged = translate(tab, "Pixel"), _line(translate(tab, "Flux"), np.arange(len(flux)), flux, width=0.6)
-    panels = [PanelSpec(AxisSpec(xname), AxisSpec(translate(tab, "Flux")), [merged])]
+        xname, merged = (
+            translate("EchelleTab", "Pixel"),
+            _line(translate("EchelleTab", "Flux"), np.arange(len(flux)), flux, width=0.6),
+        )
+    panels = [PanelSpec(AxisSpec(xname), AxisSpec(translate("EchelleTab", "Flux")), [merged])]
     arc_panel = points = None
     if r.get("arc") is not None:
         arc = r["arc"][k]
@@ -95,18 +97,18 @@ def echelle_figure(r, k, atlas, arc_name):
         points = a = np.asarray(lines, float)
         used = a[:, 4] > 0
         series = [
-            SeriesSpec(translate(tab, "Residual (mÅ)"), a[used, 1], a[used, 3] * 1000, pickable=True, size=5,
+            SeriesSpec(translate("EchelleTab", "Residual (mÅ)"), a[used, 1], a[used, 3] * 1000, pickable=True, size=5,
                        values=a[used, 0], ids=np.flatnonzero(used)),
-            SeriesSpec(translate(tab, "rejected (3σ)"), a[~used, 1], a[~used, 3] * 1000, pickable=True, symbol="x",
-                       colour=GREY, ids=np.flatnonzero(~used)),
+            SeriesSpec(translate("EchelleTab", "rejected (3σ)"), a[~used, 1], a[~used, 3] * 1000, pickable=True,
+                       symbol="x", colour=GREY, ids=np.flatnonzero(~used)),
             SeriesSpec("0", [0.0], kind="hline", width=0.5, colour=GREY),
         ]  # fmt: skip
         panels.append(
             PanelSpec(
-                AxisSpec(translate(tab, "Pixel (click a point to leave that arc line out)")),
-                AxisSpec(translate(tab, "Residual (mÅ)")),
+                AxisSpec(translate("EchelleTab", "Pixel (click a point to leave that arc line out)")),
+                AxisSpec(translate("EchelleTab", "Residual (mÅ)")),
                 series,
-                colourbar=translate(tab, "Order"),
+                colourbar=translate("EchelleTab", "Order"),
             )
         )
     return FigureSpec(panels, shared_x=False), arc_panel, points

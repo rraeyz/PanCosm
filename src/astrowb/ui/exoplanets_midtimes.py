@@ -37,13 +37,13 @@ def oc_figure(f):
     """O−C (minutes) of the mid-times against epoch, with the fitted line."""
     from .plot.spec import AxisSpec, FigureSpec, PanelSpec, SeriesSpec
 
-    ctx = "ExoplanetsMidtimes"
     e = np.asarray(f.epochs, float)
     grid = np.linspace(e.min(), e.max(), 2)
-    return FigureSpec([PanelSpec(AxisSpec(translate(ctx, "Epoch")), AxisSpec(translate(ctx, "O−C (min)")), [
-        SeriesSpec(translate(ctx, "mid-times"), e, f.o_minus_c * 1440),
-        SeriesSpec(translate(ctx, "linear ephemeris"), grid, f.model_o_minus_c(grid) * 1440, kind="line",
-                   colour=tokens.role("saturated")),
+    x, y = AxisSpec(translate("ExoplanetsMidtimes", "Epoch")), AxisSpec(translate("ExoplanetsMidtimes", "O−C (min)"))
+    return FigureSpec([PanelSpec(x, y, [
+        SeriesSpec(translate("ExoplanetsMidtimes", "mid-times"), e, f.o_minus_c * 1440),
+        SeriesSpec(translate("ExoplanetsMidtimes", "linear ephemeris"), grid, f.model_o_minus_c(grid) * 1440,
+                   kind="line", colour=tokens.role("saturated")),
     ])])  # fmt: skip
 
 
@@ -64,21 +64,22 @@ def midtimes_dock(win, page):
     def show_fit(out):
         show(out)
         rows = midtimes(page)
-        ctx = "ExoplanetsMidtimes"
-        table.set_data([translate(ctx, "File"), tc_header(page), translate(ctx, "σ (d)")], rows)
+        table.set_data(
+            [translate("ExoplanetsMidtimes", "File"), tc_header(page), translate("ExoplanetsMidtimes", "σ (d)")], rows
+        )
         if not state["docked"]:
-            win.add_result_tab("midtimes", translate(ctx, "Mid-times"), box)
+            win.add_result_tab("midtimes", translate("ExoplanetsMidtimes", "Mid-times"), box)
             box.show()
             state["docked"] = True
         f = ephemeris_fit(rows, page.period.value())
         if f is None:
-            summary.setText(translate(ctx, "Two fits at different epochs give the linear ephemeris."))
+            summary.setText(translate("ExoplanetsMidtimes", "Two fits at different epochs give the linear ephemeris."))
             return
         plot.set_figure(oc_figure(f))
         summary.setText(
-            translate(ctx, "T0 = {t0:.6f} ± {t0e:.6f} BJD; P = {p:.7f} ± {pe:.7f} d; χ²ᵣ = {chi:.2f}").format(
-                t0=f.t0, t0e=f.t0_err, p=f.period, pe=f.period_err, chi=f.chi2r
-            )
+            translate(
+                "ExoplanetsMidtimes", "T0 = {t0:.6f} ± {t0e:.6f} BJD; P = {p:.7f} ± {pe:.7f} d; χ²ᵣ = {chi:.2f}"
+            ).format(t0=f.t0, t0e=f.t0_err, p=f.period, pe=f.period_err, chi=f.chi2r)
         )
 
     page.show_fit = show_fit

@@ -47,3 +47,15 @@ def test_every_translate_call_is_read_by_lupdate():
         lines = path.read_text(encoding="utf-8").splitlines()
         found += [f"{path.relative_to(ROOT)}:{n}" for n, line in enumerate(lines, 1) if "translate('" in line]
     assert not found, found
+
+
+def test_every_translate_call_names_its_context_literally():
+    """lupdate reads only translate("Context", "text"): a context held in a variable left 27 texts out of the .ts
+    files, so they showed in English in every language (the Exoplanets window's plot, Mid-times tab)."""
+    import re
+
+    src = ROOT / "src" / "astrowb"
+    variable = re.compile(r"\btranslate\(\s*[A-Za-z_]\w*\s*,\s*[\"']")
+    found = [f"{p.relative_to(src)}: {m.group(0)}" for p in src.rglob("*.py")
+             for m in variable.finditer(p.read_text(encoding="utf-8"))]  # fmt: skip
+    assert not found, found

@@ -168,18 +168,24 @@ def transit_figure(lc, out):
     f, m = np.asarray(lc["rel_flux"], float), np.asarray(out["model"], float)
     base = out["values"]["baseline"]
     day = t - t[0]
-    ctx = "PhotometryTransit"
     series = [
-        SeriesSpec(translate(ctx, "measured"), day, f / base, size=3, alpha=0.6),
-        SeriesSpec(translate(ctx, "model"), day, m / base, kind="line", width=1.5, colour=tokens.role("saturated")),
+        SeriesSpec(translate("PhotometryTransit", "measured"), day, f / base, size=3, alpha=0.6),
+        SeriesSpec(
+            translate("PhotometryTransit", "model"),
+            day,
+            m / base,
+            kind="line",
+            width=1.5,
+            colour=tokens.role("saturated"),
+        ),
     ]
-    x = AxisSpec(translate(ctx, "Days from {t0:.5f}").format(t0=t[0]))
-    residual = SeriesSpec(translate(ctx, "O − C (ppt)"), day, (f - m) / base * 1000, size=3)
+    x = AxisSpec(translate("PhotometryTransit", "Days from {t0:.5f}").format(t0=t[0]))
+    residual = SeriesSpec(translate("PhotometryTransit", "O − C (ppt)"), day, (f - m) / base * 1000, size=3)
     zero = SeriesSpec("0", [0.0], kind="hline", colour=tokens.role("rejected"))
     return FigureSpec(
         [
-            PanelSpec(x, AxisSpec(translate(ctx, "Relative flux")), series, height_ratio=3),
-            PanelSpec(x, AxisSpec(translate(ctx, "O − C (ppt)")), [residual, zero]),
+            PanelSpec(x, AxisSpec(translate("PhotometryTransit", "Relative flux")), series, height_ratio=3),
+            PanelSpec(x, AxisSpec(translate("PhotometryTransit", "O − C (ppt)")), [residual, zero]),
         ]
     )
 

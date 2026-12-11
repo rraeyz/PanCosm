@@ -3783,18 +3783,18 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>{nx} × {ny} spaksel, {nw} dalgaboyu {lo:.1f}–{hi:.1f} Å</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="232"/>
+        <location filename="../../ui/spectro_figures.py" line="234"/>
         <source>Wavelength (Å)</source>
         <translation>Dalga boyu (Å)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="233"/>
-        <location filename="../../ui/spectro_figures.py" line="234"/>
+        <location filename="../../ui/spectro_figures.py" line="235"/>
+        <location filename="../../ui/spectro_figures.py" line="236"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="230"/>
+        <location filename="../../ui/spectro_figures.py" line="232"/>
         <source>Spaxel {x:.0f}, {y:.0f}</source>
         <translation>Spaksel {x:.0f}, {y:.0f}</translation>
     </message>
@@ -4159,19 +4159,34 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Order/mertebeleri flat üzerinde izler, bilim ve ark tayflarını bunlar boyunca çıkarır ve flat&apos;ın blaze&apos;ine böler; sonra ark çizgilerini tanımlayın</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="111"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Order</source>
         <translation>Order/mertebe</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="81"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Pixel</source>
         <translation>Piksel</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="77"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Wavelength (Å)</source>
         <translation>Dalga boyu (Å)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/spectro_figures.py" line="78"/>
+        <location filename="../../ui/spectro_figures.py" line="82"/>
+        <location filename="../../ui/spectro_figures.py" line="84"/>
+        <source>Flux</source>
+        <translation>Akı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/spectro_figures.py" line="108"/>
+        <source>Pixel (click a point to leave that arc line out)</source>
+        <translation>Piksel (o ark çizgisini dışarıda bırakmak için bir noktaya tıklayın)</translation>
     </message>
     <message>
         <location filename="../../ui/spectro_page.py" line="855"/>
@@ -4404,11 +4419,14 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <translation>Ark, order/mertebe {m}: piksel (tanımlamak için bir çizgiye tıklayın)</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="102"/>
         <location filename="../../ui/spectro_page.py" line="1220"/>
         <source>rejected (3σ)</source>
         <translation>reddedildi (3σ)</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="100"/>
+        <location filename="../../ui/spectro_figures.py" line="109"/>
         <location filename="../../ui/spectro_page.py" line="1220"/>
         <source>Residual (mÅ)</source>
         <translation>Artık (mÅ)</translation>
@@ -5024,6 +5042,26 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>ExoplanetsMidtimes</name>
     <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="42"/>
+        <source>Epoch</source>
+        <translation>Çevrim</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="42"/>
+        <source>O−C (min)</source>
+        <translation>O−C (dk)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="44"/>
+        <source>mid-times</source>
+        <translation>orta zamanlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="45"/>
+        <source>linear ephemeris</source>
+        <translation>doğrusal efemer</translation>
+    </message>
+    <message>
         <location filename="../../ui/exoplanets_midtimes.py" line="54"/>
         <source>Send to O−C</source>
         <translation>O−C&apos;ye gönder</translation>
@@ -5032,6 +5070,31 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
         <location filename="../../ui/exoplanets_midtimes.py" line="55"/>
         <source>The mid-times of the fitted files, as times of minimum in O−C</source>
         <translation>Uyumlanan dosyaların orta zamanları, O−C&apos;de minimum zamanı olarak</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="68"/>
+        <source>File</source>
+        <translation>Dosya</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="68"/>
+        <source>σ (d)</source>
+        <translation>σ (g)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="71"/>
+        <source>Mid-times</source>
+        <translation>Orta zamanlar</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="76"/>
+        <source>Two fits at different epochs give the linear ephemeris.</source>
+        <translation>Farklı çevrimlerdeki iki uydurma doğrusal efemeri verir.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="80"/>
+        <source>T0 = {t0:.6f} ± {t0e:.6f} BJD; P = {p:.7f} ± {pe:.7f} d; χ²ᵣ = {chi:.2f}</source>
+        <translation>T0 = {t0:.6f} ± {t0e:.6f} BJD; P = {p:.7f} ± {pe:.7f} g; χ²ᵣ = {chi:.2f}</translation>
     </message>
 </context>
 <context>
@@ -5322,12 +5385,37 @@ Bu dosyayı ne yaptığınızı ve neyin yanlış gittiğini anlatan birkaç sö
 <context>
     <name>ExoplanetsRv</name>
     <message>
-        <location filename="../../ui/exoplanets_rv.py" line="42"/>
+        <location filename="../../ui/exoplanets_rv.py" line="17"/>
+        <source>power</source>
+        <translation>güç</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="18"/>
+        <source>highest peak</source>
+        <translation>en yüksek tepe</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="20"/>
+        <source>fitted planet</source>
+        <translation>uydurulan gezegen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="22"/>
+        <source>Period</source>
+        <translation>Periyot</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="23"/>
+        <source>Power</source>
+        <translation>Güç</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="41"/>
         <source>RV residuals</source>
         <translation>RV artıkları</translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_rv.py" line="52"/>
+        <location filename="../../ui/exoplanets_rv.py" line="51"/>
         <source>Highest peak of the RV residuals: {p:.3f} d, false-alarm probability {fap:.2g}</source>
         <translation>RV artıklarının en yüksek tepesi: {p:.3f} g, yanlış alarm olasılığı {fap:.2g}</translation>
     </message>
@@ -17813,87 +17901,117 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>yamuk uydurması</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="48"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="24"/>
+        <source>Kwee &amp; van Woerden (1956): the time about which the two branches are most symmetric</source>
+        <translation>Kwee &amp; van Woerden (1956): iki kolun en simetrik olduğu zaman</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="27"/>
+        <source>The phenomenological eclipse profile of Mikulášek (2015, A&amp;A 584, A8): depth, width and shape fitted on a linear baseline</source>
+        <translation>Mikulášek'in (2015, A&amp;A 584, A8) olgusal tutulma profili: derinlik, genişlik ve biçim doğrusal bir taban üzerinde uydurulur</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="32"/>
+        <source>A polynomial (order 2–8, chosen by BIC) fitted around the deepest point</source>
+        <translation>En derin noktanın çevresinde uydurulan bir polinom (derecesi 2–8, BIC ile seçilir)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="35"/>
+        <source>Assumes a symmetric profile: a Gaussian on a linear baseline is fitted</source>
+        <translation>Simetrik bir profil varsayar: doğrusal taban üzerinde bir Gauss eğrisi uydurulur</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="38"/>
+        <source>Assumes a symmetric profile: a Lorentzian on a linear baseline is fitted</source>
+        <translation>Simetrik bir profil varsayar: doğrusal taban üzerinde bir Lorentz eğrisi uydurulur</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="41"/>
+        <source>The mid-points of the two branches at 20 % to 80 % of the depth, averaged</source>
+        <translation>İki kolun derinliğin %20 ile %80'i arasındaki orta noktalarının ortalaması</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="57"/>
         <source>How the time of an eclipse is found; Kwee–van Woerden is the standard</source>
         <translation>Tutulma zamanının nasıl bulunacağı; Kwee–van Woerden standart yöntemdir</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="67"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="76"/>
         <source>Compare methods</source>
         <translation>Yöntemleri karşılaştır</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="70"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="79"/>
         <source>The same minimum timed by every eclipse method, with the difference from Kwee–van Woerden</source>
         <translation>Aynı minimumun her tutulma yöntemiyle zamanı, Kwee–van Woerden&apos;den farkıyla birlikte</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="82"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="91"/>
         <source>Pick a method&apos;s row, then Use this time; none is chosen for you</source>
         <translation>Bir yöntemin satırını seçin, sonra Bu zamanı kullan; sizin yerinize hiçbiri seçilmez</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="87"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="96"/>
         <source>Use this time</source>
         <translation>Bu zamanı kullan</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="89"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="98"/>
         <source>Take the time of the method picked in the table as the minimum, as Time of minimum would (O−C list included)</source>
         <translation>Tabloda seçilen yöntemin zamanını minimum olarak alır, Minimum zamanı nasıl yapıyorsa öyle (O−C listesi dahil)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="130"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="139"/>
         <source>Method</source>
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="131"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="140"/>
         <source>Time of minimum</source>
         <translation>Minimum zamanı</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="132"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="141"/>
         <source>Error (s)</source>
         <translation>Hata (s)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="133"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
         <source>Error (d)</source>
         <translation>Hata (g)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="134"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="143"/>
         <source>Difference from KvW (s)</source>
         <translation>KvW&apos;den fark (s)</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="135"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="144"/>
         <source>Note</source>
         <translation>Not</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="151"/>
         <source>Spread of the methods: {s:.1f} s</source>
         <translation>Yöntemlerin yayılımı: {s:.1f} s</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="145"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
         <source>The methods differ by more than 3σ: the eclipse is badly covered or none of the shapes suits it.</source>
         <translation>Yöntemler 3σ&apos;dan fazla ayrışıyor: tutulma kötü örneklenmiş ya da şekillerin hiçbiri ona uymuyor.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="152"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="161"/>
         <source>asymmetric</source>
         <translation>asimetrik</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="163"/>
         <source>symmetric</source>
         <translation>simetrik</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="157"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="166"/>
         <source>Bisector tilt from 20 % to 80 % of the depth: {s:+.1f} ± {e:.1f} s ({verdict})</source>
         <translation>Derinliğin %20&apos;sinden %80&apos;ine açıortay eğimi: {s:+.1f} ± {e:.1f} s ({verdict})</translation>
     </message>
@@ -20717,12 +20835,38 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Eşlik edenin yıldızın arkasındaki tutulmasını geçiş yerine uydur (dairesel yörünge, geçişten yarım periyot sonra); biçim, doldurulmuşsa arşivin biçimidir</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="201"/>
+        <location filename="../../ui/photometry_transit.py" line="172"/>
+        <source>measured</source>
+        <translation>ölçülen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="174"/>
+        <source>model</source>
+        <translation>model</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="182"/>
+        <source>Days from {t0:.5f}</source>
+        <translation>{t0:.5f} gününden bu yana gün</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="183"/>
+        <location filename="../../ui/photometry_transit.py" line="188"/>
+        <source>O − C (ppt)</source>
+        <translation>O − C (ppt)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="187"/>
+        <source>Relative flux</source>
+        <translation>Göreli akı</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="207"/>
         <source>Transit fit</source>
         <translation>Geçiş uydurması</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="190"/>
+        <location filename="../../ui/photometry_transit.py" line="196"/>
         <source>fixed</source>
         <translation>sabit</translation>
     </message>
@@ -20732,57 +20876,57 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Tutulma ortası {tc} BJD; derinlik {depth:.2f} ppt ({mmag:.1f} mmag); eşlik edenin ışığı {occ}. İndirgenmiş χ² {chi2r:.2f}, RMS {rms:.2f} ppt, β {beta:.2f}.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Parameter</source>
         <translation>Parametre</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="204"/>
+        <location filename="../../ui/photometry_transit.py" line="210"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="209"/>
+        <location filename="../../ui/photometry_transit.py" line="215"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="216"/>
+        <location filename="../../ui/photometry_transit.py" line="222"/>
         <source>Exact transit model</source>
         <translation>Kesin geçiş modeli</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="218"/>
+        <location filename="../../ui/photometry_transit.py" line="224"/>
         <source>Fit the transit</source>
         <translation>Geçişi uydur</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="220"/>
+        <location filename="../../ui/photometry_transit.py" line="226"/>
         <source>Limb-darkened transit with a trend in airmass, fitted to the measured curve; needs the period</source>
         <translation>Hava kütlesinde eğilimli, kenar kararmalı geçiş ölçülen eğriye uydurulur; periyodu ister</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="228"/>
+        <location filename="../../ui/photometry_transit.py" line="234"/>
         <source>Parameters and plot…</source>
         <translation>Parametreler ve grafik…</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="256"/>
+        <location filename="../../ui/photometry_transit.py" line="262"/>
         <source>Measure the light curve first.</source>
         <translation>Önce ışık eğrisini ölçün.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="261"/>
+        <location filename="../../ui/photometry_transit.py" line="267"/>
         <source>Type the period (d) above first.</source>
         <translation>Önce yukarıya periyodu (gün) yazın.</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="270"/>
+        <location filename="../../ui/photometry_transit.py" line="276"/>
         <source>Fitting the transit…</source>
         <translation>Geçiş uyduruluyor…</translation>
     </message>
@@ -22574,13 +22718,13 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/spectro_figures.py" line="46"/>
-        <location filename="../../ui/spectro_figures.py" line="87"/>
+        <location filename="../../ui/spectro_figures.py" line="89"/>
         <source>Arc</source>
         <translation>Ark</translation>
     </message>
     <message>
         <location filename="../../ui/spectro_figures.py" line="47"/>
-        <location filename="../../ui/spectro_figures.py" line="88"/>
+        <location filename="../../ui/spectro_figures.py" line="90"/>
         <source>peaks</source>
         <translation>tepeler</translation>
     </message>
@@ -24686,12 +24830,12 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Şimdiye kadar yalnızca Güneş&apos;le denetlendi; yayımlamadan önce rehbere bakın.</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="292"/>
+        <location filename="../../ui/spectro_figures.py" line="294"/>
         <source>observed</source>
         <translation>gözlenen</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="293"/>
+        <location filename="../../ui/spectro_figures.py" line="295"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -24792,39 +24936,39 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Farklı kaydet… ile FITS dosyası olarak kaydedin ya da BeSS / ARAS için dışa aktar…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="287"/>
-        <location filename="../../ui/spectro_figures.py" line="295"/>
+        <location filename="../../ui/spectro_figures.py" line="289"/>
+        <location filename="../../ui/spectro_figures.py" line="297"/>
         <source>Wavelength (Å)</source>
         <translation>Dalga boyu (Å)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="244"/>
-        <location filename="../../ui/spectro_figures.py" line="287"/>
+        <location filename="../../ui/spectro_figures.py" line="246"/>
+        <location filename="../../ui/spectro_figures.py" line="289"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="248"/>
+        <location filename="../../ui/spectro_figures.py" line="250"/>
         <source>continuum</source>
         <translation>süreklilik</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="257"/>
+        <location filename="../../ui/spectro_figures.py" line="259"/>
         <source>fit</source>
         <translation>uyum</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="262"/>
+        <location filename="../../ui/spectro_figures.py" line="264"/>
         <source>continuum points</source>
         <translation>süreklilik noktaları</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="273"/>
+        <location filename="../../ui/spectro_figures.py" line="275"/>
         <source>lines</source>
         <translation>çizgiler</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="278"/>
+        <location filename="../../ui/spectro_figures.py" line="280"/>
         <source>line names</source>
         <translation>çizgi adları</translation>
     </message>
@@ -28996,28 +29140,28 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Çalışıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="116"/>
+        <location filename="../../ui/spectro_figures.py" line="118"/>
         <source>before</source>
         <translation>önce</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="120"/>
+        <location filename="../../ui/spectro_figures.py" line="122"/>
         <source>corrected</source>
         <translation>düzeltilmiş</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="119"/>
+        <location filename="../../ui/spectro_figures.py" line="121"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="122"/>
-        <location filename="../../ui/spectro_figures.py" line="128"/>
+        <location filename="../../ui/spectro_figures.py" line="124"/>
+        <location filename="../../ui/spectro_figures.py" line="130"/>
         <source>Transmission</source>
         <translation>Geçirgenlik</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="127"/>
+        <location filename="../../ui/spectro_figures.py" line="129"/>
         <source>Wavelength (Å)</source>
         <translation>Dalga boyu (Å)</translation>
     </message>
@@ -29664,7 +29808,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Dosya</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="223"/>
+        <location filename="../../ui/spectro_figures.py" line="225"/>
         <location filename="../../ui/spectro_page.py" line="1748"/>
         <source>RV (km/s)</source>
         <translation>RV (km/sn)</translation>
@@ -29726,18 +29870,18 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>İki tayf ayrılıyor…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="188"/>
+        <location filename="../../ui/spectro_figures.py" line="190"/>
         <source>Star 1</source>
         <translation>Yıldız 1</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="189"/>
+        <location filename="../../ui/spectro_figures.py" line="191"/>
         <source>Star 2 (shifted down by 0.5)</source>
         <translation>Yıldız 2 (0,5 aşağı kaydırılmış)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="179"/>
-        <location filename="../../ui/spectro_figures.py" line="191"/>
+        <location filename="../../ui/spectro_figures.py" line="181"/>
+        <location filename="../../ui/spectro_figures.py" line="193"/>
         <source>Wavelength (Å)</source>
         <translation>Dalga boyu (Å)</translation>
     </message>
@@ -29837,37 +29981,37 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>O tayfın korelasyon tepesini ve ondan okunan hızı görmek için bir satıra tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="139"/>
+        <location filename="../../ui/spectro_figures.py" line="141"/>
         <source>Cross-correlation</source>
         <translation>Çapraz korelasyon</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="140"/>
+        <location filename="../../ui/spectro_figures.py" line="142"/>
         <source>Broadening function</source>
         <translation>Broadening function</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="145"/>
+        <location filename="../../ui/spectro_figures.py" line="147"/>
         <source>star 1</source>
         <translation>yıldız 1</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="152"/>
+        <location filename="../../ui/spectro_figures.py" line="154"/>
         <source>star 2</source>
         <translation>yıldız 2</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="155"/>
+        <location filename="../../ui/spectro_figures.py" line="157"/>
         <source>fitted rotational profiles</source>
         <translation>uydurulan dönme profilleri</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="161"/>
+        <location filename="../../ui/spectro_figures.py" line="163"/>
         <source>Velocity, before the barycentric correction (km/s)</source>
         <translation>Hız, barisentrik düzeltmeden önce (km/s)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="162"/>
+        <location filename="../../ui/spectro_figures.py" line="164"/>
         <source>Correlation</source>
         <translation>Korelasyon</translation>
     </message>
@@ -29962,22 +30106,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Şablon kütüphanesi indirilemedi ({why}): bir şablonu kendiniz seçin.</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="175"/>
+        <location filename="../../ui/spectro_figures.py" line="177"/>
         <source>this star</source>
         <translation>bu yıldız</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="180"/>
+        <location filename="../../ui/spectro_figures.py" line="182"/>
         <source>Relative flux</source>
         <translation>Göreli akı</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="182"/>
+        <location filename="../../ui/spectro_figures.py" line="184"/>
         <source>The star over the best MK standard</source>
         <translation>Yıldız ve en iyi MK standardı</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="191"/>
+        <location filename="../../ui/spectro_figures.py" line="193"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
@@ -30102,22 +30246,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>f(m) = {fm:.4g} M☉, a sin i = {a:.3f} R☉</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="212"/>
+        <location filename="../../ui/spectro_figures.py" line="214"/>
         <source>primary</source>
         <translation>birincil</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="216"/>
+        <location filename="../../ui/spectro_figures.py" line="218"/>
         <source>secondary</source>
         <translation>ikincil</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="224"/>
+        <location filename="../../ui/spectro_figures.py" line="226"/>
         <source>O−C (km/s)</source>
         <translation>O−C (km/s)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="220"/>
+        <location filename="../../ui/spectro_figures.py" line="222"/>
         <source>Phase (from periastron)</source>
         <translation>Evre (enberiden)</translation>
     </message>

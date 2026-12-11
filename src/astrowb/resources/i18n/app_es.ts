@@ -3783,18 +3783,18 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>{nx} × {ny} spaxels, {nw} longitudes de onda {lo:.1f}–{hi:.1f} Å</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="232"/>
+        <location filename="../../ui/spectro_figures.py" line="234"/>
         <source>Wavelength (Å)</source>
         <translation>Longitud de onda (Å)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="233"/>
-        <location filename="../../ui/spectro_figures.py" line="234"/>
+        <location filename="../../ui/spectro_figures.py" line="235"/>
+        <location filename="../../ui/spectro_figures.py" line="236"/>
         <source>Flux</source>
         <translation>Flujo</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="230"/>
+        <location filename="../../ui/spectro_figures.py" line="232"/>
         <source>Spaxel {x:.0f}, {y:.0f}</source>
         <translation>Spaxel {x:.0f}, {y:.0f}</translation>
     </message>
@@ -4159,19 +4159,34 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Traza los órdenes en el flat, extrae el espectro científico y el arco a lo largo de ellos y divide por el blaze del flat; luego identifique líneas del arco</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="111"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Order</source>
         <translation>Orden</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="81"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Pixel</source>
         <translation>Píxel</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="77"/>
         <location filename="../../ui/spectro_page.py" line="853"/>
         <source>Wavelength (Å)</source>
         <translation>Longitud de onda (Å)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/spectro_figures.py" line="78"/>
+        <location filename="../../ui/spectro_figures.py" line="82"/>
+        <location filename="../../ui/spectro_figures.py" line="84"/>
+        <source>Flux</source>
+        <translation type="unfinished">Flujo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/spectro_figures.py" line="108"/>
+        <source>Pixel (click a point to leave that arc line out)</source>
+        <translation type="unfinished">Píxel (pulse un punto para excluir esa línea)</translation>
     </message>
     <message>
         <location filename="../../ui/spectro_page.py" line="855"/>
@@ -4404,11 +4419,14 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
         <translation>Arco, orden {m}: píxel (pulse una línea para identificarla)</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="102"/>
         <location filename="../../ui/spectro_page.py" line="1220"/>
         <source>rejected (3σ)</source>
         <translation>rechazada (3σ)</translation>
     </message>
     <message>
+        <location filename="../../ui/spectro_figures.py" line="100"/>
+        <location filename="../../ui/spectro_figures.py" line="109"/>
         <location filename="../../ui/spectro_page.py" line="1220"/>
         <source>Residual (mÅ)</source>
         <translation>Residuo (mÅ)</translation>
@@ -5024,6 +5042,26 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>ExoplanetsMidtimes</name>
     <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="42"/>
+        <source>Epoch</source>
+        <translation type="unfinished">Época</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="42"/>
+        <source>O−C (min)</source>
+        <translation type="unfinished">O−C (min)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="44"/>
+        <source>mid-times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="45"/>
+        <source>linear ephemeris</source>
+        <translation type="unfinished">efemérides lineales</translation>
+    </message>
+    <message>
         <location filename="../../ui/exoplanets_midtimes.py" line="54"/>
         <source>Send to O−C</source>
         <translation type="unfinished"></translation>
@@ -5031,6 +5069,31 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
     <message>
         <location filename="../../ui/exoplanets_midtimes.py" line="55"/>
         <source>The mid-times of the fitted files, as times of minimum in O−C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="68"/>
+        <source>File</source>
+        <translation type="unfinished">Archivo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="68"/>
+        <source>σ (d)</source>
+        <translation type="unfinished">σ (d)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="71"/>
+        <source>Mid-times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="76"/>
+        <source>Two fits at different epochs give the linear ephemeris.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_midtimes.py" line="80"/>
+        <source>T0 = {t0:.6f} ± {t0e:.6f} BJD; P = {p:.7f} ± {pe:.7f} d; χ²ᵣ = {chi:.2f}</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5322,12 +5385,37 @@ Envíe este archivo con unas palabras sobre lo que hizo y lo que salió mal. No 
 <context>
     <name>ExoplanetsRv</name>
     <message>
-        <location filename="../../ui/exoplanets_rv.py" line="42"/>
+        <location filename="../../ui/exoplanets_rv.py" line="17"/>
+        <source>power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="18"/>
+        <source>highest peak</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="20"/>
+        <source>fitted planet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="22"/>
+        <source>Period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="23"/>
+        <source>Power</source>
+        <translation type="unfinished">Potencia</translation>
+    </message>
+    <message>
+        <location filename="../../ui/exoplanets_rv.py" line="41"/>
         <source>RV residuals</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/exoplanets_rv.py" line="52"/>
+        <location filename="../../ui/exoplanets_rv.py" line="51"/>
         <source>Highest peak of the RV residuals: {p:.3f} d, false-alarm probability {fap:.2g}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17811,87 +17899,117 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished">ajuste trapezoidal</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="48"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="24"/>
+        <source>Kwee &amp; van Woerden (1956): the time about which the two branches are most symmetric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="27"/>
+        <source>The phenomenological eclipse profile of Mikulášek (2015, A&amp;A 584, A8): depth, width and shape fitted on a linear baseline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="32"/>
+        <source>A polynomial (order 2–8, chosen by BIC) fitted around the deepest point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="35"/>
+        <source>Assumes a symmetric profile: a Gaussian on a linear baseline is fitted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="38"/>
+        <source>Assumes a symmetric profile: a Lorentzian on a linear baseline is fitted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="41"/>
+        <source>The mid-points of the two branches at 20 % to 80 % of the depth, averaged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_minimum_methods.py" line="57"/>
         <source>How the time of an eclipse is found; Kwee–van Woerden is the standard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="67"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="76"/>
         <source>Compare methods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="70"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="79"/>
         <source>The same minimum timed by every eclipse method, with the difference from Kwee–van Woerden</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="82"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="91"/>
         <source>Pick a method&apos;s row, then Use this time; none is chosen for you</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="87"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="96"/>
         <source>Use this time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="89"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="98"/>
         <source>Take the time of the method picked in the table as the minimum, as Time of minimum would (O−C list included)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="130"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="139"/>
         <source>Method</source>
         <translation type="unfinished">Método</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="131"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="140"/>
         <source>Time of minimum</source>
         <translation type="unfinished">Instante del mínimo</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="132"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="141"/>
         <source>Error (s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="133"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
         <source>Error (d)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="134"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="143"/>
         <source>Difference from KvW (s)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="135"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="144"/>
         <source>Note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="142"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="151"/>
         <source>Spread of the methods: {s:.1f} s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="145"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
         <source>The methods differ by more than 3σ: the eclipse is badly covered or none of the shapes suits it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="152"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="161"/>
         <source>asymmetric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="154"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="163"/>
         <source>symmetric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_minimum_methods.py" line="157"/>
+        <location filename="../../ui/photometry_minimum_methods.py" line="166"/>
         <source>Bisector tilt from 20 % to 80 % of the depth: {s:+.1f} ± {e:.1f} s ({verdict})</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20715,12 +20833,38 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="201"/>
+        <location filename="../../ui/photometry_transit.py" line="172"/>
+        <source>measured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="174"/>
+        <source>model</source>
+        <translation type="unfinished">modelo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="182"/>
+        <source>Days from {t0:.5f}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="183"/>
+        <location filename="../../ui/photometry_transit.py" line="188"/>
+        <source>O − C (ppt)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="187"/>
+        <source>Relative flux</source>
+        <translation type="unfinished">Flujo relativo</translation>
+    </message>
+    <message>
+        <location filename="../../ui/photometry_transit.py" line="207"/>
         <source>Transit fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="190"/>
+        <location filename="../../ui/photometry_transit.py" line="196"/>
         <source>fixed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20730,57 +20874,57 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Parameter</source>
         <translation>Parámetro</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="203"/>
+        <location filename="../../ui/photometry_transit.py" line="209"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="204"/>
+        <location filename="../../ui/photometry_transit.py" line="210"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="209"/>
+        <location filename="../../ui/photometry_transit.py" line="215"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="216"/>
+        <location filename="../../ui/photometry_transit.py" line="222"/>
         <source>Exact transit model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="218"/>
+        <location filename="../../ui/photometry_transit.py" line="224"/>
         <source>Fit the transit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="220"/>
+        <location filename="../../ui/photometry_transit.py" line="226"/>
         <source>Limb-darkened transit with a trend in airmass, fitted to the measured curve; needs the period</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="228"/>
+        <location filename="../../ui/photometry_transit.py" line="234"/>
         <source>Parameters and plot…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="256"/>
+        <location filename="../../ui/photometry_transit.py" line="262"/>
         <source>Measure the light curve first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="261"/>
+        <location filename="../../ui/photometry_transit.py" line="267"/>
         <source>Type the period (d) above first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/photometry_transit.py" line="270"/>
+        <location filename="../../ui/photometry_transit.py" line="276"/>
         <source>Fitting the transit…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22572,13 +22716,13 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../ui/spectro_figures.py" line="46"/>
-        <location filename="../../ui/spectro_figures.py" line="87"/>
+        <location filename="../../ui/spectro_figures.py" line="89"/>
         <source>Arc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/spectro_figures.py" line="47"/>
-        <location filename="../../ui/spectro_figures.py" line="88"/>
+        <location filename="../../ui/spectro_figures.py" line="90"/>
         <source>peaks</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24684,12 +24828,12 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Hasta ahora comprobado solo con el Sol; vea la guía antes de publicar.</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="292"/>
+        <location filename="../../ui/spectro_figures.py" line="294"/>
         <source>observed</source>
         <translation>observado</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="293"/>
+        <location filename="../../ui/spectro_figures.py" line="295"/>
         <source>model</source>
         <translation>modelo</translation>
     </message>
@@ -24790,39 +24934,39 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Guardar como… un archivo FITS, o Exportar para BeSS / ARAS…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="287"/>
-        <location filename="../../ui/spectro_figures.py" line="295"/>
+        <location filename="../../ui/spectro_figures.py" line="289"/>
+        <location filename="../../ui/spectro_figures.py" line="297"/>
         <source>Wavelength (Å)</source>
         <translation>Longitud de onda (Å)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="244"/>
-        <location filename="../../ui/spectro_figures.py" line="287"/>
+        <location filename="../../ui/spectro_figures.py" line="246"/>
+        <location filename="../../ui/spectro_figures.py" line="289"/>
         <source>Flux</source>
         <translation>Flujo</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="248"/>
+        <location filename="../../ui/spectro_figures.py" line="250"/>
         <source>continuum</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="257"/>
+        <location filename="../../ui/spectro_figures.py" line="259"/>
         <source>fit</source>
         <translation>ajuste</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="262"/>
+        <location filename="../../ui/spectro_figures.py" line="264"/>
         <source>continuum points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="273"/>
+        <location filename="../../ui/spectro_figures.py" line="275"/>
         <source>lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="278"/>
+        <location filename="../../ui/spectro_figures.py" line="280"/>
         <source>line names</source>
         <translation type="unfinished"></translation>
     </message>
@@ -28994,28 +29138,28 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Trabajando…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="116"/>
+        <location filename="../../ui/spectro_figures.py" line="118"/>
         <source>before</source>
         <translation>antes</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="120"/>
+        <location filename="../../ui/spectro_figures.py" line="122"/>
         <source>corrected</source>
         <translation>corregido</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="119"/>
+        <location filename="../../ui/spectro_figures.py" line="121"/>
         <source>Flux</source>
         <translation>Flujo</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="122"/>
-        <location filename="../../ui/spectro_figures.py" line="128"/>
+        <location filename="../../ui/spectro_figures.py" line="124"/>
+        <location filename="../../ui/spectro_figures.py" line="130"/>
         <source>Transmission</source>
         <translation>Transmisión</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="127"/>
+        <location filename="../../ui/spectro_figures.py" line="129"/>
         <source>Wavelength (Å)</source>
         <translation>Longitud de onda (Å)</translation>
     </message>
@@ -29662,7 +29806,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Archivo</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="223"/>
+        <location filename="../../ui/spectro_figures.py" line="225"/>
         <location filename="../../ui/spectro_page.py" line="1748"/>
         <source>RV (km/s)</source>
         <translation>VR (km/s)</translation>
@@ -29724,18 +29868,18 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Separando los dos espectros…</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="188"/>
+        <location filename="../../ui/spectro_figures.py" line="190"/>
         <source>Star 1</source>
         <translation>Estrella 1</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="189"/>
+        <location filename="../../ui/spectro_figures.py" line="191"/>
         <source>Star 2 (shifted down by 0.5)</source>
         <translation>Estrella 2 (desplazada 0,5 hacia abajo)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="179"/>
-        <location filename="../../ui/spectro_figures.py" line="191"/>
+        <location filename="../../ui/spectro_figures.py" line="181"/>
+        <location filename="../../ui/spectro_figures.py" line="193"/>
         <source>Wavelength (Å)</source>
         <translation>Longitud de onda (Å)</translation>
     </message>
@@ -29835,37 +29979,37 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Pulse una fila para ver el pico de correlación de ese espectro y la velocidad leída de él</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="139"/>
+        <location filename="../../ui/spectro_figures.py" line="141"/>
         <source>Cross-correlation</source>
         <translation>Correlación cruzada</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="140"/>
+        <location filename="../../ui/spectro_figures.py" line="142"/>
         <source>Broadening function</source>
         <translation>Función de ensanchamiento</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="145"/>
+        <location filename="../../ui/spectro_figures.py" line="147"/>
         <source>star 1</source>
         <translation>estrella 1</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="152"/>
+        <location filename="../../ui/spectro_figures.py" line="154"/>
         <source>star 2</source>
         <translation>estrella 2</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="155"/>
+        <location filename="../../ui/spectro_figures.py" line="157"/>
         <source>fitted rotational profiles</source>
         <translation>perfiles de rotación ajustados</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="161"/>
+        <location filename="../../ui/spectro_figures.py" line="163"/>
         <source>Velocity, before the barycentric correction (km/s)</source>
         <translation>Velocidad, antes de la corrección baricéntrica (km/s)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="162"/>
+        <location filename="../../ui/spectro_figures.py" line="164"/>
         <source>Correlation</source>
         <translation>Correlación</translation>
     </message>
@@ -29960,22 +30104,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>No se pudo descargar la biblioteca de plantillas ({why}): elija usted una plantilla.</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="175"/>
+        <location filename="../../ui/spectro_figures.py" line="177"/>
         <source>this star</source>
         <translation>esta estrella</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="180"/>
+        <location filename="../../ui/spectro_figures.py" line="182"/>
         <source>Relative flux</source>
         <translation>Flujo relativo</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="182"/>
+        <location filename="../../ui/spectro_figures.py" line="184"/>
         <source>The star over the best MK standard</source>
         <translation>La estrella sobre el mejor estándar MK</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="191"/>
+        <location filename="../../ui/spectro_figures.py" line="193"/>
         <source>Flux</source>
         <translation>Flujo</translation>
     </message>
@@ -30100,22 +30244,22 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>f(m) = {fm:.4g} M☉, a sin i = {a:.3f} R☉</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="212"/>
+        <location filename="../../ui/spectro_figures.py" line="214"/>
         <source>primary</source>
         <translation>primaria</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="216"/>
+        <location filename="../../ui/spectro_figures.py" line="218"/>
         <source>secondary</source>
         <translation>secundaria</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="224"/>
+        <location filename="../../ui/spectro_figures.py" line="226"/>
         <source>O−C (km/s)</source>
         <translation>O−C (km/s)</translation>
     </message>
     <message>
-        <location filename="../../ui/spectro_figures.py" line="220"/>
+        <location filename="../../ui/spectro_figures.py" line="222"/>
         <source>Phase (from periastron)</source>
         <translation>Fase (desde el periastro)</translation>
     </message>

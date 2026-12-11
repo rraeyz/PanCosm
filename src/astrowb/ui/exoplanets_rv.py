@@ -14,14 +14,13 @@ translate = QCoreApplication.translate  # pyside6-lupdate reads translate("Exopl
 
 def rv_figure(pg, planet_periods):
     """Power against period (log) with the highest peak and the planets' periods marked."""
-    ctx = "ExoplanetsRv"
-    series = [SeriesSpec(translate(ctx, "power"), pg["period"], pg["power"], kind="line"),
-              SeriesSpec(translate(ctx, "highest peak"), [pg["best_period"]], kind="vline",
+    series = [SeriesSpec(translate("ExoplanetsRv", "power"), pg["period"], pg["power"], kind="line"),
+              SeriesSpec(translate("ExoplanetsRv", "highest peak"), [pg["best_period"]], kind="vline",
                          colour=tokens.role("saturated"))]  # fmt: skip
-    series += [SeriesSpec(translate(ctx, "fitted planet"), [p], kind="vline", dash="dash",
+    series += [SeriesSpec(translate("ExoplanetsRv", "fitted planet"), [p], kind="vline", dash="dash",
                           colour=tokens.role("comparison")) for p in planet_periods]  # fmt: skip
-    return FigureSpec([PanelSpec(AxisSpec(translate(ctx, "Period"), "d", scale="log"),
-                                 AxisSpec(translate(ctx, "Power")), series)])  # fmt: skip
+    return FigureSpec([PanelSpec(AxisSpec(translate("ExoplanetsRv", "Period"), "d", scale="log"),
+                                 AxisSpec(translate("ExoplanetsRv", "Power")), series)])  # fmt: skip
 
 
 def rv_dock(win, page):
