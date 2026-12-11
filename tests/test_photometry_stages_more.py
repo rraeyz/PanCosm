@@ -90,7 +90,7 @@ def test_target_by_name_in_the_field_stage(window, monkeypatch, tmp_path):  # no
     window.engine.wait_idle() if hasattr(window.engine, "wait_idle") else None
     from PySide6.QtTest import QTest
 
-    for _ in range(100):
+    for _ in range(600):  # the look-up is a task: Windows CI took over 10 s under load
         if page.target is not None:
             break
         QTest.qWait(100)
