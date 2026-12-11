@@ -383,11 +383,16 @@ most 300 posterior rows), `ltte.posterior` returns its rows as "samples"; under 
 "Show" (Model / Model, polynomial and LTTE parts), "Extend by" 0–50 yr (the future part dashed, the band continued)
 and the 1σ band from the fit's MCMC chain, or the note "No posterior yet" without one. Tests: `tests/test_ltte_band.py`
 (the band is the 16th–84th percentile of the posterior's models, wider beyond the data; its coverage of the truth is not asserted from one realisation),
-`tests/ui/test_oc_ltte_view.py`. Left: the Gaia parallax and magnitude checks, the published system's check,
-replacing oc_models.fit_ltte in the O−C page.
+`tests/ui/test_oc_ltte_view.py`. **done** (2026-12-11): the O−C page's third-body fit is the engine:
+`oc_models.fit_ltte` (same signature and `LTTEFit`) runs `ltte.search` (no P₃ grid, no eccentric starts any more) and
+takes the errors of T0, P, A, P₃, T₃, e and ω from its covariance (`_ltte_errors`; scaled by χ²ᵣ when no minimum
+states an error; NaN when singular); the MCMC with priors is `_posterior` started at that solution
+(`_ltte_posterior`). Test `tests/test_oc_models.py`:
+`test_the_page_s_ltte_fit_recovers_an_eccentric_orbit_within_3_sigma` (e = 0.4, every error finite). Left: the Gaia
+parallax and magnitude checks, the published system's check.
 - **Read first:** Irwin 1952 and 1959; Mayer 1990 (BAICz 41, 231: practical formulas, mass function); OCFit's model
   list (which combinations exist); Zasche & Wolf 2007 (combination with astrometry).
-- **Ours now:** `oc_models.fit_ltte` (one body + linear ephemeris; P₃ grid; eccentric starts; emcee).
+- **Ours now:** `oc_models.fit_ltte` = `ltte.search` (one body + linear ephemeris) + the shared MCMC with priors.
 - **Build:**
   1. Models: LTTE; LTTE + quadratic; two LTTE orbits (third and fourth body); two LTTE + quadratic. Parameters per
      orbit: P₃, T₃, e₃, ω₃, A = a₁₂ sin i₃ / c (days), with e sampled as √e cos ω, √e sin ω.
@@ -419,12 +424,17 @@ vectorised over ω₀, the χ² map of the e–ω̇ valley kept; then least squa
 year), `relativistic` (Giménez 1985), `k2_observed` (Kopal's c₂ᵢ with pseudo-synchronous rotation by default).
 Tests: e = 0.25, U = 80 yr, i = 85° recovered within 2σ; 500 minima in 1.2 ms per evaluation (NumPy). Left: the
 Giménez series twin, a prior on e from the light curve, apsidal + LTTE, the diagram's branches, the published
-system's check, replacing oc_models.fit_apsidal in the O−C page.
+system's check. **done** (2026-12-11): the O−C page's apsidal fit is the engine: `oc_models.fit_apsidal` (same
+signature and `ApsidalFit`) runs `apsidal.fit` (exact times at i = 90°: the window has no inclination field) with the
+errors of T0, Pₛ, e, ω₀, ω̇ and U from its covariance (NaN when singular: `apsidal.fit` no longer raises there);
+`ApsidalFit.model_o_minus_c` draws `apsidal.times` (new `secondary=` for a curve over continuous epochs); the first-order
+`_apsidal` is gone (its tests now simulate exact times). Test `tests/test_oc_models.py`:
+`test_the_page_s_apsidal_fit_recovers_e_omega0_and_the_rate_within_3_sigma`.
 - **Read first:** Giménez & García-Pelayo 1983 (equations 15–21: the series to e⁵ with the inclination terms);
   Giménez & Bastero 1995 (Ap&SS 226, 99: weighted fitting, use of both minima); Lacy 1992 (AJ 104, 2213: the exact
   method: times of conjunction from Kepler's equation); Giménez 1985 (ApJ 297, 405: relativistic term); Claret &
   Giménez 2010 and Claret 2019 (theoretical k₂).
-- **Ours now:** `fit_apsidal`: first order in e, i = 90°.
+- **Ours now:** `fit_apsidal` = `apsidal.fit` at i = 90°.
 - **Build:**
   1. The exact numerical model (Lacy): for given Pₛ, T0, e, ω₀, ω̇ and i, the times of primary and secondary
      conjunction of each epoch by solving for the true anomaly of minimum projected separation; this is the default.

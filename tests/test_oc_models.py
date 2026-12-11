@@ -3,8 +3,9 @@
 import numpy as np
 import pytest
 
+from astrowb.timeseries.apsidal import times as exact_times
 from astrowb.timeseries.ephemeris import Minimum
-from astrowb.timeseries.oc_models import _apsidal, _tau, fit_apsidal, fit_ltte
+from astrowb.timeseries.oc_models import _tau, fit_apsidal, fit_ltte
 
 T0, P = 2445000.3, 0.8123456
 
@@ -22,8 +23,9 @@ def test_ltte_recovers_the_third_body():
     assert f.period == pytest.approx(P, abs=1e-7) and f.chi2r < 1.5
     assert np.std(f.residuals) < 0.0004
     assert 0 < f.mass_function < 1  # solar masses: a plausible companion
-    # one start per (e, omega) stopped in a neighbouring valley here: omega 134 deg, chi2 115 against 79
-    assert f.omega == pytest.approx(truth["w"], abs=5) and np.sum((f.residuals / 0.0003) ** 2) < 90
+    # one start per (e, omega) stopped in a neighbouring valley here: omega 134 deg, chi2 115 against 79; the global
+    # search (timeseries.ltte) reaches chi2 75.5 at omega 113.9 ± 3.5 deg: the truth 1.8 sigma away
+    assert abs(f.omega - truth["w"]) < 2 * f.errors["omega"] and np.sum((f.residuals / 0.0003) ** 2) < 90
     assert 20 < f.errors["t3"] < 60  # omega's 3.6 deg are 36 days of T3 (MCMC agrees); was 4.4
 
 
@@ -60,7 +62,7 @@ def test_apsidal_motion_recovers_omega_dot():
     e2 = np.sort(rng.choice(np.arange(0, 3000), 40, replace=False)).astype(float)
     kinds = np.array(["I"] * 40 + ["II"] * 40)
     e_int = np.concatenate([e1, e2])
-    t = _apsidal(e_int, kinds, T0, ps, ecc, w0, dw) + rng.normal(0, 0.0002, 80)
+    t = exact_times(e_int + 0.5 * (kinds == "II"), T0, ps, ecc, w0, dw) + rng.normal(0, 0.0002, 80)
     minima = [Minimum(float(x), 0.0002, k) for x, k in zip(t, kinds, strict=True)]
     f = fit_apsidal(minima, T0, ps)
     assert f.d_omega == pytest.approx(dw, rel=0.05) and f.e == pytest.approx(ecc, abs=0.003)
@@ -78,7 +80,7 @@ def test_oc_page_fits_both_models(qtbot):
     ps = 2.5
     e = np.arange(0, 3000, 75.0)
     kinds = np.array(["I", "II"] * (len(e) // 2))
-    t = _apsidal(e, kinds, T0, ps, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
+    t = exact_times(e + 0.5 * (kinds == "II"), T0, ps, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
     page.text.setPlainText("\n".join(f"{x:.6f} 0.0002 {k}" for x, k in zip(t, kinds, strict=True)))
     page.t0.setText(str(T0))
     page.period.setText(str(ps))
@@ -104,7 +106,7 @@ def test_mcmc_runs_as_a_task_and_reports_progress(qtbot):
     rng = np.random.default_rng(6)
     ps, e = 2.5, np.arange(0, 3000, 75.0)
     kinds = np.array(["I", "II"] * (len(e) // 2))
-    t = _apsidal(e, kinds, T0, ps, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
+    t = exact_times(e + 0.5 * (kinds == "II"), T0, ps, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
     text = "\n".join(f"{x:.6f} 0.0002 {k}" for x, k in zip(t, kinds, strict=True))
     page = OCPage()
     qtbot.addWidget(page)
@@ -193,3 +195,31 @@ def test_errors_from_the_scatter_when_no_minimum_states_one():
     bare = fit_ltte([Minimum(float(x)) for x in t], T0, P)
     for k in ("t0", "period", "amplitude"):
         assert 0.5 < bare.errors[k] / given.errors[k] < 2
+
+
+def test_the_page_s_ltte_fit_recovers_an_eccentric_orbit_within_3_sigma():
+    """OC-6: fit_ltte is timeseries.ltte's search and least squares; e = 0.4 over 2.3 cycles, errors finite."""
+    rng = np.random.default_rng(11)
+    e = np.sort(rng.choice(np.arange(int(2.3 * 3000 / P)), 200, replace=False)).astype(float)
+    t = T0 + P * e
+    t = t + _tau(t, 0.008, 3000.0, T0 + 700.0, 0.4, 120.0) + rng.normal(0, 0.0004, len(e))
+    f = fit_ltte([Minimum(float(x), 0.0004) for x in t], T0, P)
+    assert all(np.isfinite(v) and v > 0 for v in f.errors.values()), f.errors
+    for name, true in (("p3", 3000.0), ("amplitude", 0.008), ("e", 0.4)):
+        assert abs(getattr(f, name) - true) < 3 * f.errors[name], name
+    assert abs((f.omega - 120.0 + 180) % 360 - 180) < 3 * f.errors["omega"]
+
+
+def test_the_page_s_apsidal_fit_recovers_e_omega0_and_the_rate_within_3_sigma():
+    """OC-7: fit_apsidal is timeseries.apsidal's exact model and fit (i = 90°); primaries and secondaries."""
+    rng = np.random.default_rng(12)
+    ps, ecc, w0, dw = 3.0, 0.2, 70.0, 0.05
+    cyc = np.sort(rng.choice(np.arange(0, 12000), 120, replace=False)).astype(float)
+    kinds = np.array(["I"] * 60 + ["II"] * 60)
+    t = exact_times(cyc + 0.5 * (kinds == "II"), T0, ps, ecc, w0, dw) + rng.normal(0, 0.0003, len(cyc))
+    f = fit_apsidal([Minimum(float(x), 0.0003, k) for x, k in zip(t, kinds, strict=True)], T0, ps)
+    assert all(np.isfinite(v) and v > 0 for v in f.errors.values()), f.errors
+    for name, true in (("e", ecc), ("omega0", w0), ("d_omega", dw)):
+        assert abs(getattr(f, name) - true) < 3 * f.errors[name], name
+    assert np.allclose(f.residuals, f.o_minus_c - np.where(kinds == "II", f.model_o_minus_c(f.epochs, "II"),
+                                                           f.model_o_minus_c(f.epochs)), atol=1e-8)  # fmt: skip

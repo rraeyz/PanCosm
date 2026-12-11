@@ -6,8 +6,9 @@ import json
 import numpy as np
 import pytest
 
+from astrowb.timeseries.apsidal import times as exact_times
 from astrowb.timeseries.ephemeris import Minimum
-from astrowb.timeseries.oc_models import CHAIN_KEPT, _apsidal, fit_apsidal, from_dict, to_dict
+from astrowb.timeseries.oc_models import CHAIN_KEPT, fit_apsidal, from_dict, to_dict
 
 T0, PS = 2445000.3, 2.5
 
@@ -16,7 +17,7 @@ def _minima():
     rng = np.random.default_rng(6)
     e = np.arange(0, 3000, 75.0)
     kinds = np.array(["I", "II"] * (len(e) // 2))
-    t = _apsidal(e, kinds, T0, PS, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
+    t = exact_times(e + 0.5 * (kinds == "II"), T0, PS, 0.05, 60.0, 0.1) + rng.normal(0, 0.0002, len(e))
     return [Minimum(float(x), 0.0002, k) for x, k in zip(t, kinds, strict=True)]
 
 

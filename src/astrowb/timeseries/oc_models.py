@@ -6,16 +6,13 @@ system's centre of mass, so the eclipses come early or late by
 with nu the true anomaly of the third-body orbit (period P3, periastron T3) at the time of minimum.
 Mass function f(m3) = (a12 sin i)^3 / P3^2 (AU, years, solar masses).
 
-Apsidal motion, first order in e (Gimenez & Garcia-Pelayo 1983, i ~ 90 deg): with omega = omega0 + d_omega E,
-    T_I  = T0 + Ps E - (Pa / pi) e cos omega
-    T_II = T0 + Ps E + Pa / 2 + (Pa / pi) e cos omega
-so primary and secondary O-C swing in opposite directions over the apsidal period U = 360 / d_omega cycles.
-shortcut: first order in e; for e > ~0.1 the higher-order terms (and the inclination) matter.
+Apsidal motion: timeseries.apsidal's exact times of minima (Lacy 1992) at i = 90 deg, omega = omega0 + d_omega E;
+primary and secondary O-C swing in opposite directions over the apsidal period U = 360 / d_omega cycles.
 
-Both are fitted by searching the slow period on a grid (for a fixed period the model is linear in the rest,
-or nearly) and refining every parameter with least squares. On request (mcmc_steps > 0) the inference engine's
-chains around the least-squares solution give 68 % intervals of every parameter, e and omega included (as OCFit
-does); the least-squares errors come from a linearised covariance and miss how the parameters depend on each other.
+The least-squares solutions and their covariances come from timeseries.ltte (a global search without start values,
+then least squares) and timeseries.apsidal.fit (a grid over e and d_omega, then least squares); errors stay NaN
+where the covariance is singular. On request (mcmc_steps > 0) the inference engine's chains around the
+least-squares solution give 68 % intervals of every parameter (as OCFit does), with the priors of ui/oc_priors.
 """
 
 from dataclasses import dataclass
@@ -87,9 +84,9 @@ class ApsidalFit:
 
     def model_o_minus_c(self, e_cycles, kind="I"):
         e_cycles = np.asarray(e_cycles, float)
-        shift = 0.5 if kind == "II" else 0.0
-        e_int = e_cycles - shift
-        x = _apsidal(e_int, kind, self.t0, self.period, self.e, self.omega0, self.d_omega)
+        from .apsidal import times
+
+        x = times(e_cycles, self.t0, self.period, self.e, self.omega0, self.d_omega, secondary=kind == "II")
         return x - (self.ref_t0 + self.ref_period * e_cycles)
 
 
@@ -115,25 +112,6 @@ def _prepare(minima, t0_ref, period_ref):
 def _scale(chi2r, assumed):
     """Covariance factor: chi2r when all errors were assumed, else max(chi2r, 1) (scatter above the stated errors)."""
     return chi2r if assumed else max(chi2r, 1.0)
-
-
-def _covariance(sol, resid, assumed):
-    """Errors from J^T J with J by central differences at the solution, each step a hundredth of the error
-    least_squares' own Jacobian gives: that one (two-point, steps near rounding) carries the Kepler solver's
-    noise and gave T3 errors 8 times too small on a simulated orbit (MCMC and this agree)."""
-    x = sol.x
-    dof = max(1, len(sol.fun) - len(x))
-    chi2r = float(np.sum(sol.fun**2) / dof)
-    try:
-        rough = np.sqrt(np.clip(np.diag(np.linalg.inv(sol.jac.T @ sol.jac)), 0, None))
-        h = np.where(np.isfinite(rough) & (rough > 0), 0.01 * rough, 1e-6 * np.maximum(np.abs(x), 1e-3))
-        jac = np.column_stack(
-            [(resid(x + dx) - resid(x - dx)) / (2 * hi) for hi, dx in zip(h, np.diag(h), strict=True)]
-        )
-        cov = np.linalg.inv(jac.T @ jac) * _scale(chi2r, assumed)
-        return np.sqrt(np.clip(np.diag(cov), 0, None)), chi2r
-    except np.linalg.LinAlgError:
-        return np.full(len(x), np.nan), chi2r
 
 
 def _posterior(resid, x0, err, s, physical, steps, seed=1, ctx=None, priors=None):
@@ -203,75 +181,76 @@ def _use_posterior(fit, post):
     return fit
 
 
-def _eccentric_starts(times, errs, e, base, p3, t_mid, best=6):
-    """Starting points for eccentric orbits. The chi2 surface has a valley for nearly every orientation: 25 starts
-    at fixed (e, omega) all stopped in neighbouring valleys on a simulated e = 0.3 orbit (chi2 115 against 79 at
-    the truth). For fixed (P3, e, omega, mean anomaly) the model is linear in (T0, P, A), so a grid over those three
-    is cheap and finds the right valley; the least squares refine the best few."""
-    from ..models.eb import true_anomaly
-
-    w8 = 1 / errs
-    y = (times - base) * w8
-    m0 = np.radians(np.arange(0, 360, 10))[:, None]
-    t3 = t_mid - m0 / (2 * np.pi) * p3
-    found = []
-    for ecc in np.arange(0.05, 0.91, 0.05):
-        nu = true_anomaly(times[None, :], p3, t3, ecc)
-        for w in np.radians(np.arange(0, 180, 15)):  # omega + 180 is the same orbit with -A
-            tau = (1 - ecc**2) / (1 + ecc * np.cos(nu)) * np.sin(nu + w) + ecc * np.sin(w)
-            a = np.stack(np.broadcast_arrays(w8, e * w8, tau * w8), axis=-1)  # (m0, n, 3)
-            coef = np.linalg.solve(np.einsum("kni,knj->kij", a, a), np.einsum("kni,n->ki", a, y)[..., None])[..., 0]
-            chi2 = np.sum((np.einsum("kni,ki->kn", a, coef) - y) ** 2, axis=1)
-            for k in np.argsort(chi2)[:2]:
-                found.append((chi2[k], ecc, w, float(m0[k, 0]), coef[k]))
-    found.sort(key=lambda f: f[0])
-    out = []
-    for _, ecc, w, m, (c0, c1, amp) in found[:best]:
-        r = np.sqrt(ecc)
-        out.append((c0, c1, amp, np.log(p3), m, r * np.cos(w), r * np.sin(w)))
-    return out
+def _ltte_errors(r, e, assumed):
+    """Errors of LTTEFit's parameters from timeseries.ltte's covariance (one orbit, linear ephemeris), rescaled by
+    chi2r when every error was assumed (_scale); NaN where the covariance is singular."""
+    cov = r["cov"] * (_scale(r["chi2r"], assumed) / max(r["chi2r"], 1.0))
+    k = np.sqrt(_scale(r["chi2r"], assumed) / max(r["chi2r"], 1.0))
+    mid = float(np.round(np.median(e)))  # ltte's constant is at E = mid: T0 = c0 - mid P
+    t0_var = cov[0, 0] + mid**2 * cov[1, 1] - 2 * mid * cov[0, 1]
+    o = r["orbits"][0]
+    errors = {"t0": float(np.sqrt(np.clip(t0_var, 0, None))), "period": float(np.sqrt(np.clip(cov[1, 1], 0, None)))}
+    names = {"amplitude": "A", "p3": "P3", "t3": "T3", "e": "e", "omega": "omega"}
+    return errors | {mine: k * o[theirs + "_err"] for mine, theirs in names.items()}, cov
 
 
 def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None, priors=None):
-    """Linear ephemeris + light-travel-time orbit of a third body."""
-    from scipy.optimize import least_squares
+    """Linear ephemeris + light-travel-time orbit of a third body: timeseries.ltte's global search (no start
+    values) and least squares; on request the inference engine's chains around that solution (_posterior)."""
+    from . import ltte
 
     times, errs, _, e, assumed = _prepare(minima, t0_ref, period_ref)
     if len(times) < 8:
         raise ValueError("need at least 8 minima for a third-body orbit")
     base = t0_ref + period_ref * e
-    span = times.max() - times.min()
-    lo, hi = p3_range or (max(20 * period_ref, span / 20), 2 * span)
-    best = None
-    for p3 in np.geomspace(lo, hi, 300):  # circular orbit: linear in (T0, P, A cos, A sin)
-        ph = 2 * np.pi * times / p3
-        a = np.column_stack([np.ones_like(e), e, np.sin(ph), np.cos(ph)]) / errs[:, None]
-        coef, *_ = np.linalg.lstsq(a, (times - base) / errs, rcond=None)
-        chi2 = np.sum((a @ coef - (times - base) / errs) ** 2)
-        if best is None or chi2 < best[0]:
-            best = (chi2, p3, coef)
-    _, p3, coef = best
-    amp = float(np.hypot(coef[2], coef[3]))
-    phase0 = np.arctan2(coef[3], coef[2])  # A sin(2 pi t/P3 + phase0) = A sin(nu + omega) for e = 0
-    t3_start = -phase0 / (2 * np.pi) * p3
+    r = ltte.search(times, e, errs, p3_range=p3_range)
+    o = r["orbits"][0]
+    errors, cov = _ltte_errors(r, e, assumed)
+    fit = LTTEFit(
+        t0=r["T0"],
+        period=r["P"],
+        amplitude=o["A"],
+        p3=o["P3"],
+        t3=o["T3"],
+        e=o["e"],
+        omega=o["omega"],
+        errors=errors,
+        chi2r=r["chi2r"],
+        epochs=e,
+        o_minus_c=times - base,
+        residuals=np.asarray(r["residuals"], float),
+        ref_t0=t0_ref,
+        ref_period=period_ref,
+    )
+    if mcmc_steps:
+        _ltte_posterior(fit, times, errs, base, cov, assumed, mcmc_steps, ctx, priors)
+    return fit
 
+
+def _ltte_posterior(fit, times, errs, base, cov, assumed, steps, ctx, priors):
+    """_posterior in the sampled parameters (T0 and P offsets, A, ln P3, the mean anomaly at t_mid, √e cos ω,
+    √e sin ω), started at the least-squares solution."""
     t_mid = float(np.median(times))
+    e = fit.epochs
+    m_ref = 2 * np.pi * (t_mid - fit.t3) / fit.p3
+    turns = 2 * np.pi * np.floor(m_ref / (2 * np.pi))  # T3 is the periastron after t_mid - P3
+    w = np.radians(fit.omega)
+    x0 = np.array([fit.t0 - fit.ref_t0, fit.period - fit.ref_period, fit.amplitude, np.log(fit.p3), m_ref,
+                   np.sqrt(fit.e) * np.cos(w), np.sqrt(fit.e) * np.sin(w)])  # fmt: skip
+    err = fit.errors
+    sc = np.sqrt(np.clip(np.diag(cov)[5:7], 0, None))  # ltte's √e cos ω, √e sin ω
+    scale = np.array([err["t0"], err["period"], err["amplitude"], err["p3"] / fit.p3,
+                      2 * np.pi * err["t3"] / fit.p3, *sc])  # fmt: skip
 
     def resid(x):  # periastron as the mean anomaly m0 at t_mid: well scaled, no wrapping by whole orbits
         dt0, dp, a3, lp3, m0, sec, ses = x
         ecc = sec**2 + ses**2
         if ecc >= 0.95:
             return np.full(len(times), 1e6)
-        w = np.degrees(np.arctan2(ses, sec))
         t3 = t_mid - m0 / (2 * np.pi) * np.exp(lp3)
-        return (times - (base + dt0 + dp * e + _tau(times, a3, np.exp(lp3), t3, ecc, w))) / errs
-
-    m_circ = 2 * np.pi * (t_mid - t3_start) / p3
-    starts = [(coef[0], coef[1], amp, np.log(p3), m_circ, 0.0, 0.0)]
-    starts += _eccentric_starts(times, errs, e, base, p3, t_mid)
-    sol = min((least_squares(resid, s, x_scale="jac") for s in starts), key=lambda r: np.sum(r.fun**2))
-    err, chi2r = _covariance(sol, resid, assumed)
-    turns = 2 * np.pi * np.floor(sol.x[4] / (2 * np.pi))  # T3 is the periastron after t_mid - P3
+        return (
+            times - (base + dt0 + dp * e + _tau(times, a3, np.exp(lp3), t3, ecc, np.degrees(np.arctan2(ses, sec))))
+        ) / errs
 
     def physical(x):
         dt0, dp, a3, lp3, m0, sec, ses = x
@@ -280,8 +259,8 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None, 
             a3, omega = -a3, omega + 180
         p3 = np.exp(lp3)
         return {
-            "t0": t0_ref + dt0,
-            "period": period_ref + dp,
+            "t0": fit.ref_t0 + dt0,
+            "period": fit.ref_period + dp,
             "amplitude": a3,
             "p3": p3,
             "t3": t_mid - (m0 - turns) / (2 * np.pi) * p3,
@@ -290,68 +269,42 @@ def fit_ltte(minima, t0_ref, period_ref, p3_range=None, mcmc_steps=0, ctx=None, 
             "f_m3": (a3 * AU_PER_LIGHT_DAY) ** 3 / (p3 / DAYS_PER_YEAR) ** 2,
         }
 
-    best = {k: float(v) for k, v in physical(sol.x).items() if k != "f_m3"}
-    p3v = best["p3"]
-    fit = LTTEFit(
-        **best,
-        errors={
-            "t0": err[0],
-            "period": err[1],
-            "amplitude": err[2],
-            "p3": p3v * err[3],
-            "t3": p3v * err[4] / (2 * np.pi),
-        },
-        chi2r=chi2r,
-        epochs=e,
-        o_minus_c=times - base,
-        residuals=sol.fun * errs,
-        ref_t0=t0_ref,
-        ref_period=period_ref,
-    )
-    if mcmc_steps:
-        post = _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx, priors=priors)
-        _use_posterior(fit, post)
-    return fit
-
-
-def _apsidal(e_int, kinds, t0, ps, ecc, omega0, d_omega):
-    w = np.radians(omega0 + d_omega * e_int)
-    pa = ps / (1 - d_omega / 360.0)  # anomalistic period
-    sign = np.where(np.asarray(kinds) == "II", 1.0, -1.0)
-    return t0 + ps * e_int + np.where(sign > 0, pa / 2, 0.0) + sign * pa / np.pi * ecc * np.cos(w)
+    post = _posterior(resid, x0, scale, _scale(fit.chi2r, assumed), physical, steps, ctx=ctx, priors=priors)
+    return _use_posterior(fit, post)
 
 
 def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None, priors=None):
-    """Apsidal motion from primary and secondary minima (first order in e, see the module text)."""
-    from scipy.optimize import least_squares
+    """Apsidal motion from primary and secondary minima: timeseries.apsidal's exact times of minima (i = 90°; the
+    window has no inclination field), its grid over e and ω̇ and least squares; MCMC on request (_posterior)."""
+    from . import apsidal
 
-    times, errs, kinds, e, assumed = _prepare(minima, t0_ref, period_ref)
-    if (kinds == "I").sum() < 3 or (kinds == "II").sum() < 3:
-        raise ValueError("apsidal motion needs at least 3 primary and 3 secondary minima")
-    e_int = np.where(kinds == "II", e - 0.5, e)
-    sign = np.where(kinds == "II", 1.0, -1.0)
-    span = e_int.max() - e_int.min()
-    best = None
-    for dw in np.geomspace(360 / (20 * span), 360 / (span / 5), 400):  # linear in T0, Ps, e cos w0, e sin w0
-        ph = np.radians(dw * e_int)
-        pa_pi = period_ref / np.pi
-        cols = [np.ones_like(e_int), e_int, sign * pa_pi * np.cos(ph), -sign * pa_pi * np.sin(ph)]
-        a = np.column_stack(cols) / errs[:, None]
-        y = (times - np.where(kinds == "II", period_ref / 2, 0.0)) / errs
-        coef, *_ = np.linalg.lstsq(a, y, rcond=None)
-        chi2 = np.sum((a @ coef - y) ** 2)
-        if best is None or chi2 < best[0]:
-            best = (chi2, dw, coef)
-    _, dw, (t0, ps, ec, es) = best
-
-    rel = times - t0_ref  # T0 as an offset: at 2.4e6 the finite-difference steps of the fit are hours
+    times, errs, _, e, assumed = _prepare(minima, t0_ref, period_ref)
+    r = apsidal.fit(e, times, errs)
+    k = np.sqrt(_scale(r["chi2r"], assumed) / max(r["chi2r"], 1.0))  # assumed errors: the scatter sets them
+    names = {"t0": "T0", "period": "Ps", "e": "e", "omega0": "omega0", "d_omega": "d_omega"}
+    errors = {mine: k * r[theirs + "_err"] for mine, theirs in names.items()}
+    errors["u_years"] = k * apsidal.derived(r)["U_years_err"]
+    fit = ApsidalFit(
+        t0=r["T0"],
+        period=r["Ps"],
+        e=r["e"],
+        omega0=r["omega0"],
+        d_omega=r["d_omega"],
+        errors=errors,
+        chi2r=r["chi2r"],
+        epochs=e,
+        o_minus_c=times - (t0_ref + period_ref * e),
+        residuals=-np.asarray(r["residuals"], float),  # apsidal.fit's are model − observed
+        ref_t0=t0_ref,
+        ref_period=period_ref,
+    )
+    if not mcmc_steps:
+        return fit
+    rel = times - t0_ref  # T0 as an offset: at 2.4e6 the finite-difference steps are hours
 
     def resid(x):
         w = np.degrees(np.arctan2(x[3], x[2]))
-        return (rel - _apsidal(e_int, kinds, x[0], x[1], np.hypot(x[2], x[3]), w, x[4])) / errs
-
-    sol = least_squares(resid, (t0 - t0_ref, ps, ec, es, dw), x_scale="jac")
-    err, chi2r = _covariance(sol, resid, assumed)
+        return (apsidal.times(e, x[0], x[1], np.hypot(x[2], x[3]), w, x[4]) - rel) / errs
 
     def physical(x):
         t0, ps, ec, es, dw = x
@@ -364,21 +317,11 @@ def fit_apsidal(minima, t0_ref, period_ref, mcmc_steps=0, ctx=None, priors=None)
             "u_years": 360.0 / dw * ps / DAYS_PER_YEAR if dw else np.inf,
         }
 
-    best = {k: float(v) for k, v in physical(sol.x).items() if k != "u_years"}
-    fit = ApsidalFit(
-        **best,
-        errors={"t0": err[0], "period": err[1], "d_omega": err[4]},
-        chi2r=chi2r,
-        epochs=e,
-        o_minus_c=times - (t0_ref + period_ref * e),
-        residuals=sol.fun * errs,
-        ref_t0=t0_ref,
-        ref_period=period_ref,
-    )
-    if mcmc_steps:
-        post = _posterior(resid, sol.x, err, _scale(chi2r, assumed), physical, mcmc_steps, ctx=ctx, priors=priors)
-        _use_posterior(fit, post)
-    return fit
+    w0 = np.radians(fit.omega0)
+    x0 = np.array([fit.t0 - t0_ref, fit.period, fit.e * np.cos(w0), fit.e * np.sin(w0), fit.d_omega])
+    scale = np.array([errors["t0"], errors["period"], errors["e"], errors["e"], errors["d_omega"]])
+    post = _posterior(resid, x0, scale, _scale(fit.chi2r, assumed), physical, mcmc_steps, ctx=ctx, priors=priors)
+    return _use_posterior(fit, post)
 
 
 def to_dict(fit):

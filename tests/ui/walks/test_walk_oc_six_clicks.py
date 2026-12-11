@@ -40,7 +40,7 @@ def _flow(walk, tmp_path):
     h.click("fit_button")  # 3: the linear ephemeris first
     h.wait(lambda: page.fit_result is not None)
     h.click("ltte")  # 4
-    h.click("fit_button")  # 5
+    h.click("fit_button", budget=10.0)  # 5: a global search (plans/oc.md OC-6: < 10 s), scipy.stats loaded first
     h.wait(lambda: hasattr(page.fit_result, "p3"))
     h.answer(out)
     h.click("results_button")  # 6

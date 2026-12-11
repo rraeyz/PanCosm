@@ -41,11 +41,12 @@ def _mean_anomaly(nu, e):
     return ecc - e * np.sin(ecc) + 2 * np.pi * turns
 
 
-def times(epochs, t0, ps, e, omega0, d_omega, incl=90.0):
+def times(epochs, t0, ps, e, omega0, d_omega, incl=90.0, secondary=None):
     """Exact times of minima; epochs: integers for primaries, half-integers for secondaries. T0 is the primary at
-    E = 0, Pₛ the sidereal period (days), ω̇ in degrees per cycle."""
+    E = 0, Pₛ the sidereal period (days), ω̇ in degrees per cycle. secondary: the branch of every epoch instead
+    (for a model curve over continuous epochs; the secondary's cycle is still epoch − 0.5)."""
     ep = np.asarray(epochs, float)
-    secondary = np.abs(ep % 1 - 0.5) < 1e-6
+    secondary = np.abs(ep % 1 - 0.5) < 1e-6 if secondary is None else np.broadcast_to(secondary, ep.shape)
     cycle = np.where(secondary, ep - 0.5, ep)
     pa = ps / (1 - d_omega / 360.0)
     w = np.radians(omega0 + d_omega * cycle)
@@ -100,8 +101,11 @@ def fit(epochs, observed, errors, incl=90.0, e_grid=None, rate_grid=None, start=
                         x_scale="jac", xtol=1e-14, ftol=1e-14)  # fmt: skip
     chi2 = float(np.sum(sol.fun**2))
     chi2r = chi2 / max(len(t) - 5, 1)
-    cov = np.linalg.inv(sol.jac.T @ sol.jac) * max(chi2r, 1.0)
-    err_p = np.sqrt(np.diag(cov))
+    try:
+        cov = np.linalg.inv(sol.jac.T @ sol.jac) * max(chi2r, 1.0)
+    except np.linalg.LinAlgError:  # the minima do not constrain the model: no errors rather than made-up ones
+        cov = np.full((5, 5), np.nan)
+    err_p = np.sqrt(np.clip(np.diag(cov), 0, None))
     names = ("T0", "Ps", "e", "omega0", "d_omega")
     out = {n: float(v) for n, v in zip(names, sol.x, strict=True)}
     out["T0"] += t_ref
