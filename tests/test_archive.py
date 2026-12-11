@@ -75,7 +75,8 @@ def test_mission_step_with_a_mocked_archive(tmp_path, monkeypatch):
     fake = FakeObservations()
     real = archive.download
     monkeypatch.setattr(archive, "download", lambda *a, **k: real(*a, observations=fake, **k))
-    out = execute("timeseries.mission_lc", {"target": "AI Dra", "folder": str(tmp_path)}, {}, Ctx())["light_curve"]
+    folder = str(tmp_path / "archive")  # not there yet: the first download makes it
+    out = execute("timeseries.mission_lc", {"target": "AI Dra", "folder": folder}, {}, Ctx())["light_curve"]
     assert len(out["time"]) == 489 and out["source"] == "TESS 0"  # the SPOC light curve; TESS-SPOC only without it
 
 

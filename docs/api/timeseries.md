@@ -116,7 +116,7 @@ the internet); products: the obs_ids chosen from timeseries.mission_products, el
 inputs:      target, folder
 outputs:     light_curve
   target  (text)  Target
-  folder  (folder)  Folder of the night's frames
+  folder  (new_folder)  Folder the light curves are saved in
   light_curve  (file)  Light curve
 parameters (default):
   mission = "TESS"  (choice, one of TESS, Kepler, K2)  Mission: The space telescope whose light curves are fetched

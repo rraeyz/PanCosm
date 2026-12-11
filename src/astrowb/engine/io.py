@@ -91,6 +91,9 @@ INPUTS = {
     "velocities": IO("object", QT_TRANSLATE_NOOP("Steps", "Radial velocities (time, rv, rv_err)")),
     # the same name, another meaning in one step
     "sample.night.folder": IO("new_folder", QT_TRANSLATE_NOOP("Steps", "Folder for the practice data")),
+    "timeseries.mission_lc.folder": IO(
+        "new_folder", QT_TRANSLATE_NOOP("Steps", "Folder the light curves are saved in")
+    ),
 }
 
 
