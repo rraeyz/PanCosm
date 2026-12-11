@@ -451,7 +451,7 @@ class ObservePage(DeviceControls, SequenceActions, Undoable, QWidget):
         job = st["job"]
         if job["name"]:
             done = not job["running"] and not job["error"]  # a slew or park reports no progress of its own
-            text = f"{job['name']}: {100 if done else int(100 * job['progress'])}% {job['message']}"
+            text = f"{self._job_name(job['name'])}: {100 if done else int(100 * job['progress'])}% {job['message']}"
             if job["error"]:
                 text += "\n" + self.tr("Stopped: {e}").format(e=translate(job["error"]))
             elif not job["running"] and job.get("result"):
@@ -462,6 +462,22 @@ class ObservePage(DeviceControls, SequenceActions, Undoable, QWidget):
             self.job.setText(text)
         self.log.setPlainText("\n".join(st["log"]))
         self._show_devices(st)
+
+    def _job_name(self, name):
+        """The observatory's job key (devices/server.py) in the window's language; an unknown one as it is."""
+        names = {
+            "slew": self.tr("Slew"),
+            "sequence": self.tr("Sequence"),
+            "centre": self.tr("Centring"),
+            "polar alignment": self.tr("Polar alignment"),
+            "preview": self.tr("Preview"),
+            "filter": self.tr("Filter change"),
+            "park": self.tr("Park"),
+            "sky flats": self.tr("Sky flats"),
+            "panel flats": self.tr("Panel flats"),
+            "autofocus": self.tr("Autofocus"),
+        }
+        return names.get(name, name)
 
     def _post(self, path, body=None):
         if self.client is None:

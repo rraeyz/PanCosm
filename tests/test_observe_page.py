@@ -66,7 +66,7 @@ def test_connect_slew_sequence_and_safety_display(page, qtbot, tmp_path):
             }
         }
     )
-    assert p.job.text() == "slew: 100% \nFinished."  # not "0 %" and "0 frames" after a slew
+    assert p.job.text() == "Slew: 100% \nFinished."  # not "0 %" and "0 frames" after a slew; the job key named
     p.seq_name.setText("darks")
     p.exposures.cellWidget(0, 0).setCurrentText("dark")
     p.exposures.cellWidget(0, 2).setValue(0.01)

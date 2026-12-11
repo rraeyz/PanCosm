@@ -14254,6 +14254,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="157"/>
+        <location filename="../../ui/observe_page.py" line="469"/>
         <source>Slew</source>
         <translation>Yönel</translation>
     </message>
@@ -14274,6 +14275,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="167"/>
+        <location filename="../../ui/observe_page.py" line="472"/>
         <source>Polar alignment</source>
         <translation>Kutup hizalama</translation>
     </message>
@@ -14284,6 +14286,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_buttons.py" line="12"/>
+        <location filename="../../ui/observe_page.py" line="475"/>
         <source>Park</source>
         <translation>Park et</translation>
     </message>
@@ -14314,6 +14317,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_buttons.py" line="29"/>
+        <location filename="../../ui/observe_page.py" line="478"/>
         <source>Autofocus</source>
         <translation>Otomatik odak</translation>
     </message>
@@ -14329,6 +14333,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="198"/>
+        <location filename="../../ui/observe_page.py" line="470"/>
         <location filename="../../ui/stage_boxes.py" line="288"/>
         <source>Sequence</source>
         <translation>Çekim sırası</translation>
@@ -14541,6 +14546,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="303"/>
+        <location filename="../../ui/observe_page.py" line="476"/>
         <source>Sky flats</source>
         <translation>Gökyüzü flatları</translation>
     </message>
@@ -14551,6 +14557,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_page.py" line="311"/>
+        <location filename="../../ui/observe_page.py" line="477"/>
         <source>Panel flats</source>
         <translation>Panel flatları</translation>
     </message>
@@ -14591,6 +14598,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../ui/observe_devices.py" line="69"/>
+        <location filename="../../ui/observe_page.py" line="473"/>
         <source>Preview</source>
         <translation>Önizleme</translation>
     </message>
@@ -14746,87 +14754,97 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Bitti.</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="468"/>
+        <location filename="../../ui/observe_page.py" line="471"/>
+        <source>Centring</source>
+        <translation>Ortalama</translation>
+    </message>
+    <message>
+        <location filename="../../ui/observe_page.py" line="474"/>
+        <source>Filter change</source>
+        <translation>Filtre değişimi</translation>
+    </message>
+    <message>
+        <location filename="../../ui/observe_page.py" line="484"/>
         <source>Connect first.</source>
         <translation>Önce bağlanın.</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="475"/>
+        <location filename="../../ui/observe_page.py" line="491"/>
         <source>Refused: {e}</source>
         <translation>Reddedildi: {e}</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="483"/>
+        <location filename="../../ui/observe_page.py" line="499"/>
         <source>Coordinates not understood: {t}</source>
         <translation>Koordinat anlaşılamadı: {t}</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="502"/>
+        <location filename="../../ui/observe_page.py" line="518"/>
         <source>Centred to {e:.0f} arcsec after {n} frames.</source>
         <translation>{n} karede {e:.0f} yay saniyesine kadar ortalandı.</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="504"/>
+        <location filename="../../ui/observe_page.py" line="520"/>
         <source>lower the axis by {v:.1f}′</source>
         <translation>ekseni {v:.1f}′ indirin</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="504"/>
+        <location filename="../../ui/observe_page.py" line="520"/>
         <source>raise the axis by {v:.1f}′</source>
         <translation>ekseni {v:.1f}′ yükseltin</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="505"/>
+        <location filename="../../ui/observe_page.py" line="521"/>
         <source>turn it west by {v:.1f}′</source>
         <translation>{v:.1f}′ batıya çevirin</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="505"/>
+        <location filename="../../ui/observe_page.py" line="521"/>
         <source>turn it east by {v:.1f}′</source>
         <translation>{v:.1f}′ doğuya çevirin</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="506"/>
+        <location filename="../../ui/observe_page.py" line="522"/>
         <source>Polar axis off by {t:.1f}′: {alt}, {az}.</source>
         <translation>Kutup ekseni {t:.1f}′ kaymış: {alt}, {az}.</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="526"/>
+        <location filename="../../ui/observe_page.py" line="542"/>
         <source>light: the sky; dark: shutter closed, as long as the lights; bias: the shortest exposure, shutter closed; flat: an evenly lit field</source>
         <translation>light: gökyüzü; dark: örtücü kapalı, light&apos;lar kadar uzun; bias: en kısa poz, örtücü kapalı; flat: düzgün aydınlatılmış alan</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="537"/>
+        <location filename="../../ui/observe_page.py" line="553"/>
         <source>Exposure time of each frame in seconds</source>
         <translation>Her karenin poz süresi, saniye</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="545"/>
+        <location filename="../../ui/observe_page.py" line="561"/>
         <source>How many frames</source>
         <translation>Kaç kare</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="545"/>
+        <location filename="../../ui/observe_page.py" line="561"/>
         <source>Binning: 1 is full resolution, 2 adds 2×2 pixels</source>
         <translation>Binning: 1 tam çözünürlük, 2 ise 2×2 pikseli toplar</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="581"/>
+        <location filename="../../ui/observe_page.py" line="597"/>
         <source>change an exposure row</source>
         <translation>poz satırını değiştir</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="591"/>
+        <location filename="../../ui/observe_page.py" line="607"/>
         <source>Row {row}: gain, offset and read-out mode are whole numbers</source>
         <translation>Satır {row}: kazanç, ofset ve okuma modu tam sayıdır</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="598"/>
+        <location filename="../../ui/observe_page.py" line="614"/>
         <source>Row {row}: sub-frame is x, y, width, height in pixels</source>
         <translation>Satır {row}: alt kare piksel cinsinden x, y, genişlik, yükseklik olmalı</translation>
     </message>
     <message>
-        <location filename="../../ui/observe_page.py" line="631"/>
+        <location filename="../../ui/observe_page.py" line="647"/>
         <source>The rotator angle must be a number of degrees.</source>
         <translation>Rotator açısı derece cinsinden bir sayı olmalı.</translation>
     </message>
@@ -26602,7 +26620,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     <message>
         <location filename="../../photometry/steps.py" line="826"/>
         <source>A FITS header with the field&apos;s WCS, used instead of the image&apos;s own</source>
-        <translation>Alanın WCS'ini taşıyan bir FITS başlığı; görüntünün kendi WCS'i yerine kullanılır</translation>
+        <translation>Alanın WCS&apos;ini taşıyan bir FITS başlığı; görüntünün kendi WCS&apos;i yerine kullanılır</translation>
     </message>
     <message>
         <location filename="../../photometry/steps.py" line="837"/>
