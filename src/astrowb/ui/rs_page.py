@@ -243,6 +243,8 @@ class RemoteSensingPage(QWidget):
                     "{name}: min {min:.4g}, median {median:.4g}, max {max:.4g}, mean {mean:.4g} ± {std:.4g}"
                 ).format(name=name, **st)
             )
+        else:  # all NaN or infinite (a division by zero): "Working…" stayed and read as still busy
+            self.status.setText(self.tr("{name}: no valid pixels (a division by zero, or no data)").format(name=name))
 
     def _preset(self, i):
         if i == 0:

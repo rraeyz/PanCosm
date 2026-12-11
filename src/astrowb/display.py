@@ -52,8 +52,8 @@ def display_limits(data: np.ndarray, interval: str = "zscale") -> tuple[float, f
         lo, hi = min(lo, med - 2 * step), max(hi, med + 16 * step)  # sky dark grey, the stars above it white
     if interval == "minmax":  # extremes must come from every pixel, not a sample
         lo, hi = np.nanmin(data), np.nanmax(data)
-    if not hi > lo:
-        hi = lo + 1
+    if not hi > lo:  # + 1 is lost next to a huge value (an infinity made finite): a later 0 / 0
+        hi = lo + max(1.0, abs(lo) * 1e-6)
     return float(lo), float(hi)
 
 
@@ -64,7 +64,7 @@ def to_display(data: np.ndarray, interval: str = "zscale", stretch: str = "linea
         return np.zeros(data.shape, np.uint8)
     lo, hi = limits if limits else display_limits(data, interval)
     if not hi > lo:
-        hi = lo + 1
+        hi = lo + max(1.0, abs(lo) * 1e-6)
     # Measured on 60 MP: evaluating log/asinh per pixel took 1-3 s; a 16-bit lookup table is far faster.
     lut = np.rint(STRETCHES[stretch]()(np.linspace(0, 1, LUT_SIZE), clip=True) * 255).astype(np.uint8)
     out = np.empty(data.shape, np.uint8)

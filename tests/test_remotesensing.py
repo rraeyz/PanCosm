@@ -235,3 +235,16 @@ def test_a_scene_larger_than_the_free_memory_is_read_by_rows(tmp_path, monkeypat
     np.testing.assert_array_equal(sc.band(2), whole_r.band(2))
     assert sc.pixel(300, 400).tolist() == whole_r.bands[:, 400, 300].tolist()
     assert sc.map_xy(0.5, 0.5) == whole_r.map_xy(0.5, 0.5)
+
+
+def test_a_band_without_a_finite_pixel_says_so(tmp_path, qtbot):
+    from astrowb.ui.rs_page import RemoteSensingPage
+
+    path, _, _ = scene(tmp_path)
+    page = RemoteSensingPage()
+    qtbot.addWidget(page)
+    page.open(str(path))
+    page.status.setText("Working…")
+    page.raster.bands[0][:] = np.inf  # B1 / 0 everywhere
+    page._show("B1")
+    assert "no valid pixels" in page.status.text()
