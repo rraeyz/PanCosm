@@ -372,7 +372,10 @@ its stage.
 - **Files:** `stars/{catalogues,sed,isochrones,star}.py`, data-pack entries, UI star panel, tests, guide 09.
 
 ### EXO-7. The global fit  (P1)
-**partial** — done (2026-11-12): `exoplanets/global_fit.py`: the likelihood written data set by data set in the
+**partial** — (2026-12-11) without velocities e, ω and K are held at the start (circular): transits alone let e pull
+a/R★ off (WASP-12 b, four TESS transits: a/R★ 5.6 ± 9.5 before, 3.12 ± 0.14 after), test
+`test_exo_global.py::test_transits_alone_keep_the_orbit_circular`.
+Done (2026-11-12): `exoplanets/global_fit.py`: the likelihood written data set by data set in the
 module text (transit nights with a baseline polynomial solved by least squares, velocity instruments with γ solved
 exactly and a sampled jitter, flat bounds); planets (P, tc, k, ln a/R★, b at transit, √e cos ω, √e sin ω, K) shared
 by every set; a least-squares start (x_scale="jac" stalled where tc and e start at 0), then the shared engine's

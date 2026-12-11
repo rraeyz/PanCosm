@@ -209,7 +209,10 @@ W UMa shape, the speed check.
 - **Files:** `timeseries/timing_methods.py`, `minima.py`, steps, UI timing panel, tests, guide 07 and 13.
 
 ### OC-3. Many minima from long or sparse series  (P1)
-**partial** — done (2026-11-12): `timeseries/etv.py`: `template_from_fold` (the folded curve around each kind of
+**partial** — (2026-12-11) `template_from_fold` zeroes the template at its own minimum (Kwee–van Woerden), so the
+times no longer carry the error of the T0 they were folded on (WASP-12 b TESS: 17 min off before; with it
+dP/dt −33 ± 13 ms/yr from TESS alone), test `test_etv.py::test_times_do_not_carry_the_error_of_the_t0_given`.
+Done (2026-11-12): `timeseries/etv.py`: `template_from_fold` (the folded curve around each kind of
 minimum, binned median, smoothed; or folded on given per-eclipse times), `time_by_template` (shift, depth scale and
 a straight baseline by least squares, error from the covariance scaled by χ²ᵣ), `eclipse_times` (dense data: every
 eclipse, the template rebuilt once from the first pass's times) and `chunk_times` (sparse data: the in-eclipse
