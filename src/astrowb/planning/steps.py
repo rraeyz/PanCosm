@@ -90,6 +90,7 @@ def night_step(inputs, params, ctx):
                             "end": e.end.jd if e.end else None,
                             "alt_mid": e.alt_mid,
                             "full": e.fully_observable,
+                            "seen": e.seen,
                         },
                         t,
                     )

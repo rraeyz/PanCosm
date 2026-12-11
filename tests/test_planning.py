@@ -65,6 +65,15 @@ def test_events_found_and_timed():
     assert [e.kind for e in ev2] == ["secondary"]
 
 
+def test_an_event_with_the_star_below_the_horizon_is_not_seen():
+    """NY Vir from TUG on 2018-07-12: three minima in the dark, at about 30°, 2° and -27° altitude."""
+    star = SkyCoord(204.70046, -2.03031, unit="deg")
+    dusk, dawn = night(ANKARA, "2018-07-12")
+    ev = events(2452500.0593, 0.101015971, star, ANKARA, dusk, dawn, duration_d=0.04)
+    assert [e.alt_mid > 20 for e in ev] == [True, False, False]
+    assert [e.seen for e in ev] == [True, False, False] and not any(e.fully_observable for e in ev[1:])
+
+
 def test_resolver_coordinates_cache_and_offline(tmp_path):
     from astrowb.planning.targets import Resolver, Target, TargetError
 

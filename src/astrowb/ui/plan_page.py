@@ -672,7 +672,7 @@ class PlanPage(Undoable, QWidget):
                     fmt(e["mid"]) + _uncertainty(e),
                     local(e["mid"]),
                     fmt(e["end"]),
-                    self.tr("yes") if e["full"] else self.tr("partly"),
+                    self.tr("yes") if e["full"] else self.tr("partly") if e.get("seen", True) else self.tr("no"),
                 )
             ):
                 self.events.setItem(r, c, QTableWidgetItem(v))

@@ -21475,6 +21475,11 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation>Ningún objeto está lo bastante alto durante las horas oscuras.</translation>
     </message>
     <message>
+        <location filename="../../ui/plan_page.py" line="675"/>
+        <source>no</source>
+        <translation type="unfinished">no</translation>
+    </message>
+    <message>
         <location filename="../../ui/plan_page.py" line="681"/>
         <source>Astronomical night: {dusk} – {dawn} UTC ({ldusk} – {ldawn} local, UTC{off}); {n} events.</source>
         <translation>Noche astronómica: {dusk} – {dawn} UTC ({ldusk} – {ldawn} local, UTC{off}); {n} eventos.</translation>

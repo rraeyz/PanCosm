@@ -110,6 +110,7 @@ class Event:
     end: Time | None
     alt_mid: float
     fully_observable: bool  # start..end in the dark with altitude >= min_alt
+    seen: bool = True  # start, mid or end in the dark with altitude >= min_alt (else: below the horizon or in daylight)
 
 
 def events(t0_bjd, period, coord, site, dusk, dawn, duration_d=None, secondary=False, min_alt=20.0):
@@ -137,7 +138,8 @@ def events(t0_bjd, period, coord, site, dusk, dawn, duration_d=None, secondary=F
             check = Time([start or mid, mid, end or mid])
             alt = altitudes(coord, check, site)
             full = bool(np.all(alt >= min_alt) and check[0] >= dusk and check[-1] <= dawn)
-            out.append(Event(kind, mid, start, end, float(alt[1]), full))
+            seen = bool(np.any((alt >= min_alt) & (check >= dusk) & (check <= dawn)))
+            out.append(Event(kind, mid, start, end, float(alt[1]), full, seen))
     return sorted(out, key=lambda e: e.mid.jd)
 
 
