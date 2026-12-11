@@ -82,6 +82,20 @@ def find_solver() -> tuple[str, list[str]] | None:
     return ("astrometry.net", [exe]) if exe else None
 
 
+def _primary_copy(path, tmp):
+    """The image as a one-HDU file when it is in an extension (a calibrated SCI/VAR/DQ frame, a .fz): the solvers
+    read the primary HDU only (astrometry.net stopped at "image2pnm ... return value 255" on a calibrated frame)."""
+    from .io.fits import find_image_hdu
+
+    with fits.open(path) as hdul:
+        i = find_image_hdu(hdul)
+        if i == 0:
+            return path
+        copy = Path(tmp) / "image.fits"
+        fits.PrimaryHDU(hdul[i].data, hdul[i].header).writeto(copy)
+    return copy
+
+
 def solve(
     path, solver=None, ra_deg=None, dec_deg=None, radius_deg=30.0, fov_deg=0.0, timeout=600, scale_arcsec=None
 ) -> fits.Header:
@@ -93,6 +107,7 @@ def solve(
     kind, argv = solver
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / "solution"
+        path = _primary_copy(path, tmp)
         if kind == "astap":
             cmd = argv + [
                 "-f",

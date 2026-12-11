@@ -86,3 +86,20 @@ def test_solve_step_writes_a_copy(tmp_path, image, monkeypatch):
     assert out["solved"].endswith("img_wcs.fits")
     assert fits.getheader(out["solved"])["CRVAL1"] == 31.04
     assert fits.getheader(image)["CRVAL1"] == 1.0  # original untouched
+
+
+def test_an_image_in_an_extension_is_given_to_the_solver_as_a_primary_hdu(tmp_path):
+    """A calibrated frame keeps its pixels in SCI; the solvers read the primary HDU only."""
+    p = tmp_path / "cal.fits"
+    sci = fits.ImageHDU(np.ones((60, 80), np.float32), name="SCI")
+    fits.HDUList([fits.PrimaryHDU(), sci, fits.ImageHDU(np.zeros((60, 80), np.float32), name="VAR")]).writeto(p)
+    seen = []
+    script = tmp_path / "fake_seen.py"
+    script.write_text(
+        FAKE.format(kind="astrometry")
+        + "\nfrom astropy.io import fits as f\n"
+        + "open(sys.argv[0] + '.shape', 'w').write(str(f.open(args[-1])[0].shape))\n"
+    )
+    astrometry.solve(p, ("astrometry.net", [sys.executable, str(script)]))
+    seen.append((tmp_path / "fake_seen.py.shape").read_text())
+    assert seen == ["(60, 80)"]

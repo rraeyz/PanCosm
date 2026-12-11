@@ -177,7 +177,8 @@ Order of work: AST-W, then P1: 1, 3, 4, 6; P2: 2, 5, 7, 8; P3: 9, 10, 11.
 - **Measured 2026-12-11 (by hand, Astrometry window):** Eros on the three LCO frames with the frames' own WCS:
   0.37–0.40″ from Horizons (RA cos Dec +0.26…+0.31″, Dec +0.25…+0.26″), the same offset Gaia DR3 stars (epoch
   propagated) show on that WCS (+0.23″, +0.25″, RMS 0.05″, 43 stars): the timing is right; the refit on Gaia (AST-3)
-  is what removes the offset.
+  is what removes the offset. Solved again here (astrometry.net 4200 indexes, `astrometry.solve` + Gaia refit, WCS
+  removed from the frames first): Eros 0.06″, 0.11″, 0.03″ from Horizons (Gaia rms 0.06–0.19″, 135–144 stars).
 - **Accept:** Eros on the LCO frames: O − C against JPL Horizons RMS ≤ 0.15″ with no systematic offset above 0.1″
   (our timing and reduction are right); a synthetic trailed object (trail 6 FWHM): mid-point within 0.1 px.
 - **Files:** `astrometry/{known,measure,trail}.py`, `services/{skybot,horizons,mpc}.py`, `photometry/moving.py` (kept, calls the new code), UI measure panel, `tests/test_moving_objects.py`, `tests/validation/test_eros_horizons.py`
