@@ -690,3 +690,23 @@ def test_two_bands_with_a_legend_paint(view):
     bands = [SeriesSpec(f"Sun below {-6 * i}°", x, 24 + 0 * x, yerr=6.0 - i + 0 * x, kind="band") for i in range(4)]
     view.set_figure(FigureSpec([PanelSpec(AxisSpec("Date"), AxisSpec("h"), bands)]))
     assert not view.grab().isNull()
+
+
+def test_panels_sharing_x_show_every_point(qapp):
+    """The O−C diagram over its residuals: both panels setting the shared x slid the view, and the oldest minimum
+    (a lone point at the left) fell outside it."""
+    from PySide6.QtTest import QTest
+
+    from astrowb.ui.plot.view import PlotView
+
+    x = np.r_[0.0, np.linspace(50, 52, 40), np.linspace(98, 100, 40)]
+    top = PanelSpec([SeriesSpec("O-C", "points", x, 0.5 * np.sin(x))], y=AxisSpec("O-C (min)"))
+    bottom = PanelSpec([SeriesSpec("residual", "points", x, 1e-4 * np.cos(x))], y=AxisSpec("Residual (min)"))
+    v = PlotView(FigureSpec([top, bottom], shared_x=True))
+    v.resize(900, 600)
+    v.show()
+    QTest.qWaitForWindowExposed(v)
+    for plot in v.plots:
+        x0, x1 = plot.getViewBox().viewRange()[0]
+        assert x0 < 0 and x1 > 100
+    v.close()

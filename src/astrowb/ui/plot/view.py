@@ -405,7 +405,10 @@ class PlotView(QWidget):
                 x0, x1 = np.log10(max(x0, 1e-300)), np.log10(max(x1, 1e-300))
             if vb.state["logMode"][1]:
                 y0, y1 = np.log10(max(y0, 1e-300)), np.log10(max(y1, 1e-300))
-            vb.setRange(xRange=(x0, x1), yRange=(y0, y1), padding=None if not panel.x.limits else 0)
+            if vb.linkedView(0) is not None:  # a shared x: the first panel sets it; setting it here too slid both
+                vb.setRange(yRange=(y0, y1), padding=None if not panel.x.limits else 0)
+            else:
+                vb.setRange(xRange=(x0, x1), yRange=(y0, y1), padding=None if not panel.x.limits else 0)
             self._redraw(vb)
 
     def _add_colourbar(self, row, panel):

@@ -74,3 +74,20 @@ def test_the_window_writes_the_figure_after_a_fit(page, tmp_path):
     page.run_fit()
     out = toolbar.export_publication(str(tmp_path / "oc.pdf"))
     assert out and (tmp_path / "oc.pdf").stat().st_size > 1000
+
+
+def test_the_oldest_minimum_is_in_view(page, qtbot):
+    """A lone old minimum far left of the rest (the owner's 2018 night before four TESS sectors) stayed outside the
+    view: the residual panel, sharing the x axis, set it again and slid it."""
+    rows = [f"{T0 + e * P:.6f} 0.0004 I ccd" for e in (*range(3000, 3100, 3), *range(9000, 9100, 3))]
+    page.text.setPlainText(f"{T0:.6f} 0.0004 I ccd\n" + "\n".join(rows))  # one old minimum, two recent groups
+    win = page.window()
+    win.show()
+    qtbot.waitExposed(win)
+    page.fit_button.click()
+    qtbot.waitUntil(lambda: page.fit_result is not None, timeout=20000)
+    qtbot.wait(200)
+    f = page.fit_result
+    for plot in page.plot.plots:
+        x0, x1 = plot.getViewBox().viewRange()[0]
+        assert x0 < f.epochs.min() and x1 > f.epochs.max()
