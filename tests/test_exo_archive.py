@@ -86,3 +86,8 @@ def test_window_fills_starts_and_ticked_priors_name_their_source(qtbot):
     assert page.expected_rho.value() == pytest.approx(2.6) and page.k.value() == pytest.approx(0.145)
     ui.show_sets(page, TargetError("the NASA Exoplanet Archive does not know 'x b'"))
     assert "x b" in page.archive_note.text()
+
+
+def test_a_reference_with_html_entities_reads_as_text():
+    ref = "<a refstr=OZTURK___ERDEM_2019 href=z target=ref>&Ouml;zt&uuml;rk &amp; Erdem 2019</a>"
+    assert exoplanet_archive.reference(ref) == "Öztürk & Erdem 2019"

@@ -50,7 +50,9 @@ def planet_name(name):
 
 def reference(html):
     """The citation text of pl_refname ('<a refstr=... href=...>Bonomo et al. 2017</a>' -> 'Bonomo et al. 2017')."""
-    return re.sub(r"<[^>]*>", "", str(html or "")).strip()
+    import html as entities
+
+    return entities.unescape(re.sub(r"<[^>]*>", "", str(html or ""))).strip()  # '&Ouml;zt&uuml;rk &amp; Erdem'
 
 
 def _number(v):
