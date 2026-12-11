@@ -11,7 +11,7 @@ from functools import cache
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
-from . import calibration_messages, exoplanet_messages, image_messages, oc_messages, period_messages
+from . import calibration_messages, exoplanet_messages, image_messages, oc_messages, period_messages, plain_errors
 from .photometry_messages import TEMPLATES as PHOTOMETRY
 
 TEMPLATES = (
@@ -632,7 +632,7 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "unknown view: {view}"),  # models/roche_render.py
 ) + image_messages.TEMPLATES
 TEMPLATES += period_messages.TEMPLATES + exoplanet_messages.TEMPLATES
-TEMPLATES += oc_messages.TEMPLATES + calibration_messages.TEMPLATES + PHOTOMETRY
+TEMPLATES += oc_messages.TEMPLATES + calibration_messages.TEMPLATES + PHOTOMETRY + plain_errors.TEMPLATES
 
 
 @cache
@@ -674,7 +674,7 @@ def error_line(traceback_text: str) -> str:
     text = re.sub(
         r"^(?:[A-Za-z_]\w*\.)+(?=\w+:)", "", text
     )  # "astrowb.planning.targets.TargetError:" -> "TargetError:"
-    text = re.sub(r"^ValueError: ", "", text)  # Python's generic type says nothing to an observer; SafetyError etc. do
+    text = plain_errors.plain(text)
     return text if lines else ""
 
 

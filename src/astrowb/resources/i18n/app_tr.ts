@@ -338,146 +338,151 @@
     </message>
     <message>
         <location filename="../../ui/advice.py" line="110"/>
+        <source>Check the internet connection (and the proxy, if one is set), then try again.</source>
+        <translation>İnternet bağlantısını (ayarlıysa vekil sunucuyu da) denetleyin, sonra yeniden deneyin.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/advice.py" line="113"/>
         <source>Check the spelling, or give the coordinates (e.g. 12 34 56.7 +45 06 07).</source>
         <translation>Yazımı denetleyin ya da koordinatları verin (ör. 12 34 56.7 +45 06 07).</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="113"/>
+        <location filename="../../ui/advice.py" line="116"/>
         <source>Check the internet connection, or give the coordinates yourself.</source>
         <translation>İnternet bağlantısını denetleyin ya da koordinatları kendiniz verin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="116"/>
+        <location filename="../../ui/advice.py" line="119"/>
         <source>Check the spelling (e.g. &apos;V0523 Cas&apos;), or enter the coordinates and the period yourself.</source>
         <translation>Yazımı denetleyin (ör. &apos;V0523 Cas&apos;) ya da koordinatları ve periyodu kendiniz girin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="119"/>
+        <location filename="../../ui/advice.py" line="122"/>
         <source>Check the name (e.g. &apos;HAT-P-32 b&apos;, with the planet&apos;s letter), or enter T0, period and duration yourself.</source>
         <translation>Adı denetleyin (ör. &apos;HAT-P-32 b&apos;, gezegenin harfiyle) ya da T0, periyot ve süreyi kendiniz girin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="123"/>
+        <location filename="../../ui/advice.py" line="126"/>
         <source>That mission may not have observed the target: try another mission, or check the name.</source>
         <translation>O görev hedefi gözlememiş olabilir: başka bir görev deneyin ya da adı denetleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="127"/>
+        <location filename="../../ui/advice.py" line="130"/>
         <source>Leave out frames where a star is lost (clouds, frame edge), or mark brighter comparison stars.</source>
         <translation>Bir yıldızın kaybolduğu kareleri dışarıda bırakın (bulut, kare kenarı) ya da daha parlak karşılaştırma yıldızları işaretleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="130"/>
+        <location filename="../../ui/advice.py" line="133"/>
         <source>Use frames with more stars (longer exposure, clearer sky).</source>
         <translation>Daha çok yıldızlı kareler kullanın (daha uzun poz, daha açık gök).</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="133"/>
+        <location filename="../../ui/advice.py" line="136"/>
         <source>Observe the field over a wider range of altitudes, or use a typical extinction coefficient for the site.</source>
         <translation>Alanı daha geniş bir yükseklik aralığında gözleyin ya da gözlem yeri için tipik bir sönümleme katsayısı kullanın.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="137"/>
+        <location filename="../../ui/advice.py" line="140"/>
         <source>Use at least three stars of different colour (blue and red), or leave the second-order term off.</source>
         <translation>Farklı renkte (mavi ve kırmızı) en az üç yıldız kullanın ya da ikinci derece terimi kapalı bırakın.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="140"/>
+        <location filename="../../ui/advice.py" line="143"/>
         <source>Put a frame with more stars first, or check its focus and exposure.</source>
         <translation>Başa daha çok yıldızlı bir kare koyun ya da odağını ve pozunu denetleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="143"/>
+        <location filename="../../ui/advice.py" line="146"/>
         <source>Measure frames whose headers hold their observation time (DATE-OBS).</source>
         <translation>Başlığında gözlem zamanı (DATE-OBS) bulunan kareleri ölçün.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="146"/>
+        <location filename="../../ui/advice.py" line="149"/>
         <source>Choose the light curves of at least two nights.</source>
         <translation>En az iki gecenin ışık eğrilerini seçin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="147"/>
+        <location filename="../../ui/advice.py" line="150"/>
         <source>Check that it is the right file and that its columns are the ones the Guide describes.</source>
         <translation>Doğru dosya olduğunu ve sütunlarının Kılavuz&apos;da anlatılanlar olduğunu denetleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="150"/>
+        <location filename="../../ui/advice.py" line="153"/>
         <source>Save the table with a time column and a value column (CSV or text, one row per point).</source>
         <translation>Tabloyu bir zaman ve bir değer sütunuyla kaydedin (CSV ya da metin, her nokta bir satır).</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="153"/>
+        <location filename="../../ui/advice.py" line="156"/>
         <source>Save the light curve as two columns, time (or phase) and flux, one row per point.</source>
         <translation>Işık eğrisini iki sütun olarak, zaman (ya da evre) ve akı, her nokta bir satır olacak biçimde kaydedin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="156"/>
+        <location filename="../../ui/advice.py" line="159"/>
         <source>This file has no usable points: download another sector or another pipeline&apos;s light curve.</source>
         <translation>Bu dosyada kullanılabilir nokta yok: başka bir sektörü ya da başka bir işlem hattının ışık eğrisini indirin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="160"/>
+        <location filename="../../ui/advice.py" line="163"/>
         <source>Add more times of minimum spanning several years (your own and published ones).</source>
         <translation>Birkaç yıla yayılan daha çok minimum zamanı ekleyin (kendinizinkiler ve yayımlanmış olanlar).</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="163"/>
+        <location filename="../../ui/advice.py" line="166"/>
         <source>Add secondary minima (type II) as well as primary ones.</source>
         <translation>Birincil minimumların yanında ikincil minimumları (tür II) da ekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="166"/>
+        <location filename="../../ui/advice.py" line="169"/>
         <source>Add more times of minimum.</source>
         <translation>Daha çok minimum zamanı ekleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="167"/>
+        <location filename="../../ui/advice.py" line="170"/>
         <source>Add more measures of position angle and separation (e.g. from the WDS).</source>
         <translation>Daha çok konum açısı ve ayrıklık ölçümü ekleyin (ör. WDS&apos;den).</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="171"/>
+        <location filename="../../ui/advice.py" line="174"/>
         <source>Choose a template that covers the spectrum&apos;s wavelengths, or a narrower velocity range.</source>
         <translation>Tayfın dalga boylarını kapsayan bir şablon ya da daha dar bir hız aralığı seçin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="174"/>
+        <location filename="../../ui/advice.py" line="177"/>
         <source>Choose a reference spectrum that covers the same wavelengths.</source>
         <translation>Aynı dalga boylarını kapsayan bir başvuru tayfı seçin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="177"/>
+        <location filename="../../ui/advice.py" line="180"/>
         <source>Check that the file holds a 1-D spectrum, or extract it first from the 2-D frame.</source>
         <translation>Dosyanın 1-B bir tayf içerdiğini denetleyin ya da önce 2-B kareden çıkarın.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="181"/>
+        <location filename="../../ui/advice.py" line="184"/>
         <source>Check that the drive is connected and that the folder was not moved or renamed.</source>
         <translation>Sürücünün bağlı olduğunu ve klasörün taşınmadığını ya da adının değişmediğini denetleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="184"/>
+        <location filename="../../ui/advice.py" line="187"/>
         <source>Update the application to open this project.</source>
         <translation>Bu projeyi açmak için uygulamayı güncelleyin.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="187"/>
+        <location filename="../../ui/advice.py" line="190"/>
         <source>Fill in the inputs named here, then run it again.</source>
         <translation>Burada adı geçen girdileri doldurun, sonra yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="190"/>
+        <location filename="../../ui/advice.py" line="193"/>
         <source>Install the plugin that provides the step, or take the step out of the automation.</source>
         <translation>Adımı sağlayan eklentiyi kurun ya da adımı otomasyondan çıkarın.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="193"/>
+        <location filename="../../ui/advice.py" line="196"/>
         <source>Turn off Settings → Work offline while connected, run it once, then it works offline too.</source>
         <translation>Bağlıyken Ayarlar → Çevrimdışı çalış seçeneğini kapatın, bir kez çalıştırın; sonra çevrimdışı da çalışır.</translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="196"/>
+        <location filename="../../ui/advice.py" line="199"/>
         <source>Every job runs on the CPU; a newer graphics driver may make the GPU usable.</source>
         <translation>Her iş CPU&apos;da çalışır; daha yeni bir ekran kartı sürücüsü GPU&apos;yu kullanılabilir kılabilir.</translation>
     </message>
@@ -10224,6 +10229,11 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <location filename="../../ui/messages.py" line="137"/>
         <source>working offline: the answer of {service} is not in the cache</source>
         <translation>çevrimdışı çalışılıyor: {service} yanıtı önbellekte yok</translation>
+    </message>
+    <message>
+        <location filename="../../ui/plain_errors.py" line="8"/>
+        <source>cannot reach {host}: the connection failed</source>
+        <translation>{host} adresine ulaşılamıyor: bağlantı kurulamadı</translation>
     </message>
     <message>
         <location filename="../../ui/messages.py" line="138"/>
@@ -26053,7 +26063,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Tek geçiş için sabit</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="43"/>
+        <location filename="../../exoplanets/steps.py" line="45"/>
         <location filename="../../photometry/fit_steps.py" line="29"/>
         <source>Mid-transit time (start)</source>
         <translation>Geçiş ortası zamanı (başlangıç)</translation>
@@ -26064,70 +26074,70 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>0: gecenin ortası</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="41"/>
+        <location filename="../../exoplanets/steps.py" line="43"/>
         <source>Period (start)</source>
         <translation>Periyot (başlangıç)</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="42"/>
+        <location filename="../../exoplanets/steps.py" line="44"/>
         <source>Close enough that the nights&apos; transits are counted right</source>
         <translation>Gecelerin geçişleri doğru sayılacak kadar yakın</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="44"/>
+        <location filename="../../exoplanets/steps.py" line="46"/>
         <source>0: the middle of the first light curve</source>
         <translation>0: ilk ışık eğrisinin ortası</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="45"/>
+        <location filename="../../exoplanets/steps.py" line="47"/>
         <location filename="../../photometry/fit_steps.py" line="31"/>
         <source>Radius ratio (start)</source>
         <translation>Yarıçap oranı (başlangıç)</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="46"/>
+        <location filename="../../exoplanets/steps.py" line="48"/>
         <location filename="../../photometry/fit_steps.py" line="32"/>
         <source>Rp/R★; the square root of the depth</source>
         <translation>Rp/R★; derinliğin karekökü</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="47"/>
+        <location filename="../../exoplanets/steps.py" line="49"/>
         <location filename="../../photometry/fit_steps.py" line="33"/>
         <source>Scaled distance (start)</source>
         <translation>Ölçekli uzaklık (başlangıç)</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="48"/>
+        <location filename="../../exoplanets/steps.py" line="50"/>
         <location filename="../../photometry/fit_steps.py" line="34"/>
         <source>a/R★</source>
         <translation>a/R★</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="49"/>
+        <location filename="../../exoplanets/steps.py" line="51"/>
         <location filename="../../photometry/fit_steps.py" line="35"/>
         <source>Impact parameter (start)</source>
         <translation>Çarpma parametresi (başlangıç)</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="50"/>
+        <location filename="../../exoplanets/steps.py" line="52"/>
         <location filename="../../photometry/fit_steps.py" line="36"/>
         <source>0: across the centre of the star</source>
         <translation>0: yıldızın merkezinden geçer</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="51"/>
+        <location filename="../../exoplanets/steps.py" line="53"/>
         <location filename="../../photometry/fit_steps.py" line="37"/>
         <source>Limb darkening u1</source>
         <translation>Kenar kararması u1</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="52"/>
         <location filename="../../exoplanets/steps.py" line="54"/>
+        <location filename="../../exoplanets/steps.py" line="56"/>
         <source>Quadratic law, fixed</source>
         <translation>Karesel yasa, sabit</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="56"/>
+        <location filename="../../exoplanets/steps.py" line="58"/>
         <source>Posterior errors after the fit; 0: first-order errors of the fit</source>
         <translation>Uydurmadan sonra sonsal hatalar; 0: uydurmanın birinci derece hataları</translation>
     </message>
@@ -26138,7 +26148,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>İkinci dereceden yasa; uydurulması seçilmedikçe sabit</translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="53"/>
+        <location filename="../../exoplanets/steps.py" line="55"/>
         <location filename="../../photometry/fit_steps.py" line="39"/>
         <source>Limb darkening u2</source>
         <translation>Kenar kararması u2</translation>
@@ -27555,7 +27565,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="120"/>
-        <location filename="../../exoplanets/steps.py" line="55"/>
+        <location filename="../../exoplanets/steps.py" line="57"/>
         <location filename="../../photometry/fit_steps.py" line="52"/>
         <location filename="../../timeseries/steps.py" line="218"/>
         <source>MCMC steps</source>

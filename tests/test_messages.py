@@ -147,6 +147,18 @@ def test_task_errors_do_not_show_module_paths():
     assert task_error(trace).startswith("TargetError: cannot reach SIMBAD")
 
 
+def test_a_lost_connection_is_said_in_one_line_with_advice():
+    from astrowb.ui.advice import advice
+
+    trace = (
+        'Traceback (most recent call last):\n  File "x.py", line 1\n'
+        "requests.exceptions.ProxyError: HTTPSConnectionPool(host='mast.stsci.edu', port=443): Max retries exceeded "
+        "with url: /api/v0/invoke (Caused by ProxyError('Unable to connect to proxy'))\n"
+    )
+    assert task_error(trace) == "cannot reach mast.stsci.edu: the connection failed"
+    assert "internet connection" in advice(task_error(trace))
+
+
 def test_every_engine_error_has_a_template():
     """A task that fails shows its error in the interface language: every message raised in the engine (literal
     or f-string) matches a template; developer errors (step definitions, plugin ids) and messages that are mostly

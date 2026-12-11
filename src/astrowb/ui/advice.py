@@ -107,6 +107,9 @@ ADVICE = {
     "only {n} stars match Gaia DR3: too few to refine the plate solution": QT_TRANSLATE_NOOP(
         "Advice", "Check that the plate solution is roughly right (solve again) and that the stars are not trailed."
     ),
+    "cannot reach {host}: the connection failed": QT_TRANSLATE_NOOP(
+        "Advice", "Check the internet connection (and the proxy, if one is set), then try again."
+    ),
     "SIMBAD does not know '{name}'": QT_TRANSLATE_NOOP(
         "Advice", "Check the spelling, or give the coordinates (e.g. 12 34 56.7 +45 06 07)."
     ),

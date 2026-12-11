@@ -338,146 +338,151 @@
     </message>
     <message>
         <location filename="../../ui/advice.py" line="110"/>
-        <source>Check the spelling, or give the coordinates (e.g. 12 34 56.7 +45 06 07).</source>
+        <source>Check the internet connection (and the proxy, if one is set), then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/advice.py" line="113"/>
-        <source>Check the internet connection, or give the coordinates yourself.</source>
+        <source>Check the spelling, or give the coordinates (e.g. 12 34 56.7 +45 06 07).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/advice.py" line="116"/>
-        <source>Check the spelling (e.g. &apos;V0523 Cas&apos;), or enter the coordinates and the period yourself.</source>
+        <source>Check the internet connection, or give the coordinates yourself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../ui/advice.py" line="119"/>
+        <source>Check the spelling (e.g. &apos;V0523 Cas&apos;), or enter the coordinates and the period yourself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/advice.py" line="122"/>
         <source>Check the name (e.g. &apos;HAT-P-32 b&apos;, with the planet&apos;s letter), or enter T0, period and duration yourself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="123"/>
+        <location filename="../../ui/advice.py" line="126"/>
         <source>That mission may not have observed the target: try another mission, or check the name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="127"/>
+        <location filename="../../ui/advice.py" line="130"/>
         <source>Leave out frames where a star is lost (clouds, frame edge), or mark brighter comparison stars.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="130"/>
+        <location filename="../../ui/advice.py" line="133"/>
         <source>Use frames with more stars (longer exposure, clearer sky).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="133"/>
+        <location filename="../../ui/advice.py" line="136"/>
         <source>Observe the field over a wider range of altitudes, or use a typical extinction coefficient for the site.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="137"/>
+        <location filename="../../ui/advice.py" line="140"/>
         <source>Use at least three stars of different colour (blue and red), or leave the second-order term off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="140"/>
+        <location filename="../../ui/advice.py" line="143"/>
         <source>Put a frame with more stars first, or check its focus and exposure.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="143"/>
+        <location filename="../../ui/advice.py" line="146"/>
         <source>Measure frames whose headers hold their observation time (DATE-OBS).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="146"/>
+        <location filename="../../ui/advice.py" line="149"/>
         <source>Choose the light curves of at least two nights.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="147"/>
+        <location filename="../../ui/advice.py" line="150"/>
         <source>Check that it is the right file and that its columns are the ones the Guide describes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="150"/>
+        <location filename="../../ui/advice.py" line="153"/>
         <source>Save the table with a time column and a value column (CSV or text, one row per point).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="153"/>
+        <location filename="../../ui/advice.py" line="156"/>
         <source>Save the light curve as two columns, time (or phase) and flux, one row per point.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="156"/>
+        <location filename="../../ui/advice.py" line="159"/>
         <source>This file has no usable points: download another sector or another pipeline&apos;s light curve.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="160"/>
+        <location filename="../../ui/advice.py" line="163"/>
         <source>Add more times of minimum spanning several years (your own and published ones).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="163"/>
+        <location filename="../../ui/advice.py" line="166"/>
         <source>Add secondary minima (type II) as well as primary ones.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="166"/>
+        <location filename="../../ui/advice.py" line="169"/>
         <source>Add more times of minimum.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="167"/>
+        <location filename="../../ui/advice.py" line="170"/>
         <source>Add more measures of position angle and separation (e.g. from the WDS).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="171"/>
+        <location filename="../../ui/advice.py" line="174"/>
         <source>Choose a template that covers the spectrum&apos;s wavelengths, or a narrower velocity range.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="174"/>
+        <location filename="../../ui/advice.py" line="177"/>
         <source>Choose a reference spectrum that covers the same wavelengths.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="177"/>
+        <location filename="../../ui/advice.py" line="180"/>
         <source>Check that the file holds a 1-D spectrum, or extract it first from the 2-D frame.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="181"/>
+        <location filename="../../ui/advice.py" line="184"/>
         <source>Check that the drive is connected and that the folder was not moved or renamed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="184"/>
+        <location filename="../../ui/advice.py" line="187"/>
         <source>Update the application to open this project.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="187"/>
+        <location filename="../../ui/advice.py" line="190"/>
         <source>Fill in the inputs named here, then run it again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="190"/>
+        <location filename="../../ui/advice.py" line="193"/>
         <source>Install the plugin that provides the step, or take the step out of the automation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="193"/>
+        <location filename="../../ui/advice.py" line="196"/>
         <source>Turn off Settings → Work offline while connected, run it once, then it works offline too.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../ui/advice.py" line="196"/>
+        <location filename="../../ui/advice.py" line="199"/>
         <source>Every job runs on the CPU; a newer graphics driver may make the GPU usable.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10221,6 +10226,11 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     <message>
         <location filename="../../ui/messages.py" line="137"/>
         <source>working offline: the answer of {service} is not in the cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/plain_errors.py" line="8"/>
+        <source>cannot reach {host}: the connection failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26051,7 +26061,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="43"/>
+        <location filename="../../exoplanets/steps.py" line="45"/>
         <location filename="../../photometry/fit_steps.py" line="29"/>
         <source>Mid-transit time (start)</source>
         <translation type="unfinished"></translation>
@@ -26062,70 +26072,70 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="41"/>
+        <location filename="../../exoplanets/steps.py" line="43"/>
         <source>Period (start)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="42"/>
+        <location filename="../../exoplanets/steps.py" line="44"/>
         <source>Close enough that the nights&apos; transits are counted right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="44"/>
+        <location filename="../../exoplanets/steps.py" line="46"/>
         <source>0: the middle of the first light curve</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="45"/>
+        <location filename="../../exoplanets/steps.py" line="47"/>
         <location filename="../../photometry/fit_steps.py" line="31"/>
         <source>Radius ratio (start)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="46"/>
+        <location filename="../../exoplanets/steps.py" line="48"/>
         <location filename="../../photometry/fit_steps.py" line="32"/>
         <source>Rp/R★; the square root of the depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="47"/>
+        <location filename="../../exoplanets/steps.py" line="49"/>
         <location filename="../../photometry/fit_steps.py" line="33"/>
         <source>Scaled distance (start)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="48"/>
+        <location filename="../../exoplanets/steps.py" line="50"/>
         <location filename="../../photometry/fit_steps.py" line="34"/>
         <source>a/R★</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="49"/>
+        <location filename="../../exoplanets/steps.py" line="51"/>
         <location filename="../../photometry/fit_steps.py" line="35"/>
         <source>Impact parameter (start)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="50"/>
+        <location filename="../../exoplanets/steps.py" line="52"/>
         <location filename="../../photometry/fit_steps.py" line="36"/>
         <source>0: across the centre of the star</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="51"/>
+        <location filename="../../exoplanets/steps.py" line="53"/>
         <location filename="../../photometry/fit_steps.py" line="37"/>
         <source>Limb darkening u1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="52"/>
         <location filename="../../exoplanets/steps.py" line="54"/>
+        <location filename="../../exoplanets/steps.py" line="56"/>
         <source>Quadratic law, fixed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="56"/>
+        <location filename="../../exoplanets/steps.py" line="58"/>
         <source>Posterior errors after the fit; 0: first-order errors of the fit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -26136,7 +26146,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../exoplanets/steps.py" line="53"/>
+        <location filename="../../exoplanets/steps.py" line="55"/>
         <location filename="../../photometry/fit_steps.py" line="39"/>
         <source>Limb darkening u2</source>
         <translation type="unfinished"></translation>
@@ -27553,7 +27563,7 @@ Se mantienen las tablas en uso; nada deja de funcionar. Inténtelo de nuevo con 
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="120"/>
-        <location filename="../../exoplanets/steps.py" line="55"/>
+        <location filename="../../exoplanets/steps.py" line="57"/>
         <location filename="../../photometry/fit_steps.py" line="52"/>
         <location filename="../../timeseries/steps.py" line="218"/>
         <source>MCMC steps</source>
