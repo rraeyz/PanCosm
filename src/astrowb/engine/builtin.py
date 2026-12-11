@@ -81,7 +81,7 @@ def catalogue_step(inputs, params, ctx):
     data, header, _ = fitsio.read_image(inputs["image"])
     wcs = WCS(header).celestial
     if not wcs.has_celestial:
-        raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
     ny, nx = data.shape
     centre = wcs.pixel_to_world((nx - 1) / 2, (ny - 1) / 2)
     corner = wcs.pixel_to_world(0, 0)
@@ -140,7 +140,7 @@ def minor_planets_step(inputs, params, ctx):
     data, header, _ = fitsio.read_image(inputs["image"])
     wcs = WCS(header).celestial
     if not wcs.has_celestial:
-        raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
     t = timing.mid_time(header)
     ny, nx = data.shape
     centre = wcs.pixel_to_world((nx - 1) / 2, (ny - 1) / 2)
@@ -171,7 +171,7 @@ def finder_chart_step(inputs, params, ctx):
         data, header, _ = fitsio.read_image(inputs["image"])
         wcs = WCS(header).celestial
         if not wcs.has_celestial:
-            raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+            raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
         ny, nx = data.shape
         if inputs.get("ra") is None:
             centre = wcs.pixel_to_world((nx - 1) / 2, (ny - 1) / 2)

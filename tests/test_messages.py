@@ -56,7 +56,9 @@ def real_messages():
     out += ["designation, observatory code and observer names are required"]  # photometry/moving.py
     out += ["fewer than 5 stars found on the first frame"]  # photometry/fieldstars.py
     out += ["fewer than 3 usable stars", "the airmass hardly changed during the series: no extinction from it"]
-    out += ["the image has no sky coordinates: plate-solve it first (Image menu)"]  # engine/builtin.py
+    out += [
+        "the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)"
+    ]  # engine/builtin.py
     out += ["the light curve spans 0.12 h: too short to search for periods"]  # photometry/steps.py
     out += ["the keyword NAXIS1 describes the data and cannot be edited"]  # io/fits.py
     out += ["the downloaded Earth-orientation table is too short: the server did not send the whole file"]

@@ -117,7 +117,7 @@ def standard_stars(image_a, image_b, band_a, band_b, max_stars=150, catalogue=No
     db, hb = load(image_b)
     wa, wb = WCS(ha).celestial, WCS(hb).celestial
     if not (wa.has_celestial and wb.has_celestial):
-        raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
     xy_a = recenter(da, detect_stars(da, max_stars), 11)
     if len(xy_a) < 5:
         raise ValueError("fewer than 5 stars found on the first frame")

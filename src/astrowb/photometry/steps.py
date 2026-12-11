@@ -485,24 +485,28 @@ def quality_step(inputs, params, ctx):
 
 
 @step("photometry.catalog", inputs=("image", "comps_xy", "target_xy"), outputs=("catalog",), filter="V", source="auto",
-      typed=None)  # fmt: skip
+      typed=None, wcs=None)  # fmt: skip
 def catalog_step(inputs, params, ctx):
     """Catalogue magnitudes of the comparison stars and the target, found by the image's WCS: source "auto" (Gaia
     GSPC, APASS, the Gaia polynomials; catalog.star_magnitude) or "aavso" (the field's AAVSO sequence and chart);
-    source "typed": the comparison magnitudes the user typed (params typed, None for an empty cell), no look-up."""
+    source "typed": the comparison magnitudes the user typed (params typed, None for an empty cell), no look-up.
+    wcs: the sky coordinates of the Photometry window's field identification (a header), used instead of the frame's."""
     if params["source"] == "typed":
         comps = [None if m is None else {"mag": float(m), "err": None, "colour": None, "source": "typed"}
                  for m in params["typed"] or ()]  # fmt: skip
         return {"catalog": {"target": None, "comps": comps, "filter": params["filter"]}}
+    from astropy.io import fits
     from astropy.wcs import WCS
 
     from ..calibration.masters import load
     from . import catalog
 
     _, header = load(inputs["image"])
-    wcs = WCS(header)
+    wcs = WCS(fits.Header.fromstring(params["wcs"]) if params["wcs"] else header)
     if not wcs.has_celestial:
-        raise ValueError("the first image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError(
+            "the first image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)"
+        )
     stars = [inputs["target_xy"], *inputs["comps_xy"]]
     if params["source"] == "aavso":
         return {"catalog": _aavso_catalog(wcs, stars, params["filter"])}
@@ -573,7 +577,7 @@ def moving_step(inputs, params, ctx):
         except Exception:  # a frame the solver cannot solve (clouds, trails) is left out, the others count
             unsolved.append(str(p))
     if len(paths) < 2:
-        raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
     ctx.progress(0.9, "astrometry")
     return {"positions": track(paths, inputs["first_xy"], inputs["last_xy"], params["box"]), "unsolved": unsolved}
 

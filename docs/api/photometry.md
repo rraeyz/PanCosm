@@ -53,6 +53,7 @@ photometry.catalog  (Standard magnitudes from a catalogue)
 Catalogue magnitudes of the comparison stars and the target, found by the image's WCS: source "auto" (Gaia
 GSPC, APASS, the Gaia polynomials; catalog.star_magnitude) or "aavso" (the field's AAVSO sequence and chart);
 source "typed": the comparison magnitudes the user typed (params typed, None for an empty cell), no look-up.
+wcs: the sky coordinates of the Photometry window's field identification (a header), used instead of the frame's.
 
 inputs:      image, comps_xy, target_xy
 outputs:     catalog
@@ -64,6 +65,7 @@ parameters (default):
   filter = "V"  (band)  Band: The band of the standard magnitudes
   source = "auto"  (choice, one of auto, apass, aavso, typed)  Magnitudes from: auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field's AAVSO sequence; typed: the magnitudes in typed (one per comparison star, empty for none), no look-up
   typed = null  (table)  Typed magnitudes: One standard magnitude per comparison star, empty for none (source typed)
+  wcs = null
 ```
 
 ## photometry.compare_minimum_methods

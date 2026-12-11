@@ -69,7 +69,7 @@ def field_stars(frames, xy0, radii, gain):
     mag = 25 - 2.5 * np.log10(flux[keep])
     wcs0 = WCS(frames[0][1])
     if not wcs0.has_celestial:
-        raise ValueError("the image has no sky coordinates: plate-solve it first (Image menu)")
+        raise ValueError("the image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)")
     sky = wcs0.pixel_to_world_values(*xy[keep].T)
     out = []
     for data, header in frames:

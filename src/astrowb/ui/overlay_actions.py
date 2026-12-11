@@ -78,7 +78,7 @@ def add_orientation_menu(win, menu):
             _status(
                 win,
                 QCoreApplication.translate(
-                    "Overlays", "North up needs sky coordinates: plate-solve the image first (Image menu)"
+                    "Overlays", "North up needs sky coordinates: plate-solve the image first (Astrometry menu)"
                 ),
             )
 
@@ -147,7 +147,7 @@ def grid(win):
         _status(
             win,
             QCoreApplication.translate(
-                "Overlays", "The image has no sky coordinates: plate-solve it first (Image menu)."
+                "Overlays", "The image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)."
             ),
         )
         return None
@@ -164,7 +164,7 @@ def catalogue(win, which, mag_limit=None):
         _status(
             win,
             QCoreApplication.translate(
-                "Overlays", "The image has no sky coordinates: plate-solve it first (Image menu)."
+                "Overlays", "The image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)."
             ),
         )
         return None
@@ -232,7 +232,7 @@ def minor_planets(win):
         _status(
             win,
             QCoreApplication.translate(
-                "Overlays", "The image has no sky coordinates: plate-solve it first (Image menu)."
+                "Overlays", "The image has no sky coordinates: plate-solve it first (Images window, Astrometry menu)."
             ),
         )
         return None

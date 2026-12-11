@@ -47,6 +47,8 @@ def add_row(page, layout):
 
 def params(page):
     out = {"filter": page.band.currentText(), "source": page.mag_source.currentData()}
+    if page.field:  # the field identified against Gaia: its sky coordinates, as the frames may carry none
+        out["wcs"] = page.field["header"]
     if out["source"] == "typed":
         out["typed"] = comp_mags(page)
     return out

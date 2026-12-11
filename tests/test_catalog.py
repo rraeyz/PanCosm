@@ -102,6 +102,9 @@ def test_catalog_step_uses_the_wcs(tmp_path, monkeypatch):
     fits.PrimaryHDU(np.zeros((80, 100), np.float32)).writeto(tmp_path / "b.fits")
     with pytest.raises(ValueError, match="plate-solve"):
         execute("photometry.catalog", inputs | {"image": str(tmp_path / "b.fits")}, {}, Ctx())
+    solved = h.tostring()  # the Photometry window identified the field: its solution stands in for the header's
+    out = execute("photometry.catalog", inputs | {"image": str(tmp_path / "b.fits")}, {"wcs": solved}, Ctx())
+    assert out["catalog"]["comps"][0]["mag"] == 11.0 and asked[-2].ra.deg == pytest.approx(31.0, abs=1e-6)
 
 
 def test_photometry_page_shows_standard_magnitudes(qtbot, tmp_path):
