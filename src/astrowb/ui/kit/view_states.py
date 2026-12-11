@@ -64,7 +64,9 @@ def error_banner(window, text, retry=None):
         old.dismiss()
     actions = [(translate("ViewStates", "Try again"), lambda: (banner.dismiss(), retry()))] if retry else []
     banner = InfoBanner("error", text, actions, window)
-    banner.setAutoFillBackground(True)  # it lies over the view
+    banner.opaque = True  # it lies over the view
+    banner._edge = None
+    banner._restyle()
     banner.dismissed.connect(banner.deleteLater)
     banner.dismissed.connect(lambda: setattr(window, "error_banner", None) if window.error_banner is banner else None)
     window.error_banner = banner

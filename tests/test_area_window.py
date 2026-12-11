@@ -630,6 +630,7 @@ def test_loading_line_and_error_banner_with_try_again(qtbot, tmp_path):
     banner = win.error_banner
     assert banner.kind == "error" and "no stars found" in banner.text() and banner.isVisible()
     assert banner.geometry().top() >= win.centralWidget().geometry().top()
+    assert "background" in banner.styleSheet()  # it lies over the plot: what is under it does not show through
     pressed = []
     run.clicked.connect(lambda: pressed.append(1))
     try_again = next(b for b in banner.buttons if b.text() == "Try again")

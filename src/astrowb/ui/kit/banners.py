@@ -22,11 +22,12 @@ def _colours(widget, kind):
     # the application's: a widget with its own style sheet keeps the palette it had when the theme changes
     dark = QApplication.palette().window().color().lightness() < 128
     table = tokens.DARK if dark else tokens.LIGHT
-    return table[KINDS[kind][0]], table["text"]
+    return table[KINDS[kind][0]], table["text"], table["surface.1"]
 
 
 class InfoBanner(QWidget):
     dismissed = Signal()
+    opaque = False
 
     def __init__(self, kind, text, actions=(), parent=None):
         super().__init__(parent)
@@ -65,12 +66,13 @@ class InfoBanner(QWidget):
     def _restyle(self):
         """The kind's colours of the theme shown now (again after a theme change; only when they changed, since a
         new style sheet is itself a palette change)."""
-        edge, ink = _colours(self, self.kind)
+        edge, ink, back = _colours(self, self.kind)
         if edge == self._edge:
             return
         self._edge = edge
+        back = f" background: {back};" if self.opaque else ""  # one laid over a view hides what is under it
         self.setStyleSheet(
-            f"#InfoBanner {{ border: 1px solid {edge}; border-left: 4px solid {edge}; border-radius: 6px; }}"
+            f"#InfoBanner {{ border: 1px solid {edge}; border-left: 4px solid {edge}; border-radius: 6px;{back} }}"
             f"#InfoBanner QLabel {{ color: {ink}; }}"
         )
 
@@ -96,7 +98,7 @@ class Badge(QLabel):
         self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
 
     def _restyle(self):
-        edge, _ink = _colours(self, self.kind)
+        edge = _colours(self, self.kind)[0]
         if edge != self._edge:  # a new style sheet is itself a palette change
             self._edge = edge
             self.setStyleSheet(
