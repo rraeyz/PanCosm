@@ -60,6 +60,8 @@ parameters (default):
   cosmic_sigfrac = 0.3  (float, >= 0.01, <= 1.0)  Cosmic-ray neighbour limit (sigfrac): Neighbours of a hit are taken down to this fraction of the limit
   cosmic_objlim = 5.0  (float, >= 0.5)  Cosmic-ray contrast to stars (objlim): Higher keeps sharp star cores (under-sampled stars 10–20), but misses faint hits
   optimize_dark = false  (bool)  Scale the dark: The dark is scaled to remove the most noise (as PixInsight's optimisation)
+  sensor = "unknown"  (choice, one of unknown, CCD, CMOS)  Sensor: The camera profile's sensor kind; CMOS: darks are not scaled unless asked
+  scale_darks = "auto"  (choice, one of auto, on, off)  Scale darks of another exposure: auto: off for a CMOS sensor (amplifier glow does not grow with time), on otherwise
   fix_defects = false  (bool)  Mend bad pixels: Hot and cold pixels found in the masters are replaced by their neighbours
   defect_repair = "neighbours"  (choice, one of neighbours, rows, none)  Bad pixels: neighbours: the median of the good ones; rows: along the row; none: only flagged (right for photometry)
   divide_flat = true  (bool)  Divide by the flat: Off: bias and dark only

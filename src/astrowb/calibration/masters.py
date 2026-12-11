@@ -47,6 +47,7 @@ from ..core.atomic import write_fits
 from ..hdr import get, number
 from ..io.fits import ascii_card, find_image_hdu, inherited
 from ..io.lzw import readable
+from .matching import FLAT_DARK_RTOL
 
 MEMORY_BUDGET = 512 * 2**20  # bytes of float32 stack per block
 EXPTIME_RTOL = 0.01  # exposure times within 1 % count as equal
@@ -418,14 +419,15 @@ def master_dark(paths, bias=None, sigma=3.0, ctx=None, var_out=None, how=None):
     return img, _header(paths, "Dark", extra, how)
 
 
-def dark_for(exptime, bias, dark, dark_header):
-    """The dark signal (bias excluded) for an exposure time, or None. Raises if it cannot be made."""
+def dark_for(exptime, bias, dark, dark_header, rtol=EXPTIME_RTOL):
+    """The dark signal (bias excluded) for an exposure time, or None. Raises if it cannot be made.
+    rtol: how far a raw dark's exposure may be from exptime and still be taken as is (a flat-dark: 10 %)."""
     if dark is None:
         return None
     t_dark = number(dark_header["EXPTIME"], 0.0)
     if dark_header.get("BIASSUB", False):
         return dark * np.float32(exptime / t_dark) if t_dark > 0 else None
-    if abs(exptime - t_dark) <= EXPTIME_RTOL * max(exptime, t_dark):
+    if abs(exptime - t_dark) <= rtol * max(exptime, t_dark):
         return dark if bias is None else dark - bias  # raw dark contains the bias
     raise CalibrationError(
         f"dark ({t_dark} s) without bias subtraction cannot be scaled to {exptime} s; "
@@ -437,7 +439,7 @@ def master_flat(paths, bias=None, dark=None, dark_header=None, sigma=3.0, ctx=No
     corr = []
     for p in paths:  # per-frame level: median of the corrected frame
         data, h = load(p)
-        d = dark_for(_exptime(p), bias, dark, dark_header)
+        d = dark_for(_exptime(p), bias, dark, dark_header, FLAT_DARK_RTOL)  # CAL-3: a raw flat-dark, as is
         frame = data - (bias if bias is not None else 0) - (d if d is not None else 0)
         level = float(np.nanmedian(frame[::4, ::4]))  # one bad pixel on the grid dropped the night's flat
         if not level > 0:

@@ -39,11 +39,13 @@ def pick(lib, kind, header):
 
 def shown_plan(frames):
     """The plan as the pages show it: the night's matches, then the library's for what is missing (nothing read)."""
+    from ..core import profiles
     from ..settings import Settings
-    from .matching import make_plan
+    from .matching import make_plan, scales
 
-    plan = make_plan(frames)
-    fill(plan, frames, library_folder(Settings()), load=False)
+    settings = Settings()
+    plan = make_plan(frames, scale=scales(sensor=profiles.section(settings, "camera")["sensor"]))  # CAL-3
+    fill(plan, frames, library_folder(settings), load=False)
     return plan
 
 

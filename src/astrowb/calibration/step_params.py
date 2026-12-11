@@ -4,6 +4,7 @@ from ..engine.params import QT_TRANSLATE_NOOP, P
 from ..engine.steps import describe
 from . import data_type, master_method
 from . import steps as _steps  # noqa: F401  (the steps first, whichever module is imported first)
+from .matching import SENSORS
 
 describe(
     "calibration.scan",
@@ -128,6 +129,25 @@ describe(
         False,
         label=QT_TRANSLATE_NOOP("Steps", "Scale the dark"),
         help=QT_TRANSLATE_NOOP("Steps", "The dark is scaled to remove the most noise (as PixInsight's optimisation)"),
+    ),
+    P(
+        "sensor",
+        "choice",
+        "unknown",
+        choices=SENSORS,
+        label=QT_TRANSLATE_NOOP("Steps", "Sensor"),
+        help=QT_TRANSLATE_NOOP("Steps", "The camera profile's sensor kind; CMOS: darks are not scaled unless asked"),
+    ),
+    P(
+        "scale_darks",
+        "choice",
+        "auto",
+        choices=("auto", "on", "off"),
+        label=QT_TRANSLATE_NOOP("Steps", "Scale darks of another exposure"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "auto: off for a CMOS sensor (amplifier glow does not grow with time), on otherwise"
+        ),
+        advanced=True,
     ),
     P(
         "fix_defects",

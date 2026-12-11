@@ -2194,8 +2194,11 @@ def test_settings_profile_filled_from_a_header(window, tmp_path):
     win.profile_controls[("site", "lat")].setValue(28.76)
     win.chooser.switch(first)
     assert win.profile_controls[("site", "lat")].value() == 36.8247 and win.chooser.combo.currentText() == first
+    win.profile_controls[("camera", "sensor")].setValue("CMOS")  # CAL-3: a choice, kept per profile
+    assert profiles.section(window.settings, "camera")["sensor"] == "CMOS"
     win.chooser.switch("Second site")
     assert win.profile_controls[("site", "lat")].value() == 28.76 and win.chooser.remove_button.isEnabled()
+    assert win.profile_controls[("camera", "sensor")].value() == "unknown"
     win.chooser.remove_shown()
     assert profiles.names(window.settings) == [first] and win.profile_controls[("site", "lat")].value() == 36.8247
     win.close()

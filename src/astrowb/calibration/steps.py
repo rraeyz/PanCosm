@@ -24,7 +24,7 @@ from . import (
     trails_run,
 )
 from .frames import Frame, scan
-from .matching import apply_choices, best_bias, best_dark, group_key, make_plan
+from .matching import apply_choices, best_bias, flat_dark, group_key, make_plan, scales
 
 
 @step(
@@ -106,7 +106,12 @@ def _frames(dicts):
     return [Frame(**d | {"binning": tuple(d["binning"]), "shape": tuple(d["shape"])}) for d in dicts]
 
 
-def _unused_groups(plan, reps, temp_tol):
+def _scales(params):
+    """CAL-3: darks of another exposure scaled or not (off for a CMOS sensor unless the user says "on")."""
+    return scales(params.get("scale_darks", "auto"), params.get("sensor", "unknown"))
+
+
+def _unused_groups(plan, reps, temp_tol, scale=True):
     """Groups of bias / darks / flats that no light needs, directly or through the flats and darks it uses: not
     combined (on a real LCO night, full-chip bias and darks of 61 MP next to the lights' 2400 x 2400 crop took most of
     the time). Without lights every group is a wanted master."""
@@ -119,7 +124,7 @@ def _unused_groups(plan, reps, temp_tol):
         b = best_bias(reps[key], biases)
         need |= {group_key(b)} if b else set()
         if key[0] == "flat":
-            d = best_dark(reps[key], darks, temp_tol, lambda _: bool(biases))
+            d = flat_dark(reps[key], darks, temp_tol, lambda _: scale and bool(biases))
             need |= {group_key(d)} if d else set()
             if d and (b2 := best_bias(d, biases)):
                 need.add(group_key(b2))
@@ -151,6 +156,8 @@ def _unused_groups(plan, reps, temp_tol):
     cosmic_sigfrac=0.3,
     cosmic_objlim=5.0,
     optimize_dark=False,
+    sensor="unknown",
+    scale_darks="auto",
     fix_defects=False,
     defect_repair="neighbours",
     divide_flat=True,
@@ -199,7 +206,10 @@ def _scaled_glow(out, frames):
         name = Path(path).name
         if (out.get("quality", {}).get(name, {}).get("amp_glow") or {}).get("ok", True):
             continue
-        t = float(fits.getheader(path).get("EXPTIME", 0.0) or 0.0)
+        h = fits.getheader(path)
+        if not h.get("BIASSUB", True):  # a raw dark (a CMOS flat-dark) is never scaled
+            continue
+        t = float(h.get("EXPTIME", 0.0) or 0.0)
         others = [x for x in light_times if abs(x - t) > 0.1 * max(x, t)]
         if others:
             warn.append({"dark": name, "dark_exptime": t, "light_exptimes": others})
@@ -215,9 +225,10 @@ def _chosen(plan, frames, use):
     return plan
 
 
-def _order(plan, reps, kinds, temp_tol):
+def _order(plan, reps, kinds, temp_tol, scale=True):
     """(groups no light needs, the groups to combine: bias, then darks, then flats — flats need bias + dark)."""
-    unused = _unused_groups(plan, reps, temp_tol)  # e.g. full-chip bias next to the cropped lights' (real LCO night)
+    # e.g. full-chip bias next to the cropped lights' (real LCO night)
+    unused = _unused_groups(plan, reps, temp_tol, scale)
     wanted = (k for k in plan.groups if k not in unused)
     return unused, sorted(wanted, key=lambda k: ("bias", "dark", "flat").index(kinds[k]))
 
@@ -246,7 +257,7 @@ def _master(kind, paths, bias, dark, params, var):
 
 def _run(inputs, params, ctx):
     frames = _frames(inputs["frames"])
-    plan = _chosen(make_plan(frames, params["temp_tol"]), frames, params.get("use") or {})
+    plan = _chosen(make_plan(frames, params["temp_tol"], _scales(params)), frames, params.get("use") or {})
     out = Path(inputs["output_dir"])
     (out / "masters").mkdir(parents=True, exist_ok=True)
     built = {}  # group key -> (data, header, path)
@@ -255,11 +266,11 @@ def _run(inputs, params, ctx):
 
     def best(kind, rep):  # the already built master of `kind` that matches frame `rep`, by the plan's rules
         cands, has_bias = [reps[k] for k in built if k[0] == kind], any(k[0] == "bias" for k in built)
-        m = best_bias(rep, cands) if kind == "bias" else best_dark(rep, cands, temp_tol, lambda _: has_bias)
+        m = best_bias(rep, cands) if kind == "bias" else flat_dark(rep, cands, temp_tol, lambda _: has_bias and scale)
         return built[group_key(m)] if m else (None, None, None)
 
-    temp_tol = params["temp_tol"]
-    unused, order = _order(plan, reps, kinds, temp_tol)
+    temp_tol, scale = params["temp_tol"], _scales(params)
+    unused, order = _order(plan, reps, kinds, temp_tol, scale)
     from_library = library_use.fill(plan, frames, params.get("library_folder"))  # what the night lacks (CAL-7)
     failed, qc = [], {}  # masters not made (their frames left out, lights calibrated without); the reports (CAL-6)
     variances = {}  # group key -> the master's variance plane (CAL-13)

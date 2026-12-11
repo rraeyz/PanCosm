@@ -186,8 +186,20 @@ Settings → Files "Header rules" panel kept in the equipment profile, "Why is t
 **partial** — done (2026-11-14), item 3: `quality.amp_glow` (the brightest corner of a master dark against its
 centre) is in every dark's report, and `calibration.run` returns "scaled_glow" — darks with glow whose exposure
 differs from the lights' (scaling them leaves the glow wrong); the Calibration window says which and offers the
-choice in words. Test (test_cal_quality: a 300 s dark with a glowing corner and 60 s lights). Left: items 1, 2
-and 4 (sensor kind and its defaults, flat-darks, the matching score shown, a night without bias).
+choice in words. Test (test_cal_quality: a 300 s dark with a glowing corner and 60 s lights). Done (2026-12-11),
+items 4 and 1 but the sensor table: the camera profile's `sensor` ("unknown", "CCD", "CMOS"; set by the user in
+Settings → Profiles, passed by the Calibration window); `calibration.run`'s `sensor` and `scale_darks` ("auto": off
+for CMOS, on otherwise; "on" / "off" as asked — `matching.scales`); flats take a flat-dark, a dark within 10 % of
+their exposure taken raw (`matching.flat_dark`, `FLAT_DARK_RTOL`, `masters.dark_for`'s `rtol`), else bias and a
+scaled dark as before; `make_plan` asks for no bias when the light's dark has its exposure and its flat has a
+flat-dark (`_no_bias_needed`); a raw dark is not in "scaled_glow". The constant offset from the header OFFSET is not
+done: the code reads OFFSET only as a read-out setting, not as a level in ADU, so a night without bias and flat-darks
+still takes the flats raw and says the bias is missing. Tests (tests/test_cal_cmos.py: a CMOS night without bias,
+glow growing as t^1.6, < 0.2σ residual; no flat-darks → the bias still asked for; 300 s darks: left out for CMOS,
+scaled for CCD and when forced on, with the glow warning and the predicted corner residual; test_ui
+`test_settings_profile_filled_from_a_header`: the sensor kept per profile). Left: item 2 (the matching score: its
+penalty weights are not written down), the sensor guessed from INSTRUME and `resources/cameras.toml` (no model data
+in the repo).
 - **Why:** most new amateur and many observatory cameras are CMOS: bias frames are unstable at the shortest
   exposure, amplifier glow does not scale with time, gain and offset change the pattern.
 - **Reference:** Siril's and PixInsight's guidance for CMOS (darks at the lights' exposure, gain, offset and

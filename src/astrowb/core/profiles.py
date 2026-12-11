@@ -28,7 +28,8 @@ DEFAULTS = {
         "scintillation_c_y": None,
     },  # fmt: skip
     # e-/ADU, e-, e-/s, ADU (where the response stops being linear), ADU
-    # pixel_size: µm (binned, as XPIXSZ gives it)
+    # pixel_size: µm (binned, as XPIXSZ gives it); sensor: "unknown", "CCD" or "CMOS", as the user sets it (CAL-3:
+    # CMOS darks are not scaled to other exposures by default)
     "camera": {
         "gain": 0.0,
         "read_noise": 0.0,
@@ -36,6 +37,7 @@ DEFAULTS = {
         "linearity": 0.0,
         "saturation": 0.0,
         "pixel_size": 0.0,
+        "sensor": "unknown",
     },  # fmt: skip
     "optics": {"aperture": 0.0, "focal_length": 0.0},  # mm; with a reducer: the focal length with it
     # names: a header's filter name -> its AAVSO band, where the guess below is wrong; zero_points: the same name ->

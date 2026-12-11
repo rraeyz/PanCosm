@@ -289,6 +289,24 @@
             "null"
            ]
           },
+          "sensor": {
+           "description": "Sensor: The camera profile's sensor kind; CMOS: darks are not scaled unless asked",
+           "enum": [
+            "unknown",
+            "CCD",
+            "CMOS",
+            null
+           ]
+          },
+          "scale_darks": {
+           "description": "Scale darks of another exposure: auto: off for a CMOS sensor (amplifier glow does not grow with time), on otherwise",
+           "enum": [
+            "auto",
+            "on",
+            "off",
+            null
+           ]
+          },
           "fix_defects": {
            "description": "Mend bad pixels: Hot and cold pixels found in the masters are replaced by their neighbours",
            "type": [

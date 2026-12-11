@@ -116,6 +116,12 @@ PROFILE_FIELDS = {
         (0, 100, 2),
         "µm",
     ),
+    ("camera", "sensor"): (
+        QT_TRANSLATE_NOOP("SettingsWindow", "Sensor"),
+        QT_TRANSLATE_NOOP("SettingsWindow", "CMOS: darks of another exposure are not scaled (amplifier glow)"),
+        (QT_TRANSLATE_NOOP("SettingsWindow", "unknown"), "CCD", "CMOS"),  # a choice: the values, also the labels
+        "",
+    ),
     ("optics", "aperture"): (
         QT_TRANSLATE_NOOP("SettingsWindow", "Aperture"),
         QT_TRANSLATE_NOOP("SettingsWindow", "Diameter of the telescope (0: unknown)"),
@@ -327,6 +333,11 @@ class SettingsWindow(Dialog):
                 control = QLineEdit(str(value or ""), self)
                 control.editingFinished.connect(
                     lambda p=part, f=field, w=control: profiles.update(self.settings, p, **{f: w.text().strip()})
+                )
+            elif isinstance(kind[0], str):
+                control = ChoiceField([(v, _tr(v)) for v in kind], value, self)
+                control.currentIndexChanged.connect(
+                    lambda _i, p=part, f=field, w=control: profiles.update(self.settings, p, **{f: w.value()})
                 )
             else:
                 low, high, decimals = kind

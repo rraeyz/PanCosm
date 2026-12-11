@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core import profiles
+from .kit.fields import ChoiceField
 
 translate = QCoreApplication.translate  # pyside6-lupdate reads translate("ProfileChooser", "…") calls
 
@@ -81,6 +82,8 @@ class ProfileChooser(QWidget):
             control.blockSignals(True)
             if isinstance(control, QLineEdit):
                 control.setText(str(value or ""))
+            elif isinstance(control, ChoiceField):  # the sensor kind (CAL-3)
+                control.setValue(value)
             else:
                 control.setValue(float(value or 0))
             control.blockSignals(False)

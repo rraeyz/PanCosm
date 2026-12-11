@@ -7,6 +7,10 @@ Rules (MaxIm DL "auto-calibration" style, made explicit):
   dark:  temperature within ``temp_tol``; same exposure preferred, otherwise the
          bias-subtracted dark with the nearest exposure (scaled)
   flat:  same filter; nearest in time
+  flat-dark (CAL-3): a flat's own dark is one within FLAT_DARK_RTOL of its exposure (taken raw, no bias needed),
+         else the dark a light would get
+  dark scaling (CAL-3): off for a CMOS sensor unless the user turns it on (amp glow does not grow with time); a
+         night without bias asks for none when its lights' darks have their exposure and its flats have flat-darks
 A missing match is not an error: the plan lists it so the user can add frames or
 continue without that correction.
 """
@@ -18,6 +22,13 @@ from dataclasses import dataclass, field
 from .frames import Frame
 
 TEMP_TOL = 2.0  # deg C
+FLAT_DARK_RTOL = 0.1  # plans/calibration.md CAL-3: a flat-dark within ±10 % of the flats' exposure
+SENSORS = ("unknown", "CCD", "CMOS")
+
+
+def scales(scale_darks="auto", sensor="unknown"):
+    """Whether darks of another exposure may be scaled: "on" / "off" as the user says, "auto" off for CMOS only."""
+    return scale_darks == "on" or (scale_darks == "auto" and sensor != "CMOS")
 
 
 def _settings_agree(a: str, b: str, keys=None) -> bool:
@@ -67,6 +78,14 @@ def best_dark(light, darks, temp_tol=TEMP_TOL, can_scale=lambda d: True):
     return min(scalable, key=lambda d: (abs(math.log(light.exptime / d.exptime)), _temp_diff(light, d)), default=None)
 
 
+def flat_dark(flat, darks, temp_tol=TEMP_TOL, can_scale=lambda d: True, near_only=False):
+    """The dark of a flat: the nearest within FLAT_DARK_RTOL of its exposure (a flat-dark), else best_dark's."""
+    near = [d for d in darks if d.exptime and flat.exptime
+            and abs(d.exptime - flat.exptime) <= FLAT_DARK_RTOL * max(d.exptime, flat.exptime)]  # fmt: skip
+    pick = best_dark(flat, near, temp_tol)  # every near one counts as "scalable": taken raw (masters.dark_for)
+    return pick if pick or near_only else best_dark(flat, darks, temp_tol, can_scale)
+
+
 def best_flat(light, flats):
     # a pipeline's master flat states another GAIN (BANZAI: 17291 against the lights' 0.78): the mode only
     ok = [f for f in flats if _compatible(light, f, ("MODE",)) and _norm_filter(f.filter) == _norm_filter(light.filter)]
@@ -93,7 +112,8 @@ class Plan:
     library: list = field(default_factory=list)  # [(light path, kind, {"age", "used", "valid_days"})] library_use.fill
 
 
-def make_plan(frames: list[Frame], temp_tol=TEMP_TOL) -> Plan:
+def make_plan(frames: list[Frame], temp_tol=TEMP_TOL, scale=True) -> Plan:
+    """scale: darks of another exposure may be scaled (see scales)."""
     plan = Plan()
     groups = defaultdict(list)
     for f in frames:
@@ -110,15 +130,24 @@ def make_plan(frames: list[Frame], temp_tol=TEMP_TOL) -> Plan:
         b = best_bias(light, by_kind["bias"])
         # a dark is scaled only when it gets a bias of its own (a bias of another binning left it unscalable: the
         # whole run stopped on the first light)
-        d = best_dark(light, by_kind["dark"], temp_tol, can_scale=lambda dk: best_bias(dk, by_kind["bias"]) is not None)
+        d = best_dark(light, by_kind["dark"], temp_tol,
+                      can_scale=lambda dk: scale and best_bias(dk, by_kind["bias"]) is not None)  # fmt: skip
         f = best_flat(light, by_kind["flat"]) if light.kind == "light" else None  # a lamp is never flat-fielded
         entry["flat"] = None
         for kind, match in (("bias", b), ("dark", d)) + ((("flat", f),) if light.kind == "light" else ()):
             entry[kind] = group_key(match) if match else None
-            if match is None and light.kind == "light":  # a lamp's line positions do not need its dark
+            needless = kind == "bias" and _no_bias_needed(light, d, f, by_kind, temp_tol)
+            if match is None and light.kind == "light" and not needless:  # a lamp's lines do not need its dark
                 plan.missing.append((light.path, kind, _why(light, temp_tol)))
         plan.lights.append(entry)
     return plan
+
+
+def _no_bias_needed(light, dark, flat, by_kind, temp_tol):
+    """CAL-3 item 4: the raw dark of the light's exposure holds the bias, and so does the flat's flat-dark."""
+    if dark is None or not _same_exp(light.exptime, dark.exptime):
+        return False
+    return flat is None or flat_dark(flat, by_kind["dark"], temp_tol, near_only=True) is not None
 
 
 def apply_choices(plan, frames, use):

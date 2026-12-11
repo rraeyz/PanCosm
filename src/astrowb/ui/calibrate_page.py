@@ -612,7 +612,7 @@ class CalibratePage(Undoable, QWidget):
         pattern = settings.get("calibration.name_pattern", "")  # CAL-14
         return {"write_planes": bool(settings.get("calibration.write_planes", True)),
                 "gain": float(camera["gain"] or 0.0), "saturation": float(camera["saturation"] or 0.0),
-                "library_folder": library_folder(settings),
+                "library_folder": library_folder(settings), "sensor": camera["sensor"],  # CAL-3
                 "name_pattern": pattern, "data_type": settings.get("calibration.data_type", "float32"),
                 } | from_settings(settings, camera)  # fmt: skip
 
