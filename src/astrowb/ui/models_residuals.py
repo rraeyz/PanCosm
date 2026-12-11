@@ -41,37 +41,47 @@ def _panels(r, c, name):
     lag = list(range(1, len(c["acf"]) + 1))
     acf = [SeriesSpec(translate("ModelsWindow", "autocorrelation"), lag, c["acf"], kind="line", colour=red),
            SeriesSpec("0 ", [0.0], kind="hline", colour=tokens.role("check"))]  # fmt: skip
-    return [PanelSpec(phase, AxisSpec(f"{name} O−C"), res, height_ratio=2),
+    return (PanelSpec(phase, AxisSpec(f"{name} O−C"), res),
             PanelSpec(AxisSpec(translate("ModelsWindow", "Lag (points in time order)")),
-                      AxisSpec(translate("ModelsWindow", "Autocorrelation")), acf)]  # fmt: skip
+                      AxisSpec(translate("ModelsWindow", "Autocorrelation")), acf))  # fmt: skip
 
 
 def add_residual_tab(win, page):
     """Add the tab and wrap page.show_fit so each fit's checks are drawn."""
     split = QSplitter(Qt.Horizontal)
     box, view = plot_box(split, "residual_checks")
+    acf_box, acf_view = plot_box(split, "residual_checks")  # beside, not under: stacked, both were unreadable
     table = DataTable()
     table.table.setObjectName("residual_checks_table")
-    split.addWidget(box)
-    split.addWidget(table)
-    page.residual_plot, page.residual_view = view, table
+    for w in (box, acf_box, table):
+        split.addWidget(w)
+    page.residual_plot, page.residual_acf_plot, page.residual_view = view, acf_view, table
     for w in split.findChildren(QWidget):
         w.setFocusPolicy(Qt.NoFocus)  # as the history tabs: Tab must not jump to a tab behind the front one
     dock = win.add_result_tab("residuals", translate("ModelsWindow", "Residual checks"), split)
     win.resizeDocks([dock], [150], Qt.Vertical)  # the plot's size hint would otherwise squeeze the stages above
+
+    def grow(on):  # in front: two fifths of the height, as Photometry's results; at 150 px the plots were unreadable
+        if on:
+            win.resizeDocks([dock], [max(dock.height(), win.height() * 2 // 5)], Qt.Vertical)
+
+    dock.visibilityChanged.connect(grow)
     show = page.show_fit
 
     def show_fit(r):
         show(r)
         checks = r.get("residual_checks") or []
-        panels, rows = [], []
+        panels, acfs, rows = [], [], []
         for i, c in enumerate(checks):  # shortcut: the window fits one light curve, so r's phase is set 1's
             name = translate("ModelsWindow", "Data set {n}").format(n=i + 1)
-            panels += _panels(r, c, name)
+            res, acf = _panels(r, c, name)
+            panels.append(res)
+            acfs.append(acf)
             test = {"shapiro": "Shapiro–Wilk", "normaltest": "D'Agostino–Pearson"}[c["normality"]]
             rows.append([name, c["n"], c["rms"], c["chi2r"], c["dw"], test, c["p"],
                          ranges_text(c["patterns"])])  # fmt: skip
         view.set_figure(FigureSpec(panels, shared_x=False))
+        acf_view.set_figure(FigureSpec(acfs, shared_x=False))
         table.set_data([translate("ModelsWindow", "Data set"), translate("ModelsWindow", "Points"), "rms", "χ²ᵣ",
                         "Durbin–Watson", translate("ModelsWindow", "Normality test"), "p",
                         translate("ModelsWindow", "Flagged ranges")], rows)  # fmt: skip

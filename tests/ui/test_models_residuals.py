@@ -32,4 +32,4 @@ def test_residual_checks_show_one_row_per_data_set(window, qtbot, tmp_path):
     qtbot.waitUntil(lambda: page.result is not None, timeout=60000)
     assert page.residual_view.table.rowCount() == len(page.result["residual_checks"]) == 1
     assert page.residual_view.table.columnCount() == 8
-    assert len(page.residual_plot.original.panels) == 2
+    assert len(page.residual_plot.original.panels) == len(page.residual_acf_plot.original.panels) == 1
