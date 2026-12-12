@@ -16443,47 +16443,47 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
 <context>
     <name>PeriodCompare</name>
     <message>
-        <location filename="../../ui/period_compare.py" line="91"/>
+        <location filename="../../ui/period_compare.py" line="97"/>
         <source>Compare methods</source>
         <translation>Yöntemleri karşılaştır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="94"/>
+        <location filename="../../ui/period_compare.py" line="100"/>
         <source>Searches the light curve with every method over the same period range and tables their best periods; double-click a row to fold on its period</source>
         <translation>Işık eğrisini aynı periyot aralığında her yöntemle arar ve en iyi periyotlarını tabloya koyar; bir satırı çift tıklayınca eğri o periyotla katlanır</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="101"/>
+        <location filename="../../ui/period_compare.py" line="107"/>
         <source>Double-click a row to fold the light curve on its period</source>
         <translation>Işık eğrisini o satırın periyoduyla katlamak için satırı çift tıklayın</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="133"/>
+        <location filename="../../ui/period_compare.py" line="139"/>
         <source>Method</source>
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="133"/>
+        <location filename="../../ui/period_compare.py" line="139"/>
         <source>Best period [d]</source>
         <translation>En iyi periyot [gün]</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="134"/>
+        <location filename="../../ui/period_compare.py" line="140"/>
         <source>Highest power</source>
         <translation>En yüksek güç</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="134"/>
+        <location filename="../../ui/period_compare.py" line="140"/>
         <source>FAP</source>
         <translation>FAP</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="135"/>
+        <location filename="../../ui/period_compare.py" line="141"/>
         <source>Note</source>
         <translation>Not</translation>
     </message>
     <message>
-        <location filename="../../ui/period_compare.py" line="140"/>
+        <location filename="../../ui/period_compare.py" line="146"/>
         <source>searching…</source>
         <translation>aranıyor…</translation>
     </message>
@@ -16701,7 +16701,27 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Her deneme periyodunda, gerçek gözlem zamanları üzerinde dikleştirilmiş fonksiyonlarla bir sinüs dalgası ve bir ortalama düzey uydurur; her nokta hatasıyla ağırlıklandırılır (Ferraz-Mello 1981).</translation>
     </message>
     <message>
+        <location filename="../../ui/period_compare.py" line="60"/>
+        <source>Autocorrelation (spotted stars, continuous data)</source>
+        <translation>Özilinti (lekeli yıldızlar, kesintisiz veri)</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="61"/>
+        <source>Compares the light curve with itself shifted by every trial period; the first repeating peak is the rotation period (McQuillan, Aigrain &amp; Mazeh 2013).</source>
+        <translation>Işık eğrisini her deneme periyodu kadar kaydırılmış kendisiyle karşılaştırır; ilk yinelenen tepe dönme periyodudur (McQuillan, Aigrain &amp; Mazeh 2013).</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="63"/>
+        <source>FALC (asteroids)</source>
+        <translation>FALC (asteroitler)</translation>
+    </message>
+    <message>
         <location filename="../../ui/period_compare.py" line="64"/>
+        <source>Fits a Fourier series of four harmonics with a zero point per band at every trial period; the lower the scatter about the fit, the higher the power (Harris et al. 1989).</source>
+        <translation>Her deneme periyodunda dört harmonikli bir Fourier serisini, her bant için ayrı bir sıfır noktasıyla uydurur; uyuma göre saçılma ne kadar düşükse güç o kadar yüksektir (Harris ve ark. 1989).</translation>
+    </message>
+    <message>
+        <location filename="../../ui/period_compare.py" line="70"/>
         <source>Lomb–Scargle: sine-like curves (pulsations, spots); BLS: short, box-shaped dips; PDM and ANOVA: curves of any shape, e.g. eclipsing binaries with two minima. The formulas: Guide, Mathematics of the methods</source>
         <translation>Lomb–Scargle: sinüs benzeri eğriler (zonklamalar, lekeler); BLS: kısa, kutu biçimli düşüşler; PDM ve ANOVA: her biçimdeki eğriler, örneğin iki minimumlu örten çiftler. Formüller: Kılavuz, Yöntemlerin matematiği</translation>
     </message>
@@ -26329,7 +26349,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Penceresinde daha az nokta olan zaman boş bırakılır</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="780"/>
+        <location filename="../../photometry/steps.py" line="783"/>
         <location filename="../../timeseries/steps.py" line="156"/>
         <source>Band</source>
         <translation>Bant</translation>
@@ -26345,7 +26365,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Üçüncü cisim (ışık-zaman etkisi) ya da apsidal hareket</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="680"/>
+        <location filename="../../photometry/steps.py" line="683"/>
         <location filename="../../timeseries/steps.py" line="200"/>
         <location filename="../../timeseries/steps.py" line="360"/>
         <source>Reference T0</source>
@@ -26357,19 +26377,19 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Efemerisin sıfır anı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="628"/>
+        <location filename="../../photometry/steps.py" line="631"/>
         <source>Most stars</source>
         <translation>En çok yıldız</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="629"/>
+        <location filename="../../photometry/steps.py" line="632"/>
         <source>The brightest stars of the field that are measured</source>
         <translation>Alanın ölçülen en parlak yıldızları</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="325"/>
-        <location filename="../../photometry/steps.py" line="636"/>
-        <location filename="../../photometry/steps.py" line="668"/>
+        <location filename="../../engine/step_params.py" line="327"/>
+        <location filename="../../photometry/steps.py" line="639"/>
+        <location filename="../../photometry/steps.py" line="671"/>
         <location filename="../../spectroscopy/step_params.py" line="75"/>
         <location filename="../../spectroscopy/step_params.py" line="152"/>
         <location filename="../../timeseries/steps.py" line="393"/>
@@ -26377,38 +26397,38 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Yöntem</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="637"/>
+        <location filename="../../photometry/steps.py" line="640"/>
         <source>Aperture photometry, or PSF fitting for crowded fields</source>
         <translation>Açıklık fotometrisi ya da kalabalık alanlar için PSF uydurma</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="644"/>
+        <location filename="../../photometry/steps.py" line="647"/>
         <source>Threshold</source>
         <translation>Eşik</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="645"/>
+        <location filename="../../photometry/steps.py" line="648"/>
         <source>How many times its expected scatter a star must vary to be listed</source>
         <translation>Listelenmesi için bir yıldızın beklenen saçılmasının kaç katı değişmesi gerektiği</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="655"/>
+        <location filename="../../photometry/steps.py" line="658"/>
         <source>Rule</source>
         <translation>Kural</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="656"/>
+        <location filename="../../photometry/steps.py" line="659"/>
         <source>snr: the radius of the best signal-to-noise; aij: AstroImageJ&apos;s, from the FWHM</source>
         <translation>snr: en iyi sinyal/gürültünün yarıçapı; aij: AstroImageJ&apos;ninki, FWHM&apos;den</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="681"/>
+        <location filename="../../photometry/steps.py" line="684"/>
         <source>With the period: every eclipse in the curve gets its own time</source>
         <translation>Periyotla birlikte: eğrideki her tutulma kendi zamanını alır</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="27"/>
-        <location filename="../../photometry/steps.py" line="689"/>
+        <location filename="../../photometry/steps.py" line="692"/>
         <location filename="../../timeseries/steps.py" line="209"/>
         <location filename="../../timeseries/steps.py" line="362"/>
         <source>Period</source>
@@ -26633,183 +26653,183 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>[yarıçap, gökyüzü iç, gökyüzü dış] üçlüleri; her yıldız en iyi sonucunu korur. Boş: yukarıdaki tek açıklık</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="690"/>
+        <location filename="../../photometry/steps.py" line="693"/>
         <location filename="../../timeseries/steps.py" line="210"/>
         <source>Period of the ephemeris used to count the cycles</source>
         <translation>Çevrimleri saymakta kullanılan efemeris periyodu</translation>
     </message>
     <message>
         <location filename="../../photometry/fit_steps.py" line="46"/>
-        <location filename="../../photometry/steps.py" line="696"/>
+        <location filename="../../photometry/steps.py" line="699"/>
         <source>Detrend against</source>
         <translation>Şunlara karşı eğilim gider</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="697"/>
+        <location filename="../../photometry/steps.py" line="700"/>
         <source>Airmass, sky, position… fitted with the transit (trapezoid only)</source>
         <translation>Hava kütlesi, gök, konum… geçişle birlikte fit edilir (yalnızca yamuk)</translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="53"/>
-        <location filename="../../engine/step_params.py" line="340"/>
+        <location filename="../../engine/step_params.py" line="343"/>
         <source>Shortest period</source>
         <translation>En kısa periyot</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="326"/>
-        <source>Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)</source>
-        <translation>Zonklu yıldızlar: Lomb–Scargle, genelleştirilmişi ya da tarih dengelemeli DFT; geçişler: kutu en küçük kareler (BLS); örten çiftler: çok harmonikli AoV, evre dağılımı (örtülü ya da örtüsüz), Jurkevich ya da ip uzunluğu; seyrek tarama verisi: koşullu entropi; birkaç bant birlikte: çok bantlı (her noktanın bandını ister)</translation>
-    </message>
-    <message>
-        <location filename="../../engine/step_params.py" line="341"/>
+        <location filename="../../engine/step_params.py" line="344"/>
         <source>The search starts here</source>
         <translation>Arama buradan başlar</translation>
     </message>
     <message>
         <location filename="../../engine/step_params.py" line="62"/>
-        <location filename="../../engine/step_params.py" line="349"/>
+        <location filename="../../engine/step_params.py" line="352"/>
         <source>Longest period</source>
         <translation>En uzun periyot</translation>
     </message>
     <message>
-        <location filename="../../engine/step_params.py" line="350"/>
+        <location filename="../../engine/step_params.py" line="328"/>
+        <source>Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point); spotted stars from continuous data: autocorrelation (ACF); asteroids: FALC (a zero point per band when the points have bands, else one for all)</source>
+        <translation>Zonklu yıldızlar: Lomb–Scargle, genelleştirilmişi ya da tarih dengelemeli DFT; geçişler: kutu en küçük kareler (BLS); örten çiftler: çok harmonikli AoV, evre dağılımı (örtülü ya da örtüsüz), Jurkevich ya da ip uzunluğu; seyrek tarama verisi: koşullu entropi; birkaç bant birlikte: çok bantlı (her noktanın bandını ister); kesintisiz veride lekeli yıldızlar: özilinti (ACF); asteroitler: FALC (noktaların bandı varsa her bant için bir sıfır noktası, yoksa tümü için bir tane)</translation>
+    </message>
+    <message>
+        <location filename="../../engine/step_params.py" line="353"/>
         <source>Empty: half the time span</source>
         <translation>Boş: zaman aralığının yarısı</translation>
     </message>
     <message>
         <location filename="../../photometry/measure_params.py" line="31"/>
-        <location filename="../../photometry/steps.py" line="709"/>
+        <location filename="../../photometry/steps.py" line="712"/>
         <source>Outer sky radius</source>
         <translation>Dış gök yarıçapı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="451"/>
+        <location filename="../../photometry/steps.py" line="454"/>
         <source>Ask the catalogues again</source>
         <translation>Kataloglara yeniden sor</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="452"/>
+        <location filename="../../photometry/steps.py" line="455"/>
         <source>Not the answers saved from an earlier look-up</source>
         <translation>Önceki aramadan kaydedilmiş cevaplar değil</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="710"/>
+        <location filename="../../photometry/steps.py" line="713"/>
         <source>No other star may fall inside it</source>
         <translation>İçine başka yıldız düşmemeli</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="718"/>
+        <location filename="../../photometry/steps.py" line="721"/>
         <source>Comparison stars</source>
         <translation>Karşılaştırma yıldızları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="719"/>
+        <location filename="../../photometry/steps.py" line="722"/>
         <source>How many to suggest</source>
         <translation>Kaç tane önerileceği</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="736"/>
+        <location filename="../../photometry/steps.py" line="739"/>
         <source>FWHM limit</source>
         <translation>FWHM sınırı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="737"/>
+        <location filename="../../photometry/steps.py" line="740"/>
         <source>A frame whose FWHM exceeds this times the median is bad (focus, trails)</source>
         <translation>FWHM&apos;si ortancanın bu katını aşan kare kötüdür (odak, iz)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="745"/>
+        <location filename="../../photometry/steps.py" line="748"/>
         <source>Star fraction</source>
         <translation>Yıldız oranı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="746"/>
+        <location filename="../../photometry/steps.py" line="749"/>
         <source>A frame that finds fewer than this share of the stars is bad (clouds)</source>
         <translation>Yıldızların bu payından azını bulan kare kötüdür (bulut)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="753"/>
+        <location filename="../../photometry/steps.py" line="756"/>
         <source>Sky limit</source>
         <translation>Gök sınırı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="754"/>
+        <location filename="../../photometry/steps.py" line="757"/>
         <source>A frame whose sky exceeds this times the median is bad (Moon, twilight)</source>
         <translation>Gök değeri ortancanın bu katını aşan kare kötüdür (Ay, alacakaranlık)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="763"/>
+        <location filename="../../photometry/steps.py" line="766"/>
         <source>First band</source>
         <translation>Birinci bant</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="764"/>
+        <location filename="../../photometry/steps.py" line="767"/>
         <source>The filter of the first image</source>
         <translation>Birinci görüntünün filtresi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="770"/>
+        <location filename="../../photometry/steps.py" line="773"/>
         <source>Second band</source>
         <translation>İkinci bant</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="771"/>
+        <location filename="../../photometry/steps.py" line="774"/>
         <source>The filter of the second image</source>
         <translation>İkinci görüntünün filtresi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="781"/>
+        <location filename="../../photometry/steps.py" line="784"/>
         <source>The band of the standard magnitudes</source>
         <translation>Standart kadirlerin bandı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="799"/>
+        <location filename="../../photometry/steps.py" line="802"/>
         <source>Typed magnitudes</source>
         <translation>Elle girilen kadirler</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="800"/>
+        <location filename="../../photometry/steps.py" line="803"/>
         <source>One standard magnitude per comparison star, empty for none (source typed)</source>
         <translation>Her karşılaştırma yıldızı için bir standart kadir, yoksa boş (kaynak: typed)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="807"/>
+        <location filename="../../photometry/steps.py" line="810"/>
         <source>Sky coordinates</source>
         <translation>Gökyüzü koordinatları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="808"/>
+        <location filename="../../photometry/steps.py" line="811"/>
         <source>A FITS header with the field&apos;s WCS, used instead of the image&apos;s own</source>
         <translation>Alanın WCS&apos;ini taşıyan bir FITS başlığı; görüntünün kendi WCS&apos;i yerine kullanılır</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="819"/>
+        <location filename="../../photometry/steps.py" line="822"/>
         <location filename="../../timeseries/steps.py" line="125"/>
         <source>Mission</source>
         <translation>Görev</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="820"/>
+        <location filename="../../photometry/steps.py" line="823"/>
         <source>The space telescope whose light curves are fetched</source>
         <translation>Işık eğrileri alınan uzay teleskobu</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="835"/>
+        <location filename="../../photometry/steps.py" line="838"/>
         <source>Flagged points left out</source>
         <translation>Dışarıda bırakılan bayraklı noktalar</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="836"/>
+        <location filename="../../photometry/steps.py" line="839"/>
         <source>default: points the pipeline marks as useless; hard: also those that may be good; none: keep all</source>
         <translation>default: işlem hattının işe yaramaz dediği noktalar; hard: iyi olabilecekler de; none: hepsi kalır</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="844"/>
+        <location filename="../../photometry/steps.py" line="847"/>
         <source>Products</source>
         <translation>Ürünler</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="845"/>
+        <location filename="../../photometry/steps.py" line="848"/>
         <source>The archive&apos;s light curves chosen per sector; empty: the usual pipeline</source>
         <translation>Arşivin her sektör için seçilen ışık eğrileri; boş: olağan işlem hattı</translation>
     </message>
@@ -26931,7 +26951,7 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
     </message>
     <message>
         <location filename="../../engine/io.py" line="43"/>
-        <location filename="../../photometry/steps.py" line="827"/>
+        <location filename="../../photometry/steps.py" line="830"/>
         <source>Flux</source>
         <translation>Akı</translation>
     </message>
@@ -27507,32 +27527,32 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Sıfır noktası</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="669"/>
+        <location filename="../../photometry/steps.py" line="672"/>
         <source>Kwee–van Woerden for eclipses, a trapezoid for transits; or Mikulášek&apos;s eclipse model, a Gaussian, a Lorentzian, the bisector or a polynomial (each with its three errors)</source>
         <translation>Örten çiftler için Kwee–van Woerden, geçişler için yamuk; ya da Mikulášek&apos;in tutulma modeli, Gauss, Lorentz, açıortay (bisektör) veya polinom (her biri üç hatasıyla)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="725"/>
+        <location filename="../../photometry/steps.py" line="728"/>
         <source>Comparison-star rules</source>
         <translation>Karşılaştırma yıldızı kuralları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="726"/>
+        <location filename="../../photometry/steps.py" line="729"/>
         <source>The rules&apos; settings; each star left out is given its reason (with a field)</source>
         <translation>Kuralların ayarları; dışarıda bırakılan her yıldızın gerekçesi verilir (alan tanımlıysa)</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="788"/>
+        <location filename="../../photometry/steps.py" line="791"/>
         <source>Magnitudes from</source>
         <translation>Kadirlerin kaynağı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="789"/>
+        <location filename="../../photometry/steps.py" line="792"/>
         <source>auto: Gaia GSPC, APASS, Gaia colours; apass: APASS first; aavso: the field&apos;s AAVSO sequence; typed: the magnitudes in typed (one per comparison star, empty for none), no look-up</source>
         <translation>auto: Gaia GSPC, APASS, Gaia renkleri; apass: önce APASS; aavso: alanın AAVSO dizisi; typed: typed içindeki kadirler (her karşılaştırma yıldızı için bir tane, yoksa boş), arama yok</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="828"/>
+        <location filename="../../photometry/steps.py" line="831"/>
         <source>PDCSAP: corrected for the spacecraft; SAP: as measured</source>
         <translation>PDCSAP: uzay aracı için düzeltilmiş; SAP: ölçüldüğü gibi</translation>
     </message>
@@ -27786,22 +27806,22 @@ Kullanılan tablolar kalıyor; hiçbir şey çalışmayı bırakmaz. Çevrimiçi
         <translation>Aynı anda ölçülen başka açıklık yarıçapları</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="857"/>
+        <location filename="../../photometry/steps.py" line="860"/>
         <source>Colour coefficient</source>
         <translation>Renk katsayısı</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="858"/>
+        <location filename="../../photometry/steps.py" line="861"/>
         <source>T_ab of the transformation; with the comparison colour, a standard colour</source>
         <translation>Dönüşümün T_ab&apos;si; karşılaştırma rengiyle standart bir renk verir</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="865"/>
+        <location filename="../../photometry/steps.py" line="868"/>
         <source>Comparison colour</source>
         <translation>Karşılaştırma rengi</translation>
     </message>
     <message>
-        <location filename="../../photometry/steps.py" line="866"/>
+        <location filename="../../photometry/steps.py" line="869"/>
         <source>The comparison ensemble&apos;s catalogue colour</source>
         <translation>Karşılaştırma topluluğunun katalog rengi</translation>
     </message>

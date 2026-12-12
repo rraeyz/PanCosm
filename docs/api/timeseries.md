@@ -185,8 +185,8 @@ parameters (default):
 timeseries.period  (Period search)
 
 Period search of a light curve (Lomb-Scargle, BLS, PDM, ANOVA, generalised LS, multi-harmonic AoV,
-conditional entropy, string length, multiband, PDM with covers, Jurkevich or DCDFT): the periodogram and the best
-periods.
+conditional entropy, string length, multiband, PDM with covers, Jurkevich, DCDFT, ACF or FALC): the periodogram
+and the best periods.
 
 inputs:      time, flux
 optional:    err, point_bands
@@ -207,7 +207,7 @@ outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr, pe
   sde  (number)  Signal detection efficiency (Kovács et al. 2002)
   peak_snr_local  (object)  Signal-to-noise ratio of each listed peak over the local (red) noise
 parameters (default):
-  method = "lomb-scargle"  (choice, one of lomb-scargle, bls, pdm, anova, gls, aovmh, conditional_entropy, string_length, multiband, pdm_covers, jurkevich, dcdft)  Method: Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)
+  method = "lomb-scargle"  (choice, one of lomb-scargle, bls, pdm, anova, gls, aovmh, conditional_entropy, string_length, multiband, pdm_covers, jurkevich, dcdft, acf, falc)  Method: Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point); spotted stars from continuous data: autocorrelation (ACF); asteroids: FALC (a zero point per band when the points have bands, else one for all)
   p_min = 0.05  (float, d, >= 0.0)  Shortest period: The search starts here
   p_max = null  (float, d, >= 0.0)  Longest period: Empty: half the time span
 ```

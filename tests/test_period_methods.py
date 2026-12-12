@@ -96,3 +96,43 @@ def test_the_period_step_runs_every_method():
     for method in ("gls", "aovmh", "conditional_entropy", "string_length", "pdm_covers", "jurkevich", "dcdft"):
         out = execute("timeseries.period", {"time": list(t), "flux": list(y)}, {"method": method, "p_max": 5.0}, ctx)
         assert abs(out["best"] / P - 1) < 0.005, method
+
+
+def test_falc_and_acf_find_a_sine():
+    rng = np.random.default_rng(7)
+    t = nightly(rng)
+    best = methods.falc(t, sine(t) + rng.normal(0, 0.3, t.size), p_min=0.2, p_max=5)[2]
+    assert abs(best / P - 1) < 0.005  # not k · P: those fit as well with spare harmonics
+    t = np.sort(rng.uniform(0, 30, 250))  # the ACF needs data round the clock: nightly gaps blank most lags
+    y = np.sin(2 * np.pi * t / 4.03) + rng.normal(0, 0.3, t.size)
+    periods, power, best = methods.acf(t, y, p_min=0.2, p_max=10)
+    assert abs(best / 4.03 - 1) < 0.02 and power.max() <= 1 and power[-1] == 0  # the lobe at lag 0 is no period
+
+
+def test_acf_on_a_spotted_star():
+    rng = np.random.default_rng(8)
+    t = np.arange(0, 30, 0.03)
+    grow, fade = 1 + 0.5 * np.sin(2 * np.pi * t / 23), np.exp(-t / 25)  # two spots evolving over the month
+    y = grow * np.sin(2 * np.pi * t / 6.2) + 0.6 * fade * np.sin(4 * np.pi * t / 6.2 + 1) + rng.normal(0, 0.2, t.size)
+    assert abs(methods.acf(t, y, p_min=0.2)[2] / 6.2 - 1) < 0.03
+
+
+def test_the_step_runs_acf_falc_and_refuses_multiband_without_bands():
+    import json
+    from types import SimpleNamespace
+
+    from astrowb.engine.steps import execute
+    from astrowb.photometry.steps import MULTIBAND_NEEDS
+
+    ctx = SimpleNamespace(progress=lambda *a: None, check=lambda: None)
+    rng = np.random.default_rng(1)
+    t = np.sort(rng.uniform(0, 30, 250))
+    y = np.sin(2 * np.pi * t / 4.03) + rng.normal(0, 0.1, t.size)
+    bands = ["V"] * 125 + ["B"] * 125
+    for method, extra in (("acf", {}), ("falc", {}), ("falc", {"point_bands": bands})):
+        inputs = {"time": list(t), "flux": list(y + 0.5 * (np.array(bands) == "B")), **extra}
+        out = execute("timeseries.period", inputs, {"method": method, "p_max": 10.0}, ctx)
+        assert abs(out["best"] / 4.03 - 1) < 0.02, method
+        json.dumps(out)
+    with pytest.raises(ValueError, match=MULTIBAND_NEEDS):
+        execute("timeseries.period", {"time": list(t), "flux": list(y)}, {"method": "multiband"}, ctx)

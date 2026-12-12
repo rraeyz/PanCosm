@@ -321,6 +321,8 @@ describe(
             "pdm_covers",
             "jurkevich",
             "dcdft",
+            "acf",
+            "falc",
         ),
         label=QT_TRANSLATE_NOOP("Steps", "Method"),
         help=QT_TRANSLATE_NOOP(
@@ -328,7 +330,8 @@ describe(
             "Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least "
             "squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or "
             "string length; sparse survey data: conditional entropy; several bands together: multiband (needs the "
-            "band of each point)",
+            "band of each point); spotted stars from continuous data: autocorrelation (ACF); asteroids: FALC (a "
+            "zero point per band when the points have bands, else one for all)",
         ),
     ),
     P(

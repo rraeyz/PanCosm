@@ -316,8 +316,8 @@ PEAK_ROWS = 10  # the peak table of the Period search tab (ui/lightcurve_fold.py
 )
 def period_step(inputs, params, ctx):
     """Period search of a light curve (Lomb-Scargle, BLS, PDM, ANOVA, generalised LS, multi-harmonic AoV,
-    conditional entropy, string length, multiband, PDM with covers, Jurkevich or DCDFT): the periodogram and the best
-    periods."""
+    conditional entropy, string length, multiband, PDM with covers, Jurkevich, DCDFT, ACF or FALC): the periodogram
+    and the best periods."""
     from ..timeseries import period
     from ..timeseries.fourier import anova
 
@@ -337,13 +337,17 @@ def period_step(inputs, params, ctx):
     funcs = {"lomb-scargle": period.lomb_scargle, "bls": period.bls, "pdm": period.pdm, "anova": anova,
              "gls": methods.gls, "aovmh": methods.aovmh, "conditional_entropy": methods.conditional_entropy,
              "string_length": methods.string_length, "multiband": methods.multiband, "pdm_covers": methods.pdm,
-             "jurkevich": methods.jurkevich, "dcdft": methods.dcdft}  # fmt: skip
+             "jurkevich": methods.jurkevich, "dcdft": methods.dcdft, "acf": methods.acf,
+             "falc": methods.falc}  # fmt: skip
     func = funcs[params["method"]]
     ctx.progress(0.0, params["method"])
-    weights = ("lomb-scargle", "bls", "gls", "aovmh", "dcdft")
+    weights = ("lomb-scargle", "bls", "gls", "aovmh", "dcdft", "falc")
     weighted = {"err": e} if e is not None and params["method"] in weights else {}
     if params["method"] == "multiband":
         weighted = {"err": e, "band": _point_bands(inputs.get("point_bands"), ok)}
+    labels = inputs.get("point_bands")
+    if params["method"] == "falc" and labels is not None and len(labels) == len(ok):  # a zero point per band
+        weighted["band"] = np.asarray(labels)[ok]
     periods, power, best = func(t, y, p_min=params["p_min"], p_max=p_max, **weighted)
     from ..timeseries import significance
 

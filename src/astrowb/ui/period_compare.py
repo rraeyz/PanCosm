@@ -57,6 +57,12 @@ def method_box(page):
          translate("PeriodPage", "Fits a sine wave and a mean level at every trial period with functions made "
                    "orthogonal over the actual observation times, each point weighted by its error (Ferraz-Mello "
                    "1981).")),
+        ("acf", translate("PeriodPage", "Autocorrelation (spotted stars, continuous data)"),
+         translate("PeriodPage", "Compares the light curve with itself shifted by every trial period; the first "
+                   "repeating peak is the rotation period (McQuillan, Aigrain & Mazeh 2013).")),
+        ("falc", translate("PeriodPage", "FALC (asteroids)"),
+         translate("PeriodPage", "Fits a Fourier series of four harmonics with a zero point per band at every trial "
+                   "period; the lower the scatter about the fit, the higher the power (Harris et al. 1989).")),
     ):  # fmt: skip
         box.addItem(label, key)
         box.setItemData(box.count() - 1, about, Qt.ToolTipRole)

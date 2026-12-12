@@ -209,7 +209,7 @@ realisations each, the advised methods find a sine, an RR Lyrae-like saw-tooth a
 other; AoV's spare harmonics even fit some noise in gappy data and scored 9 % higher at 7 P): both take the
 shortest of the near-equal peaks (a true half period scored 0.01–0.1 of the period's own); conditional entropy
 picks half an Algol's period (not advised for it). Left: pdm2 (Stellingwerf 2011's binless statistic and its
-significance: the definition is not written down here), tls, falc, acf, multiband, cleanest; the grid of item 2;
+significance: the definition is not written down here), tls, cleanest; the grid of item 2;
 native and GPU kernels; budgets. Done (2026-12-10): the chooser and "Compare methods" —
 `ui/period_compare.py` (`method_box`: all eight methods of the step with a tooltip each; `compare`: each method as
 its own `timeseries.period` task over the same range, a DataTable of best period, highest power, FAP, alias note or
@@ -227,6 +227,17 @@ vanderplas2015; aovmh: schwarzenbergczerny1996; conditional_entropy: graham2013;
 stellingwerf1978; jurkevich: jurkevich1971; dcdft: ferrazmello1981; multiband: vanderplas2015), their entries in
 `resources/citations/citations.bib` checked against Crossref's records of their DOIs (and IOP's page for the ApJ
 letter page L107). Test: tests/test_citations.py `test_every_cited_key_has_an_entry` (imports methods).
+Done (2026-12-12): `methods.acf` (McQuillan, Aigrain & Mazeh 2013: rotation.acf at lag = each trial period, 0 in
+the lobe about lag 0 — before the ACF first turns negative — and beyond the longest lag; best rotation.acf_period's
+pick when in range, else the grid maximum) and `methods.falc` (Harris et al. 1989: falc.spectrum with 4 harmonics
+and a zero point per band when the step has point_bands, else one set; power the rms scaled to 0..1, 1 at the
+lowest; the shortest period within 3 % of the best rms, as k · P fits as well) in the step's choice, its help and the
+chooser; multiband (already in both) refuses a light curve without two bands by its message template. Bib entries
+mcquillan2013 and harris1989 checked against Crossref. **Found:** the ACF cannot see a period from nightly data (the
+lags far from whole days have no overlapping points): its help says continuous data. Tests:
+`test_falc_and_acf_find_a_sine` (FALC: 250 points on 30 nights; ACF: 250 points round the clock over 30 d),
+`test_acf_on_a_spotted_star`, `test_the_step_runs_acf_falc_and_refuses_multiband_without_bands` in
+tests/test_period_methods.py.
 - **Read first (the papers, not other programs' code):** Lomb 1976; Scargle 1982; Zechmeister & Kürster 2009 (A&A
   496, 577: generalised LS with floating mean and weights); Ferraz-Mello 1981 (AJ 86, 619: DCDFT); Deeming 1975;
   Schwarzenberg-Czerny 1989 (ANOVA) and 1996 (ApJ 460, L107: multi-harmonic AoV with orthogonal polynomials);

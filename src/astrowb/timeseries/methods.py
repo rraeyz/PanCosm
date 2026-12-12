@@ -16,7 +16,9 @@
 - jurkevich: Jurkevich 1971: the sum of squares about the bin means in 10 phase bins over the sum of squares about
   the mean (V_m² / V²), power = 1 − V_m² / V² — any shape;
 - dcdft: Ferraz-Mello 1981 (AJ 86, 619): the date-compensated DFT, 1, cos and sin orthonormalised over the actual
-  times (weights from the errors), power = the share of the variance of the fitted sinusoid — pulsators.
+  times (weights from the errors), power = the share of the variance of the fitted sinusoid — pulsators;
+- acf: the autocorrelation at lag = period (McQuillan, Aigrain & Mazeh 2013) — spotted stars, continuous data;
+- falc: Harris et al. 1989's Fourier fit with a zero point per set, power = its rms scaled to 0..1 — asteroids.
 """
 
 import numpy as np
@@ -274,3 +276,53 @@ def multiband(t, y, band, err=None, p_min=0.05, p_max=None, n_base=1, n_band=0, 
 
     freqs, pw, best = search(tt, p_min, p_max, 1 / oversample / max(n_base, 1), power, budget)
     return 1 / freqs, pw, _fine(lambda f: power(slice(None), f), best, 1 / oversample / np.ptp(tt) / 2)
+
+
+@cites("mcquillan2013")
+def acf(t, y, err=None, p_min=0.05, p_max=None, oversample=5):
+    """The autocorrelation function (McQuillan, Aigrain & Mazeh 2013, MNRAS 432, 1203; rotation.acf) at lag = each
+    trial period, 0 inside the lobe around lag 0 (before the ACF first turns negative: no period, it is the data's
+    own smoothness) and beyond the longest lag; best: rotation.acf_period's first-peak pick when it is in range,
+    else the highest ACF on the grid. Spotted stars from continuous data (TESS, Kepler); nightly gaps leave the ACF
+    blank at lags far from whole days."""
+    from . import rotation
+    from .period import frequency_grid
+
+    t, y, _w = _prepare(t, y)
+    p_max = p_max or np.ptp(t) / 2
+    periods = 1 / frequency_grid(t, p_min, p_max, 1 / oversample)
+    lags, r = rotation.acf(t, y)
+    lobe = lags[np.argmax(r < 0)] if (r < 0).any() else lags[-1]
+    power = np.where((periods > lobe) & (periods <= lags[-1]), np.interp(periods, lags, r), 0.0)
+    pick = rotation.acf_period(t, y)
+    best = pick if pick is not None and p_min <= pick <= p_max else float(periods[int(np.argmax(power))])
+    return periods, power, best
+
+
+@cites("harris1989")
+def falc(t, y, err=None, p_min=0.05, p_max=None, band=None, order=4, oversample=5, budget=2e7):
+    """FALC (Harris et al. 1989, Icarus 77, 171; falc.fit): a Fourier series of `order` harmonics and a free zero
+    point per set (band: a label per point; without it one set) fitted at every trial period; power = the rms
+    of the fit scaled to 0..1 over the grid, 1 at the lowest rms. k times the period fits as well whenever its
+    harmonics cover the shape, so the shortest period with an rms within 3 % of the best is taken."""
+    from . import falc as fourier
+
+    order_idx = np.argsort(t)
+    tt, yy, w = _prepare(t, y, err)
+    e = 1 / np.sqrt(w)
+    sets = np.zeros(tt.size) if band is None else np.asarray(band)[order_idx]
+    p_max = p_max or np.ptp(tt) / 2
+
+    def score(sel, f):  # 1 / rms: higher is better and positive, as _shortest's ratio needs
+        return 1 / np.maximum(fourier.spectrum(tt[sel], yy[sel], e[sel], sets[sel], 1 / f, order), 1e-300)
+
+    res = 1 / (oversample * order)
+    freqs, power, best = search(tt, p_min, p_max, res, score, budget)
+    step = res / np.ptp(tt)
+
+    def whole(f):
+        return score(slice(None), f)
+
+    best_f = _shortest(whole, 1 / _fine(whole, best, step), step, 1 / p_min, order, 1 / 1.03)
+    rms = 1 / power
+    return 1 / freqs, (rms.max() - rms) / max(np.ptp(rms), 1e-300), float(1 / best_f)
