@@ -276,8 +276,18 @@ read noise are known, flat (each frame scaled by its median) minmax (< 5) else s
 `master_methods`. Tests (tests/test_master_method.py): `test_the_chooser_follows_the_rule`,
 `test_a_cosmic_ray_in_a_dark_stack_is_removed_on_the_high_side_only`,
 `test_flats_of_different_levels_are_scaled_and_a_star_is_rejected`,
-`test_as_before_equals_the_old_clipped_mean_and_the_header_says_so`. Left: the stacks' defaults (item 2), the
-rejection maps, GPU twins, the IRAF imcombine reference images, the Masters stage's choice.
+`test_as_before_equals_the_old_clipped_mean_and_the_header_says_so`. Done (2026-12-12), item 2 for the stacks:
+`master_method.choose_stack` (Siril's advice: winsorized < 15 frames, linear_fit 15–50, gesd > 50) behind the new
+`stacking.stack` rejection "auto" (the default stays "sigma": no result changes silently); linear_fit and gesd in
+`stacking.reject` by pixels of equal coverage (`_by_coverage`, CPU only); the rejection used is in STACKMTH and the
+step's new output "rejection". Done (2026-12-12), item 3's rejection maps: `combine.rejection_maps` (kept, low, high
+per pixel, int16; the side is the value's against the pixel's median, so minmax counts to the side it dropped and
+high-only methods fill only the high map), `combine(return_maps=True)`, the step parameter `rejection_maps` (off by
+default; `stacking.save_maps`: <stack>_kept / _low / _high next to the stack, output "rejection_maps"; the
+stack itself is unchanged by them). Tests (tests/test_stack_defaults.py): `test_the_stack_chooser_follows_the_rule`,
+`test_auto_on_twenty_frames_is_linear_fit_and_says_so`, `test_a_cosmic_ray_shows_in_the_high_map`,
+`test_the_step_writes_the_maps_and_the_stack_is_unchanged`, `test_linear_fit_in_a_stack_with_partly_covered_pixels`.
+Left: GPU twins, the IRAF imcombine reference images, the Masters stage's choice.
 - **Reference:** IRAF `imcombine` help (the definitive description; its parameter file: `combine = average |
   median | lmedian | sum | quadrature | nmodel`, `reject = none | minmax | ccdclip | crreject | sigclip | avsigclip |
   pclip`, `nkeep 1`, `mclip yes`, `grow 0`, `sigscale 0.1`): `minmax` (nlow, nhigh), `ccdclip` (σ from the

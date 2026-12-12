@@ -41,6 +41,7 @@ INPUTS = {
     "first_xy": IO("xy", QT_TRANSLATE_NOOP("Steps", "Position in the first frame (x y)")),
     "flat": IO("file", QT_TRANSLATE_NOOP("Steps", "Flat frame")),
     "flux": IO("object", QT_TRANSLATE_NOOP("Steps", "Flux")),
+    "flux_err": IO("object", QT_TRANSLATE_NOOP("Steps", "Flux errors")),
     "folder": IO("folder", QT_TRANSLATE_NOOP("Steps", "Folder of the night's frames")),
     "frames": IO("object", QT_TRANSLATE_NOOP("Steps", "Frames")),
     "green": IO("file", QT_TRANSLATE_NOOP("Steps", "Green frame")),
@@ -145,6 +146,14 @@ OUTPUTS = {
     "eclipses": IO("object", QT_TRANSLATE_NOOP("Steps", "Times of the eclipses (cycle, time, error, kind)")),
     "occultation": IO("object", QT_TRANSLATE_NOOP("Steps", "Occultation fit")),
     "timefreq": IO("object", QT_TRANSLATE_NOOP("Steps", "Time–frequency map and its ridge")),
+    "seismology": IO("object", QT_TRANSLATE_NOOP("Steps", "νmax, Δν, mass and radius, background and spectrum")),
+    "flares": IO("object", QT_TRANSLATE_NOOP("Steps", "Flares (start, peak, end, equivalent duration, energy)")),
+    "fourier_shape": IO(
+        "object",
+        QT_TRANSLATE_NOOP(
+            "Steps", "Fourier parameters, rise time, skewness and [Fe/H] (valid only for RRab stars in V)"
+        ),
+    ),
     "orders": IO("object", QT_TRANSLATE_NOOP("Steps", "Échelle orders")),
     "ok": IO("object", QT_TRANSLATE_NOOP("Steps", "Passed")),
     "path": IO("object", QT_TRANSLATE_NOOP("Steps", "Path")),
@@ -181,6 +190,8 @@ OUTPUTS = {
     "skipped": IO("object", QT_TRANSLATE_NOOP("Steps", "Spectra left out")),
     "solved": IO("new_file", QT_TRANSLATE_NOOP("Steps", "Plate-solved image")),
     "stack": IO("new_file", QT_TRANSLATE_NOOP("Steps", "Stacked image")),
+    "rejection": IO("text", QT_TRANSLATE_NOOP("Steps", "Rejection used")),
+    "rejection_maps": IO("files", QT_TRANSLATE_NOOP("Steps", "Rejection maps (kept, low, high)")),
     "file": IO("new_file", QT_TRANSLATE_NOOP("Steps", "Light-curve file (.lc.ecsv)")),
     "stars": IO("object", QT_TRANSLATE_NOOP("Steps", "Stars")),
     "status": IO("object", QT_TRANSLATE_NOOP("Steps", "Status")),

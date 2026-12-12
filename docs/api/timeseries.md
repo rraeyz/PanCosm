@@ -56,6 +56,47 @@ parameters (default):
   magnitudes = false  (bool)  Magnitudes: The values are magnitudes (an eclipse makes them larger)
 ```
 
+## timeseries.flares
+
+```text
+timeseries.flares  (Find flares)
+
+Flares (PER-15): each one's start, peak and end (in the unit of the times, days), amplitude, equivalent
+duration and its error in seconds, and with the quiescent luminosity its energy (erg, Hawley et al. 2014).
+
+inputs:      time, flux
+optional:    flux_err
+outputs:     flares
+  time  (object)  Times
+  flux  (object)  Flux
+  flux_err  (object)  Flux errors
+  flares  (object)  Flares (start, peak, end, equivalent duration, energy)
+parameters (default):
+  n_sigma = 3.0  (float, >= 0.0)  Threshold (σ): A point is raised above the running median by more than this many robust standard deviations
+  n_points = 3  (int, >= 1)  Fewest points: A flare is at least this many consecutive raised points
+  window = null  (float, d, >= 0.0)  Running median window: The running median that removes the rotation; empty: 60 times the cadence
+  l_quiescent = null  (float, erg/s, >= 0.0)  Quiescent luminosity: The star's luminosity in the observed band: each flare's energy is its equivalent duration times this; empty: no energies
+```
+
+## timeseries.fourier_shape
+
+```text
+timeseries.fourier_shape  (Fourier parameters of the curve's shape)
+
+The folded curve's shape (PER-10), magnitudes: the Fourier series' order, A₀ and amplitudes, R_k1 and φ_k1
+with errors, rise time, skewness, and Jurcsik & Kovács 1996's [Fe/H] — meaningful only for an RRab star
+observed in V, and valid only where its compatibility condition holds.
+
+inputs:      time, flux
+outputs:     fourier_shape
+  time  (object)  Times
+  flux  (object)  Flux
+  fourier_shape  (object)  Fourier parameters, rise time, skewness and [Fe/H] (valid only for RRab stars in V)
+parameters (default):
+  period = null  (float, d, >= 0.0)  Period: The period the curve is folded with
+  max_order = 10  (int, >= 1, <= 30)  Highest order: The Fourier series' order is chosen by BIC up to this one
+```
+
 ## timeseries.frequencies
 
 ```text
@@ -224,6 +265,27 @@ inputs:      lc_file
 outputs:     light_curve
   lc_file  (file)  Light-curve file (.lc.ecsv)
   light_curve  (file)  Light curve
+```
+
+## timeseries.seismology
+
+```text
+timeseries.seismology  (Seismology: νmax, Δν and the background)
+
+Solar-like oscillations (PER-14): the power density spectrum (µHz, ppm²/µHz), νmax, Δν, the scaling-relation
+mass and radius (solar units) with Teff, and optionally the fitted background. Times in days.
+
+inputs:      time, flux
+outputs:     seismology
+  time  (object)  Times
+  flux  (object)  Flux
+  seismology  (object)  νmax, Δν, mass and radius, background and spectrum
+parameters (default):
+  teff = null  (float, K, >= 0.0)  Teff: The star's effective temperature, for the scaling-relation mass and radius; empty: they are left out
+  f_max = null  (float, µHz, >= 0.0)  Highest frequency: The spectrum ends at this frequency; empty: the Nyquist frequency
+  numax_min = null  (float, µHz, >= 0.0)  Lowest νmax: νmax is searched from this frequency; empty: the whole spectrum
+  numax_max = null  (float, µHz, >= 0.0)  Highest νmax: νmax is searched up to this frequency (with the lowest νmax)
+  fit_background = true  (bool)  Fit the background: Kallinger et al. 2014's granulation background and Gaussian envelope, by maximum likelihood, with errors
 ```
 
 ## timeseries.survey_lc

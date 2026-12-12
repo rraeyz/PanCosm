@@ -39,6 +39,12 @@ def choose(kind, n, choice="auto", sigma=3.0, gain=0.0, read_noise=0.0):
     return choice, params, text
 
 
+def choose_stack(n):
+    """The rejection of a science stack of n frames, Siril's advice: winsorized sigma below 15 frames, linear-fit
+    clipping for 15 to 50, the generalised ESD test above 50."""
+    return "winsorized" if n < 15 else "linear_fit" if n <= 50 else "gesd"
+
+
 def from_settings(settings, camera):
     """The run parameters Settings and the camera profile decide: the master_combine choice and the profile's
     read noise (0: unknown)."""

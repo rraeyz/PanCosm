@@ -2940,7 +2940,7 @@
            ]
           },
           "rejection": {
-           "description": "Rejection: Pixels left out before combining (satellites, cosmic rays)",
+           "description": "Rejection: Pixels left out before combining (satellites, cosmic rays); auto follows Siril's advice: winsorized below 15 frames, linear fit for 15 to 50, generalised ESD above 50",
            "enum": [
             "none",
             "sigma",
@@ -2948,6 +2948,7 @@
             "winsorized",
             "minmax",
             "percentile",
+            "auto",
             null
            ]
           },
@@ -3000,6 +3001,13 @@
           },
           "write_planes": {
            "description": "Variance and mask planes: When the frames carry them, the stack gets VAR and DQ extensions too",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "rejection_maps": {
+           "description": "Rejection maps: Frames kept and rejected low / high per pixel, as _kept, _low and _high files next to the stack",
            "type": [
             "boolean",
             "null"
@@ -3143,6 +3151,93 @@
             "boolean",
             "null"
            ]
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
+         "const": "timeseries.flares"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "n_sigma": {
+           "description": "Threshold (σ): A point is raised above the running median by more than this many robust standard deviations",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "n_points": {
+           "description": "Fewest points: A flare is at least this many consecutive raised points",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 1
+          },
+          "window": {
+           "description": "Running median window (d): The running median that removes the rotation; empty: 60 times the cadence",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "l_quiescent": {
+           "description": "Quiescent luminosity (erg/s): The star's luminosity in the observed band: each flare's energy is its equivalent duration times this; empty: no energies",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
+         "const": "timeseries.fourier_shape"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "period": {
+           "description": "Period (d): The period the curve is folded with",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "max_order": {
+           "description": "Highest order: The Fourier series' order is chosen by BIC up to this one",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 1,
+           "maximum": 30
           }
          },
          "additionalProperties": false
@@ -3509,6 +3604,64 @@
       "if": {
        "properties": {
         "step": {
+         "const": "timeseries.seismology"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "params": {
+         "type": "object",
+         "properties": {
+          "teff": {
+           "description": "Teff (K): The star's effective temperature, for the scaling-relation mass and radius; empty: they are left out",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "f_max": {
+           "description": "Highest frequency (µHz): The spectrum ends at this frequency; empty: the Nyquist frequency",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "numax_min": {
+           "description": "Lowest νmax (µHz): νmax is searched from this frequency; empty: the whole spectrum",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "numax_max": {
+           "description": "Highest νmax (µHz): νmax is searched up to this frequency (with the lowest νmax)",
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 0.0
+          },
+          "fit_background": {
+           "description": "Fit the background: Kallinger et al. 2014's granulation background and Gaussian envelope, by maximum likelihood, with errors",
+           "type": [
+            "boolean",
+            "null"
+           ]
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "step": {
          "const": "timeseries.survey_lc"
         }
        }
@@ -3705,6 +3858,8 @@
        "timeseries.bav_minima",
        "timeseries.detection_limits",
        "timeseries.eclipse_times",
+       "timeseries.flares",
+       "timeseries.fourier_shape",
        "timeseries.frequencies",
        "timeseries.minimum",
        "timeseries.mission_lc",
@@ -3713,6 +3868,7 @@
        "timeseries.occultation",
        "timeseries.period",
        "timeseries.read_light_curve",
+       "timeseries.seismology",
        "timeseries.survey_lc",
        "timeseries.timefreq",
        "timeseries.villanova_minima"

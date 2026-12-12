@@ -12,8 +12,8 @@ from scipy import ndimage, stats
 from ..core.errors import AppError
 
 
-def _finish(stack, keep, nkeep, centre="mean", weights=None):
-    """Combine the kept values; where fewer than nkeep stayed, the nkeep closest to the median are used."""
+def _give_back(stack, keep, nkeep):
+    """keep, where fewer than nkeep stayed with the nkeep closest to the median kept instead."""
     keep = keep.copy()
     short = keep.sum(axis=0) < nkeep
     if short.any():
@@ -22,6 +22,12 @@ def _finish(stack, keep, nkeep, centre="mean", weights=None):
         give = np.zeros_like(keep)
         np.put_along_axis(give, order[:nkeep], True, axis=0)
         keep[:, short] = give[:, short]
+    return keep
+
+
+def _finish(stack, keep, nkeep, centre="mean", weights=None):
+    """Combine the kept values; where fewer than nkeep stayed, the nkeep closest to the median are used."""
+    keep = _give_back(stack, keep, nkeep)
     vals = np.where(keep, stack, np.nan)
     if centre == "median":
         image = np.nanmedian(vals, axis=0)
@@ -244,9 +250,23 @@ def _noise_weights(stack, region):
     return 1.0 / (1.4826 * mad) ** 2
 
 
+def rejection_maps(stack, keep):
+    """(kept, low, high) per pixel, int16: the frames kept, and the frames rejected below / above the median of the
+    pixel's finite values (NaN: a frame not covering the pixel, counted nowhere). The side is the value's, for every
+    method alike: minmax's nlow lowest count low and its nhigh highest high; crreject and the masters' high-side-only
+    clipping fill only the high map; sigclip, ccdclip, avsigclip, pclip, linear_fit, gesd and grow (a neighbour takes
+    its own value's side) either side. low + high = frames covering the pixel - kept."""
+    finite = np.isfinite(stack)
+    out = finite & ~keep
+    with np.errstate(invalid="ignore"):
+        low = (out & (stack < _kept_median(stack, finite))).sum(axis=0)
+    return (keep & finite).sum(axis=0).astype(np.int16), low.astype(np.int16), (out.sum(axis=0) - low).astype(np.int16)
+
+
 def combine(stack, method="none", nkeep=1, centre="mean", grow=0, scale="none", zero="none", weights="none",
-            region=None, exposure=None, **params):  # fmt: skip
-    """(image, frames kept per pixel) of the stack with the method's rejection.
+            region=None, exposure=None, return_maps=False, **params):  # fmt: skip
+    """(image, frames kept per pixel) of the stack with the method's rejection; return_maps: a third value, the
+    (kept, low, high) maps of rejection_maps after grow and nkeep.
 
     grow: a pixel within that many pixels (same frame) of a rejected one is rejected too (0 = off); nkeep is
     honoured after growing. scale, zero, region, exposure: see scale_and_zero (done first). weights: none /
@@ -270,4 +290,7 @@ def combine(stack, method="none", nkeep=1, centre="mean", grow=0, scale="none", 
         w = _noise_weights(stack, region)
     elif weights != "none":
         raise AppError("unknown weighting {by}", by=weights)
-    return _finish(stack, keep, nkeep, centre, w)
+    if not return_maps:
+        return _finish(stack, keep, nkeep, centre, w)
+    keep = _give_back(stack, keep, nkeep)
+    return (*_finish(stack, keep, nkeep, centre, w), rejection_maps(stack, keep))

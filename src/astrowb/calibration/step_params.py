@@ -315,9 +315,13 @@ describe(
         "rejection",
         "choice",
         "sigma",
-        choices=("none", "sigma", "mad", "winsorized", "minmax", "percentile"),
+        choices=("none", "sigma", "mad", "winsorized", "minmax", "percentile", "auto"),
         label=QT_TRANSLATE_NOOP("Steps", "Rejection"),
-        help=QT_TRANSLATE_NOOP("Steps", "Pixels left out before combining (satellites, cosmic rays)"),
+        help=QT_TRANSLATE_NOOP(
+            "Steps",
+            "Pixels left out before combining (satellites, cosmic rays); auto follows Siril's advice: winsorized "
+            "below 15 frames, linear fit for 15 to 50, generalised ESD above 50",
+        ),
     ),
     P(
         "low",
@@ -375,6 +379,16 @@ describe(
         label=QT_TRANSLATE_NOOP("Steps", "Variance and mask planes"),
         advanced=True,
         help=QT_TRANSLATE_NOOP("Steps", "When the frames carry them, the stack gets VAR and DQ extensions too"),
+    ),
+    P(
+        "rejection_maps",
+        "bool",
+        False,
+        label=QT_TRANSLATE_NOOP("Steps", "Rejection maps"),
+        advanced=True,
+        help=QT_TRANSLATE_NOOP(
+            "Steps", "Frames kept and rejected low / high per pixel, as _kept, _low and _high files next to the stack"
+        ),
     ),
 )
 describe(

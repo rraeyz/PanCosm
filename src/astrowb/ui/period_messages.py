@@ -26,4 +26,13 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "{empty} of {n} times have too few points in their window and are left empty"),
     QT_TRANSLATE_NOOP("Messages", "the window and its step must be above 0, not {window} and {step} d"),
     QT_TRANSLATE_NOOP("Messages", "map"),  # timeseries.timefreq's progress word
+    # timeseries.seismology, timeseries.fourier_shape (PER-14, PER-10)
+    QT_TRANSLATE_NOOP("Messages", "spectrum"),
+    QT_TRANSLATE_NOOP("Messages", "no Teff given: the scaling-relation mass and radius are left out"),
+    QT_TRANSLATE_NOOP("Messages", "background fit did not converge: {message}"),
+    QT_TRANSLATE_NOOP("Messages", "n_components must be 2 or 3"),
+    QT_TRANSLATE_NOOP("Messages", "the period must be above 0"),
+    QT_TRANSLATE_NOOP("Messages", "the decomposition has fewer than 3 harmonics: no φ31"),
+    QT_TRANSLATE_NOOP("Messages", "the compatibility test needs the decomposition to order 6"),
+    QT_TRANSLATE_NOOP("Messages", "D_m = {dm} ≥ 3 (at {worst}): the curve fails the compatibility condition"),
 )

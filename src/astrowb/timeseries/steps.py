@@ -461,3 +461,127 @@ def bav_minima_step(inputs, params, ctx):
 
     ctx.progress(0.05, "catalogue")
     return {"minima": minima(inputs["name"])}
+
+
+def _finite(t, y, n=3):
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    ok = np.isfinite(t) & np.isfinite(y)
+    if ok.sum() < n:
+        raise ValueError(f"fewer than {n} points with a time and a brightness")
+    return t[ok], y[ok], ok
+
+
+def _plain(v):
+    return None if v is None or not np.isfinite(v) else float(v)  # NaN is not JSON
+
+
+@step(
+    "timeseries.seismology",
+    inputs=("time", "flux"),
+    outputs=("seismology",),
+    params=(
+        P("teff", "float", None, unit="K", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Teff"),
+          help=QT_TRANSLATE_NOOP("Steps", "The star's effective temperature, for the scaling-relation mass and "
+                                 "radius; empty: they are left out")),
+        P("f_max", "float", None, unit="µHz", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Highest frequency"),
+          help=QT_TRANSLATE_NOOP("Steps", "The spectrum ends at this frequency; empty: the Nyquist frequency")),
+        P("numax_min", "float", None, unit="µHz", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Lowest νmax"),
+          help=QT_TRANSLATE_NOOP("Steps", "νmax is searched from this frequency; empty: the whole spectrum"),
+          advanced=True),
+        P("numax_max", "float", None, unit="µHz", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Highest νmax"),
+          help=QT_TRANSLATE_NOOP("Steps", "νmax is searched up to this frequency (with the lowest νmax)"),
+          advanced=True),
+        P("fit_background", "bool", True, label=QT_TRANSLATE_NOOP("Steps", "Fit the background"),
+          help=QT_TRANSLATE_NOOP("Steps", "Kallinger et al. 2014's granulation background and Gaussian envelope, "
+                                 "by maximum likelihood, with errors")),
+    ),
+)  # fmt: skip
+def seismology_step(inputs, params, ctx):
+    """Solar-like oscillations (PER-14): the power density spectrum (µHz, ppm²/µHz), νmax, Δν, the scaling-relation
+    mass and radius (solar units) with Teff, and optionally the fitted background. Times in days."""
+    from . import seismology as sz
+
+    t, y, _ok = _finite(inputs["time"], inputs["flux"])
+    ctx.progress(0.05, "spectrum")
+    f, p = sz.psd(t, y, f_max=params.get("f_max"))
+    nu = sz.numax(f, p, params.get("numax_min"), params.get("numax_max"))
+    delta = sz.dnu(f, p, nu)
+    out = {"numax": nu, "dnu": delta, "mass": None, "radius": None, "background": None, "notes": [],
+           "freq": f.tolist(), "psd": p.tolist()}  # fmt: skip
+    if params.get("teff"):
+        out["mass"], out["radius"] = sz.scaling(nu, delta, params["teff"])
+    else:
+        out["notes"].append("no Teff given: the scaling-relation mass and radius are left out")
+    if params.get("fit_background", True):
+        ctx.progress(0.5, "fit")
+        bg = sz.fit_background(f, p)
+        out["background"] = {k: (v if k == "model" else _plain(v)) for k, v in bg.items()}
+    return {"seismology": out}
+
+
+@step(
+    "timeseries.flares",
+    inputs=("time", "flux"),
+    outputs=("flares",),
+    optional=("flux_err",),
+    params=(
+        P("n_sigma", "float", 3.0, min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Threshold (σ)"),
+          help=QT_TRANSLATE_NOOP("Steps", "A point is raised above the running median by more than this many "
+                                 "robust standard deviations")),
+        P("n_points", "int", 3, min=1, label=QT_TRANSLATE_NOOP("Steps", "Fewest points"),
+          help=QT_TRANSLATE_NOOP("Steps", "A flare is at least this many consecutive raised points")),
+        P("window", "float", None, unit="d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Running median window"),
+          help=QT_TRANSLATE_NOOP("Steps", "The running median that removes the rotation; empty: 60 times the "
+                                 "cadence"), advanced=True),
+        P("l_quiescent", "float", None, unit="erg/s", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Quiescent luminosity"),
+          help=QT_TRANSLATE_NOOP("Steps", "The star's luminosity in the observed band: each flare's energy is its "
+                                 "equivalent duration times this; empty: no energies")),
+    ),
+)  # fmt: skip
+def flares_step(inputs, params, ctx):
+    """Flares (PER-15): each one's start, peak and end (in the unit of the times, days), amplitude, equivalent
+    duration and its error in seconds, and with the quiescent luminosity its energy (erg, Hawley et al. 2014)."""
+    from .rotation import flares
+
+    t, y, ok = _finite(inputs["time"], inputs["flux"])
+    err = inputs.get("flux_err")
+    err = None if err is None else np.asarray(err, float)[ok]
+    ctx.progress(0.05, "fit")
+    found = flares(t, y, params["n_sigma"], params["n_points"], params.get("window"), err, params.get("l_quiescent"))
+    for f in found:
+        for k in ("ed", "ed_err"):  # rotation.flares gives the time unit (days)
+            f[k] = None if f[k] is None else f[k] * 86400.0
+        f.update({k: _plain(f[k]) for k in ("start", "peak", "end", "amplitude")})
+    return {"flares": found}
+
+
+@step(
+    "timeseries.fourier_shape",
+    inputs=("time", "flux"),
+    outputs=("fourier_shape",),
+    params=(
+        P("period", "float", None, unit="d", min=0.0, label=QT_TRANSLATE_NOOP("Steps", "Period"),
+          help=QT_TRANSLATE_NOOP("Steps", "The period the curve is folded with")),
+        P("max_order", "int", 10, min=1, max=30, label=QT_TRANSLATE_NOOP("Steps", "Highest order"),
+          help=QT_TRANSLATE_NOOP("Steps", "The Fourier series' order is chosen by BIC up to this one"),
+          advanced=True),
+    ),
+)  # fmt: skip
+def fourier_shape_step(inputs, params, ctx):
+    """The folded curve's shape (PER-10), magnitudes: the Fourier series' order, A₀ and amplitudes, R_k1 and φ_k1
+    with errors, rise time, skewness, and Jurcsik & Kovács 1996's [Fe/H] — meaningful only for an RRab star
+    observed in V, and valid only where its compatibility condition holds."""
+    from . import shape
+
+    period = params.get("period")
+    if not period:
+        raise ValueError("the period must be above 0")
+    t, y, _ok = _finite(inputs["time"], inputs["flux"])
+    ctx.progress(0.05, "fit")
+    d = shape.decompose((t - t.min()) / period, y, max_order=params["max_order"])
+    pairs = {"R_k1": d["R"], "phi_k1": d["phi_k1"]}
+    out = {"order": d["order"], "A0": d["A0"], "amplitudes": d["A"].tolist(), "rms": d["rms"]}
+    out |= {key: {str(k): [_plain(v), _plain(e)] for k, (v, e) in vals.items()} for key, vals in pairs.items()}
+    out |= {"rise_time": shape.rise_time(d), "skewness": shape.skewness(d)}
+    out["rrab_metallicity"] = shape.rrab_metallicity(d, period)
+    return {"fourier_shape": out}

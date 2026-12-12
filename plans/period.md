@@ -517,7 +517,10 @@ the rise time and the skewness of the fitted curve. RRab metallicity done (2026-
 Jurcsik & Kovács 1996 (A&A 312, 111) Eq. (3) [Fe/H] = −5.038 − 5.394 P + 1.345 φ31 (φ31 of the sine series in V,
 Kovács & Zsoldos 1995 Eq. 1, the series of `decompose`; each φ_k1 the value nearest the sample mean, ⟨φ31⟩ = 5.1),
 its error from Eqs. (4)–(5), and the compatibility condition (Eq. 6 D_F with the Table 6 interrelations, D_m < 3,
-order ≥ 6); no step returns the shape parameters yet, so it is not in a step's outputs:
+order ≥ 6). Step `timeseries.fourier_shape` (2026-12-12, `timeseries/steps.py:fourier_shape_step`, output
+`fourier_shape`): the curve folded at the given period, the order, A₀, amplitudes, R_k1 and φ_k1 with errors, rise
+time, skewness and `rrab_metallicity` (the output's label: valid only for RRab stars in V);
+`tests/test_lc_analysis_steps.py::test_fourier_shape_step`. Tests
 `test_rrab_metallicity_reproduces_jurcsik_kovacs_table_8` (RZ Cet, RX Leo, W Tuc from their CDS table → Table 8's
 [Fe/H] within 0.01, D_m within 0.1), `test_rrab_metallicity_of_a_fitted_curve`, `test_a_sinusoid_is_not_an_rrab`.
 Left: the class boundaries with citations and the suggestion (classify.py), the colour–magnitude position, the 30
@@ -601,8 +604,10 @@ L-BFGS-B within Kallinger et al.'s §4.4 ranges (νmax ± 10 %, bᵢ in 0.1–0.
 aᵢ below the rms, Pg below half the highest power, σ in 0.05–0.3 νmax), starting at Table 2's b₁ = 0.317 νmax^0.970,
 b₂ = 0.948 νmax^0.992, a = 3382 νmax^−0.609 around `numax`; errors from the inverse Hessian of S (NaN where not
 finite): test_background_fit_recovers_a_known_background (within 3σ, b within 10 %),
-test_background_fit_of_white_noise_finds_no_component. Left: no seismology step exists yet to carry it (no
-`engine/io.py` output), η for spectra near the Nyquist frequency, the échelle diagrams (Δν and period spacing), the
+test_background_fit_of_white_noise_finds_no_component. Step `timeseries.seismology` (2026-12-12,
+`timeseries/steps.py:seismology_step`, output `seismology`): the PSD (freq, psd), νmax, Δν, the scaling-relation mass
+and radius with the given Teff (left out with a note without it), and `fit_background` (param, on by default; NaN
+errors as None); `tests/test_lc_analysis_steps.py::test_seismology_step`. Left: η for spectra near the Nyquist frequency, the échelle diagrams (Δν and period spacing), the
 Kepler set.
 - **Read first:** Huber et al. 2009 (CoAst 160, 74: νmax and Δν pipeline); Kjeldsen & Bedding 1995 (scaling
   relations); lightkurve's seismology module (method descriptions).
@@ -625,7 +630,9 @@ the [Kepler] flare energy", E = ED × L_q (the band of ED and L_q must be the sa
 measured ratio, not this product). `rotation.equivalent_duration` (trapezoid as Σ w_i F_i / F_q,i, so the error is
 √Σ (w_i σ_i / F_q,i)² from independent flux errors, F_q exact), `rotation.flare_energy`; `flares` gives each flare
 `ed_err` and, with the caller's `l_quiescent` (erg/s; no bundled value), `energy` / `energy_err` (L_q's error not
-propagated). No engine step finds flares yet, so nothing in `engine/io.py`. Tests
+propagated). Step `timeseries.flares` (2026-12-12, `timeseries/steps.py:flares_step`, output `flares`, optional
+input `flux_err`, params n_sigma, n_points, window, l_quiescent): start, peak, end, amplitude, ED and its error in
+seconds (times in days), energy with L_q; `tests/test_lc_analysis_steps.py::test_flares_step`. Tests
 `tests/test_rotation.py::test_equivalent_duration_of_a_known_flare` (linear rise + exponential decay within 1 % of
 the analytic integral), `::test_equivalent_duration_error_matches_the_scatter` (200 noisy realisations, within
 25 %), `::test_flare_energy_is_ed_times_luminosity`.

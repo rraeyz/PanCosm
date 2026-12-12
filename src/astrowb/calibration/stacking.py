@@ -35,6 +35,8 @@ from ..core.errors import AppError
 from ..io.fits import ascii_card, find_image_hdu
 from ..io.lzw import readable
 from ..photometry.aperture import frame_shift
+from .combine import rejection_maps
+from .master_method import choose_stack
 from .masters import load
 
 # bytes per block of a stack, shared by the bands: 512 MB used 2.3 GB on 40 LCO frames, 128 MB 1.5 GB and was faster
@@ -134,7 +136,9 @@ def _run_shifts(run):
 
 
 METHODS = ("mean", "median", "sum")
-REJECTIONS = ("none", "sigma", "mad", "winsorized", "minmax", "percentile")
+REJECTIONS = ("none", "sigma", "mad", "winsorized", "minmax", "percentile", "auto")
+# Siril's, from calibration/combine.py: what "auto" chooses for 15 frames and more (master_method.choose_stack)
+WHOLE_STACK = ("linear_fit", "gesd")
 NORMALISATIONS = ("none", "additive", "multiplicative")
 WEIGHTINGS = ("none", "noise", "inverse_variance")
 
@@ -236,6 +240,8 @@ def reject(block, rejection="sigma", sigma=3.0, low=1, high=1, iterations=5):
         n = keep.sum(axis=0)
         rank = np.argsort(np.argsort(np.where(keep, block, np.inf), axis=0), axis=0)
         return keep & (rank >= low) & (rank < n - high)
+    if rejection in WHOLE_STACK:
+        return _by_coverage(block, keep, rejection, sigma)
     if rejection == "sigma":  # IRAF's sigclip where 10+ frames cover the pixel; median / MAD where fewer do
         n = keep.sum(axis=0)
         out = _iraf_sigclip(block, keep, sigma, sigma)
@@ -261,6 +267,24 @@ def reject(block, rejection="sigma", sigma=3.0, low=1, high=1, iterations=5):
                 break
             keep = new
     return keep
+
+
+def _by_coverage(block, keep, rejection, sigma):
+    """linear_fit / gesd of calibration/combine.py, which want every frame in every pixel: the pixels covered by
+    the same number k of frames are given as a stack of their k values (fewer than three: all kept)."""
+    from .combine import gesd, linear_fit
+
+    flat, out = block.reshape(len(block), -1), keep.reshape(len(block), -1).copy()
+    n = out.sum(axis=0)
+    for k in np.unique(n[n >= 3]):
+        cols = np.flatnonzero(n == k)
+        rows = np.argsort(~out[:, cols], axis=0, kind="stable")[:k]  # the frames covering each of these pixels
+        values = np.take_along_axis(flat[:, cols], rows, axis=0)[:, :, None]
+        kept = linear_fit(values, sigma, sigma) if rejection == "linear_fit" else gesd(values)
+        part = np.zeros((len(block), len(cols)), bool)
+        np.put_along_axis(part, rows, kept[:, :, 0], axis=0)
+        out[:, cols] = part
+    return out.reshape(block.shape)
 
 
 # With n values the rms about their median can never put one outlier more than sqrt(n - 1) sigma away: below 10
@@ -328,7 +352,7 @@ def combine(block, method="mean", rejection="sigma", sigma=3.0, low=1, high=1, w
 def _stack_band(job):
     """Rows r0..r1 of a stack: (image, coverage) of that band, block by block within its memory budget."""
     paths, transforms, how, r0, r1 = job
-    fast, method, rejection, sigma, low, high, scale, shift, weights, budget, on_gpu, planes = how
+    fast, method, rejection, sigma, low, high, scale, shift, weights, budget, on_gpu, planes, maps = how
     from . import stack_planes
 
     ivar = isinstance(weights, str)  # "inverse_variance": per-pixel weights 1 / VAR, block by block
@@ -339,10 +363,12 @@ def _stack_band(job):
               for i, k in enumerate(("VAR", "DQ"))}  # fmt: skip
         ny, nx = hdus[0].shape[-2:]
         # masks and sorts need more; IRAF's clipping also a sorted copy and two float64 running sums
-        factor = (1 if fast or on_gpu else 8 if rejection == "sigma" else 4) * (2 if planes or ivar else 1)
+        heavy = 16 if rejection in WHOLE_STACK else 8 if rejection == "sigma" else 4
+        factor = (1 if fast or on_gpu else heavy) * (2 if planes or ivar or maps else 1)
         rows = max(1, budget // (len(paths) * nx * 4 * factor))
         out, cnt = np.empty((r1 - r0, nx), np.float32), np.empty((r1 - r0, nx), np.int32)
         pout = [np.empty((r1 - r0, nx), np.float32), np.empty((r1 - r0, nx), np.uint8)] if planes else None
+        mout = np.empty((3, r1 - r0, nx), np.int16) if maps else None
         xs = np.arange(nx, dtype=np.float64)
         for b0 in range(r0, r1, rows):
             b1 = min(r1, b0 + rows)
@@ -382,10 +408,14 @@ def _stack_band(job):
             cnt[b0 - r0 : b1 - r0] = np.isfinite(block).sum(axis=0)  # coverage: frames that cover the pixel
             if planes:
                 _plane_rows(pout, pl["DQ"], transforms, how, block, (b0 - r0, b1 - r0), geometry, var, w)
+            # block as combined; shortcut: on the "mad" fast path the maps are reject("mad")'s, whose bounds the
+            # clipped mean narrows a little differently (a pixel's counts may differ by one); exact needs its mask
+            if maps:
+                mout[:, b0 - r0 : b1 - r0] = rejection_maps(block, reject(block, rejection, sigma, low, high))
     finally:
         for h in hduls:
             h.close()
-    return (out, cnt, *pout) if planes else (out, cnt)
+    return out, cnt, pout, mout
 
 
 def _plane_rows(pout, dq_hdus, transforms, how, block, rows, geometry, var, weights):
@@ -458,10 +488,12 @@ def stack(
     normalize="none",
     weighting="none",
     with_planes=False,
+    rejection_maps=False,
 ):
     """Return (image, coverage = number of frames covering each pixel, header of the first frame). with_planes:
     a fourth value (var or None, dq) from calibration/stack_planes.py when the frames carry VAR and / or DQ
-    extensions, else None."""
+    extensions, else None. rejection "auto": master_method.choose_stack for the number of frames (STACKMTH says
+    which). rejection_maps: a last value, the (kept, low, high) int16 maps of combine.rejection_maps."""
     paths = [str(p) for p in paths]
     if offsets:
         transforms = [(np.eye(2), np.asarray(o, float)) for o in offsets]
@@ -470,6 +502,8 @@ def stack(
     # the masters' clipped mean (median / MAD, GPU-ready): the old default, now "mad"
     from . import stack_planes
 
+    if rejection == "auto":
+        rejection = choose_stack(len(paths))
     planes, ivar, notes = stack_planes.choose(paths, with_planes, weighting)
     fast = planes is None and (method, rejection, normalize, weighting) == ("mean", "mad", "none", "none")
     stats = frame_stats(paths) if normalize != "none" or weighting == "noise" else None
@@ -495,21 +529,34 @@ def stack(
     n = min(workers(), max(1, ny // 64)) if len(paths) * ny * nx > 50_000_000 else 1
     edges = np.linspace(0, ny, 2 * n + 1).round().astype(int)
     # decided here once: the bands do not each look for a GPU (0.4 s per process without one)
-    on_gpu = not ivar and _gpu_combine_wanted(len(paths), (edges[1] - edges[0]) * nx)
+    on_gpu = not ivar and rejection not in WHOLE_STACK and _gpu_combine_wanted(len(paths), (edges[1] - edges[0]) * nx)
     band_weights = "inverse_variance" if ivar else weights
-    how = (fast, method, rejection, sigma, low, high, scale, shift, band_weights, STACK_BUDGET // n, on_gpu, planes)
+    how = (fast, method, rejection, sigma, low, high, scale, shift, band_weights, STACK_BUDGET // n, on_gpu, planes,
+           rejection_maps)  # fmt: skip
     jobs = [(paths, transforms, how, a, b) for a, b in zip(edges[:-1], edges[1:], strict=True) if b > a]
     parts = pmap(_stack_band, jobs, ctx, "stacking", min_items=2)
     out = np.concatenate([p[0] for p in parts])
     cnt = np.concatenate([p[1] for p in parts])
+    _stack_header(header, paths, transforms, weights, (method, rejection, normalize, weighting), notes)
+    maps = (tuple(np.concatenate([p[3][i] for p in parts]) for i in range(3)),) if rejection_maps else ()
+    if not planes:
+        return (out, cnt, header, None, *maps) if with_planes or maps else (out, cnt, header)
+    header["VARMTH"] = stack_planes.NOTE
+    var = np.concatenate([p[2][0] for p in parts]) if planes[0] else None
+    return out, cnt, header, (var, np.concatenate([p[2][1] for p in parts])), *maps
+
+
+def _stack_header(header, paths, transforms, weights, how, notes):
+    """NCOMBINE, the times, STACKMTH (the rejection actually used), STACKNRM, STACKWGT and a HISTORY line per frame."""
+    from .starmatch import describe
+
+    method, rejection, normalize, weighting = how
     header["NCOMBINE"] = (len(paths), "frames stacked")
     _stack_times(header, paths, weights)
     how = {"sigma": "IRAF sigclip, MAD below 10 frames", "mad": "median / MAD"}.get(rejection, rejection)
     header["STACKMTH"] = (f"{method}, {how} rejection", "stack method")
     header["STACKNRM"] = (normalize, "normalisation before stacking")
     header["STACKWGT"] = (weighting, "frame weights")
-    from .starmatch import describe
-
     for i, (p, (m, t)) in enumerate(zip(paths, transforms, strict=True)):
         w = f" w={weights[i]:.3f}" if weights is not None else ""
         angle, scale = describe(m)
@@ -517,11 +564,6 @@ def stack(
         header.add_history(ascii_card(f"stacked {Path(p).name} dx={t[0]:+.2f} dy={t[1]:+.2f}{turn}{w}"))
     for note in notes:
         header.add_history(note)
-    if not planes:
-        return (out, cnt, header, None) if with_planes else (out, cnt, header)
-    header["VARMTH"] = stack_planes.NOTE
-    var = np.concatenate([p[2] for p in parts]) if planes[0] else None
-    return out, cnt, header, (var, np.concatenate([p[3] for p in parts]))
 
 
 def _stack_times(header, paths, weights):
@@ -559,6 +601,17 @@ def _stack_times(header, paths, weights):
     header["DATE-END"] = (in_header_system(max(ends)), "end of the last frame")
     for key in ("JD-MID", "MJD-AVG"):  # the first frame's, which DATE-AVG replaces
         header.remove(key, ignore_missing=True)
+
+
+def save_maps(path, maps):
+    """The (kept, low, high) maps next to the stack: <stack name>_kept / _low / _high with its suffix; their paths."""
+    path = Path(path)
+    out = []
+    for name, image in zip(("kept", "low", "high"), maps, strict=True):
+        target = path.with_name(f"{path.stem}_{name}{path.suffix}")
+        write_fits([fits.PrimaryHDU(image)], target)
+        out.append(str(target))
+    return out
 
 
 def save_stack(path, image, count, header, planes=None):
