@@ -58,7 +58,7 @@ def test_the_run_reports_each_master_and_the_window_says_the_ambers(tmp_path, qa
     from astropy.io import fits
 
     from astrowb.engine.steps import execute
-    from astrowb.ui.calibrate_page import CalibratePage
+    from astrowb.ui import calibration_checks
 
     rng = np.random.default_rng(6)
     for i in range(6):
@@ -85,8 +85,7 @@ def test_the_run_reports_each_master_and_the_window_says_the_ambers(tmp_path, qa
     out = execute("calibration.run", {"frames": scan["frames"], "output_dir": str(tmp_path / "cal")}, {}, Ctx())
     flat_qc = next(v for k, v in out["quality"].items() if "flat" in k)
     assert not flat_qc["dust"]["ok"] and flat_qc["dust"]["value"] > 0.04  # the 6 % mote
-    page = CalibratePage()
-    lines = page._quality_lines(out["quality"])
+    lines = calibration_checks.quality_lines(out["quality"])
     assert lines and "dust shadow" in lines[0]
 
 

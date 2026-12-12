@@ -102,3 +102,19 @@ def test_the_step_reports_the_baran_koen_snr_and_the_bls_sde(sampling):
 
     assert out["sde"] == pytest.approx(sde(np.sqrt(out["power"]))) and out["peak_snr_bk"] is None
     json.dumps({k: out[k] for k in ("sde", "peak_snr_bk")})
+
+
+def test_the_step_gives_the_local_snr_and_notes_peaks_with_fewer_than_two_cycles(sampling):
+    import json
+
+    from astrowb import api
+
+    t, rng = sampling
+    y = 0.05 * np.sin(2 * np.pi * t / 0.3141) + 0.02 * np.sin(2 * np.pi * t / 15) + rng.normal(0, 0.01, t.size)
+    out = api.run("timeseries.period", time=t.tolist(), flux=y.tolist(), p_min=0.1, p_max=20)
+    assert len(out["peak_snr_local"]) == len(out["peak_snr"]) and out["peak_snr_local"][0] > 4
+    json.dumps(out["peak_snr_local"])
+    span = np.ptp(t)
+    for row in out["peaks"]:
+        assert ("fewer than two cycles" in row["note"]) == (row["period"] > span / 2)
+    assert any(row["period"] > span / 2 for row in out["peaks"])

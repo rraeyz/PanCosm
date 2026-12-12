@@ -4,6 +4,7 @@ masters always win (this only looks at what `matching.make_plan` lists as missin
 
     built = fill(plan, frames, folder)       plan.lights now name library masters; built: {key: (data, header, path)}
     n = add_masters(folder, masters)         the masters a run made, filed in the library
+    checks = earlier_checks(folder, kind, data, header)   a new master against the library's earlier one (CAL-6)
 """
 
 from pathlib import Path
@@ -110,3 +111,26 @@ def add_masters(folder, paths):
             lib.add(p, kind)
             n += 1
     return n
+
+
+def earlier_checks(folder, kind, data, header):
+    """CAL-6 item 3: a master the run made against the library's latest earlier master of its set-up (Library.best
+    on the master's own header, dated before it): quality.compare_masters' checks, each note naming the library's
+    master; {} when there is none (or a dark of the pair is not bias-subtracted: its level is then mostly bias)."""
+    lib = open_library(folder)
+    if lib is None:
+        return {}
+    from . import masters
+    from .quality import compare_masters
+
+    h = header.copy()
+    h["NAXIS2"], h["NAXIS1"] = data.shape
+    m = lib.best(kind, h, before=True)
+    if m is None:
+        return {}
+    old, oh = masters.load(m["path"])
+    if kind == "dark" and not (header.get("BIASSUB") and oh.get("BIASSUB")):
+        return {}
+    checks = compare_masters(data, old, kind, (header.get("EXPTIME"), oh.get("EXPTIME")))
+    where = f"; against {Path(m['path']).name}, {m['age_days']:.0f} days earlier"
+    return {k: c | {"note": c["note"] + where} for k, c in checks.items()}

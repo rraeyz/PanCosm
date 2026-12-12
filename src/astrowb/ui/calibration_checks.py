@@ -307,10 +307,16 @@ def refresh_review(page, out):
         "excess_noise": translate("CalibrationWindow", "noise beyond averaging (ADU)"),
         "banding": translate("CalibrationWindow", "row or column banding (ADU)"),
         "hot_pixels": translate("CalibrationWindow", "hot pixels"),
-        "flat_levels": translate("CalibrationWindow", "input flat level (share of full well)"),
+        "flat_levels": translate("CalibrationWindow", "input flat level (share of saturation)"),
+        "flat_input_level": translate("CalibrationWindow", "input flat level (ADU; saturation level unknown)"),
         "dust": translate("CalibrationWindow", "dust shadow depth"),
         "residual_flat": translate("CalibrationWindow", "one input flat against the others (large-scale RMS)"),
         "residual_hot": translate("CalibrationWindow", "hot pixels in one dark only"),
+        "library_level": translate("CalibrationWindow", "bias level change since the library's master (ADU)"),
+        "library_noise": translate("CalibrationWindow", "noise change since the library's master (ADU)"),
+        "library_dark": translate("CalibrationWindow", "dark current change since the library's master"),
+        "library_flat": translate("CalibrationWindow", "correlation with the library's flat"),
+        "library_dust": translate("CalibrationWindow", "dust shadows moved since the library's flat"),
     }
     rows, bad = [], []
     for master, checks in (out.get("quality") or {}).items():
@@ -336,7 +342,39 @@ def refresh_review(page, out):
     page.before_after.set_pair(pair_of(page.frames, out.get("calibrated") or []))
     status = (translate("CalibrationWindow", "{n} checks, {m} in amber.").format(n=len(rows), m=sum(bad)) if rows else
               translate("CalibrationWindow", "No quality checks were made."))  # fmt: skip
-    page.review_status.setText("\n".join([status, *lights_lines(out.get("lights_report") or [])]))
+    named = [translate("CalibrationWindow", "{master}: flats outside 20–80 % of saturation: {frames}").format(
+        master=m, frames=", ".join(c["frames"])) for m, checks in (out.get("quality") or {}).items()
+        for c in checks.values() if c.get("frames")]  # fmt: skip
+    page.review_status.setText("\n".join([status, *named, *lights_lines(out.get("lights_report") or [])]))
+
+
+def quality_lines(qc):
+    """One line per master with a check in amber (calibration/quality.py), for the problems box."""
+    names = {
+        "excess_noise": translate("CalibrationWindow", "noise beyond what averaging leaves ({v:.2f} ADU)"),
+        "banding": translate("CalibrationWindow", "row or column banding ({v:.2f} ADU)"),
+        "hot_pixels": translate("CalibrationWindow", "{v:.0f} hot pixels"),
+        "flat_levels": translate("CalibrationWindow", "an input flat at {v:.0%} of saturation (20–80 % advised)"),
+        "dust": translate("CalibrationWindow", "a dust shadow {v:.1%} deep"),
+        "residual_flat": translate(
+            "CalibrationWindow", "an input flat differs from the others by {v:.2%} on large scales"
+        ),
+        "residual_hot": translate("CalibrationWindow", "{v:.0f} hot pixels in one dark and not in the others"),
+        "library_level": translate(
+            "CalibrationWindow", "the bias level moved by {v:+.1f} ADU since the library's master"
+        ),
+        "library_dark": translate(
+            "CalibrationWindow", "the dark current changed by {v:+.0%} since the library's master"
+        ),
+        "library_flat": translate("CalibrationWindow", "the flat correlates only {v:.3f} with the library's"),
+        "library_dust": translate("CalibrationWindow", "{v:.0f} dust shadows moved since the library's flat"),
+    }
+    lines = []
+    for master, checks in qc.items():
+        bad = [names[k].format(v=c["value"]) for k, c in checks.items() if not c["ok"] and k in names]
+        if bad:
+            lines.append(translate("CalibrationWindow", "{master}: {what}.").format(master=master, what="; ".join(bad)))
+    return lines
 
 
 def lights_lines(groups):

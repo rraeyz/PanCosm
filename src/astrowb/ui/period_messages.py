@@ -12,6 +12,10 @@ TEMPLATES = (
     QT_TRANSLATE_NOOP("Messages", "not significant (FAP {fap})"),
     QT_TRANSLATE_NOOP("Messages", "not an alias of the sampling"),
     QT_TRANSLATE_NOOP("Messages", "its double is also plausible: check the folded curve"),
+    # photometry/steps.py FEW_CYCLES, a peak's note (PER-4.6)
+    QT_TRANSLATE_NOOP(
+        "Messages", "longer than half the time the light curve spans ({span} d): fewer than two cycles were seen"
+    ),
     QT_TRANSLATE_NOOP("Messages", "fewer than 3 points with a time and a brightness"),  # PER-17 folder input
     QT_TRANSLATE_NOOP("Messages", "the cut-off frequency must be above 0, not {cutoff}"),  # clean.high_pass
     QT_TRANSLATE_NOOP("Messages", "fluxes must be positive to convert to magnitudes"),  # ui/clean_history.py

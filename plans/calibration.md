@@ -330,8 +330,20 @@ defect repair changed, the cosmic rays (connected groups of the cosmic-ray mask)
 (`steps._read_light`: left out with the reason instead of stopping the night); `calibration.run` returns it as
 `lights_report`, the review tab says one line per group (`calibration_checks.lights_lines`). Tests
 (tests/test_cal_lights_report.py): sky before / after within 1 % through bias + dark + a vignetted flat and the
-noise lower; 35 cosmic rays counted within 10 %; an unreadable light listed as left out. Left: items 3 and 5 (the
-library comparison, the report tab with pictures and PDF), the input flats' levels in the run, the real LCO masters.
+noise lower; 35 cosmic rays counted within 10 %; an unreadable light listed as left out. Done (2026-12-12), item 3
+and the input flats' levels in the run: `quality.compare_masters` (bias: change of level and noise; dark: change of
+level / exposure of bias-subtracted darks; flat: correlation of the normalised flats binned 4×, motes of one with none
+of the other within 5 px), `library_use.earlier_checks` (the library's latest master of the set-up dated before the
+new one, `Library.best(before=True)`), added to each master's report in `steps._quality`; our own marks, a design
+choice and not a published limit (`quality.LIBRARY_LIMITS`): amber when the bias level moved > 3 ADU, the dark
+current > 20 %, the correlation < 0.98 or any mote moved. `steps._flat_inputs`: each input flat's median
+(`groups.stats`) against its SATURATE / DATAMAX, else the run's saturation (camera profile); the flats outside 20–80 %
+named (`flat_levels`' "frames", a line in the review tab), none known: the median in ADU and "saturation level
+unknown" (`flat_input_level`, QCFLATAD); `calibration_checks.quality_lines` (moved from the page). Tests
+(tests/test_cal_quality_library.py): a bias moved by 5 ADU amber, by 1 ADU not; a dark current +30 % amber; a moved
+mote amber, the same flat not; a run with flats at 90 % of SATURATE names them and compares its bias with the
+library's; a run without SATURATE says unknown. Left: item 5 (the report tab with pictures and PDF), the real LCO
+masters.
 - **Ours now:** the Problems list after a run (groups that failed, missing frames); no statistics of the masters.
 - **Why:** no reference program tells the user whether the calibration is good. A bad flat ruins a night silently.
 - **Reference:** LCO BANZAI and ESO pipeline QC parameters (bias level and noise, structure, flat levels, number

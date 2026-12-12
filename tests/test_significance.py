@@ -107,3 +107,22 @@ def test_bootstrap_frequency_error_matches_the_scatter():
     found = [improve_all(t, data(s), [term("F1", f0)], linear_start=True)[0][0]["freq"] for s in range(200)]
     boot = sg.frequency_error_bootstrap(t, data(1000), None, f0)
     assert 0.75 < boot / np.std(found) < 1.25
+
+
+def test_the_local_noise_follows_red_noise_and_keeps_a_sinusoid():
+    from astrowb.timeseries.fourier import dft
+
+    rng = np.random.default_rng(1)
+    t = np.sort(rng.uniform(0, 100, 2000))
+    y = np.cumsum(rng.normal(0, 0.01, t.size)) + rng.normal(0, 0.05, t.size) + 0.05 * np.sin(2 * np.pi * 5.0 * t)
+    f = np.linspace(0.02, 10, 5000)
+    periods, power = 1 / f, LombScargle(t, y).power(f)
+    level = sg.local_noise(f, dft(t, y, f))
+    assert np.interp(0.05, f, level) > 3 * np.interp(5.0, f, level)  # the 1/f rise
+    peak_periods, _ = sg.period_maxima(periods, power, 10)
+    local = sg.peak_snrs_local(t, y, periods, power, 10)
+    breger = sg.peak_snrs(t, y, periods, power, 10)
+    sinusoid = np.argmin(np.abs(1 / peak_periods - 5.0))
+    assert local[sinusoid] > 4
+    bumps = [i for i, p in enumerate(peak_periods) if 1 / p < 0.5 and i > 0 and breger[i] > 4]  # below the top peak
+    assert bumps and all(local[i] < 4 for i in bumps)

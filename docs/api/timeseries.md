@@ -190,7 +190,7 @@ periods.
 
 inputs:      time, flux
 optional:    err, point_bands
-outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr, peak_snr_bk, sde
+outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr, peak_snr_bk, sde, peak_snr_local
   time  (object)  Times
   flux  (object)  Flux
   err  (object)  Errors
@@ -205,6 +205,7 @@ outputs:     periods, power, best, warnings, peaks, fap, peak_faps, peak_snr, pe
   peak_snr  (object)  Signal-to-noise ratio of each listed peak (Breger et al. 1993)
   peak_snr_bk  (object)  Signal-to-noise ratio of each listed peak and its threshold (Baran & Koen 2021)
   sde  (number)  Signal detection efficiency (Kovács et al. 2002)
+  peak_snr_local  (object)  Signal-to-noise ratio of each listed peak over the local (red) noise
 parameters (default):
   method = "lomb-scargle"  (choice, one of lomb-scargle, bls, pdm, anova, gls, aovmh, conditional_entropy, string_length, multiband, pdm_covers, jurkevich, dcdft)  Method: Pulsators: Lomb–Scargle, the generalised one or the date-compensated DFT; transits: box least squares; eclipsing binaries: multi-harmonic AoV, phase dispersion (with or without covers), Jurkevich or string length; sparse survey data: conditional entropy; several bands together: multiband (needs the band of each point)
   p_min = 0.05  (float, d, >= 0.0)  Shortest period: The search starts here

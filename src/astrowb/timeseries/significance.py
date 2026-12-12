@@ -7,6 +7,7 @@ its frequency.
     sigma_f = frequency_error(t, amplitude, noise)   # Montgomery & O'Donoghue 1999 (DSSN 13, 28)
     sigma_f = frequency_error_bootstrap(t, y, err, f0) # the points resampled, the frequency refitted
     snr = peak_snrs_bk(t, y, periods, power, n)      # {snr, threshold}: Baran & Koen 2021 (AcA 71, 113)
+    snr = peak_snrs_local(t, y, periods, power, n)   # over the local (red) noise of the residuals, ±0.05 dex
     s = sde(power)                                   # BLS: Kovács, Zucker & Mazeh 2002 (A&A 391, 369)
     rows = window_peaks(t, grid)                 # the sampling's own peaks: 1 d⁻¹, 1 yr⁻¹, gaps
 
@@ -121,6 +122,39 @@ def peak_snrs(t, y, periods, power, n, box=2.0):
         grid = np.arange(max(f0 - box / 2, step), f0 + box / 2, step)
         out.append(float(fit["amp"][0] / noise_at(grid, dft(t, y - evaluate(fit, t), grid), f0, box)))
     return out
+
+
+def local_noise(freq, power, width_dex=0.1):
+    """The local noise level at each frequency: the running median of the spectrum over ±width_dex/2 in log
+    frequency, so it follows a red (1/f) rise. 0.1 dex is our choice. The medians are taken at centres a tenth of
+    the width apart and interpolated in log frequency (a median at every point of a fine grid is slow)."""
+    f, p = np.asarray(freq, float), np.asarray(power, float)
+    order = np.argsort(f)
+    logf, p = np.log10(f[order]), p[order]
+    centres = np.arange(logf[0], logf[-1] + width_dex / 10, width_dex / 10)
+    lo, hi = np.searchsorted(logf, centres - width_dex / 2), np.searchsorted(logf, centres + width_dex / 2)
+    medians = np.array([np.median(p[a:b]) if b > a else np.nan for a, b in zip(lo, hi, strict=True)])
+    ok = np.isfinite(medians)
+    level = np.empty_like(p)
+    level[order] = np.interp(logf, centres[ok], medians[ok])
+    return level
+
+
+def peak_snrs_local(t, y, periods, power, n, width_dex=0.1):
+    """S/N of each of the n highest local maxima (the order of `period_maxima`) over the local noise: the amplitude
+    spectrum at the peak over `local_noise` of the residual amplitude spectrum (the top peak's sinusoid removed, as
+    `peak_snrs` removes it) on the searched grid. Red-noise aware: a low-frequency bump of a 1/f spectrum stays low."""
+    from .fourier import dft, evaluate, fourier_fit
+
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    peak_periods, _ = period_maxima(periods, power, n)
+    if not len(peak_periods):
+        return []
+    grid = np.sort(1 / np.asarray(periods, float))
+    fit = fourier_fit(t, y, [1 / peak_periods[0]])
+    level = local_noise(grid, dft(t, y - evaluate(fit, t), grid), width_dex)
+    f = 1 / peak_periods
+    return [float(v) for v in dft(t, y, f) / np.interp(f, grid, level)]
 
 
 def fap_shuffled(t, y, search, best_power, n=100, seed=0):

@@ -11,6 +11,7 @@ and ESO's pipelines keep, in an observer's words):
     large_scale_rms(residual)                     RMS of a residual's block medians (its large-scale structure)
     leave_one_out(kind, paths, make, …)           one input calibrated with the master of the others (item 2)
     report(kind, master, …)                       all that applies to that kind, with green / amber marks
+    compare_masters(new, old, kind, exptimes)     a master against the library's earlier one (item 3)
     qc_header(header, checks)                     the report's values as QC* keywords of the master (item 5)
 """
 
@@ -159,7 +160,8 @@ def leave_one_out(kind, paths, make, bias=None, dark=(None, None), index=0):
 
 def report(kind, master, **known):
     """The checks that apply to a master of this kind ("bias", "dark", "flat"): {check: {"value", "ok", "note"}}.
-    known: n_inputs, single_noise, bias (a master), exptime, gain, input_medians, full_well, and leave_one_out's
+    known: n_inputs, single_noise, bias (a master), exptime, gain, input_medians (with input_names, the flats
+    outside 20–80 % are named), full_well (the saturation level), and leave_one_out's
     residual_flat / residual_hot."""
     out = {}
     ln = level_noise(master, known.get("n_inputs"), known.get("single_noise"))
@@ -185,8 +187,13 @@ def report(kind, master, **known):
     if kind == "flat":
         if known.get("input_medians") is not None and known.get("full_well"):
             levels = flat_levels(known["input_medians"], known["full_well"])
+            names = known.get("input_names") or [""] * len(levels)
             out["flat_levels"] = {"value": max(x["share"] for x in levels), "ok": all(x["ok"] for x in levels),
-                                  "note": "highest input flat as a share of full well (20–80 %)"}  # fmt: skip
+                                  "note": "highest input flat as a share of saturation (20–80 %)",
+                                  "frames": [n for n, x in zip(names, levels, strict=True) if not x["ok"]]}  # fmt: skip
+        elif known.get("input_medians") is not None:  # no saturation level known: the level said in ADU only
+            out["flat_input_level"] = {"value": float(max(known["input_medians"])), "ok": True,
+                                       "note": "highest input flat median (ADU); saturation level unknown"}  # fmt: skip
         motes = dust(master / np.nanmedian(master))
         out["dust"] = {"value": motes[0]["depth"] if motes else 0.0, "ok": not motes or motes[0]["depth"] < 0.05,
                        "note": f"{len(motes)} shadows; the deepest's depth"}  # fmt: skip
@@ -200,6 +207,47 @@ def report(kind, master, **known):
     return out
 
 
+# Our marks against the library's earlier master (CAL-6 item 3; a design choice, not a published limit): a bias level
+# moved by more than 3 ADU, a dark current changed by more than 20 %, flats correlating below 0.98, any mote moved
+LIBRARY_LIMITS = {"bias_level": 3.0, "dark_current": 0.2, "flat_correlation": 0.98, "mote_distance": 5.0}
+
+
+def _bin(image, k):
+    ny, nx = image.shape[0] // k * k, image.shape[1] // k * k
+    return image[:ny, :nx].reshape(ny // k, k, nx // k, k).mean(axis=(1, 3))
+
+
+def compare_masters(new, old, kind, exptimes=(None, None)):
+    """CAL-6 item 3: a new master against the library's earlier one of the same set-up, as report's checks
+    {check: {"value", "ok", "note"}} of plain floats. bias: the change of the median level and of the noise (ADU);
+    dark: the change of the dark current (level / exposure in ADU/s, so the darks must be bias-subtracted) as a
+    share; flat: the correlation of the two normalised flats binned 4×, and the dust motes of one with none of the
+    other within 5 px (a mote that moved). Marks: LIBRARY_LIMITS."""
+    new, old = np.asarray(new, float), np.asarray(old, float)
+    lim = LIBRARY_LIMITS
+    if kind == "bias":
+        a, b = level_noise(new), level_noise(old)
+        d = a["level"] - b["level"]
+        return {
+            "library_level": {"value": d, "ok": abs(d) <= lim["bias_level"], "note": "level change (ADU)"},
+            "library_noise": {"value": a["noise"] - b["noise"], "ok": True, "note": "noise change (ADU)"},
+        }
+    if kind == "dark":
+        now, then = (float(np.nanmedian(m)) / t for m, t in zip((new, old), exptimes, strict=True))
+        change = now / then - 1.0
+        return {"library_dark": {"value": change, "ok": abs(change) <= lim["dark_current"],
+                                 "note": f"dark current change: {then:.4g} → {now:.4g} ADU/s"}}  # fmt: skip
+    new, old = new / np.nanmedian(new), old / np.nanmedian(old)
+    a, b = _bin(new, 4).ravel(), _bin(old, 4).ravel()
+    ok = np.isfinite(a) & np.isfinite(b)
+    corr = float(np.corrcoef(a[ok], b[ok])[0, 1])
+    da, db = dust(new), dust(old)
+    moved = sum(all(np.hypot(d["x"] - e["x"], d["y"] - e["y"]) > lim["mote_distance"] for e in ys)
+                for xs, ys in ((da, db), (db, da)) for d in xs)  # fmt: skip
+    return {"library_flat": {"value": corr, "ok": corr >= lim["flat_correlation"], "note": "correlation (4× binned)"},
+            "library_dust": {"value": float(moved), "ok": moved == 0, "note": "dust motes that moved"}}  # fmt: skip
+
+
 QC_KEYS = {  # report's check -> (FITS keyword, comment); the comments in ASCII, as FITS wants
     "level": ("QCLEVEL", "QC median level (ADU)"),
     "excess_noise": ("QCNOISE", "QC noise beyond sigma/sqrt(N) (ADU)"),
@@ -207,7 +255,8 @@ QC_KEYS = {  # report's check -> (FITS keyword, comment); the comments in ASCII,
     "amp_glow": ("QCGLOW", "QC brightest corner above centre (ADU)"),
     "hot_pixels": ("QCHOT", "QC hot pixels (>= 10 sigma)"),
     "dark_current": ("QCDARK", "QC dark current (e-/px/s)"),
-    "flat_levels": ("QCFLATLV", "QC highest input flat / full well"),
+    "flat_levels": ("QCFLATLV", "QC highest input flat / saturation"),
+    "flat_input_level": ("QCFLATAD", "QC highest input flat median (ADU)"),
     "dust": ("QCDUST", "QC deepest dust shadow (share of level)"),
     "residual_flat": ("QCRESFLT", "QC leave-one-out flat large-scale RMS"),
     "residual_hot": ("QCRESHOT", "QC leave-one-out dark hot-pixel residual"),

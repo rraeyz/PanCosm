@@ -37,6 +37,7 @@ from .calibrate_folders import add_folder_checks
 from .calibrate_follow import add_follow_button
 from .calibrate_library import library_line, library_text
 from .calibrate_light_checks import add_light_checks, run_lines
+from .calibration_checks import quality_lines
 from .kit.table_view import DataTable
 from .kit.widgets import Collapsible, StepGuide, _title
 from .master_choice import add_button as add_masters_button
@@ -575,22 +576,6 @@ class CalibratePage(Undoable, QWidget):
             )
         return self.tr("no bias ({size}); will be calibrated without bias").format(size=size)
 
-    def _quality_lines(self, qc):
-        """One line per master with a check in amber (calibration/quality.py)."""
-        names = {"excess_noise": self.tr("noise beyond what averaging leaves ({v:.2f} ADU)"),
-                 "banding": self.tr("row or column banding ({v:.2f} ADU)"),
-                 "hot_pixels": self.tr("{v:.0f} hot pixels"),
-                 "flat_levels": self.tr("an input flat at {v:.0%} of full well (20–80 % advised)"),
-                 "dust": self.tr("a dust shadow {v:.1%} deep"),
-                 "residual_flat": self.tr("an input flat differs from the others by {v:.2%} on large scales"),
-                 "residual_hot": self.tr("{v:.0f} hot pixels in one dark and not in the others")}  # fmt: skip
-        lines = []
-        for master, checks in qc.items():
-            bad = [names[k].format(v=c["value"]) for k, c in checks.items() if not c["ok"] and k in names]
-            if bad:
-                lines.append(self.tr("{master}: {what}.").format(master=master, what="; ".join(bad)))
-        return lines
-
     def _glow_lines(self, glow):
         """CAL-3: a dark with amplifier glow scaled to other exposures leaves the glow wrong; the user decides."""
         return [
@@ -689,9 +674,7 @@ class CalibratePage(Undoable, QWidget):
             ]
             self.warnings.setPlainText("\n".join(lines + [self.warnings.toPlainText()]).strip())
         amber = (
-            run_lines(out)
-            + self._quality_lines(out.get("quality") or {})
-            + self._glow_lines(out.get("scaled_glow") or [])
+            run_lines(out) + quality_lines(out.get("quality") or {}) + self._glow_lines(out.get("scaled_glow") or [])
         )
         if amber:  # CAL-6: a master that works but is not as good as it should be
             self.warnings.setPlainText("\n".join([self.warnings.toPlainText(), *amber]).strip())

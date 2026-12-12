@@ -90,14 +90,17 @@ class Library:
         self.entries = [e for e in self.entries if e["path"] != str(path)]
         self._save()
 
-    def best(self, kind, light_header, now=None, temp_tol=2.0):
+    def best(self, kind, light_header, now=None, temp_tol=2.0, before=False):
         """The fitting master of this kind for a light (same size, binning and read-out; a dark of the same
-        exposure and temperature; a flat of the same filter), the newest first; None when none fits at all."""
+        exposure and temperature; a flat of the same filter), the newest first; None when none fits at all.
+        before: only masters dated before the header's DATE-OBS (a new master's earlier one, CAL-6)."""
         want = _describe(light_header)
         now = now or want["date"]
         fits_ = []
         for e in self.entries:
             if e["retired"] or e["kind"] != kind or e["shape"] != want["shape"] or e["binning"] != want["binning"]:
+                continue
+            if before and not e["date"] < want["date"]:  # ISO dates: earlier sorts first; no date, no comparison
                 continue
             if e["readout"] != want["readout"]:
                 continue

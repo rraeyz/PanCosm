@@ -479,11 +479,26 @@ def _quality(kind, data, header, paths, bias, dark, params):
     if kind == "dark" and bias is not None:
         known |= {"bias": bias, "exptime": get(header, "EXPTIME", "EXPOSURE", default=0.0) or None,
                   "gain": get(header, "EGAIN", "GAIN", default=1.0) or 1.0}  # fmt: skip
+    if kind == "flat":
+        known |= _flat_inputs(paths, params)
     try:
+        checks = report(kind, data, **known) | library_use.earlier_checks(params.get("library_folder"), kind, data,
+                                                                          header)  # fmt: skip
         return {k: {"value": float(v["value"]), "ok": bool(v["ok"]), "note": v["note"]}
-                for k, v in report(kind, data, **known).items()}  # fmt: skip
-    except (ValueError, ZeroDivisionError):  # a tiny or odd master: no report rather than no calibration
+                | ({"frames": v["frames"]} if v.get("frames") else {}) for k, v in checks.items()}  # fmt: skip
+    except (OSError, ValueError, ZeroDivisionError):  # a tiny or odd master: no report rather than no calibration
         return {}
+
+
+def _flat_inputs(paths, params):
+    """CAL-6: each input flat's median (groups.stats, its central part) for flat_levels, against its header's
+    SATURATE / DATAMAX, else the run's saturation (the camera profile); none known: the medians alone, in ADU."""
+    from .groups import stats
+
+    sats = [get(_frame_header(p), "SATURATE", "DATAMAX", default=0.0) or params.get("saturation") or 0.0
+            for p in paths]  # fmt: skip
+    known = {"input_medians": [stats(p)["median"] for p in paths], "input_names": [Path(p).name for p in paths]}
+    return known | ({"full_well": min(sats)} if all(sats) else {})
 
 
 def cosmic_noise(header, params):

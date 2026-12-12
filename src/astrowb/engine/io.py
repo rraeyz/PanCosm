@@ -157,6 +157,9 @@ OUTPUTS = {
         "object",
         QT_TRANSLATE_NOOP("Steps", "Signal-to-noise ratio of each listed peak and its threshold (Baran & Koen 2021)"),
     ),
+    "peak_snr_local": IO(
+        "object", QT_TRANSLATE_NOOP("Steps", "Signal-to-noise ratio of each listed peak over the local (red) noise")
+    ),
     "sde": IO("number", QT_TRANSLATE_NOOP("Steps", "Signal detection efficiency (Kovács et al. 2002)")),
     "peak_faps": IO("object", QT_TRANSLATE_NOOP("Steps", "False-alarm probability of each listed peak")),
     "periods": IO("object", QT_TRANSLATE_NOOP("Steps", "Periods")),

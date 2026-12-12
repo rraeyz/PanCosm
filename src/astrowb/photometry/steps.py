@@ -296,7 +296,19 @@ PEAK_ROWS = 10  # the peak table of the Period search tab (ui/lightcurve_fold.py
 @step(
     "timeseries.period",
     inputs=("time", "flux"),
-    outputs=("periods", "power", "best", "warnings", "peaks", "fap", "peak_faps", "peak_snr", "peak_snr_bk", "sde"),
+    outputs=(
+        "periods",
+        "power",
+        "best",
+        "warnings",
+        "peaks",
+        "fap",
+        "peak_faps",
+        "peak_snr",
+        "peak_snr_bk",
+        "sde",
+        "peak_snr_local",
+    ),
     optional=("err", "point_bands"),
     method="lomb-scargle",
     p_min=0.05,
@@ -336,19 +348,23 @@ def period_step(inputs, params, ctx):
     from ..timeseries import significance
 
     peaks = significance.peak_table(periods, power, t, PEAK_ROWS)  # PER-4: the aliases and harmonics of each peak
-    fap, peak_faps, peak_snr, peak_snr_bk, sde = None, None, None, None, None
+    for row in peaks:  # PER-4.6: period_warnings' "fewer than two cycles" as a note of each peak it applies to
+        if row["period"] > np.ptp(t) / 2:
+            row["note"] = "; ".join(filter(None, (row["note"], FEW_CYCLES.format(span=f"{np.ptp(t):.3g}"))))
+    fap, peak_faps, peak_snr, peak_snr_bk, sde, snr_local = None, None, None, None, None, None
     if params["method"] in ("lomb-scargle", "gls") and len(power):  # Baluev's analytic bound for LS-type power
         fap = significance.fap_baluev(t, y, e, float(np.max(power)), 1 / p_max, 1 / params["p_min"])
         # UI-16.4: unweighted standard-normalisation LS power of the listed peaks, like the Frequencies table
         peak_faps = significance.peak_faps(t, y, periods, power, 1 / params["p_min"], PEAK_ROWS)
         peak_snr = significance.peak_snrs(t, y, periods, power, PEAK_ROWS)
         peak_snr_bk = significance.peak_snrs_bk(t, y, periods, power, PEAK_ROWS)  # a second criterion beside Breger's
+        snr_local = significance.peak_snrs_local(t, y, periods, power, PEAK_ROWS)  # over the red noise (PER-4.4)
     if params["method"] == "bls" and len(power):  # Astropy's BLS log-likelihood is ∝ SR², KZM's SDE is of SR
         sde = significance.sde(np.sqrt(np.clip(power, 0, None)))
     return {"periods": np.asarray(periods).tolist(), "power": np.asarray(power).tolist(), "best": best,
             "warnings": period_warnings(np.ptp(t), params["p_min"], p_max, best, power), "peaks": peaks,
             "fap": fap, "peak_faps": peak_faps, "peak_snr": peak_snr, "peak_snr_bk": peak_snr_bk,
-            "sde": sde}  # fmt: skip
+            "sde": sde, "peak_snr_local": snr_local}  # fmt: skip
 
 
 MULTIBAND_NEEDS = "the multiband search needs a band for each point and at least two bands"
@@ -359,6 +375,9 @@ def _point_bands(labels, ok):
     if labels is None or len(labels) != len(ok) or len(set(np.asarray(labels)[ok])) < 2:
         raise ValueError(MULTIBAND_NEEDS)
     return np.asarray(labels)[ok]
+
+
+FEW_CYCLES = "longer than half the time the light curve spans ({span} d): fewer than two cycles were seen"
 
 
 def period_warnings(span, p_min, p_max, best, power=()):

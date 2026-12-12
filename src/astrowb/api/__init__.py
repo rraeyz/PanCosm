@@ -36,7 +36,7 @@ class Result(dict):
             if not cols:
                 return None
             lengths = [len(v) for v in cols.values()]
-            n = max(set(lengths), key=lambda k: (lengths.count(k), k))  # the commonest length, the longer on a tie
+            n = max(set(lengths), key=lambda k: (lengths.count(k) * k, k))  # most cells: a periodogram beats peak lists
             return Table({k: v for k, v in cols.items() if len(v) == n})
 
         def as_table(v):

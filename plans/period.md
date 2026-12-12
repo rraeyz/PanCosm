@@ -278,8 +278,7 @@ method), `frequency_error` (Montgomery & O'Donoghue 1999), `verdict` (the top pe
 returns `peaks` and, for LS-type power, `fap`. Tests: nightly sampling with P = 0.3719 d at S/N 1 per point: the
 daily aliases labelled and the true peak first in ≥ 90 % (20 of 20 measured); pure noise: the analytic 1 % level
 exceeded in 1.25 % of 400 realisations; shuffled and analytic FAP within a factor 2 near 1 %; M&O's error within
-20 % of the scatter of 200 fitted frequencies. Left: SDE for TLS, MCMC frequency errors, red-noise levels,
-`period_warnings` as notes, the shuffled FAP in the window (no step option yet), the Baran & Koen S/N and the SDE
+20 % of the scatter of 200 fitted frequencies. Left: SDE for TLS, MCMC frequency errors, the shuffled FAP in the window (no step option yet), the Baran & Koen S/N and the SDE
 in the window. Done (2026-12-09): the peak table and verdict in the window: `ui/lightcurve_fold.peak_table`
 gains the engine's note column (`peak_note`; `timeseries.period` lists the notes of all 10 rows), `peak_verdict`
 under the best period (Baluev FAP for LS-type, the alias note); templates in `ui/period_messages.py`. Test:
@@ -312,6 +311,16 @@ pure noise, evenly sampled: the 5 % threshold exceeded in 5 ± 3.5 % of 300 real
 tiny spectrum, noise's BLS SDE below 6 and a transit's above; the bootstrap σ within 25 % of the scatter over 200
 realisations (1.17 ×)),
 `tests/test_period.py` (`sde` and `peak_snr_bk` in the step's output).
+Done (2026-12-12), items 4 and 6: `significance.local_noise` (the running median of a spectrum over ±width_dex/2 in
+log frequency, width 0.1 dex: our choice; medians at centres 0.01 dex apart, interpolated),
+`significance.peak_snrs_local` (the amplitude spectrum at each listed peak over `local_noise` of the residual amplitude spectrum,
+the top peak's sinusoid removed); `timeseries.period` returns `peak_snr_local` beside `peak_snr` for LS-type power.
+`period_warnings`' "fewer than two cycles" (which also covers a span too short for the range) is appended to the note
+of each listed peak whose period exceeds half the span (`photometry/steps.FEW_CYCLES`, template in
+`ui/period_messages.py`); the `warnings` output stays. "Period near the sampling" has no check in `period_warnings`
+(the sampling's aliases are already notes), so none was added. Tests: `tests/test_significance.py` (random walk +
+white noise + a sinusoid at 5 d⁻¹: the local level at 0.05 d⁻¹ > 3 × that at 5 d⁻¹; the sinusoid's local S/N > 4;
+the low-frequency bumps with Breger S/N > 4 below 4), `tests/test_period.py` (`peak_snr_local` and the notes).
 - **Read first:** Baluev 2008 (MNRAS 385, 1279: analytic false-alarm bound); VanderPlas 2018 §7 (window, aliases,
   failure modes); Breger et al. 1993 (A&A 271, 482: S/N ≥ 4), Baran & Koen 2021 (AcA 71, 113: thresholds for TESS
   lengths); Montgomery & O'Donoghue 1999 (DSSN 13, 28: errors of f, A, φ), Kovács 1981 (period error); Loumos &
