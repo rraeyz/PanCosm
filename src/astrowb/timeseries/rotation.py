@@ -7,9 +7,15 @@ together: robust against a stronger half-period peak).
 
 Flares: after a running median removes the rotation, a run of at least `n_points` consecutive points above
 `n_sigma` robust σ; each flare's start, peak, end and equivalent duration ∫ (F / F_quiet − 1) dt.
+
+Flare energies (Hawley et al. 2014, ApJ 797, 121, §2.2–2.3, after Gershberg 1972): the equivalent duration is "the
+fractional flux integrated over the flare duration", ED = ∫ (F − F_q) / F_q dt; "multiplying it by the quiescent
+luminosity of the star in the [observed] bandpass gives the flare energy" in that band, E = ED × L_q.
 """
 
 import numpy as np
+
+from ..core.citations import cites
 
 
 def acf(t, y, step=None):
@@ -52,8 +58,38 @@ def acf_period(t, y, max_lag=None):
     return float(np.median(multiples))
 
 
-def flares(t, y, n_sigma=3.0, n_points=3, window=None):
-    """[{"start", "peak", "end", "amplitude", "ed"}] (ed: equivalent duration in the time unit)."""
+@cites("hawley2014")
+def equivalent_duration(t, flux, start, end, quiescent, flux_err=None):
+    """(ED, its error or None): the trapezoid integral of (F − F_q) / F_q over start ≤ t ≤ end, in t's unit.
+
+    quiescent is a number or one value per point. The trapezoid is a weighted sum Σ w_i F_i / F_q,i, so with
+    independent flux errors σ_i the error is √Σ (w_i σ_i / F_q,i)²; the quiescent level is taken as exact.
+    """
+    t, flux = np.asarray(t, float), np.asarray(flux, float)
+    sel = (t >= start) & (t <= end)
+    tt, q = t[sel], np.broadcast_to(np.asarray(quiescent, float), t.shape)[sel]
+    w = np.zeros(tt.size)
+    w[:-1] += np.diff(tt) / 2
+    w[1:] += np.diff(tt) / 2
+    ed = float(np.sum(w * (flux[sel] / q - 1)))
+    if flux_err is None:
+        return ed, None
+    err = np.broadcast_to(np.asarray(flux_err, float), t.shape)[sel]
+    return ed, float(np.sqrt(np.sum((w * err / q) ** 2)))
+
+
+@cites("hawley2014")
+def flare_energy(ed, l_quiescent):
+    """E = ED × L_q: ED in seconds and L_q the star's quiescent luminosity in the same band (erg/s) give erg."""
+    return float(ed) * float(l_quiescent)
+
+
+def flares(t, y, n_sigma=3.0, n_points=3, window=None, flux_err=None, l_quiescent=None, seconds_per_unit=86400.0):
+    """[{"start", "peak", "end", "amplitude", "ed", "ed_err"}] (ed: equivalent duration in the time unit).
+
+    With l_quiescent (erg/s, the caller's) each flare also gets "energy" and "energy_err" (erg; L_q's own error is
+    not propagated); seconds_per_unit turns t's unit into seconds (days by default).
+    """
     from .clean import trend
 
     t, y = np.asarray(t, float), np.asarray(y, float)
@@ -74,7 +110,11 @@ def flares(t, y, n_sigma=3.0, n_points=3, window=None):
             a, b = max(i - 1, 0), min(j, len(t) - 1)
             seg = slice(a, b + 1)
             k = a + int(np.argmax(rel[seg]))
-            out.append({"start": t[a], "peak": t[k], "end": t[b], "amplitude": float(rel[k]),
-                        "ed": float(np.trapezoid(rel[seg], t[seg]))})  # fmt: skip
+            ed, ed_err = equivalent_duration(t, y, t[a], t[b], quiet, flux_err)
+            f = {"start": t[a], "peak": t[k], "end": t[b], "amplitude": float(rel[k]), "ed": ed, "ed_err": ed_err}
+            if l_quiescent is not None:
+                f["energy"] = flare_energy(ed * seconds_per_unit, l_quiescent)
+                f["energy_err"] = None if ed_err is None else flare_energy(ed_err * seconds_per_unit, l_quiescent)
+            out.append(f)
         i = j
     return out

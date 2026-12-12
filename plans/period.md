@@ -611,7 +611,18 @@ Kepler set.
 McQuillan et al.'s period from its peaks (a P/2 peak lower than the P one is passed over; only the rotation's own
 multiples averaged): 1.7, 3.4 and 6.1 d spotted stars with evolving spots and a gap within 5 %; `flares` (runs of
 ≥ 3 points above 3σ after a running median, equivalent durations): 27+ of 30 injected flares, ≤ 5 % invented.
-Left: the quasi-periodic GP, the river plot, flare energies.
+Done (2026-12-12): flare energies after Hawley et al. 2014 (ApJ 797, 121, §2.2–2.3, no numbered equations; after
+Gershberg 1972): the equivalent duration is "the fractional flux integrated over the flare duration",
+ED = ∫ (F − F_q) / F_q dt, and "multiplying it by the quiescent luminosity of the star in the [Kepler] bandpass gives
+the [Kepler] flare energy", E = ED × L_q (the band of ED and L_q must be the same; the paper's U-band step is a
+measured ratio, not this product). `rotation.equivalent_duration` (trapezoid as Σ w_i F_i / F_q,i, so the error is
+√Σ (w_i σ_i / F_q,i)² from independent flux errors, F_q exact), `rotation.flare_energy`; `flares` gives each flare
+`ed_err` and, with the caller's `l_quiescent` (erg/s; no bundled value), `energy` / `energy_err` (L_q's error not
+propagated). No engine step finds flares yet, so nothing in `engine/io.py`. Tests
+`tests/test_rotation.py::test_equivalent_duration_of_a_known_flare` (linear rise + exponential decay within 1 % of
+the analytic integral), `::test_equivalent_duration_error_matches_the_scatter` (200 noisy realisations, within
+25 %), `::test_flare_energy_is_ed_times_luminosity`.
+Left: the quasi-periodic GP, the river plot.
 - **Build:** rotation period from ACF (McQuillan) and GLS with harmonic checks; a quasi-periodic Gaussian-process
   fit (celerite2, MIT — dependency checked) for the period posterior; spot-evolution plots (phase–time "river");
   flare finder (upward outliers of ≥ 3 consecutive points above nσ after detrending) with equivalent durations and,
