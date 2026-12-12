@@ -1,6 +1,8 @@
 """CAL-5 items 2 and 3 for the stacks: the "auto" rejection (Siril's advice by the number of frames) and the
 rejection maps (frames kept, rejected low, rejected high per pixel)."""
 
+from pathlib import Path
+
 import numpy as np
 from astropy.io import fits
 
@@ -68,7 +70,7 @@ def test_the_step_writes_the_maps_and_the_stack_is_unchanged(tmp_path):
 
     plain, mapped = run("a.fits"), run("b.fits", rejection_maps=True)
     assert np.array_equal(fits.getdata(plain["stack"]), fits.getdata(mapped["stack"]))  # the defaults unchanged
-    assert [p.rsplit("/", 1)[1] for p in mapped["rejection_maps"]] == ["b_kept.fits", "b_low.fits", "b_high.fits"]
+    assert [Path(p).name for p in mapped["rejection_maps"]] == ["b_kept.fits", "b_low.fits", "b_high.fits"]
     k, low, high = (fits.getdata(p) for p in mapped["rejection_maps"])
     assert high[10, 12] == 1 and low[10, 12] == 0 and k[10, 12] == 11
     assert ((low + high) == fits.getdata(mapped["stack"], "COVERAGE") - k).all()
