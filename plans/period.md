@@ -574,8 +574,18 @@ stored RR Lyrae set's alias check.
 **partial** — done (2026-11-12): `timeseries/seismology.py`: the power density spectrum in ppm² µHz⁻¹ (Parseval
 normalised), the background divided out by a running median in log frequency, νmax from the smoothed excess, Δν
 from the spectrum's autocorrelation near Stello et al.'s expectation, the scaling relations with Huber et al.
-2011's solar values: a synthetic red giant's νmax = 100 µHz and Δν = 9 µHz within 3 %. Left: the Harvey background
-fit, the échelle diagrams (Δν and period spacing), the Kepler set.
+2011's solar values: a synthetic red giant's νmax = 100 µHz and Δν = 9 µHz within 3 %. Done (2026-12-12): the
+background fit `seismology.fit_background` / `background_model` — Kallinger et al. 2014 (A&A 570, A41) Eq. 2,
+P(ν) = Pn + η(ν)² [Σᵢ ξ aᵢ²/bᵢ / (1 + (ν/bᵢ)^cᵢ) + Pg exp(−(ν − νmax)² / 2σ²)], with cᵢ = 4, ξ = 2√2/π (below Eq. 2),
+the white noise Pn only (Eq. 3's coloured term left out) and η = 1 (Eq. 1's sinc(πν / 2νnq) sampling damping not
+applied); maximum likelihood for a χ²₂ spectrum, S = Σ ln M + P/M (Anderson et al. 1990, ApJ 364, 699, Eqs. 9–11),
+L-BFGS-B within Kallinger et al.'s §4.4 ranges (νmax ± 10 %, bᵢ in 0.1–0.7 and 0.7–2 νmax, a third in 0.01–0.3,
+aᵢ below the rms, Pg below half the highest power, σ in 0.05–0.3 νmax), starting at Table 2's b₁ = 0.317 νmax^0.970,
+b₂ = 0.948 νmax^0.992, a = 3382 νmax^−0.609 around `numax`; errors from the inverse Hessian of S (NaN where not
+finite): test_background_fit_recovers_a_known_background (within 3σ, b within 10 %),
+test_background_fit_of_white_noise_finds_no_component. Left: no seismology step exists yet to carry it (no
+`engine/io.py` output), η for spectra near the Nyquist frequency, the échelle diagrams (Δν and period spacing), the
+Kepler set.
 - **Read first:** Huber et al. 2009 (CoAst 160, 74: νmax and Δν pipeline); Kjeldsen & Bedding 1995 (scaling
   relations); lightkurve's seismology module (method descriptions).
 - **Build:** power density spectrum (ppm² µHz⁻¹), smoothing, background fit (Harvey-like terms + white noise),
