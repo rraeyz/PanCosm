@@ -175,7 +175,21 @@ for the user: "Use this time" sends the picked row through `area_actions.time_mi
 result goes, O−C list included; the step `photometry.compare_minimum_methods` runs on the engine's worker);
 `tests/ui/test_photometry_minimum_methods.py` (`test_compare_methods_gives_a_row_per_method_within_errors`,
 `test_a_method_that_fails_shows_its_message_in_its_row`, `test_use_this_time_goes_where_time_of_minimum_goes`).
-Left: Deeg's revised KvW error, the automatic window and the trend fitted with the model, the table in the Light
+(2026-12-12) Deeg's revised KvW error (Deeg 2021, Galaxies 9, 1, sect. 3; arXiv:2011.09231 read): KvW's eq. 4
+σ² = (4ac − b²)/(4a²(Z − 1)) fails or collapses when the fitted S's minimum c − b²/4a (eq. 2) nears or drops below
+zero; with µ the mean error of one point, a symmetric eclipse has χ²(T₀) = S(T₀)/2µ² = Z − 1 (eqs. 5–7), so c is
+reset to (Z − 1) 2µ² + b²/4a (eq. 8) and eq. 4 becomes **σ²_T₀ = 2µ²/a (eq. 9)**, a the quadratic coefficient of the
+parabola fitted to S summed over the pairs; µ preferably measured from the series (his sect. 5: the point-to-point
+rms), else from eq. 7 at the lowest S; the time itself is KvW's (sect. 6). Done: `minima.kwee_van_woerden(...,
+noise=None, classic=False)`: its S is the mean over the interpolated pairs, so the sum over the n = N/2 pairs has
+curvature n·a and σ² = 2µ²/(n a); µ = `noise`, else the rms of y's second differences / √6 (eq. 7 at the lowest S
+gave 0.82 × the true error here: the linear interpolation lowers the noise in S); `classic=True` gives eq. 4 as
+before (Z = N/4); `time_minimum` passes the mean of `err` as µ, so "kvw"'s analytic error (and `compare_methods`'s)
+is Deeg's; citation `deeg2021`. `tests/test_minima.py` (`test_deeg_error_on_a_tiny_v_shaped_eclipse_is_eq_9`,
+`test_deeg_error_matches_the_scatter_and_kvws_own_does_not`: 200 realisations, S/N 30, 120 points: Deeg's error
+1.08 × the scatter with 1.5 % spread between realisations (the paper: 5–10 % with five folds, ~1 %); KvW's own
+1.24 × with 10 % spread).
+Left: the automatic window and the trend fitted with the model, the table in the Light
 curves and O−C windows (they time minima only in batches by an ephemeris), the 500-realisation acceptance with the
 W UMa shape, the speed check.
 - **Ours now:** `minima.kwee_van_woerden` (with bootstrap error), `polynomial_minimum`, `trapezoid_fit` (with covariates), `each_minimum`.

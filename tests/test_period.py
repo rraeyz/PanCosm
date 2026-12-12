@@ -84,3 +84,21 @@ def test_points_without_errors_are_searched_unweighted_not_dropped(sampling):
     err[:5] = 0.01  # an AAVSO visual light curve: a few points with an uncertainty, most without
     out = api.run("timeseries.period", time=t.tolist(), flux=y.tolist(), err=err.tolist(), p_min=0.1, p_max=2)
     assert abs(out["best"] - 0.3141) / 0.3141 < 0.002
+
+
+def test_the_step_reports_the_baran_koen_snr_and_the_bls_sde(sampling):
+    import json
+
+    from astrowb import api
+
+    t, rng = sampling
+    y = 0.05 * np.sin(2 * np.pi * t / 0.3141) + rng.normal(0, 0.01, t.size)
+    out = api.run("timeseries.period", time=t.tolist(), flux=y.tolist(), p_min=0.1, p_max=2)
+    bk = out["peak_snr_bk"]
+    assert len(bk["snr"]) == len(out["peak_snr"]) and bk["snr"][0] > bk["threshold"] > 4 and out["sde"] is None
+    y = 1 - 0.01 * (np.abs(fold(t, 1.337, 0.2)) * 1.337 < 0.04) + rng.normal(0, 0.003, t.size)
+    out = api.run("timeseries.period", time=t.tolist(), flux=y.tolist(), method="bls", p_min=0.5, p_max=4)
+    from astrowb.timeseries.significance import sde
+
+    assert out["sde"] == pytest.approx(sde(np.sqrt(out["power"]))) and out["peak_snr_bk"] is None
+    json.dumps({k: out[k] for k in ("sde", "peak_snr_bk")})

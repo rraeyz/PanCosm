@@ -4,7 +4,8 @@
     table = compare_methods(t, flux)                  # every method; "asymmetric" when they disagree
 
 Methods:
-- kvw: Kwee & van Woerden (1956), minima.kwee_van_woerden;
+- kvw: Kwee & van Woerden (1956), minima.kwee_van_woerden, with Deeg's (2021) revised error (the mean of err as
+  the noise when given; KvW's own error: kwee_van_woerden(..., classic=True));
 - polynomial: a polynomial of order 2–8 chosen by BIC around the deepest point;
 - gaussian, lorentzian: the dip as a Gaussian or a Lorentzian on a linear baseline;
 - mikulasek: the phenomenological eclipse of Mikulášek (2015, A&A 584, A8), ψ = 1 − {1 − exp[1 − cosh(x / d)]}^Γ,
@@ -154,10 +155,10 @@ def _bisector(t, y):
     return float(mids.mean()), float(mids.std(ddof=1) / np.sqrt(len(mids))), None
 
 
-def _once(t, y, w, method):
-    """(t_min, analytic error, model curve or None) by one method."""
+def _once(t, y, w, method, noise=None):
+    """(t_min, analytic error, model curve or None) by one method; noise: one point's error, for KvW (Deeg 2021)."""
     if method == "kvw":
-        tm, s, _ = kwee_van_woerden(t, y, bootstrap=0)
+        tm, s, _ = kwee_van_woerden(t, y, bootstrap=0, noise=noise)
         return tm, s, None
     if method == "trapezoid":
         r = trapezoid_fit(t, y)
@@ -187,7 +188,7 @@ def time_minimum(t, y, err=None, method="kvw", bootstrap=200, prayer_bead=True, 
     t, y = t[order], y[order]
     w = np.ones_like(y) if err is None else 1 / np.asarray(err, float)[order]
     ref = float(np.round(t.mean(), 1))  # a JD of 2.4e6 leaves too few digits for the fit's steps
-    tm, analytic, model = _once(t - ref, y, w, method)
+    tm, analytic, model = _once(t - ref, y, w, method, None if err is None else float(np.mean(1 / w)))
     errors = {"analytic": analytic}
     smooth = model if model is not None and np.all(np.isfinite(model)) else _smooth_model(t - ref, y, w, tm)
     resid = y - smooth

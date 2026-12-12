@@ -5,6 +5,9 @@ its frequency.
     fap = fap_baluev(t, y, err, power, f_min, f_max)  # LS-type periodograms: Baluev 2008 (MNRAS 385, 1279), via Astropy
     fap = fap_shuffled(t, y, search, best_power) # any method: the share of shuffled light curves that score as high
     sigma_f = frequency_error(t, amplitude, noise)   # Montgomery & O'Donoghue 1999 (DSSN 13, 28)
+    sigma_f = frequency_error_bootstrap(t, y, err, f0) # the points resampled, the frequency refitted
+    snr = peak_snrs_bk(t, y, periods, power, n)      # {snr, threshold}: Baran & Koen 2021 (AcA 71, 113)
+    s = sde(power)                                   # BLS: Kovács, Zucker & Mazeh 2002 (A&A 391, 369)
     rows = window_peaks(t, grid)                 # the sampling's own peaks: 1 d⁻¹, 1 yr⁻¹, gaps
 
 Frequencies are in cycles per day.
@@ -133,6 +136,54 @@ def frequency_error(t, amplitude, noise):
     """σ_f = √(6 / N) σ / (π T A) for a sinusoid of amplitude A in white noise σ over the span T (M&O 1999)."""
     t = np.asarray(t, float)
     return float(np.sqrt(6 / len(t)) * noise / (np.pi * np.ptp(t) * amplitude))
+
+
+def frequency_error_bootstrap(t, y, err, f0, n=200, seed=0):
+    """σ of the frequency refitted (from the fit at f0, weights 1/err²) to n sets of the points drawn with
+    replacement."""
+    from .frequency import improve_all, term
+
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    e = None if err is None else np.asarray(err, float)
+    fit, info = improve_all(t, y, [term("F1", f0)], e, linear_start=True)
+    rng = np.random.default_rng(seed)
+    found = []
+    for _ in range(n):
+        i = rng.integers(0, t.size, t.size)
+        got, _ = improve_all(t[i], y[i], fit, None if e is None else e[i], info["t_ref"])
+        found.append(got[0]["freq"])
+    return float(np.std(found, ddof=1))
+
+
+def bk_threshold(n_eff, fap=0.001):
+    """The S/N (peak over the median of the amplitude spectrum) that the highest noise peak exceeds with probability
+    fap: Baran & Koen 2021 Eq. 5, u_p = (2c/√π) {μ ln N − σ ln[−ln(1 − p)]}^½, μ = 1.05, σ = 1.04,
+    c = √(π / (4 ln 2))."""
+    c = np.sqrt(np.pi / (4 * np.log(2)))
+    return float(2 * c / np.sqrt(np.pi) * np.sqrt(1.05 * np.log(n_eff) - 1.04 * np.log(-np.log1p(-fap))))
+
+
+def peak_snrs_bk(t, y, periods, power, n, fap=0.001):
+    """{"snr": S/N of each of the n highest local maxima (the order of `period_maxima`), "threshold"}, Baran & Koen
+    2021 (AcA 71, 113): the amplitude spectrum at the peak over its median on the searched grid, against bk_threshold
+    with N_eff = 2 T (f_max − f_min) (their N_p · searched share of the range up to Nyquist, for even sampling)."""
+    from .fourier import dft
+
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    grid = np.sort(1 / np.asarray(periods, float))
+    peak_periods, _ = period_maxima(periods, power, n)
+    median = np.median(dft(t, y, grid))
+    snr = dft(t, y, 1 / peak_periods) / median if len(peak_periods) else []
+    n_eff = 2 * np.ptp(t) * (grid[-1] - grid[0])
+    return {"snr": [float(v) for v in snr], "threshold": bk_threshold(n_eff, fap)}
+
+
+def sde(power):
+    """Signal Detection Efficiency, Kovács, Zucker & Mazeh 2002 (A&A 391, 369) Eq. 6: (peak − mean) / standard
+    deviation of the spectrum over the frequency band tested."""
+    p = np.asarray(power, float)
+    p = p[np.isfinite(p)]
+    return float((p.max() - p.mean()) / p.std())
 
 
 def verdict(row, fap=None):

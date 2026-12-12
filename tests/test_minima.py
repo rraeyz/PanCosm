@@ -117,3 +117,40 @@ def test_s_curves_for_all_trials_and_samples_match_np_interp():
     dt = np.linspace(0, hw, n)
     direct = [[np.mean((np.interp(tr - dt, t, y) - np.interp(tr + dt, t, y)) ** 2) for tr in trials] for y in ys]
     np.testing.assert_allclose(_s_curves(t, ys, trials, hw, n), direct, rtol=1e-12, atol=1e-15)
+
+
+def test_deeg_error_on_a_tiny_v_shaped_eclipse_is_eq_9():
+    # 31 points, |t| <= 1; the trials span a third of the half-width, S is the mean over the pairs within 2/3 of it
+    t = np.linspace(-1, 1, 31)
+    k, mu = 0.5, 0.01
+    y = 0.6 + k * np.abs(t)
+    hw, n_w = 2 / 3, 21
+    x = np.linspace(0, hw, n_w)
+    delta = np.arange(-4, 5) / 90  # the 9 trials around the minimum, the grid step (2/3) / 60
+    s = [np.mean((2 * k * np.minimum(x, abs(d))) ** 2) for d in delta]
+    a = np.polyfit(delta, s, 2)[0]
+    tm, sigma, _ = kwee_van_woerden(t, y, bootstrap=0, noise=mu)
+    assert abs(tm) < 1e-12
+    assert sigma == pytest.approx(np.sqrt(2 * mu**2 / (n_w / 2 * a)), rel=1e-9)  # sum over n = N/2 pairs: n a
+    assert kwee_van_woerden(t, y, bootstrap=0, noise=2 * mu)[1] == pytest.approx(2 * sigma, rel=1e-12)
+
+
+def test_deeg_error_matches_the_scatter_and_kvws_own_does_not():
+    # Deeg (2021): his errors met the O-C scatter within 5-10 % (five folds), ~1 % apart from eclipse to eclipse;
+    # KvW's own varied widely between eclipses and was too large with more folds
+    rng = np.random.default_rng(1)
+    t = T_TRUE + np.linspace(-0.06, 0.06, 120) + 0.0003
+    times, deeg, deeg_measured, classic = [], [], [], []
+    for _ in range(200):
+        y = eclipse(t) + rng.normal(0, 0.01, t.size)
+        tm, s, _ = kwee_van_woerden(t, y, bootstrap=0, noise=0.01)
+        times.append(tm)
+        deeg.append(s)
+        deeg_measured.append(kwee_van_woerden(t, y, bootstrap=0)[1])
+        classic.append(kwee_van_woerden(t, y, bootstrap=0, classic=True)[1])
+    scatter = np.std(times)
+    assert 0.9 < np.mean(deeg) / scatter < 1.1
+    assert 0.9 < np.mean(deeg_measured) / scatter < 1.15  # the noise from the second differences
+    assert np.std(deeg) / np.mean(deeg) < 0.03
+    assert np.std(classic) / np.mean(classic) > 3 * np.std(deeg) / np.mean(deeg)
+    assert np.mean(classic) / scatter > 1.15

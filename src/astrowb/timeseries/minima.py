@@ -4,9 +4,9 @@ Kwee & van Woerden (1956, BAN 12, 327): the light curve is interpolated on an ev
 folded about trial times T, and S(T) = sum of squared differences between the two branches
 is fitted by a parabola; its minimum is the time of minimum with
     sigma^2 = (4ac - b^2) / (4a^2 (Z - 1)),   Z = number of independent point pairs.
-Classic KvW uses Z = N/4 and is known to underestimate the error for noisy data
-(Deeg 2020, Galaxies 9, 1). We therefore also give a bootstrap error (resampling residuals
-of a symmetric fit) and report the larger of the two by default.
+Classic KvW uses Z = N/4; its error scatters widely and fails when 4ac < b^2 (Deeg 2021, Galaxies 9, 1),
+so the default is Deeg's revised sigma^2 = 2 mu^2 / a (kwee_van_woerden). We also give a bootstrap error
+(resampling residuals of a symmetric fit) and report the larger of the two by default.
 
 Polynomial method: least-squares parabola around the minimum.
 
@@ -34,12 +34,16 @@ def _s_curves(t, ys, trials, half_width, n_grid):
     return np.mean((v[..., :n_grid] - v[..., n_grid:]) ** 2, axis=-1)
 
 
-@cites("kwee1956")
-def kwee_van_woerden(t, y, n_trials=61, bootstrap=200, seed=0):
+@cites("kwee1956", "deeg2021")
+def kwee_van_woerden(t, y, n_trials=61, bootstrap=200, seed=0, noise=None, classic=False):
     """Return (t_min, sigma_kvw, sigma_bootstrap). t must cover both branches of the minimum.
 
     S(T) is computed on a grid of trial times spanning a third of the usable half-width; the
-    parabola is fitted to the 9 grid points around the smallest S, where S is parabolic."""
+    parabola is fitted to the 9 grid points around the smallest S, where S is parabolic.
+    sigma_kvw is Deeg's (2021, Galaxies 9, 1) revised error, eq. 9: sigma^2 = 2 mu^2 / a, with a the curvature of
+    S summed over the n = N/2 point pairs and mu the noise of one point (`noise`, e.g. the mean of the measurement
+    errors; when not given, the rms of y's second differences / sqrt(6)). classic=True gives KvW's own eq. 4
+    instead. The time itself is KvW's either way."""
     t, y = np.asarray(t, float), np.asarray(y, float)
     order = np.argsort(t)
     t, y = t[order], y[order]
@@ -67,10 +71,17 @@ def kwee_van_woerden(t, y, n_trials=61, bootstrap=200, seed=0):
         a, b, c = np.polyfit(trials[j - 4 : j + 5] - centre, s[j - 4 : j + 5], 2)
         if a <= 0:
             raise ValueError("no minimum found: the window must hold one whole minimum with points on both sides")
-        z = np.sum(np.abs(t - centre) <= hw) / 4  # independent pairs (KvW: N/4)
-        var = (4 * a * c - b * b) / (4 * a * a * (z - 1))
+        n_w = np.sum(np.abs(t - centre) <= hw)
+        if classic:
+            z = n_w / 4  # independent pairs (KvW: N/4)
+            var = (4 * a * c - b * b) / (4 * a * a * (z - 1))
+        else:  # s is the mean over the pairs: S summed over the n = N/2 pairs is n s, so its curvature is n a
+            var = 2 * mu**2 / (n_w / 2 * a)
         return centre - b / (2 * a), np.sqrt(max(var, 0.0))
 
+    # mu from the second differences (free of the eclipse's slope); eq. 7 at the lowest S gave 0.82 x the true error
+    # here, as the linear interpolation lowers the noise in S
+    mu = noise if noise is not None else float(np.std(np.diff(y, 2)) / np.sqrt(6))
     tmin, sig = solve(y, t0)
     tmin, sig = solve(y, tmin)  # second pass centred on the first estimate
     boot = np.nan

@@ -65,3 +65,45 @@ def test_frequency_error_matches_the_scatter():
         found.append(f[int(np.argmax(LombScargle(t, y).power(f)))])
     expected = sg.frequency_error(np.linspace(0, 20, 300), amp, noise)
     assert 0.8 < np.std(found) / expected < 1.2
+
+
+def test_baran_koen_threshold_reproduces_the_paper():
+    assert abs(sg.bk_threshold(19440) - 5.037) < 0.01  # Table 1: one sector, 120 s
+    assert abs(sg.bk_threshold(864) - 4.54) < 0.01  # §4: one sector, 5-21 c/d
+
+
+def test_baran_koen_threshold_keeps_its_false_alarm_rate():
+    exceed, n = 0, 300
+    t = np.arange(400) * 0.02  # even sampling, Nyquist 25 c/d
+    f = np.arange(1, 5 * 400 // 2) / (5 * np.ptp(t))  # up to Nyquist, 5x oversampled
+    for seed in range(n):
+        y = np.random.default_rng(seed).normal(0, 1, t.size)
+        out = sg.peak_snrs_bk(t, y, 1 / f, LombScargle(t, y).power(f), 1, fap=0.05)
+        exceed += out["snr"][0] > out["threshold"]
+    assert 0.015 <= exceed / n <= 0.085
+
+
+def test_sde_formula_and_a_transit_stands_out():
+    assert sg.sde([0, 0, 0, 4]) == (4 - 1) / np.std([0, 0, 0, 4])
+    from astrowb.timeseries import period
+
+    rng = np.random.default_rng(0)
+    t = np.sort(rng.uniform(0, 30, 1500))
+    noise = rng.normal(0, 1e-3, t.size)
+    transit = noise - 5e-3 * ((t % 2.7) < 0.1)
+    sdes = [sg.sde(np.sqrt(period.bls(t, y, p_min=1, p_max=10)[1])) for y in (noise, transit)]
+    assert sdes[0] < 6 < sdes[1]  # noise alone stays below the usual BLS thresholds (6-7)
+
+
+def test_bootstrap_frequency_error_matches_the_scatter():
+    from astrowb.timeseries.frequency import improve_all, term
+
+    f0, amp, noise = 1 / P, 0.05, 0.05
+    t = np.sort(np.random.default_rng(99).uniform(0, 20, 300))
+
+    def data(seed):
+        return amp * np.sin(2 * np.pi * f0 * t) + np.random.default_rng(seed).normal(0, noise, t.size)
+
+    found = [improve_all(t, data(s), [term("F1", f0)], linear_start=True)[0][0]["freq"] for s in range(200)]
+    boot = sg.frequency_error_bootstrap(t, data(1000), None, f0)
+    assert 0.75 < boot / np.std(found) < 1.25

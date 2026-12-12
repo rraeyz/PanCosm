@@ -153,6 +153,11 @@ OUTPUTS = {
     "peak_snr": IO(
         "object", QT_TRANSLATE_NOOP("Steps", "Signal-to-noise ratio of each listed peak (Breger et al. 1993)")
     ),
+    "peak_snr_bk": IO(
+        "object",
+        QT_TRANSLATE_NOOP("Steps", "Signal-to-noise ratio of each listed peak and its threshold (Baran & Koen 2021)"),
+    ),
+    "sde": IO("number", QT_TRANSLATE_NOOP("Steps", "Signal detection efficiency (Kovács et al. 2002)")),
     "peak_faps": IO("object", QT_TRANSLATE_NOOP("Steps", "False-alarm probability of each listed peak")),
     "periods": IO("object", QT_TRANSLATE_NOOP("Steps", "Periods")),
     "polarimetry": IO("object", QT_TRANSLATE_NOOP("Steps", "Polarisation")),

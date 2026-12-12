@@ -278,9 +278,9 @@ method), `frequency_error` (Montgomery & O'Donoghue 1999), `verdict` (the top pe
 returns `peaks` and, for LS-type power, `fap`. Tests: nightly sampling with P = 0.3719 d at S/N 1 per point: the
 daily aliases labelled and the true peak first in ≥ 90 % (20 of 20 measured); pure noise: the analytic 1 % level
 exceeded in 1.25 % of 400 realisations; shuffled and analytic FAP within a factor 2 near 1 %; M&O's error within
-20 % of the scatter of 200 fitted frequencies. Left: a second S/N criterion (Baran & Koen 2021: their thresholds
-are not written in the repo, so the Breger 1993 one, ±1 d⁻¹ and 4, stays the only one and no criterion combo), SDE for BLS / TLS, bootstrap / MCMC frequency errors, red-noise levels,
-`period_warnings` as notes, the shuffled FAP in the window (no step option yet). Done (2026-12-09): the peak table and verdict in the window: `ui/lightcurve_fold.peak_table`
+20 % of the scatter of 200 fitted frequencies. Left: SDE for TLS, MCMC frequency errors, red-noise levels,
+`period_warnings` as notes, the shuffled FAP in the window (no step option yet), the Baran & Koen S/N and the SDE
+in the window. Done (2026-12-09): the peak table and verdict in the window: `ui/lightcurve_fold.peak_table`
 gains the engine's note column (`peak_note`; `timeseries.period` lists the notes of all 10 rows), `peak_verdict`
 under the best period (Baluev FAP for LS-type, the alias note); templates in `ui/period_messages.py`. Test:
 `tests/test_period_verdict.py` (nightly sinusoid: FAP < 1e-10, "alias by 1 d⁻¹ of peak 1" in the table).
@@ -290,6 +290,28 @@ sampling's own 1 d⁻¹, 1 yr⁻¹, gaps); "Show the spectral window" on the Per
 highest window peaks); the S/N of the peak table (`significance.peak_snrs`, Lomb–Scargle / GLS) checked. Tests:
 `tests/test_spectral_window.py` (nightly sampling: the window's top peak within 1/T of 1 d⁻¹; the overlay peaks at
 the best frequency at its height; a sinusoid at S/N 8: the mean of 10 within 20 %; pure noise: ≤ 2 of 50 pass 4).
+Done (2026-12-12): three engine pieces, each from its paper (fetched: arXiv 2106.09718, astro-ph/0206099).
+(a) The second S/N criterion, Baran & Koen 2021 (AcA 71, 113), reported per peak beside Breger's (which is
+unchanged; no rule combines the two): amplitude spectrum S(ν) = 2 |Σ (y_t − ȳ) e^(−2πiνt)| / N_p (their Eq. 1–2,
+`fourier.dft`); the S/N of a peak is S(ν_peak) over the median of S on the searched grid (their U, Eq. A5); the
+threshold at false-alarm probability p is u_p = (2c/√π) {μ ln N − σ ln[−ln(1 − p)]}^½ with μ = 1.05, σ = 1.04
+(Koen 2015, their Eq. A1) and c = √(π / (4 ln 2)) = 1.0645 (Eq. A6), i.e. 1.201 {1.05 ln N − 1.04 ln[−ln(1 − p)]}^½
+(Eq. 5), p = 0.001 as theirs. For a search over part of (0, ν_Nyq] they replace N_p by N_eff = N_p · (searched
+range / ν_Nyq) (§4); with ν_Nyq = 0.5 / Δt and T = N_p Δt that is N_eff = 2 T (f_max − f_min), used here because
+uneven data have no single Δt (it reproduces their example: 27 d, 5–21 d⁻¹ → 864, threshold 4.54; a longer T at
+the same N raises it, as their sector gaps do). Their caveats hold: the threshold is for the highest peak of one
+spectrum, not for residuals after prewhitening. `significance.bk_threshold`, `significance.peak_snrs_bk`;
+`timeseries.period` returns `peak_snr_bk` {snr per listed peak, threshold} for LS-type power. (b) SDE (Kovács,
+Zucker & Mazeh 2002, A&A 391, 369, Eq. 6): SDE = (SR_peak − ⟨SR⟩) / sd(SR) over the frequency band tested;
+`significance.sde`; Astropy's BLS power is the log-likelihood ½ ivar_in (ȳ_out − ȳ_in)², which is ∝ SR² up to the
+factor (1 − r) of the in-transit weight share r (small for transits), so `timeseries.period` (method bls) returns
+`sde` of √power. (c) `significance.frequency_error_bootstrap`: the points resampled with replacement n times
+(200, seeded), the frequency refitted from the peak each time (`frequency.improve_all`, weights 1/err²), σ of the
+refits. Tests: `tests/test_significance.py` (u_0.001 = 5.03 at N = 19440 and 4.54 at 864 as their Table 1 / §4;
+pure noise, evenly sampled: the 5 % threshold exceeded in 5 ± 3.5 % of 300 realisations (6.7 %); SDE formula on a
+tiny spectrum, noise's BLS SDE below 6 and a transit's above; the bootstrap σ within 25 % of the scatter over 200
+realisations (1.17 ×)),
+`tests/test_period.py` (`sde` and `peak_snr_bk` in the step's output).
 - **Read first:** Baluev 2008 (MNRAS 385, 1279: analytic false-alarm bound); VanderPlas 2018 §7 (window, aliases,
   failure modes); Breger et al. 1993 (A&A 271, 482: S/N ≥ 4), Baran & Koen 2021 (AcA 71, 113: thresholds for TESS
   lengths); Montgomery & O'Donoghue 1999 (DSSN 13, 28: errors of f, A, φ), Kovács 1981 (period error); Loumos &
