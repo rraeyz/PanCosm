@@ -513,8 +513,15 @@ the 5 s target (NumPy: 2.5 s for a quarter of the grid), the Mira set.
 ### PER-10. Shapes and classes: Fourier parameters and a suggested type  (P2)
 **partial** — done (2026-11-12): `timeseries/shape.py`: the Fourier decomposition of the folded curve (sine series,
 order by BIC), R_k1 and φ_k1 with errors propagated from the covariance (inside 1σ in 60–76 % of 200 realisations),
-the rise time and the skewness of the fitted curve. Left: the class boundaries with citations and the suggestion
-(classify.py), the colour–magnitude position, the RRab metallicity with its validity check, the 30 stored curves.
+the rise time and the skewness of the fitted curve. RRab metallicity done (2026-12-12): `shape.rrab_metallicity` —
+Jurcsik & Kovács 1996 (A&A 312, 111) Eq. (3) [Fe/H] = −5.038 − 5.394 P + 1.345 φ31 (φ31 of the sine series in V,
+Kovács & Zsoldos 1995 Eq. 1, the series of `decompose`; each φ_k1 the value nearest the sample mean, ⟨φ31⟩ = 5.1),
+its error from Eqs. (4)–(5), and the compatibility condition (Eq. 6 D_F with the Table 6 interrelations, D_m < 3,
+order ≥ 6); no step returns the shape parameters yet, so it is not in a step's outputs:
+`test_rrab_metallicity_reproduces_jurcsik_kovacs_table_8` (RZ Cet, RX Leo, W Tuc from their CDS table → Table 8's
+[Fe/H] within 0.01, D_m within 0.1), `test_rrab_metallicity_of_a_fitted_curve`, `test_a_sinusoid_is_not_an_rrab`.
+Left: the class boundaries with citations and the suggestion (classify.py), the colour–magnitude position, the 30
+stored curves.
 - **Ours now:** `fourier.fourier_fit`, `fourier.times_of_maximum`; no Fourier parameters (R21, φ21) and no class suggestion.
 - **Read first:** Simon & Lee 1981 (ApJ 248, 291: R21, φ21, …); Deb & Singh 2009 (A&A 507, 1729); Jurcsik & Kovács
   1996 ([Fe/H] from φ31, with its validity conditions); Gaia DR3 variability classification papers (Rimoldini et

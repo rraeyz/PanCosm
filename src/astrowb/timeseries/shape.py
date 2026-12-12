@@ -8,6 +8,8 @@ minimum to maximum light) and the skewness of the curve. Magnitudes: maximum lig
 
 import numpy as np
 
+from ..core.citations import cites
+
 
 def _design(phase, order):
     cols = [np.ones_like(phase)]
@@ -72,3 +74,51 @@ def skewness(d, magnitudes=True, n=20000):
     y = -y if magnitudes else y
     z = (y - y.mean()) / y.std()
     return float(np.mean(z**3))
+
+
+# Jurcsik & Kovács 1996 (A&A 312, 111): the sample means of φ_k1 that fix the 2π choice (Sects. 3 and 4.1) and the
+# interrelations of Table 6 as (parameter, constant, {parameter: coefficient}, σ); "A3" is A₃, "p31" is φ31.
+_JK_MEAN = {2: 2.4, 3: 5.1, 4: 1.6, 5: 4.3, 6: 1.0}
+_JK_TABLE6 = (
+    ("A1", 0.540, {"A2": 1.054, "p21": 0.142, "A3": 0.568, "p31": -0.153}, 0.0101),
+    ("A2", -0.436, {"A1": 0.690, "p21": -0.107, "p31": 0.122}, 0.0082),
+    ("p21", -0.237, {"A1": 2.177, "A2": -2.939, "p31": 0.386, "p41": 0.263}, 0.0400),
+    ("A3", 0.005, {"A1": 0.144, "A4": 0.821}, 0.0052),
+    ("p31", 3.545, {"A1": -2.251, "A2": 3.327, "p21": 0.516, "p41": 0.333}, 0.0462),
+    ("A4", 0.001, {"A3": 0.367, "A5": 0.666}, 0.0040),
+    ("p41", -3.739, {"A3": 3.162, "p31": 0.535, "A4": -4.786, "p51": 0.617, "p61": -0.124}, 0.0441),
+    ("A5", -0.002, {"A4": 0.388, "A6": 0.675}, 0.0020),
+    ("p51", 2.646, {"A4": 6.420, "p41": 0.734, "A6": -8.287, "p61": 0.357}, 0.0496),
+)
+
+
+@cites("jurcsik1996")
+def rrab_metallicity(d, period):
+    """[Fe/H] of an RRab star from a V-band decomposition `d` and the period in days (Jurcsik & Kovács 1996).
+
+    Eq. (3): [Fe/H] = −5.038 − 5.394 P + 1.345 φ31, with φ31 of the sine series V = A₀ + Σ A_i sin(iω(t − t₀) + φ_i)
+    (their Sect. 3; Kovács & Zsoldos 1995 Eq. 1) — the series of `decompose` — and each φ_k1 taken as the value
+    nearest the sample mean (⟨φ31⟩ = 5.1). Its error from Eqs. (4)–(5), the period's error left out as in the paper;
+    the calibrating set's residual scatter is 0.13 dex (Sect. 3). The compatibility condition (Sect. 4.1): the
+    deviation D_F = |F_obs − F_calc| / σ_F (Eq. 6) of each interrelation of Table 6, D_m = max D_F < 3; Table 6 needs
+    the decomposition to order 6. The relation is for V light curves only: the band is the caller's to check.
+    {"feh", "feh_err", "phi31", "dm", "valid", "reason"}, JSON floats."""
+    if d["order"] < 3:
+        return {"feh": None, "feh_err": None, "phi31": None, "dm": None, "valid": False,
+                "reason": "the decomposition has fewer than 3 harmonics: no φ31"}  # fmt: skip
+    k_max = min(d["order"], 6)
+    f = {f"A{k}": float(d["A"][k - 1]) for k in range(1, k_max + 1)}
+    for k in range(2, k_max + 1):
+        v = float(d["phi"][k - 1] - k * d["phi"][0])
+        f[f"p{k}1"] = v + 2 * np.pi * round((_JK_MEAN[k] - v) / (2 * np.pi))
+    p, p31, e31 = float(period), f["p31"], float(d["phi_k1"][3][1])
+    var = (1.809 * e31**2 + 2 * 0.00116 * p - 2 * 0.01753 * p31 - 2 * 0.00289 * p * p31
+           + 0.08910 + 0.02529 * p**2 + 0.00374 * p31**2)  # fmt: skip
+    out = {"feh": -5.038 - 5.394 * p + 1.345 * p31, "feh_err": float(np.sqrt(max(var, 0.0))), "phi31": p31}
+    if k_max < 6:
+        return out | {"dm": None, "valid": False, "reason": "the compatibility test needs the decomposition to order 6"}
+    dev = {n: abs(f[n] - c0 - sum(c * f[m] for m, c in cs.items())) / s for n, c0, cs, s in _JK_TABLE6}
+    worst = max(dev, key=dev.get)
+    dm = dev[worst]
+    reason = "" if dm < 3 else f"D_m = {dm:.1f} ≥ 3 (at {worst}): the curve fails the compatibility condition"
+    return out | {"dm": dm, "valid": dm < 3, "reason": reason}
